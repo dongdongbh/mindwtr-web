@@ -43,7 +43,7 @@ bun mobile:start
 
 ### 所有平台
 
-- [Bun](https://bun.sh/) — 套件管理員與執行階段。請使用 `.bun-version` 中固定的版本（目前為 1.3.5）或更新版本
+- [Bun](https://bun.sh/) — 套件管理員與執行階段。請使用 `.bun-version` 中固定的版本（目前為 1.4.4）或更新版本
 - [Node.js](https://nodejs.org/) — JavaScript 執行階段（部分工具使用）。需要 20 或更新版本；`apps/mcp-server` 會發布至 npm 並宣告了該下限
 - [Git](https://git-scm.com/) — 版本控制
 
@@ -74,7 +74,7 @@ brew install rust
 ```
 
 **Windows：**
-安裝 [Rust](https://rustup.rs/) 與 [Visual Studio Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/)。
+安裝 [Rust](https://rustup.rs/)、含 C++ **MSVC v143** 工具組的 [Visual Studio 2022 Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/)、[CMake](https://cmake.org/) 與 [LLVM](https://releases.llvm.org/)（`whisper-rs` 的 `bindgen` 需要 `libclang`）。請固定使用 MSVC v143，而非 Visual Studio 2026 的 C++ 工具組，後者目前在連結 `whisper-rs` 時會失敗（`LNK1120` 未解析的 C 執行階段外部符號）。Windows 10 與 11 通常已內建 WebView2。
 
 ### 行動版開發
 
@@ -244,6 +244,28 @@ cd apps/desktop
 bun run build
 # Output: src-tauri/target/release/
 ```
+
+### 桌面版（Windows）
+
+在 Windows 上安裝相依套件前，請先停用 Bun 自動套用的 `query-string` 修補步驟（行動版的 postinstall 指令碼會套用相同修補）：
+
+```powershell
+node scripts/ci/prepare-windows-bun-install.js
+bun install --frozen-lockfile --backend copyfile
+```
+
+`prepare-windows-bun-install.js` 會在本機修改 `package.json` 與 `bun.lock`。提交變更前請還原這兩個檔案。
+
+於 `apps/desktop` 目錄中建置 Windows 執行檔：
+
+```powershell
+cd apps/desktop
+bunx tauri build --no-bundle
+```
+
+這會輸出 `apps/desktop/src-tauri/target/release/mindwtr.exe`。若要同時打包 NSIS 安裝程式，請改執行 `bun run build`；若要啟動開發組建，請在儲存庫根目錄執行 `bun desktop:dev`。
+
+本機組建以未封裝模式執行，資料儲存在 `%APPDATA%\mindwtr\`，而非 Microsoft Store 重新導向的 `LocalCache\Roaming` 套件資料夾。若要在本機測試 Microsoft Store（MSIX）行為，請使用 `scripts/ci/build-msstore-package.ps1`（需要 Windows SDK 中的 `makeappx.exe`）封裝 `apps/desktop/src-tauri/target/release`，以主體符合 `-Publisher` 的本機自我簽署憑證簽署 `.msix` 後側載安裝。由於發行者不同，Windows 會將它與商店版並存安裝，並配置獨立的套件資料目錄。
 
 ### 桌面版（診斷組建）
 

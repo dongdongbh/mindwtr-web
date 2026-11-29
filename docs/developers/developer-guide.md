@@ -43,7 +43,7 @@ bun mobile:start
 
 ### All Platforms
 
-- [Bun](https://bun.sh/) — Package manager and runtime. Use the version pinned in `.bun-version` (currently 1.3.5) or newer
+- [Bun](https://bun.sh/) — Package manager and runtime. Use the version pinned in `.bun-version` (currently 1.4.4) or newer
 - [Node.js](https://nodejs.org/) — JavaScript runtime (for some tools). Version 20 or newer; `apps/mcp-server` is published to npm and declares that floor
 - [Git](https://git-scm.com/) — Version control
 
@@ -74,7 +74,7 @@ brew install rust
 ```
 
 **Windows:**
-Install [Rust](https://rustup.rs/) and [Visual Studio Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/).
+Install [Rust](https://rustup.rs/), [Visual Studio 2022 Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) with the C++ **MSVC v143** toolset, [CMake](https://cmake.org/), and [LLVM](https://releases.llvm.org/) (`libclang` is needed by `whisper-rs` `bindgen`). Pin MSVC v143 instead of the Visual Studio 2026 C++ toolset, which currently fails to link `whisper-rs` (`LNK1120` unresolved C-runtime externals). Windows 10 and 11 normally include WebView2.
 
 ### Mobile Development
 
@@ -244,6 +244,28 @@ cd apps/desktop
 bun run build
 # Output: src-tauri/target/release/
 ```
+
+### Desktop (Windows)
+
+On Windows, disable Bun's automatic `query-string` patch step before installing dependencies (the mobile postinstall applies the same patch):
+
+```powershell
+node scripts/ci/prepare-windows-bun-install.js
+bun install --frozen-lockfile --backend copyfile
+```
+
+`prepare-windows-bun-install.js` edits `package.json` and `bun.lock` locally. Revert those two files before committing changes.
+
+Build the Windows executable from `apps/desktop`:
+
+```powershell
+cd apps/desktop
+bunx tauri build --no-bundle
+```
+
+That writes `apps/desktop/src-tauri/target/release/mindwtr.exe`. Run `bun run build` instead to also build the NSIS installer, or run `bun desktop:dev` from the repository root for a dev build.
+
+Local builds run unpackaged and store data under `%APPDATA%\mindwtr\`, not in the Microsoft Store's redirected `LocalCache\Roaming` package folder. To test Microsoft Store (MSIX) behavior locally, pack `apps/desktop/src-tauri/target/release` with `scripts/ci/build-msstore-package.ps1` (requires `makeappx.exe` from the Windows SDK), sign the `.msix` with a local self-signed certificate whose subject matches `-Publisher`, and sideload it. Because the publisher differs, Windows installs it beside the Store app with its own package data directory.
 
 ### Desktop (diagnostics build)
 

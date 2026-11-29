@@ -245,13 +245,13 @@ See [Dates vs. Status](/use/gtd-workflow#dates-vs-status).
 
 ### How do I enable Priority or Estimated Time?
 
-Mindwtr uses progressive disclosure, so optional fields are hidden by default.
+**Priority** appears in the task editor's **Organization** section by default. Other optional fields such as **Estimated Time**, **Energy Level**, and **Location** start hidden so the editor stays focused.
 
 Control task edit fields in:
 
 **Settings -> GTD -> Task Editor Layout**
 
-Turn on **Priority** and **Estimated Time** there (and reorder fields if needed). Hidden fields still appear under **More** or when a task already has content in that field.
+Show, hide, or reorder **Priority**, **Estimated Time**, and other optional fields there. A hidden field still appears automatically when a task already has a value in it.
 
 
 ### What is the difference between Done and Archived tasks?

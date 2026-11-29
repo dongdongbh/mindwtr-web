@@ -242,13 +242,13 @@ Siehe [Daten und Status](/de/use/gtd-workflow#dates-vs-status).
 
 ### Wie aktiviere ich Priorität oder Zeitschätzung?
 
-Mindwtr verwendet schrittweise Offenlegung, daher sind optionale Felder standardmäßig ausgeblendet.
+**Priorität** erscheint standardmäßig im Abschnitt **Organisation** des Aufgabeneditors. Andere optionale Felder wie **Zeitschätzung**, **Energielevel** und **Ort** sind zunächst ausgeblendet, damit der Editor übersichtlich bleibt.
 
 Steuern Sie die Felder der Aufgabenbearbeitung unter:
 
 **Einstellungen → GTD → Layout des Aufgabeneditors**
 
-Aktivieren Sie dort **Priorität** und **Zeitschätzung** (und ändern Sie bei Bedarf die Reihenfolge). Ausgeblendete Felder erscheinen weiterhin unter **Mehr** oder wenn eine Aufgabe bereits einen Wert darin besitzt.
+Blenden Sie dort **Priorität**, **Zeitschätzung** und weitere optionale Felder ein oder aus und ordnen Sie sie bei Bedarf neu. Ein ausgeblendetes Feld erscheint weiterhin automatisch, sobald eine Aufgabe bereits einen Wert darin besitzt.
 
 ### Was ist der Unterschied zwischen erledigten und archivierten Aufgaben?
 

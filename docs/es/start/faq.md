@@ -245,13 +245,13 @@ Consulta [Fechas frente a estado](/es/use/gtd-workflow#fechas-frente-a-estado).
 
 ### ¿Cómo activo Prioridad o Tiempo estimado?
 
-Mindwtr usa la divulgación progresiva, por lo que los campos opcionales están ocultos de forma predeterminada.
+**Prioridad** aparece de forma predeterminada en la sección **Organización** del editor de tareas. Otros campos opcionales como **Tiempo estimado**, **Nivel de energía** y **Ubicación** empiezan ocultos para mantener el editor despejado.
 
 Controla los campos de edición de tareas en:
 
 **Ajustes -> GTD -> Diseño del editor de tareas**
 
-Activa allí **Prioridad** y **Tiempo estimado** (y reordena los campos si es necesario). Los campos ocultos siguen apareciendo bajo **Más** o cuando una tarea ya contiene información en ese campo.
+Muestra, oculta o reordena allí **Prioridad**, **Tiempo estimado** y otros campos opcionales. Un campo oculto sigue apareciendo automáticamente cuando una tarea ya tiene un valor en ese campo.
 
 
 ### ¿Qué diferencia hay entre las tareas Terminadas y Archivadas?

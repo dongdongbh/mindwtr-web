@@ -245,13 +245,13 @@ Consultez [Dates et statut](/fr/use/gtd-workflow#dates-et-statut).
 
 ### Comment activer la priorité ou le temps estimé ?
 
-Mindwtr utilise la divulgation progressive ; les champs facultatifs sont donc masqués par défaut.
+**Priorité** apparaît par défaut dans la section **Organisation** de l’éditeur de tâches. D’autres champs facultatifs comme **Temps estimé**, **Niveau d’énergie** et **Lieu** sont masqués au départ afin de garder l’éditeur épuré.
 
 Contrôlez les champs de modification des tâches dans :
 
 **Paramètres -> GTD -> Disposition de l’éditeur de tâches**
 
-Activez-y **Priorité** et **Temps estimé** (et réorganisez les champs si nécessaire). Les champs masqués apparaissent toujours sous **Plus** ou lorsqu’une tâche contient déjà une valeur dans ce champ.
+Affichez, masquez ou réorganisez-y **Priorité**, **Temps estimé** et les autres champs facultatifs. Un champ masqué apparaît toujours automatiquement lorsqu’une tâche contient déjà une valeur dans ce champ.
 
 
 ### Quelle est la différence entre les tâches terminées et archivées ?

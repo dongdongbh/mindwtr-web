@@ -220,6 +220,10 @@ En Linux, Mindwtr puede leer los calendarios habilitados de Evolution Data Serve
 
 Linux no muestra un diálogo separado de permiso para el calendario. Los calendarios de solo lectura pueden aparecer en Mindwtr, pero no se ofrecen como destinos de envío. La versión de Flathub admite esta integración. Snap sigue sin ser compatible.
 
+### Envío al calendario en más de un dispositivo
+
+Cada dispositivo que tiene activado **Enviar tareas al calendario** añade su propia copia de cada evento enviado. Los dispositivos no conocen los eventos de los demás. Si tus calendarios se sincronizan entre dispositivos, por ejemplo a través de iCloud o de una cuenta de Google, activa el envío solo en un dispositivo. Si no, cada tarea aparece más de una vez en tu calendario.
+
 ### Escritorio/web: URL de ICS
 
 1. Abre **Ajustes → Integraciones → Calendario**

@@ -220,6 +220,10 @@ Unter Linux kann Mindwtr aktivierte Evolution-Data-Server-Kalender lesen und gep
 
 Unter Linux gibt es keinen separaten Kalender-Berechtigungsdialog. Schreibgeschützte Kalender können in Mindwtr erscheinen, werden aber nicht als Übertragungsziel angeboten. Die Flatpak-Unterstützung ist für die nächste Flathub-Version vorbereitet; bis diese Version installiert ist, verwenden Sie für diese Integration ein natives Paket oder das AUR-Paket. Snap wird weiterhin nicht unterstützt.
 
+### Kalenderübertragung auf mehreren Geräten
+
+Jedes Gerät, auf dem **Aufgaben in Kalender übertragen** aktiviert ist, legt eine eigene Kopie jedes übertragenen Termins an. Die Geräte wissen nichts von den Terminen der anderen Geräte. Wenn sich Ihre Kalender zwischen Geräten synchronisieren, zum Beispiel über iCloud oder ein Google-Konto, aktivieren Sie die Übertragung nur auf einem Gerät. Sonst erscheint jede Aufgabe mehrfach in Ihrem Kalender.
+
 ### Desktop/Web: ICS-URLs
 
 1. Öffnen Sie **Einstellungen → Integrationen → Kalender**.

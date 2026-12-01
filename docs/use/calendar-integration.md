@@ -220,6 +220,10 @@ On Linux, Mindwtr can read enabled Evolution Data Server calendars and push sche
 
 Linux does not show a separate calendar permission dialog. Subscribed feeds — webcal, weather, contacts and birthdays — are read in Mindwtr but never offered as push targets. A calendar you can read but not write to, such as a CalDAV calendar shared with you, can still appear in the target list, and Mindwtr reports an error when it tries to write there. The Flathub build supports this integration. Snap remains unsupported.
 
+### Calendar Push on More Than One Device
+
+Each device with **Push tasks to calendar** turned on adds its own copy of every pushed event. The devices do not know about each other's events. If your calendars sync between devices, for example through iCloud or a Google account, turn push on for one device only. Otherwise each task appears more than once in your calendar.
+
 ### Desktop/Web: ICS URLs
 
 1. Open **Settings → Integrations → Calendar**

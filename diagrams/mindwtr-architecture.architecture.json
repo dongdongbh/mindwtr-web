@@ -7,7 +7,7 @@
     "quality_profile": "showcase",
     "repository": {
       "url": "https://github.com/dongdongbh/Mindwtr",
-      "revision": "fec304e7c1e47d940f5b955b8edd10c1453d2a65"
+      "revision": "964c6178545aaa2af990f9d924c2d28a32bbb6b4"
     },
     "viewBox": [
       1260,
@@ -34,7 +34,7 @@
           "mcp",
           "core"
         ],
-        "note": "Desktop, phone and the MCP server all call the same shared core package."
+        "note": "Desktop, the native phone apps and the MCP server all call the same shared core package."
       },
       {
         "id": "remotes",
@@ -96,8 +96,8 @@
     {
       "id": "mobile",
       "type": "frontend",
-      "label": "Phone app",
-      "sublabel": "Expo React Native",
+      "label": "Phone apps",
+      "sublabel": "SwiftUI and Jetpack Compose",
       "pos": [
         40,
         330
@@ -108,8 +108,8 @@
       ],
       "sources": [
         {
-          "path": "apps/mobile/lib/background-sync-task.ts",
-          "label": "background sync"
+          "path": "docs/adr/0029-native-clients-host-the-typescript-core.md",
+          "label": "ADR 0029"
         }
       ]
     },
@@ -395,7 +395,7 @@
       "dot": "cyan",
       "title": "One shared core",
       "items": [
-        "Desktop, phone and the MCP server all call @mindwtr/core, so a rule is written once.",
+        "Desktop, the native phone apps and the MCP server all call @mindwtr/core, so a rule is written once. The phone apps run it in JavaScriptCore (iPhone) or QuickJS (Android).",
         "MCP is the Model Context Protocol: it lets an AI assistant call the app's tools.",
         "Every device keeps its own SQLite database. That copy is the one the app reads."
       ]

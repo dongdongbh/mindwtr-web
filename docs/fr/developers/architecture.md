@@ -8,13 +8,14 @@ Architecture technique et décisions de conception de Mindwtr.
 
 Mindwtr est une application GTD multiplateforme comprenant :
 
-- **Application pour ordinateur** — Tauri v2 (Rust + React)
-- **Application mobile** — React Native + Expo
-- **Serveur MCP** — passerelle locale Model Context Protocol pour les outils d’IA
-- **Synchronisation Cloud** — serveur de synchronisation Node.js (Bun)
-- **Cœur partagé** — package de logique métier TypeScript
+- **Application pour ordinateur** : Tauri v2 (Rust + React)
+- **Application iOS** : Swift + SwiftUI (`apps/ios-native`), exécutant `@mindwtr/core` dans JavaScriptCore
+- **Application Android** : Kotlin + Jetpack Compose (`apps/android-native`), exécutant `@mindwtr/core` dans QuickJS
+- **Serveur MCP** : passerelle locale Model Context Protocol pour les outils d’IA
+- **Synchronisation Cloud** : serveur de synchronisation Node.js (Bun)
+- **Cœur partagé** : package de logique métier TypeScript
 
-L'application de bureau, l'application mobile et le serveur MCP partagent un seul paquet core qui contient l'état, les règles des tâches et la fusion de synchronisation. Chaque appareil garde sa propre base SQLite, et la synchronisation en écrit un instantané vers la destination choisie : un dossier File Sync, un serveur WebDAV, Dropbox, un Mindwtr Cloud auto-hébergé ou iCloud. Rien ne quitte l'appareil avant qu'un cycle de synchronisation ne s'exécute, et pour les trois premières destinations une phrase secrète facultative le scelle au préalable.
+L’application pour ordinateur, les applications natives iOS et Android et le serveur MCP partagent un seul package du cœur qui contient l’état, les règles des tâches et la fusion de synchronisation. Chaque appareil garde sa propre base SQLite, et la synchronisation en écrit un instantané vers la destination choisie : un dossier File Sync, un serveur WebDAV, Dropbox, un Mindwtr Cloud auto-hébergé ou iCloud. Rien ne quitte l’appareil avant qu’un cycle de synchronisation ne s’exécute, et pour les trois premières destinations une phrase secrète facultative le scelle au préalable.
 
 ## Compromis de conception
 
@@ -37,10 +38,12 @@ Le projet utilise un monorepo avec les espaces de travail Bun :
 ```
 Mindwtr/
 ├── apps/
+│   ├── android-native/  # Native Android app (Kotlin + Compose)
 │   ├── cloud/           # Sync server (Bun)
 │   ├── desktop/         # Tauri app
+│   ├── ios-native/      # Native iOS app (Swift + SwiftUI)
 │   ├── mcp-server/      # Local MCP server
-│   └── mobile/          # Expo app
+│   └── mobile/          # Legacy React Native app (1.3.x, frozen) and shared modules
 ├── packages/
 │   └── core/            # Shared business logic
 └── package.json         # Workspace root
@@ -158,71 +161,60 @@ Le backend Rust expose des commandes pour :
 
 ---
 
-## Architecture mobile (Expo)
+## Architecture mobile (iOS et Android natifs)
 
-### Pourquoi Expo ?
+### Cœur embarqué et contrat d’hôte (ADR 0029)
 
-- Le workflow géré simplifie le développement
-- Possibilité de mises à jour OTA
-- Expo Router pour la navigation basée sur les fichiers
-- Processus de build simple (EAS)
+Depuis la version `1.4.0`, les applications iPhone/iPad et Android sont des clients natifs construits autour du package TypeScript partagé `@mindwtr/core` (voir `docs/adr/0029-native-clients-host-the-typescript-core.md` dans le dépôt de l’application) :
 
-### Structure
+- **iOS (`apps/ios-native`)** : interface Swift et SwiftUI. `@mindwtr/core` s’exécute dans le même processus au sein du framework JavaScriptCore d’Apple, à partir d’un bundle généré par `apps/ios-native/scripts/build-bundle.mjs` (`Resources/core-host.js`), sérialisé hors du thread principal.
+- **Android (`apps/android-native`)** : interface Kotlin et Jetpack Compose. `@mindwtr/core` s’exécute dans le même processus au sein de QuickJS, à partir d’un bundle généré par `apps/android-native/scripts/build-bundle.mjs` (`core-host.js`), associé au SQLite embarqué d’AndroidX pour la prise en charge de FTS5.
+- **Identité de l’application** : les builds de publication conservent l’identifiant de bundle et de paquet `tech.dongdongbh.mindwtr` existant. Ils s’installent donc comme une mise à jour sur place par-dessus la branche `1.3.x`, en préservant les données SQLite locales, les réglages et les identifiants.
+
+### Règles de frontière
+
+1. **Un seul cœur** : les règles métier GTD, le filtrage des vues, le tri, l’analyse de l’ajout rapide, la récurrence, les traductions et la fusion de synchronisation restent dans `@mindwtr/core`. Swift et Kotlin ne contiennent aucune logique métier sur les tâches.
+2. **Un seul moteur à longue durée de vie par processus** : chaque application démarre un environnement d’exécution JS embarqué unique, ouvre SQLite après les vérifications préalables, rejoue tout journal d’écriture interrompu et maintient l’hôte actif pendant toute la durée de vie du processus.
+3. **Contrat d’hôte, sans accès direct au store** : Swift et Kotlin ne lisent jamais directement le store Zustand et n’écrivent jamais directement dans les tables métier de Mindwtr. Les écrans appellent des requêtes fenêtrées versionnées (qui renvoient de simples résumés de lignes, les totaux par section et une révision de résultat) ainsi que des commandes correspondant aux actions du cœur. Les modèles complets de tâches ne sont chargés qu’à l’ouverture de l’éditeur ou de l’aperçu d’une tâche.
+4. **Invalider, puis interroger** : les écritures émettent des notifications générales de révision et de changement de domaine. Les écrans visibles relancent leur requête fenêtrée au lieu de répliquer le store de l’autre côté de la frontière de langage.
+5. **Ports natifs de l’hôte** : Swift et Kotlin fournissent l’exécution SQLite, les entrées-sorties du système de fichiers et des pièces jointes, `fetch` HTTP, les secrets Keychain / Android Keystore, les minuteurs, le formatage régional (`Intl` natif dans JavaScriptCore ; pont ICU Android pour QuickJS), les notifications, les widgets, Raccourcis/intents et la connectivité Apple Watch.
+
+### Flux de données
 
 ```
-apps/mobile/
-├── app/                   # Expo Router pages
-│   ├── (drawer)/         # Drawer navigation
-│   │   ├── (tabs)/       # Tab navigation
-│   │   │   ├── calendar-tab.tsx
-│   │   │   ├── capture-quick.tsx
-│   │   │   ├── inbox.tsx
-│   │   │   ├── focus.tsx
-│   │   │   ├── capture.tsx
-│   │   │   ├── contexts-tab.tsx
-│   │   │   ├── projects.tsx
-│   │   │   ├── review-tab.tsx
-│   │   │   └── menu.tsx
-│   │   ├── calendar.tsx
-│   │   ├── contexts.tsx
-│   │   ├── saved-search/[id].tsx
-│   │   ├── board.tsx
-│   │   ├── waiting.tsx
-│   │   ├── someday.tsx
-│   │   ├── done.tsx
-│   │   ├── trash.tsx
-│   │   ├── archived.tsx
-│   │   ├── reference.tsx
-│   │   ├── projects-screen.tsx
-│   │   └── settings.tsx
-│   └── _layout.tsx       # Root layout
-│
-├── components/           # Shared components
-├── contexts/             # Theme, Language
-├── lib/                  # Storage, sync utilities
-└── package.json
+User Action -> SwiftUI / Compose Screen -> Host Contract Command -> @mindwtr/core (JavaScriptCore / QuickJS) -> Native SQLite Port -> Change Notice -> Windowed Query
 ```
 
 ### Navigation
 
+Les deux clients natifs conservent l’organisation de navigation mobile :
+
 ```
-Drawer/Stack Layout
-├── Tab Navigator
+Root Tabs + Stack Screens
+├── Bottom Tab Bar
 │   ├── Focus
-│   ├── Boîte de réception
+│   ├── Inbox
 │   ├── Capture
-│   ├── Accès rapide (Projets, Calendrier, Contextes ou Revue)
-│   └── Menu (liens vers les autres vues)
-├── Other Screens (Stack)
-│   ├── Board
-│   ├── Calendar
-│   ├── Review
-│   ├── Contexts
-│   ├── Waiting For
-│   ├── Someday/Maybe
-│   ├── Archived
-│   └── Settings
+│   ├── Quick Access (Review, Projects, Calendar, or Contexts)
+│   └── Menu (More sheet)
+└── Stack Screens
+    ├── Projects
+    ├── Board
+    ├── Calendar
+    ├── Review (Daily and Weekly)
+    ├── Contexts
+    ├── Waiting For
+    ├── Someday/Maybe
+    ├── Reference
+    ├── History (Done and Archived)
+    ├── Trash
+    ├── Saved Searches
+    └── Settings
 ```
+
+### Application React Native héritée (`apps/mobile`)
+
+`apps/mobile` (React Native + Expo) est figée en version `1.3.x` (dernière publication `1.3.9`). Elle ne publie jamais de version `1.4.x` et ne reçoit plus aucune nouvelle fonctionnalité ; tout nouveau développement mobile se fait dans `apps/ios-native` et `apps/android-native`. `apps/mobile` reste provisoirement dans le dépôt parce que les applications natives compilent encore des modules partagés depuis `apps/mobile/modules` (`sync-file-lock`, `attachment-file-installer`, `cloudkit-sync`, `watch-connectivity`, `whisper-engine`, `android-widget`) ainsi que les sources des widgets iOS et de l’application Watch situées sous `apps/mobile` (`widgets-ios`, `targets/watch`). Les recettes de build F-Droid et IzzyOnDroid pointent aussi encore dessus en attendant leur passage au natif, et les jeux de données des tests de parité en ont été extraits. Ce dossier sera supprimé une fois les versions mobiles natives déployées intégralement depuis au moins 30 jours et après la publication de deux versions correctives natives.
 
 ---
 
@@ -256,7 +248,7 @@ Le store utilise des adaptateurs de stockage injectés :
 // Ordinateur : SQLite via Tauri
 setStorageAdapter(tauriStorage);
 
-// Mobile: SQLite (with JSON backup fallback)
+// Bundle d’hôte mobile natif : port SQLite fourni par Swift (iOS) ou Kotlin (Android)
 setStorageAdapter(mobileStorage);
 ```
 
@@ -346,4 +338,4 @@ Les traductions sont réparties dans le dossier `packages/core/src/i18n/` :
 
 ### Utilisation
 
-Chaque application possède un contexte de langue qui fournit une fonction `t()`.
+L’application pour ordinateur fournit un contexte de langue React avec une fonction `t()`. Les applications natives iOS et Android chargent les tables de libellés traduits depuis `@mindwtr/core` (`setLanguage` et `getStrings`) afin que chaque chaîne de l’interface provienne des locales partagées.

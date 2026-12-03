@@ -6,7 +6,7 @@ Documentación de la API del paquete `@mindwtr/core`.
 
 ## Instalación
 
-El paquete principal se utiliza internamente en las aplicaciones de escritorio y móviles:
+La aplicación de escritorio, el servidor en la nube y el servidor MCP importan directamente el paquete principal. Desde `1.4.0`, las aplicaciones nativas de iOS (`apps/ios-native`) y Android (`apps/android-native`) empaquetan `@mindwtr/core` en `core-host.js` y lo invocan mediante el contrato del host nativo dentro de JavaScriptCore y QuickJS (la aplicación heredada `1.3.x` congelada de `apps/mobile` lo importaba directamente desde React Native):
 
 ```typescript
 import {
@@ -252,7 +252,7 @@ interface AppData {
 
 ### useTaskStore
 
-Hook del almacén Zustand para acceder al estado y las acciones.
+Hook del almacén Zustand para acceder al estado y las acciones en vistas de React (escritorio y web, además de la aplicación heredada en React Native `1.3.x`, ya congelada). Las aplicaciones nativas de iOS y Android controlan el mismo almacén mediante consultas y comandos simples del contrato del host.
 
 ```typescript
 import { useTaskStore } from '@mindwtr/core';

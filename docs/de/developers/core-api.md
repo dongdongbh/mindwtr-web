@@ -6,7 +6,7 @@ API-Dokumentation für das Paket `@mindwtr/core`.
 
 ## Installation
 
-Das Core-Paket wird intern von den Desktop- und Mobilgeräte-Apps verwendet:
+Das Core-Paket wird direkt von der Desktop-App, dem Cloud-Server und dem MCP-Server importiert. Seit `1.4.0` bündeln die nativen Apps für iOS (`apps/ios-native`) und Android (`apps/android-native`) das Paket `@mindwtr/core` in `core-host.js` und rufen es über den nativen Host-Vertrag in JavaScriptCore und QuickJS auf (die eingefrorene Legacy-App aus `1.3.x` unter `apps/mobile` importierte es direkt aus React Native):
 
 ```typescript
 import {
@@ -252,7 +252,7 @@ interface AppData {
 
 ### useTaskStore
 
-Zustand-Store-Hook für den Zugriff auf Zustand und Aktionen.
+Zustand-Store-Hook für den Zugriff auf Zustand und Aktionen in React-Ansichten (Desktop und Web sowie die eingefrorene React-Native-Legacy-App der Linie `1.3.x`). Die nativen iOS- und Android-Apps steuern denselben Store über einfache Abfragen und Befehle des Host-Vertrags.
 
 ```typescript
 import { useTaskStore } from '@mindwtr/core';

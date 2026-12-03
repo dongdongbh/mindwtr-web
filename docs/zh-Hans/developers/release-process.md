@@ -54,17 +54,17 @@ RC 构建只发布到能够支持测试人员且不会产生高额维护开销�
 | 平台 | RC 渠道 | 稳定版行为 |
 | --- | --- | --- |
 | 所有直接下载 | GitHub 预发布版本 | 最终 GitHub 发布版本成为稳定版下载源。 |
-| iOS | TestFlight | App Store 仍为稳定版渠道。 |
-| Apple Watch | TestFlight 中包含 Watch 的 iOS 归档 | 稳定版会将同一个包含 Watch 的 iOS 归档提交 App Store 审核，并通过 TestFlight 分发。 |
+| iOS | TestFlight（原生 `apps/ios-native`，自 `1.4.0` 起） | App Store 仍为稳定版渠道（原生稳定版发布路径仍在接入中）。 |
+| Apple Watch | TestFlight 中包含 Watch 的原生 iOS 归档 | `1.4.0` 处于候选发布阶段期间，原生 iOS 的 App Store 提交流程仍在接入中。 |
 | macOS App Store 构建 | TestFlight | Mac App Store 仍为稳定版渠道。 |
-| Android Play 构建 | 默认使用 Google Play 内部测试和开放测试（`beta`）；配置后可使用封闭/自定义轨道 | 稍后再向生产轨道上传稳定版，稳定版工作流也会刷新内部测试轨道。 |
+| Android Play 构建 | 默认使用 Google Play 内部测试和开放测试（`beta`）（原生 `apps/android-native`，自 `1.4.0` 起）；配置后可使用封闭/自定义轨道 | 生产轨道接收稳定版上传；`1.4.0` 处于候选发布阶段期间，原生稳定版发布路径仍在接入中。 |
 | Linux Flatpak | Flathub beta 分支 | 稳定版会同时发布到 stable 和 beta 分支，使 beta 用户不会滞留在旧版本。 |
 | Arch Linux | AUR `mindwtr-beta-bin` | 稳定版发布会刷新这个长期存在的 beta 软件包。 |
 | Debian/Fedora Linux | Beta APT/RPM 仓库 | 稳定版软件包仍位于单独的稳定版仓库目录中。 |
 | Windows 直接下载 | GitHub 预发布版本安装程序/便携版 | GitHub 正式发布提供稳定版下载。 |
 | Windows Microsoft Store | Mindwtr Beta 软件包外部测试版 | 稳定版会更新已配置的测试版和公开商店提交。 |
 
-除非需求明确且自动化已经就绪，否则以下渠道应保持仅提供稳定版：
+除非需求明确且自动化已经就绪，否则以下渠道应保持仅提供稳定版（在原生移动端转为稳定版之前，F-Droid 和 IzzyOnDroid 构建配方仍指向已冻结的 `1.3.x` 旧版 `apps/mobile` 客户端）：
 
 - F-Droid
 - IzzyOnDroid
@@ -94,25 +94,25 @@ RC 工作流为 `.github/workflows/release-rc.yml`。
 
 该工作流会在适用时复用稳定版渠道构建作业，然后使用完全相同的 Linux、macOS、Windows、Android 和 Android FOSS 工件创建 GitHub 预发布版本。
 
-它还会将测试构建发布到已经接入的商店支持渠道：
+它还会将测试构建发布到已经接入的商店支持渠道。自 `1.4.0` 起，移动端候选发布版本改为构建原生应用（`apps/ios-native` 和 `apps/android-native`），而旧版 React Native 应用（`apps/mobile`）已冻结在 `1.3.x`（最后一个版本为 `1.3.9`），不会发布 `1.4.x`：
 
-- 默认将 Android AAB 发布到 Google Play `internal` 和开放测试（`beta`）。手动运行 RC 时，`play_track` 选择以逗号分隔的额外测试轨道；`none` 表示仅内部测试。设置 `run_play_testing=false` 可完全跳过 Play 上传。
-- 将包含 Watch 的 iOS 归档发布到 TestFlight，并禁用 App Store 审核提交。RC 的 iOS 作业会选择此变体，等待处理完成，并将这个确切构建分发给已配置的外部测试组。
+- 原生 Android（`apps/android-native`）：默认构建 `mindwtr-<version>.aab` 并上传到 Google Play `internal` 和开放测试（`beta`），同时构建 `mindwtr-<version>.apk` 和 `mindwtr-<version>-foss.apk` 用于 GitHub 预发布版本。手动运行 RC 时，`play_track` 选择以逗号分隔的额外测试轨道；`none` 表示仅内部测试。设置 `run_play_testing=false` 可完全跳过 Play 上传。
+- 原生 iOS（`apps/ios-native`）：从 `apps/ios-native/MindwtrNative.xcodeproj` 构建包含 Watch 的归档用于 TestFlight（禁用 App Store 审核提交），等待处理完成，并将该构建分发给已配置的外部测试组。
 - 将 macOS App Store 构建发布到 TestFlight，并禁用 App Store 审核提交。
 - 将 Windows MSIX 提交到 Microsoft Store 的 Mindwtr Beta 测试版；手动运行时可禁用此渠道。
 - 通过共享 Flathub 工作流创建 Flathub beta 分支更新 PR；如果渠道设置尚未就绪，手动运行时可将其禁用。
 - GitHub 预发布版本工件存在后，工作流会构建并验证 AUR `mindwtr-beta-bin`，将准确的 `PKGBUILD` 和 `.SRCINFO` 发布到 AUR，并验证远程 Git 提交。
 - GitHub 预发布版本存在后更新 Beta APT/RPM 仓库；手动运行时可将其禁用。
 
-稳定版 `release.yml` 仍是稳定版发布工作流。它设有保护措施，确保预发布标签不会发布到仅限稳定版的渠道，例如 Google Play 生产轨道、Microsoft Store、Snap stable、Linux APT/RPM 仓库、Flathub stable、AUR stable、Scoop、winget、Homebrew 或 Chocolatey。
+稳定版 `release.yml` 仍是稳定版发布工作流。它设有保护措施，确保预发布标签不会发布到仅限稳定版的渠道，例如 Google Play 生产轨道、Microsoft Store、Snap stable、Linux APT/RPM 仓库、Flathub stable、AUR stable、Scoop、winget、Homebrew 或 Chocolatey。在 `1.4.0` 处于候选发布阶段期间，原生移动端稳定版发布步骤（iOS 和 Android）仍在接入中，且 `scripts/ci/rn-release-allowed.sh` 会在 `1.4.0` 及更高版本阻止 React Native 发布。
 
-可复用的 iOS 工作流将是否包含 Watch（`include_watch`）与是否仅发布到 TestFlight（`testflight_only`）分开控制。临时调用时两项默认均为 false。RC 工作流会明确启用两项，生成包含 Watch 且仅发布到 TestFlight 的构建，不会修改 App Store 生产版本。稳定版工作流会包含 Watch，并关闭仅限 TestFlight 的路由，因此同一个归档会提交 App Store 审核并分发到 TestFlight。手动恢复稳定版时选择 `run_ios_appstore`；不再有独立的 Watch 上传作业。
+对于 `1.4.0` 及更高版本的 RC 标签，`release-rc.yml` 会在 `release-ios-appstore.yml` 中选择原生 iOS 路径以仅分发到 TestFlight（跳过旧版 Expo prebuild 和 CocoaPods）。早先的 `1.3.x` 旧版 React Native 工作流使用 `include_watch` 和 `testflight_only` 输入处理 `apps/mobile`；不存在独立的 Watch 上传作业。
 
 Flathub beta 需要 `flathub/tech.dongdongbh.mindwtr` 中的 beta 分支和权限。稳定版在完成干净容器验证和所有权检查后，由 `release.yml` 发布 AUR `mindwtr-bin` 软件包。源码构建的 `mindwtr` 软件包由社区维护，不属于发布流程。RC 构建通过 `update-aur-beta.yml` 发布 `mindwtr-beta-bin`，并执行相同的安全检查。如果 AUR 在维护期间禁用推送，请在恢复推送后重新运行该渠道。
 
-由于上传到 Play 测试轨道会消耗一个 Android `versionCode`，每个上传到 Play 的 RC 都需要新的 `versionCode`。RC 工作流会在 Android 构建开始前一次性解析该代码，然后 Play 构建和 Android FOSS 构建使用同一项预检输出并并行运行。工作流上传一个 AAB，并为每个已配置的测试轨道分配相同的 versionCode。当前最终稳定版流程也应使用具有更高 `versionCode` 的全新生产上传，或者未来的稳定版晋级工作流应晋级已经测试的 Play 构建。除非稳定版工作流已能够晋级现有构建，否则不要使用已上传到 Play 的 Android `versionCode` 为最终稳定版本添加标签。
+由于上传到 Play 测试轨道会消耗一个 Android `versionCode`，每个上传到 Play 的 RC 都需要新的 `versionCode`。`scripts/ci/android-version-code-policy.js` 会在 Android 构建开始前一次性解析该代码，使原生 `1.4.0` RC 至少领先旧版 `1.3.x` React Native 轨道 15 个版本代码，从而让测试人员保持在原生构建上。Play 构建和 Android FOSS 构建使用同一项预检输出并并行运行，在 Play AAB、GitHub APK 和 FOSS APK 之间共享同一个 `versionCode`。
 
-内部测试与开放测试使用同一个未启用性能分析的标准 AAB，以及相同的 `versionCode`。RC 默认将这一次上传分配到 `internal` 和 `beta`；稳定版将一次上传分配到 `production`、`beta` 和 `internal`。不再单独构建内部测试 AAB，也不再为内部测试额外增加版本代码。标准 APK 和 AAB 仍保持独立构建。以前已上传的性能分析构建所占用的版本代码，仍须计入 Play 当前的最高版本代码。
+内部测试与开放测试使用同一个未启用性能分析的标准 AAB，以及相同的 `versionCode`。RC 默认将这一次上传分配到 `internal` 和 `beta`。在 `1.3.9` 之后，旧版 React Native 稳定版仅发布到 `production`，以免在测试轨道上覆盖原生 `1.4.0` RC。标准 APK 和 AAB 仍保持独立构建。以前已上传的性能分析构建所占用的版本代码，仍须计入 Play 当前的最高版本代码。
 
 
 ### 时间线
@@ -179,6 +179,8 @@ RC 公告应简短且便于行动：
 
 ## 稳定版发布流程
 
+> **移动端说明（`1.4.0`）**：原生 iOS（`apps/ios-native`）和原生 Android（`apps/android-native`）目前在 TestFlight、Google Play 测试轨道和 GitHub 预发布 APK 上提供 `1.4.0` 候选发布版本。`release.yml` 中的原生移动端稳定版发布自动化仍在接入中。下方的 `apps/mobile` 检查仅适用于旧版 `1.3.x` React Native 发布线（已冻结在 `1.3.9`）。
+
 1. 确保 `main` 处于预期发布状态，并先提交所有发布前工作。
    - 如果上一个版本已经发布，请将后续修复写入 `docs/release-notes/unreleased.md`，并从 `CHANGELOG.md` 链接到该文件，直到下一个补丁版本准备就绪，例如在 `v0.9.0` 后准备 `v0.9.1`。
 2. 使用以下命令提升版本：
@@ -187,25 +189,25 @@ RC 公告应简短且便于行动：
 ./scripts/bump-version.sh 0.x.y
 ```
 
-这会更新工作区软件包版本，并提升 Android `versionCode`。
+这会更新工作区软件包版本，并提升受版本控制的 Android `versionCode`。
 
-如果 Google Play 中已有来自 RC 或测试人员上传的更高 `versionCode`，请在添加标签前将该最大值传给版本提升脚本：
+对于旧版 `1.3.x` React Native 构建，如果 Google Play 生产轨道已有更高的 `versionCode`，请在添加标签前将该生产轨道最大值（切勿传入原生 RC 代码）传给版本提升脚本：
 
 ```bash
 ANDROID_REMOTE_MAX_VERSION_CODE=85 ./scripts/bump-version.sh 0.x.y
 ```
 
-该脚本会在受版本控制的 `apps/mobile/app.json` 中写入一个高于 Play 最大值的值，使发布标签、GitHub APK 和下游可复现构建配方都能看到相同的 Android 元数据。稳定版发布 CI 仍会拒绝仅存在于 CI 中的 `versionCode` 覆盖；应在添加标签前修正源元数据，而不是依赖未受版本控制的工作流变更。
+该脚本会在受版本控制的 `apps/mobile/app.json` 中写入一个高于该生产轨道最大值的值。稳定版发布 CI 会拒绝仅存在于 CI 中的 `versionCode` 覆盖。
 
 3. 添加标签前运行发布硬性关卡：
    - 类型/测试关卡：
      - `bun run test`
+     - `bun run test:native-bundle`
      - `bun run typecheck`
      - `bun run native:test`
    - FOSS/静态关卡：
-     - 检查 `git diff vPREV..HEAD -- apps/mobile/package.json`
-     - 检查 F-Droid/FOSS 配置文件（`apps/mobile/plugins/android-manifest-fixes.js`、`apps/mobile/scripts/`、`.github/workflows/release-android-foss.yml`、`config/izzyonandroid.yml`）
-     - 运行 `python3 scripts/ci/repair-package-lock.py --check apps/desktop/package-lock.json`
+     - 检查 `python3 scripts/ci/repair-package-lock.py --check apps/desktop/package-lock.json`
+     - 仅针对旧版 `1.3.x` `apps/mobile` 构建，检查 `git diff vPREV..HEAD -- apps/mobile/package.json` 和 F-Droid/FOSS 配置文件（`apps/mobile/plugins/android-manifest-fixes.js`、`apps/mobile/scripts/`、`.github/workflows/release-android-foss.yml`、`config/izzyonandroid.yml`）
    - CloudKit 架构关卡：
      - 对照上一个标签检查已同步的架构文件
      - 如果添加了由 CloudKit 支持的新字段或记录类型，请在发布前更新/部署生产架构

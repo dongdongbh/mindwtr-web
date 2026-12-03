@@ -1,6 +1,6 @@
 # Database Schema
 
-Mindwtr keeps the local data model intentionally small and sync-friendly. The desktop app uses SQLite as the primary store, and mobile uses the same core schema where SQLite is available.
+Mindwtr keeps the local data model intentionally small and sync-friendly. The desktop app and the native iOS and Android apps all use SQLite as the primary store with the same core schema (as does the frozen `1.3.x` legacy React Native app).
 
 The source of truth for the SQLite schema lives in:
 

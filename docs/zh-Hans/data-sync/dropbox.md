@@ -13,7 +13,6 @@
 
 - **桌面端（官方构建）**：支持
 - **移动端（官方构建）**：支持
-- **Expo Go**：不支持 Dropbox OAuth
 - **FOSS 构建**：可能禁用 Dropbox 同步
 - **Docker/PWA Web 构建**：不支持；请改用原生桌面端/移动端构建、自托管同步或 WebDAV
 

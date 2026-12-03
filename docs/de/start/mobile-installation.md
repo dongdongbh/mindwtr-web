@@ -81,24 +81,40 @@ Die Bereitstellung der iOS-Version im App Store verursacht jedoch eine erheblich
 
 Ihre Unterstützung hilft, Mindwtr langfristig zu erhalten und weiterzuentwickeln. Wenn Ihnen die App nützt, unterstützen Sie das Projekt bitte über [GitHub Sponsors](https://github.com/sponsors/dongdongbh) oder [Ko-fi](https://ko-fi.com/D1D01T20WK).
 
-### Für iOS bauen (Entwickler)
+---
+
+## Aus dem Quellcode bauen (Entwickler)
+
+Seit `1.4.0` sind die Apps für iPhone und Android native Apps in `apps/ios-native` (Swift + SwiftUI) und `apps/android-native` (Kotlin + Jetpack Compose). Die React-Native-App `1.3.x` in `apps/mobile` ist eingefrorener Legacy-Stand.
+
+### iOS (`apps/ios-native`)
+
+Erfordert macOS mit Xcode, Bun und Python 3. Es wird kein Expo-Prebuild- oder CocoaPods-Schritt verwendet. Im Stammverzeichnis des Repositorys:
 
 ```bash
-# Clone repo
 git clone https://github.com/dongdongbh/Mindwtr.git
 cd Mindwtr
-
-# Install dependencies
 bun install
-
-# Run on iOS Simulator
-bun mobile:ios
-
-# Or open in Xcode for device builds
-cd apps/mobile
-npx expo prebuild --platform ios
-open ios/*.xcworkspace
+python3 apps/mobile/modules/whisper-engine/scripts/prepare_vendor.py node_modules/whisper.rn
+bash apps/ios-native/scripts/validate.sh
 ```
+
+Um die App für ein Gerät in Xcode zu bauen oder zu signieren, öffnen Sie `apps/ios-native/MindwtrNative.xcodeproj` (für das Signieren auf Geräten ist ein Apple-Developer-Konto erforderlich).
+
+### Android (`apps/android-native`)
+
+Erfordert Bun, Node.js, ein JDK und das Android SDK mit NDK `27.1.12297006` (`ndk;27.1.12297006`) und CMake `3.22.1` (`cmake;3.22.1`). Im Stammverzeichnis des Repositorys:
+
+```bash
+git clone https://github.com/dongdongbh/Mindwtr.git
+cd Mindwtr
+bun install --frozen-lockfile
+node apps/android-native/scripts/build-bundle.mjs
+cd apps/android-native/android
+./gradlew :app:assembleDebug
+```
+
+Die vollständigen Build- und Testanweisungen für Mobilgeräte finden Sie im [Entwicklerleitfaden](/de/developers/developer-guide).
 
 ---
 

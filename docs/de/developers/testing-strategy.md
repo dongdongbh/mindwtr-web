@@ -21,11 +21,12 @@ Mindwtr verwendet eine mehrschichtige Teststrategie für `core`, Plattform-Apps 
 - Tests für Komponenten- und Ansichtsverhalten (Vitest + Testing Library)
 - Schwerpunkt auf interaktionsreichen Ansichten und Wrappern für die Synchronisierungsorchestrierung
 
-## Mobilgeräte (`apps/mobile`)
+## Native Mobilgeräte (`apps/ios-native`, `apps/android-native`)
 
-- Tests für Hilfsfunktionen und Orchestrierung
-- Smoke-Tests für kritische Abläufe bei Synchronisierung und Aufgabenbearbeitung
-- Gerätespezifisches UI-Verhalten ist weiterhin teilweise auf manuelle Überprüfung angewiesen
+- Gemeinsame Core-Bundle-Tests (`bun run test:native-bundle`) und Typprüfungen für den Host-Vertrag (`bun run typecheck:native-host`)
+- Native Android-JVM-Unit-Tests (`./gradlew :app:testDebugUnitTest` in `apps/android-native/android`), die in der CI gebaut und ausgeführt werden, sowie Prüfskripte für physische Geräte unter `apps/android-native/scripts/`
+- Swift-Pakettests für JavaScriptCore/SQLite und Simulator-Kompilierung für natives iOS (`bash apps/ios-native/scripts/validate.sh`), ausgeführt auf macOS-Rechnern statt in der CI
+- Die React-Native-Legacy-App (`apps/mobile`, eingefroren bei `1.3.x`) behält ihre bestehenden Unit-Tests in `bun run test`, bis `apps/mobile` außer Betrieb genommen wird
 
 ## Cloud (`apps/cloud`)
 
@@ -44,7 +45,7 @@ Mindwtr verwendet eine mehrschichtige Teststrategie für `core`, Plattform-Apps 
 
 - `packages/core` verfügt über die stärkste automatisierte Abdeckung und sollte bei Regressionen der Datenintegrität die erste Verteidigungslinie bleiben.
 - Der Desktop hat eine gute Komponentenabdeckung in kritischen Ansichten, aber nicht jeder Interaktionspfad wird End-to-End abgedeckt.
-- Die Abdeckung für Mobilgeräte ist bewusst geringer als für Desktop/Core; Barrierefreiheit, Gesten und native Integrationspfade müssen weiterhin manuell auf Geräten geprüft werden.
+- Die CI baut die native Android-App und führt deren JVM- und Core-Bundle-Tests aus, während Builds und Tests für natives iOS derzeit auf macOS-Rechnern laufen. Barrierefreiheit, Gesten, direkte Updates bestehender Installationen und Integrationspfade des Betriebssystems erfordern weiterhin Prüfungen auf physischen Geräten.
 - Cloud- und MCP-Server-Tests decken die zentralen Handler und Validierungspfade ab, simulieren aber noch nicht jeden Grenzfall bei Parallelität oder Bereitstellung in der Produktion.
 
 ## Was zuerst getestet werden sollte

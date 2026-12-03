@@ -6,7 +6,7 @@
 
 ## 安装
 
-核心包供桌面应用和移动应用内部使用：
+核心包由桌面应用、云服务器和 MCP 服务器直接导入。自 `1.4.0` 起，原生 iOS（`apps/ios-native`）和 Android（`apps/android-native`）应用会将 `@mindwtr/core` 打包为 `core-host.js`，并在 JavaScriptCore 和 QuickJS 内通过原生宿主契约调用（已冻结的 `1.3.x` 旧版 `apps/mobile` 应用此前在 React Native 中直接导入）：
 
 ```typescript
 import {
@@ -252,7 +252,7 @@ interface AppData {
 
 ### useTaskStore
 
-用于访问状态和操作的 Zustand 存储钩子。
+用于在 React 视图（桌面端与 Web 端，以及已冻结的 `1.3.x` 旧版 React Native 应用）中访问状态和操作的 Zustand 存储钩子。原生 iOS 和 Android 通过纯宿主契约查询和命令驱动同一个存储。
 
 ```typescript
 import { useTaskStore } from '@mindwtr/core';

@@ -1,6 +1,6 @@
 # Esquema de la base de datos
 
-Mindwtr mantiene el modelo de datos local intencionadamente pequeño y fácil de sincronizar. La aplicación de escritorio usa SQLite como almacenamiento principal y la aplicación móvil usa el mismo esquema principal cuando SQLite está disponible.
+Mindwtr mantiene el modelo de datos local intencionadamente pequeño y fácil de sincronizar. La aplicación de escritorio y las aplicaciones nativas de iOS y Android usan SQLite como almacenamiento principal con el mismo esquema principal (al igual que la aplicación heredada en React Native `1.3.x`, que está congelada).
 
 La fuente de verdad del esquema de SQLite se encuentra en:
 

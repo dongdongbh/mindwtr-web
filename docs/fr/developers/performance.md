@@ -18,7 +18,7 @@ Cette page documente des pratiques concrètes d’optimisation des performances 
 4. Utilisez la virtualisation pour les grandes listes et évitez de recalculer dynamiquement la hauteur dans les chemins critiques.
 5. Évitez de créer de nouveaux rappels ou objets en ligne dans de grandes listes parcourues.
 
-Les lignes des listes actuelles sur ordinateur reposent sur le rendu mémorisé de `TaskItem` ; veillez donc à conserver des props stables pour les lignes de tâches lorsque vous modifiez les vues de liste, de projet, d’agenda, de calendrier ou de revue. Si une vue nécessite des métadonnées supplémentaires par ligne, dérivez-les une seule fois au niveau de la liste plutôt que de créer de nouveaux objets lors du rendu de chaque ligne.
+Les lignes des listes actuelles sur ordinateur reposent sur le rendu mémorisé de `TaskItem` ; veillez donc à conserver des props stables pour les lignes de tâches lorsque vous modifiez les vues de liste, de projet, d’agenda, de calendrier ou de revue. Si une vue nécessite des métadonnées supplémentaires par ligne, dérivez-les une seule fois au niveau de la liste plutôt que de créer de nouveaux objets lors du rendu de chaque ligne. Les étapes relatives aux sélecteurs et à la mémorisation React ci-dessous s’appliquent à l’interface pour ordinateur et web (l’application React Native `1.3.x` dans `apps/mobile` est une version héritée figée).
 
 ### Guide pratique d’optimisation du rendu
 
@@ -38,16 +38,16 @@ Lorsqu’un écran semble lent, suivez cet ordre :
 - Évitez les conteneurs de défilement imbriqués dans les sections de projet. Si une liste virtuelle se trouve sous les métadonnées du projet ou un en-tête de section, tenez compte du décalage de la liste avec une marge de défilement.
 - Ajoutez des tests bornés du nombre de rendus pour les régressions sur les grandes listes. Un test doit prouver que le nombre de lignes montées reste proche de la fenêtre visible, surbalayage compris, et non du nombre total de tâches.
 
-### Réglage de FlatList et de la virtualisation (mobile)
+### Fenêtrage et listes sur mobile natif
 
-- Définissez intentionnellement `initialNumToRender`, `maxToRenderPerBatch` et `windowSize` pour chaque écran.
-- Fournissez `getItemLayout` lorsque c’est possible (hauteur fixe ou valeur de repli mesurée).
-- Activez `removeClippedSubviews` pour les grandes listes.
-- Gardez `keyExtractor` stable et évitez les clés fondées sur l’index.
-- Évitez les fonctions de rendu anonymes en ligne dans les arborescences d’éléments profondément imbriquées.
+Depuis la version `1.4.0`, les applications iOS (`apps/ios-native`, SwiftUI) et Android (`apps/android-native`, Jetpack Compose) hébergent `@mindwtr/core` dans JavaScriptCore et QuickJS derrière un contrat d’hôte fenêtré (ADR 0029) :
 
-Conservez `FlatList` pour les écrans de tâches ordinaires. Pour les listes de tâches intégrées à un `ScrollView` existant, utilisez une tranche manuelle de fenêtre visible avec des lignes d’espacement plutôt que d’imbriquer une autre liste virtualisée verticale, afin que les gestes de balayage, d’actualisation par tirage, de clavier et de glissement conservent un seul propriétaire du défilement.
-Règle propre au calendrier : virtualisez les ensembles de résultats non bornés, et non la structure fixe du calendrier. La vue Planning mobile peut croître avec chaque tâche ou événement visible et doit continuer d’utiliser `FlatList` ; les chronologies quotidiennes et hebdomadaires sont bornées par la grille d’heures visible, et les cellules mensuelles par les semaines du calendrier. `ScrollView` y est donc acceptable, à condition que les lignes de tâches et d’événements soient préfiltrées en dehors de la boucle de rendu.
+- Renvoyez des fenêtres de lignes bornées (par exemple les 50 premières lignes, les totaux par section et une révision de résultat) au lieu de sérialiser l’intégralité du store de tâches à travers la frontière native.
+- Ne récupérez le modèle complet d’une tâche qu’à l’ouverture de l’éditeur ou de l’aperçu de tâche.
+- Conservez des identités de ligne stables fondées sur l’identifiant de tâche afin que `List` en SwiftUI et `LazyColumn` en Compose évitent les recompositions inutiles et préservent l’état de repli et de sélection.
+- Sérialisez le travail JavaScriptCore / QuickJS et SQLite hors du thread principal de l’interface, et assurez-vous que les actualisations périodiques ne suppriment pas les fenêtres déjà chargées ni n’interrompent les modifications en cours.
+
+Les réglages `FlatList` de React Native ne s’appliquaient qu’à l’application héritée `1.3.x` figée dans `apps/mobile`.
 
 ## Conseils pour les performances de synchronisation
 
@@ -80,7 +80,7 @@ Si la latence de synchronisation régresse :
 
 ## Profilage des parcours critiques en mode production
 
-Profilez de véritables builds de production ou de profilage avant d’apporter des modifications générales aux performances. Les builds de développement et les outils d’exécution des tests sont utiles comme garde-fous, mais ils peuvent masquer la couche réellement dominante : dérivation des données, rendu/commit React, virtualisation, persistance ou travail du thread natif/de l’interface.
+Profilez de véritables builds de production ou de profilage avant d’apporter des modifications générales aux performances. Les builds de développement et les outils d’exécution des tests sont utiles comme garde-fous, mais ils peuvent masquer la couche réellement dominante : dérivation des données, rendu/commit de l’interface (React sur ordinateur, SwiftUI sur iOS, Compose sur Android), fenêtrage/virtualisation des listes, persistance ou travail du thread natif/de l’interface.
 
 ### Budgets des parcours critiques
 
@@ -102,8 +102,11 @@ Conservez les captures jointes au ticket ou au ticket de suivi. Chaque capture d
 
 | Plateforme | Build requis | Outils | Artefact de capture | Couche dominante à relever |
 | --- | --- | --- | --- | --- |
-| Android | APK/AAB de production ou de profilage avec des données locales représentatives | Profileur Android Studio, échantillonnage Hermes ou Flipper lorsque disponible | Trace CPU ou profil Hermes, plus enregistrement d’écran/horodatages | Dérivation JavaScript, rendu/commit React, virtualisation des listes, SQLite/persistance, thread natif/de l’interface |
+| Android (`apps/android-native`) | APK/AAB de production ou de profilage avec des données locales représentatives | Profileur Android Studio et trace système | Trace CPU/système, enregistrement d’écran et horodatages | Dérivation du cœur QuickJS, sérialisation du contrat d’hôte, mise en page/composition Compose, SQLite/persistance, thread principal |
+| iOS (`apps/ios-native`) | Build de production ou de profilage sur iPhone physique (macOS + Xcode) | Xcode Instruments (Time Profiler, Core Animation) | Trace Instruments, enregistrement d’écran et horodatages | Dérivation JavaScriptCore, sérialisation du contrat d’hôte, mise en page SwiftUI, SQLite/persistance, thread principal |
 | Ordinateur | Build Tauri de production avec des données locales représentatives | Profileur de performances des outils de développement WebView et journal de diagnostics de l’application | Trace de performances plus horodatages des diagnostics | Dérivation des données, rendu/commit React, virtualisation web, SQLite/persistance, enveloppe WebView/native |
+
+Le profilage Hermes et Flipper ne s’appliquait qu’à l’application héritée `1.3.x` figée dans `apps/mobile`.
 
 ### Modèle de notes de capture
 
@@ -127,7 +130,7 @@ Follow-up issue:
 ### Classification des couches
 
 - Dérivation des données : le profil montre des parcours répétés de l’ensemble du store, des tris/filtrages, une agrégation des décomptes ou une multiplication des sélecteurs avant le début du rendu. Préférez des sélecteurs limités à la requête et des index dérivés. Suivi dans #647.
-- Rendu/commit React : le profil montre un temps de commit élevé, des rendus répétés de lignes, des props instables ou des abonnements trop larges. Mémorisez les lignes et réduisez la portée des abonnements avant de modifier les modèles de données.
+- Rendu/commit de l’interface : le profil montre un temps élevé de commit ou de mise en page, des rendus répétés de lignes, des props instables ou des abonnements trop larges (React sur ordinateur, SwiftUI sur iOS, Compose sur Android). Mémorisez les lignes, stabilisez les identifiants de ligne et réduisez la portée des abonnements avant de modifier les modèles de données.
 - Virtualisation : le profil montre des milliers de composants de ligne montés pour une liste visible. Utilisez les outils de virtualisation de la plateforme et des tests bornés du nombre de rendus. Suivi dans #648.
 - Persistance : les blocages de l’interface coïncident avec des vidages d’enregistrement, des opérations SQLite, des importations/exportations, des écritures de synchronisation ou la sérialisation JSON. Séparez les mises à jour visuelles urgentes du travail de stockage.
 - Thread natif/de l’interface : la trace Android ou WebView sur ordinateur montre des blocages d’animation, de mise en page ou de saisie en dehors de JavaScript. Réduisez les changements de mise en page, le défilement imbriqué ou le trafic sur le pont natif.

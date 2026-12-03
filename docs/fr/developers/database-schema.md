@@ -1,6 +1,6 @@
 # Schéma de la base de données
 
-Mindwtr conserve volontairement un modèle local réduit et adapté à la synchronisation. L’application pour ordinateur utilise SQLite comme stockage principal ; la version mobile emploie le même schéma lorsque SQLite est disponible.
+Mindwtr conserve volontairement un modèle local réduit et adapté à la synchronisation. L’application pour ordinateur ainsi que les applications natives iOS et Android utilisent toutes SQLite comme stockage principal avec le même schéma de base (tout comme l’application React Native héritée figée en `1.3.x`).
 
 La source de vérité du schéma SQLite se trouve dans :
 

@@ -16,7 +16,7 @@ Cette page rassemble les problèmes de développement local les plus courants et
 
 - Sauf indication contraire de la documentation du paquet, exécutez les commandes depuis la racine du dépôt.
 - Relancez `bun install`.
-- Vérifiez que le filtre correspond au nom de l’espace de travail : `mindwtr`, `mobile`, `@mindwtr/core`, etc.
+- Vérifiez que le filtre de paquet correspond au nom de l’espace de travail (`@mindwtr/core`, `mindwtr`, `mindwtr-cloud`, `mindwtr-mcp`).
 
 ---
 
@@ -51,17 +51,23 @@ Consultez [Données et synchronisation](/fr/data-sync/) pour les chemins de la b
 
 ## Problèmes de développement mobile
 
-### Les outils Android ou iOS ne sont pas détectés
+### Le bundle d’hôte du cœur est manquant ou obsolète
 
-- Vérifiez les chemins d’Android Studio et du SDK.
-- Vérifiez que Xcode est installé pour le travail sous iOS.
-- Commencez avec `bun mobile:start` depuis la racine du dépôt.
+Les deux applications mobiles natives chargent un bundle JavaScript généré (`core-host.js`) compilé à partir de `packages/core` :
 
-### Problèmes Expo ou Metro
+- **Android (`apps/android-native`) :** exécutez `node apps/android-native/scripts/build-bundle.mjs` depuis la racine du dépôt avant de lancer Gradle si `core-host.js` est absent ou si le code du cœur a changé.
+- **iOS (`apps/ios-native`) :** sur macOS, exécutez `bun apps/ios-native/scripts/build-bundle.mjs` ou `bash apps/ios-native/scripts/validate.sh` depuis la racine du dépôt pour régénérer `Resources/core-host.js` et `Resources/label-keys.json`.
 
-- Redémarrez le serveur de développement Expo.
-- Relancez `bun install`.
-- Ne mélangez pas les procédures d’installation à la racine et dans l’application.
+### Échec de la compilation Android native sur NDK ou CMake
+
+- `apps/android-native` compile le verrou C++ partagé de synchronisation de fichiers (`apps/mobile/modules/sync-file-lock/android/src/main/cpp`) dans `libsync-file-lock.so`.
+- Installez Android NDK `27.1.12297006` (`ndk;27.1.12297006`) et CMake `3.22.1` (`cmake;3.22.1`) dans le SDK Android, puis vérifiez que le chemin du SDK est configuré avant d’exécuter `./gradlew :app:assembleDebug` dans `apps/android-native/android`.
+
+### Échec de la compilation iOS native ou de la préparation du paquet Whisper
+
+- Les compilations iOS natives nécessitent macOS avec Xcode installé ; la CI n’exécute pas de compilations iOS natives.
+- Exécutez d’abord `bun install` depuis la racine du dépôt, puis `python3 apps/mobile/modules/whisper-engine/scripts/prepare_vendor.py node_modules/whisper.rn` avant de lancer `bash apps/ios-native/scripts/validate.sh` ou d’ouvrir `apps/ios-native/MindwtrNative.xcodeproj`.
+- `prepare_vendor.py` n’effectue aucun téléchargement réseau et refuse les fichiers fournisseurs existants modifiés ; `node_modules/whisper.rn` doit donc correspondre aux dépendances verrouillées.
 
 ### Un bogue propre à l’appareil n’est pas reproductible dans les tests
 
@@ -96,11 +102,6 @@ Ne modifiez pas directement l’interface si le problème se trouve en réalité
 - Considérez l’échec comme une véritable régression jusqu’à preuve du contraire.
 - Relancez d’abord le test le plus ciblé au niveau du paquet.
 - Déterminez si l’échec provient du code de l’application ou de l’environnement de test.
-
-### Tests React Native bruyants
-
-- Les avertissements de dépréciation de `react-test-renderer` sont attendus dans les tests mobiles actuels.
-- Préférez des assertions ciblées à la modification massive d’instantanés.
 
 ---
 

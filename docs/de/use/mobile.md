@@ -4,7 +4,7 @@ description: "Geführtes GTD auf iPhone und Android: Eingang Karte für Karte, Z
 
 # Benutzerhandbuch: Mobilgeräte
 
-Die mobile Mindwtr-App bietet auf iPhone und Android den vollständigen geführten GTD-Ablauf: Erfassen, kartenweises Abarbeiten des Eingangs mit der Zwei-Minuten-Regel, Projekte, Fokus, tägliche Revision und den geführten Assistenten für die wöchentliche Revision. Android wird vollständig unterstützt; iOS ist im App Store und als TestFlight-Beta verfügbar. Mindwtr basiert auf React Native und Expo.
+Die mobile Mindwtr-App bietet auf iPhone und Android den vollständigen geführten GTD-Ablauf: Erfassen, kartenweises Abarbeiten des Eingangs mit der Zwei-Minuten-Regel, Projekte, Fokus, tägliche Revision und den geführten Assistenten für die wöchentliche Revision. Android wird vollständig unterstützt; iOS ist im App Store und als TestFlight-Beta verfügbar. Seit 1.4.0 sind die Apps für iPhone und Android nativ mit SwiftUI und Jetpack Compose auf einem gemeinsamen TypeScript-Core aufgebaut.
 
 ## Überblick
 

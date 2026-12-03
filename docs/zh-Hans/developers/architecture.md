@@ -8,13 +8,14 @@ Mindwtr 的技术架构和设计决策。
 
 Mindwtr 是一款跨平台 GTD 应用，包含：
 
-- **桌面应用** — Tauri v2（Rust + React）
-- **移动应用** — React Native + Expo
-- **MCP 服务器** — 面向 AI 工具的本地模型上下文协议桥接服务
-- **云同步** — Node.js（Bun）同步服务器
-- **共享核心** — TypeScript 业务逻辑包
+- **桌面应用**：Tauri v2（Rust + React）
+- **iOS 应用**：Swift + SwiftUI（`apps/ios-native`），在 JavaScriptCore 中运行 `@mindwtr/core`
+- **Android 应用**：Kotlin + Jetpack Compose（`apps/android-native`），在 QuickJS 中运行 `@mindwtr/core`
+- **MCP 服务器**：面向 AI 工具的本地模型上下文协议桥接服务
+- **云同步**：Node.js（Bun）同步服务器
+- **共享核心**：TypeScript 业务逻辑包
 
-桌面应用、手机应用和 MCP 服务器共用同一个 core 包，其中包含状态、任务规则和同步合并逻辑。每台设备都有自己的 SQLite 数据库，同步会把它的快照写到你选择的目标：File Sync 文件夹、WebDAV 服务器、Dropbox、自行托管的 Mindwtr Cloud 或 iCloud。在同步周期运行之前，任何数据都不会离开设备；对于前三个目标，还可以先用可选的口令把它封装起来。
+桌面应用、原生 iOS 和 Android 应用以及 MCP 服务器共用同一个 core 包，其中包含状态、任务规则和同步合并逻辑。每台设备都有自己的 SQLite 数据库，同步会把它的快照写到你选择的目标：File Sync 文件夹、WebDAV 服务器、Dropbox、自行托管的 Mindwtr Cloud 或 iCloud。在同步周期运行之前，任何数据都不会离开设备；对于前三个目标，还可以先用可选的口令把它封装起来。
 
 ## 设计权衡
 
@@ -37,10 +38,12 @@ Mindwtr 是一款跨平台 GTD 应用，包含：
 ```
 Mindwtr/
 ├── apps/
+│   ├── android-native/  # Native Android app (Kotlin + Compose)
 │   ├── cloud/           # Sync server (Bun)
 │   ├── desktop/         # Tauri app
+│   ├── ios-native/      # Native iOS app (Swift + SwiftUI)
 │   ├── mcp-server/      # Local MCP server
-│   └── mobile/          # Expo app
+│   └── mobile/          # Legacy React Native app (1.3.x, frozen) and shared modules
 ├── packages/
 │   └── core/            # Shared business logic
 └── package.json         # Workspace root
@@ -158,71 +161,60 @@ Rust 后端提供以下命令：
 
 ---
 
-## 移动端架构（Expo）
+## 移动端架构（原生 iOS 与 Android）
 
-### 为什么选择 Expo？
+### 嵌入式核心与宿主契约（ADR 0029）
 
-- 托管工作流简化开发
-- 支持 OTA 更新
-- 使用 Expo Router 实现基于文件的导航
-- 构建过程简单（EAS）
+自 `1.4.0` 起，iPhone/iPad 和 Android 应用均已改为围绕共享 `@mindwtr/core` TypeScript 包构建的原生客户端（见应用仓库中的 `docs/adr/0029-native-clients-host-the-typescript-core.md`）：
 
-### 结构
+- **iOS（`apps/ios-native`）**：采用 Swift 和 SwiftUI 界面。`@mindwtr/core` 通过 `apps/ios-native/scripts/build-bundle.mjs` 构建的产包（`Resources/core-host.js`）在 Apple 的 JavaScriptCore 框架内进程内运行，并在主线程之外串行执行。
+- **Android（`apps/android-native`）**：采用 Kotlin 和 Jetpack Compose 界面。`@mindwtr/core` 通过 `apps/android-native/scripts/build-bundle.mjs` 构建的产包（`core-host.js`）在 QuickJS 内进程内运行，并配合 AndroidX 捆绑的 SQLite 提供 FTS5 支持。
+- **应用标识**：发布构建保留原有的 `tech.dongdongbh.mindwtr` Bundle 与包 ID，因此可直接在 `1.3.x` 之上就地升级，并保留本地 SQLite 数据、设置和凭据。
+
+### 边界规则
+
+1. **单一核心**：GTD 领域规则、视图筛选、排序、快速添加解析、重复规则、翻译和同步合并均保留在 `@mindwtr/core` 中。Swift 和 Kotlin 不承载任何任务策略。
+2. **每进程单一长生命周期引擎**：每个应用启动一个嵌入式 JS 运行时，在预检通过后打开 SQLite，重放未完成的写入日志，并在整个进程生命周期内保持宿主存活。
+3. **通过宿主契约交互，而非直接访问存储**：Swift 和 Kotlin 绝不直接读取 Zustand 存储或写入 Mindwtr 领域表。界面调用版本化的窗口查询（返回纯文本行摘要、分区计数和结果修订号）以及映射到核心操作的命令。仅在打开任务编辑器或预览时才加载完整任务模型。
+4. **先失效，再查询**：写入操作会发出粗粒度的修订和领域变更通知。可见界面重新运行各自的窗口查询，而不是跨语言边界镜像整个存储。
+5. **原生宿主端口**：Swift 和 Kotlin 提供 SQLite 执行、文件系统与附件 IO、HTTP `fetch`、Keychain / Android Keystore 机密存储、计时器、区域格式化（JavaScriptCore 使用原生 `Intl`；QuickJS 使用 Android ICU 桥接）、通知、小组件、快捷指令/Intent 以及 Apple Watch 连接能力。
+
+### 数据流
 
 ```
-apps/mobile/
-├── app/                   # Expo Router pages
-│   ├── (drawer)/         # Drawer navigation
-│   │   ├── (tabs)/       # Tab navigation
-│   │   │   ├── calendar-tab.tsx
-│   │   │   ├── capture-quick.tsx
-│   │   │   ├── inbox.tsx
-│   │   │   ├── focus.tsx
-│   │   │   ├── capture.tsx
-│   │   │   ├── contexts-tab.tsx
-│   │   │   ├── projects.tsx
-│   │   │   ├── review-tab.tsx
-│   │   │   └── menu.tsx
-│   │   ├── calendar.tsx
-│   │   ├── contexts.tsx
-│   │   ├── saved-search/[id].tsx
-│   │   ├── board.tsx
-│   │   ├── waiting.tsx
-│   │   ├── someday.tsx
-│   │   ├── done.tsx
-│   │   ├── trash.tsx
-│   │   ├── archived.tsx
-│   │   ├── reference.tsx
-│   │   ├── projects-screen.tsx
-│   │   └── settings.tsx
-│   └── _layout.tsx       # Root layout
-│
-├── components/           # Shared components
-├── contexts/             # Theme, Language
-├── lib/                  # Storage, sync utilities
-└── package.json
+User Action -> SwiftUI / Compose Screen -> Host Contract Command -> @mindwtr/core (JavaScriptCore / QuickJS) -> Native SQLite Port -> Change Notice -> Windowed Query
 ```
 
 ### 导航
 
+两个原生客户端均保留移动端导航布局：
+
 ```
-Drawer/Stack Layout
-├── Tab Navigator
-│   ├── 专注
-│   ├── 收集箱
-│   ├── 快速收集
-│   ├── 快速访问（项目、日历、情境或回顾）
-│   └── 菜单（链接到其他视图）
-├── Other Screens (Stack)
-│   ├── Board
-│   ├── Calendar
-│   ├── Review
-│   ├── Contexts
-│   ├── Waiting For
-│   ├── Someday/Maybe
-│   ├── Archived
-│   └── Settings
+Root Tabs + Stack Screens
+├── Bottom Tab Bar
+│   ├── Focus
+│   ├── Inbox
+│   ├── Capture
+│   ├── Quick Access (Review, Projects, Calendar, or Contexts)
+│   └── Menu (More sheet)
+└── Stack Screens
+    ├── Projects
+    ├── Board
+    ├── Calendar
+    ├── Review (Daily and Weekly)
+    ├── Contexts
+    ├── Waiting For
+    ├── Someday/Maybe
+    ├── Reference
+    ├── History (Done and Archived)
+    ├── Trash
+    ├── Saved Searches
+    └── Settings
 ```
+
+### 旧版 React Native 应用（`apps/mobile`）
+
+`apps/mobile`（React Native + Expo）已冻结在 `1.3.x`（最后一个版本为 `1.3.9`）。它不会发布 `1.4.x`，也不再接收新功能开发；所有新的移动端开发均转向 `apps/ios-native` 和 `apps/android-native`。`apps/mobile` 目前仍保留在仓库中，原因是原生应用仍需编译 `apps/mobile/modules` 中的共享模块（`sync-file-lock`、`attachment-file-installer`、`cloudkit-sync`、`watch-connectivity`、`whisper-engine`、`android-widget`）以及 `apps/mobile` 下的 iOS 小组件和 Watch 源码（`widgets-ios`、`targets/watch`），F-Droid 与 IzzyOnDroid 的构建配方在切换到原生版本前仍指向该目录，且一致性测试夹具也采集自该版本。待原生移动端全面推送满至少 30 天且发布两个原生维护版本后，该目录将被移除。
 
 ---
 
@@ -253,10 +245,10 @@ interface TaskStore {
 存储使用注入的存储适配器：
 
 ```typescript
-// 桌面端：通过 Tauri 使用 SQLite
+// Desktop: Tauri-backed SQLite
 setStorageAdapter(tauriStorage);
 
-// Mobile: SQLite (with JSON backup fallback)
+// Native mobile host bundle: SQLite port provided by Swift (iOS) or Kotlin (Android)
 setStorageAdapter(mobileStorage);
 ```
 
@@ -346,4 +338,4 @@ Mindwtr 的同步机制目前有意传输完整快照。这并不是尚未实现
 
 ### 用法
 
-每个应用都有一个语言上下文，用于提供 `t()` 函数。
+桌面端提供带有 `t()` 函数的 React 语言上下文。原生 iOS 和 Android 应用从 `@mindwtr/core` 加载翻译标签映射（`setLanguage` 和 `getStrings`），使所有界面文案均来自共享语言包。

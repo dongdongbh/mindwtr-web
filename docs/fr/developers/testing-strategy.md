@@ -21,11 +21,12 @@ Mindwtr applique une stratégie de test en plusieurs couches à `core`, aux appl
 - Tests du comportement des composants et vues avec Vitest et Testing Library
 - Priorité aux vues riches en interactions et aux enveloppes d’orchestration de la synchronisation
 
-## Mobile (`apps/mobile`)
+## Mobile natif (`apps/ios-native`, `apps/android-native`)
 
-- Tests des utilitaires et de l’orchestration
-- Tests rapides des parcours critiques de synchronisation et de modification des tâches
-- Le comportement de l’interface propre aux appareils repose encore en partie sur une vérification manuelle
+- Tests du bundle du cœur partagé (`bun run test:native-bundle`) et vérification des types du contrat d’hôte (`bun run typecheck:native-host`)
+- Tests unitaires JVM Android natifs (`./gradlew :app:testDebugUnitTest` dans `apps/android-native/android`), compilés et exécutés dans la CI, ainsi que des scripts de vérification sur appareil physique sous `apps/android-native/scripts/`
+- Tests JavaScriptCore/SQLite du paquet Swift iOS natif et compilation pour le simulateur (`bash apps/ios-native/scripts/validate.sh`), exécutés sur des machines macOS plutôt que dans la CI
+- L’application React Native héritée (`apps/mobile`, figée en `1.3.x`) conserve ses tests unitaires existants dans `bun run test` jusqu’au retrait de `apps/mobile`
 
 ## Cloud (`apps/cloud`)
 
@@ -44,7 +45,7 @@ Mindwtr applique une stratégie de test en plusieurs couches à `core`, aux appl
 
 - `packages/core` possède la couverture automatisée la plus solide et doit rester la première ligne de défense contre les régressions d’intégrité.
 - Les composants des vues critiques sur ordinateur sont bien couverts, mais tous les parcours d’interaction ne sont pas testés de bout en bout.
-- La couverture mobile est volontairement plus légère ; accessibilité, gestes et intégrations natives nécessitent encore des essais manuels sur appareils.
+- La CI compile l’application Android native et exécute ses tests JVM ainsi que ceux du bundle du cœur, tandis que les compilations et tests iOS natifs s’exécutent actuellement sur des machines macOS. L’accessibilité, les gestes, les mises à niveau sur place et les intégrations au système d’exploitation nécessitent encore des vérifications sur appareils physiques.
 - Les tests du cloud et du serveur MCP couvrent les principaux gestionnaires et chemins de validation, mais pas encore tous les cas limites de concurrence ou de déploiement en production.
 
 ## Tests prioritaires

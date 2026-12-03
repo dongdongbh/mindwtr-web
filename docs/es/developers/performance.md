@@ -18,7 +18,7 @@ Esta página documenta patrones prácticos de rendimiento para Mindwtr (escritor
 4. Usa virtualización para las listas grandes y evita volver a calcular alturas dinámicas en rutas críticas.
 5. Evita crear nuevas retrollamadas u objetos en línea dentro de listas grandes generadas mediante correspondencia.
 
-Las filas de las listas de escritorio dependen actualmente del renderizado memorizado de `TaskItem`, por lo que las propiedades de las filas de tareas deben permanecer estables al cambiar las vistas de lista, proyecto, agenda, calendario o revisión. Si una vista necesita metadatos adicionales por fila, calcúlalos una sola vez en el nivel de la lista en lugar de crear objetos nuevos durante el renderizado de cada fila.
+Las filas de las listas de escritorio dependen actualmente del renderizado memorizado de `TaskItem`, por lo que las propiedades de las filas de tareas deben permanecer estables al cambiar las vistas de lista, proyecto, agenda, calendario o revisión. Si una vista necesita metadatos adicionales por fila, calcúlalos una sola vez en el nivel de la lista en lugar de crear objetos nuevos durante el renderizado de cada fila. Los pasos de selectores y memorización de React que siguen se aplican a la interfaz de escritorio y web (la aplicación heredada en React Native `1.3.x` de `apps/mobile` está congelada).
 
 ### Guía práctica para optimizar el renderizado
 
@@ -38,16 +38,16 @@ Cuando una pantalla parezca lenta, sigue este orden:
 - Evita contenedores de desplazamiento anidados dentro de las secciones del proyecto. Si hay una lista virtual debajo de los metadatos del proyecto o del encabezado de una sección, ten en cuenta el desplazamiento de la lista mediante el margen de desplazamiento.
 - Añade pruebas con límites para el número de renderizados a fin de detectar regresiones en listas grandes. Una prueba debe demostrar que el número de filas montadas permanece próximo al de la ventana visible más el búfer adicional, y no al número total de tareas.
 
-### Ajuste de FlatList y la virtualización (móvil)
+### Ventanas de datos y listas en móvil nativo
 
-- Define `initialNumToRender`, `maxToRenderPerBatch` y `windowSize` de forma intencionada para cada pantalla.
-- Proporciona `getItemLayout` cuando resulte práctico (fijo o con una alternativa medida).
-- Habilita `removeClippedSubviews` para las listas más grandes.
-- Mantén estable `keyExtractor` y evita las claves basadas en índices.
-- Evita renderizadores anónimos en línea en árboles de elementos profundamente anidados.
+Desde `1.4.0`, las aplicaciones de iOS (`apps/ios-native`, SwiftUI) y Android (`apps/android-native`, Jetpack Compose) alojan `@mindwtr/core` en JavaScriptCore y QuickJS detrás de un contrato del host por ventanas (ADR 0029):
 
-Mantén las pantallas habituales de tareas en `FlatList`. Para las listas de tareas insertadas dentro de un `ScrollView` existente, usa una porción manual de la ventana visible con filas espaciadoras en lugar de anidar otra lista virtual vertical, de modo que los gestos de deslizamiento, actualización mediante arrastre, teclado y arrastrar y soltar conserven un único controlador de desplazamiento.
-Regla específica del calendario: virtualiza los conjuntos de resultados no acotados, no la estructura fija del calendario. La vista Agenda de la aplicación móvil puede crecer con cada tarea o evento visible y debe mantenerse en `FlatList`; las cronologías de día y semana están acotadas por la cuadrícula de horas visible y las celdas de mes están acotadas por las semanas del calendario, por lo que `ScrollView` es aceptable en esos casos siempre que las filas de tareas y eventos se filtren previamente fuera del bucle de renderizado.
+- Devuelve ventanas acotadas de filas (como las primeras 50 filas, los recuentos por sección y una revisión del resultado) en lugar de serializar todo el almacén de tareas a través de la frontera nativa.
+- Obtén el modelo completo de la tarea solo al abrir el editor o la vista previa de la tarea.
+- Mantén estables las identidades de las filas según el ID de la tarea para que `List` de SwiftUI y `LazyColumn` de Compose eviten recomposiciones innecesarias y conserven el estado de plegado y selección.
+- Serializa el trabajo de JavaScriptCore / QuickJS y SQLite fuera del hilo principal de la interfaz, y asegúrate de que las actualizaciones periódicas no descarten ventanas ya cargadas ni interrumpan ediciones activas.
+
+El ajuste de `FlatList` de React Native solo se aplicaba a la aplicación heredada `1.3.x` congelada de `apps/mobile`.
 
 ## Directrices de rendimiento de la sincronización
 
@@ -80,7 +80,7 @@ Si la latencia de sincronización empeora:
 
 ## Creación de perfiles de recorridos críticos en modo de publicación
 
-Crea perfiles de compilaciones reales de publicación o de perfil antes de realizar cambios amplios de rendimiento. Las compilaciones de desarrollo y los ejecutores de pruebas son útiles para establecer protecciones, pero pueden ocultar la capa realmente dominante: derivación de datos, renderizado y confirmación de React, virtualización, persistencia o trabajo del hilo nativo o de la interfaz.
+Crea perfiles de compilaciones reales de publicación o de perfil antes de realizar cambios amplios de rendimiento. Las compilaciones de desarrollo y los ejecutores de pruebas son útiles para establecer protecciones, pero pueden ocultar la capa realmente dominante: derivación de datos, renderizado y confirmación de la interfaz (React en escritorio, SwiftUI en iOS, Compose en Android), ventanas o virtualización de listas, persistencia o trabajo del hilo nativo o de la interfaz.
 
 ### Presupuestos para recorridos críticos
 
@@ -102,8 +102,11 @@ Mantén las capturas adjuntas al problema o al problema de seguimiento. Cada cap
 
 | Plataforma | Compilación necesaria | Herramientas | Artefacto de captura | Capa dominante que se debe registrar |
 | --- | --- | --- | --- | --- |
-| Android | APK/AAB de publicación o de perfil con datos locales representativos | Perfilador de Android Studio, muestreo de Hermes o Flipper cuando esté disponible | Traza de CPU o perfil de Hermes, más grabación de pantalla o marcas de tiempo | Derivación en JavaScript, renderizado y confirmación de React, virtualización de listas, SQLite y persistencia, hilo nativo o de la interfaz |
+| Android (`apps/android-native`) | APK/AAB de publicación o de perfil con datos locales representativos | Perfilador de Android Studio y traza del sistema | Traza de CPU/sistema más grabación de pantalla y marcas de tiempo | Derivación del núcleo en QuickJS, serialización del contrato del host, diseño y composición de Compose, SQLite y persistencia, hilo principal |
+| iOS (`apps/ios-native`) | Compilación de publicación o de perfil en un iPhone físico (macOS + Xcode) | Xcode Instruments (Time Profiler, Core Animation) | Traza de Instruments más grabación de pantalla y marcas de tiempo | Derivación en JavaScriptCore, serialización del contrato del host, diseño de SwiftUI, SQLite y persistencia, hilo principal |
 | Escritorio | Compilación de publicación de Tauri con datos locales representativos | Perfilador de rendimiento de DevTools de la vista web y registro de diagnóstico de la aplicación | Traza de rendimiento más marcas de tiempo de diagnóstico | Derivación de datos, renderizado y confirmación de React, virtualización web, SQLite y persistencia, vista web o contenedor nativo |
+
+La creación de perfiles con Hermes y Flipper solo se aplicaba a la aplicación heredada `1.3.x` congelada de `apps/mobile`.
 
 ### Plantilla de notas de captura
 
@@ -127,7 +130,7 @@ Follow-up issue:
 ### Clasificación por capas
 
 - Derivación de datos: el perfil muestra exploraciones repetidas de todo el almacén, ordenación o filtrado, agregación de recuentos o actividad excesiva de selectores antes de que comience el renderizado. Es preferible usar selectores limitados a la consulta e índices derivados. Regístralo en #647.
-- Renderizado y confirmación de React: el perfil muestra un tiempo de confirmación prolongado, renderizados repetidos de filas, propiedades inestables o suscripciones amplias. Memoriza las filas y limita las suscripciones antes de cambiar los modelos de datos.
+- Renderizado y confirmación de la interfaz: el perfil muestra un tiempo prolongado de confirmación o diseño, renderizados repetidos de filas, propiedades inestables o suscripciones amplias (React en escritorio, SwiftUI en iOS, Compose en Android). Memoriza las filas, estabiliza los ID de las filas y limita las suscripciones antes de cambiar los modelos de datos.
 - Virtualización: el perfil muestra miles de componentes de fila montados para una lista visible. Usa los virtualizadores de la plataforma y pruebas con límites para el número de renderizados. Regístralo en #648.
 - Persistencia: los bloqueos de la interfaz coinciden con volcados de guardado, trabajo de SQLite, importación o exportación, escrituras de sincronización o serialización JSON. Separa las actualizaciones visuales urgentes del trabajo de almacenamiento.
 - Hilo nativo o de la interfaz: la traza de Android o de la vista web de escritorio muestra bloqueos de animación, diseño o entrada fuera de JavaScript. Reduce la actividad del diseño, el desplazamiento anidado o el tráfico del puente nativo.

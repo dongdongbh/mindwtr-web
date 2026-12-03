@@ -13,7 +13,6 @@ Usa OAuth de Dropbox con acceso de **Carpeta de aplicación**, por lo que Mindwt
 
 - **Escritorio (compilaciones oficiales):** compatible.
 - **Móvil (compilaciones oficiales):** compatible.
-- **Expo Go:** no compatible con OAuth de Dropbox.
 - **Compilaciones FOSS:** la sincronización con Dropbox puede estar desactivada.
 - **Compilación web Docker/PWA:** no compatible; usa una compilación nativa de escritorio o móvil, sincronización autohospedada o WebDAV.
 

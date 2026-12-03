@@ -16,7 +16,7 @@
 
 - 除非软件包文档另有说明，否则确认从仓库根目录运行命令。
 - 重新运行 `bun install`。
-- 确认软件包筛选器与工作区名称一致（`mindwtr`、`mobile`、`@mindwtr/core` 等）。
+- 确认软件包筛选器与工作区名称一致（`@mindwtr/core`、`mindwtr`、`mindwtr-cloud`、`mindwtr-mcp`）。
 
 ---
 
@@ -51,17 +51,23 @@ MINDWTR_DIAGNOSTICS=1 ./src-tauri/target/release/mindwtr
 
 ## 移动端开发问题
 
-### 未检测到 Android/iOS 工具
+### 核心宿主产包缺失或过期
 
-- 确认已设置 Android Studio / SDK 路径
-- iOS 开发需确认已安装 Xcode
-- 先从仓库根目录运行 `bun mobile:start`
+两个原生移动应用都会加载生成的 JavaScript 产包（`core-host.js`，由 `packages/core` 构建）：
 
-### Expo / Metro 问题
+- **Android（`apps/android-native`）**：运行 Gradle 前，先从仓库根目录运行 `node apps/android-native/scripts/build-bundle.mjs`（若 `core-host.js` 缺失或核心代码已更改）。
+- **iOS（`apps/ios-native`）**：在 macOS 上，从仓库根目录运行 `bun apps/ios-native/scripts/build-bundle.mjs` 或 `bash apps/ios-native/scripts/validate.sh`，以重新生成 `Resources/core-host.js` 和 `Resources/label-keys.json`。
 
-- 重启 Expo 开发服务器
-- 重新运行 `bun install`
-- 确保没有混用根目录和应用级安装流程
+### Android 原生构建在 NDK 或 CMake 步骤失败
+
+- `apps/android-native` 会将共享 C++ 文件同步锁（`apps/mobile/modules/sync-file-lock/android/src/main/cpp`）编译为 `libsync-file-lock.so`。
+- 在 Android SDK 中安装 Android NDK `27.1.12297006`（`ndk;27.1.12297006`）和 CMake `3.22.1`（`cmake;3.22.1`），确认已配置 SDK 路径，再运行 `./gradlew :app:assembleDebug`（位于 `apps/android-native/android` 目录）。
+
+### iOS 原生构建或 Whisper 第三方依赖准备失败
+
+- 原生 iOS 构建需要安装了 Xcode 的 macOS；CI 不运行原生 iOS 构建。
+- 先在仓库根目录运行 `bun install`，再运行 `python3 apps/mobile/modules/whisper-engine/scripts/prepare_vendor.py node_modules/whisper.rn`，然后再运行 `bash apps/ios-native/scripts/validate.sh` 或打开 `apps/ios-native/MindwtrNative.xcodeproj`。
+- `prepare_vendor.py` 不会执行网络下载，且会拒绝被改动过的现有第三方文件，因此 `node_modules/whisper.rn` 必须与锁定的依赖保持一致。
 
 ### 测试中无法重现原生/仅设备错误
 
@@ -96,11 +102,6 @@ MINDWTR_DIAGNOSTICS=1 ./src-tauri/target/release/mindwtr
 - 在证明并非如此之前，将测试失败视为真实回归。
 - 先重新运行范围最窄的软件包级测试。
 - 检查故障来自应用代码还是测试工具。
-
-### React Native 测试输出嘈杂
-
-- 当前移动端测试中出现 `react-test-renderer` 弃用警告是预期行为。
-- 优先使用聚焦的断言，避免大范围快照变动。
 
 ---
 

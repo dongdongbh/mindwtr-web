@@ -33,8 +33,14 @@ bun install
 # Run desktop app (dev mode)
 bun desktop:dev
 
-# Run mobile app
-bun mobile:start
+# Build and check native iOS (macOS with Xcode)
+python3 apps/mobile/modules/whisper-engine/scripts/prepare_vendor.py node_modules/whisper.rn
+bash apps/ios-native/scripts/validate.sh
+
+# Build native Android debug APK
+node apps/android-native/scripts/build-bundle.mjs
+cd apps/android-native/android
+./gradlew :app:assembleDebug
 ```
 
 ---
@@ -78,9 +84,14 @@ Instala [Rust](https://rustup.rs/), [Visual Studio 2022 Build Tools](https://vis
 
 ### Desarrollo para móviles
 
-- Aplicación [Expo Go](https://expo.dev/client) (para pruebas)
-- Android Studio (para compilaciones en emuladores/dispositivos)
-- Xcode (para desarrollo en iOS)
+**iOS (`apps/ios-native`):**
+- macOS con Xcode instalado
+- Python 3 (prepara el paquete local de Whisper desde `node_modules/whisper.rn`)
+- No hace falta ningún paso de Expo prebuild ni de CocoaPods
+
+**Android (`apps/android-native`):**
+- Android Studio o las herramientas de línea de comandos del SDK de Android y un JDK
+- Android NDK `27.1.12297006` (`ndk;27.1.12297006`) y CMake `3.22.1` (`cmake;3.22.1`) para compilar el bloqueo compartido C++ de sincronización de archivos en `apps/mobile/modules/sync-file-lock/android/src/main/cpp`
 
 ---
 
@@ -89,7 +100,16 @@ Instala [Rust](https://rustup.rs/), [Visual Studio 2022 Build Tools](https://vis
 ```
 Mindwtr/
 ├── apps/
-│   ├── cloud/             # Sync server (Bun)
+│   ├── ios-native/        # Native iOS app (Swift + SwiftUI)
+│   │   ├── MindwtrNative.xcodeproj
+│   │   ├── Resources/     # Generated core-host.js and label-keys.json
+│   │   └── scripts/       # build-bundle.mjs, validate.sh
+│   │
+│   ├── android-native/    # Native Android app (Kotlin + Jetpack Compose)
+│   │   ├── android/       # Gradle project (:app, :widget)
+│   │   ├── bundle/        # QuickJS host entry and bridges
+│   │   └── scripts/       # build-bundle.mjs and device checks
+│   │
 │   ├── desktop/           # Tauri v2 + React + Vite
 │   │   ├── src/           # React source
 │   │   │   ├── components/
@@ -99,19 +119,16 @@ Mindwtr/
 │   │   ├── src-tauri/     # Rust backend
 │   │   └── package.json
 │   │
-│   └── mobile/            # Expo + React Native
-│       ├── app/           # Expo Router pages
-│       ├── components/
-│       ├── contexts/
-│       ├── lib/
-│       └── package.json
+│   ├── cloud/             # Sync server (Bun)
+│   ├── mcp-server/        # MCP server for AI tools
+│   └── mobile/            # Legacy React Native app (1.3.x, frozen) and shared modules
 │
 ├── packages/
 │   └── core/              # Shared business logic
 │       └── src/
 │           ├── store.ts   # Zustand store
 │           ├── types.ts   # TypeScript types
-│           ├── i18n/      # Cargador de traducciones y configuraciones regionales
+│           ├── i18n/      # Translation loader and locales
 │           └── ...
 │
 ├── scripts/               # Utility scripts (CLI, API, release)
@@ -127,18 +144,44 @@ El [árbol `mindwtr-web/docs`](https://github.com/dongdongbh/mindwtr-web/tree/ma
 
 ## Scripts disponibles
 
-### Nivel raíz
+### Nivel raíz (`package.json`)
 
-| Comando              | Descripción                       |
-| -------------------- | --------------------------------- |
-| `bun install`        | Instalar todas las dependencias   |
-| `bun desktop:dev`    | Ejecutar escritorio en modo desarrollo |
-| `bun mobile:start`   | Iniciar el servidor de desarrollo de Expo |
-| `bun mobile:android` | Ejecutar en Android                |
-| `bun mobile:ios`     | Ejecutar en iOS                    |
-| `bun run test`       | Ejecutar todas las pruebas         |
-| `bun mindwtr:cli`    | Ejecutar la herramienta CLI        |
-| `bun mindwtr:api`    | Ejecutar el servidor de API local  |
+| Comando                        | Descripción                                              |
+| ------------------------------ | -------------------------------------------------------- |
+| `bun install`                  | Instalar todas las dependencias del espacio de trabajo   |
+| `bun desktop:dev`              | Ejecutar la aplicación de escritorio en modo desarrollo  |
+| `bun desktop:build`            | Compilar la aplicación de escritorio para producción     |
+| `bun desktop:web`              | Ejecutar el servidor de desarrollo de la aplicación web (PWA) |
+| `bun desktop:web:build`        | Compilar la aplicación web (PWA)                         |
+| `bun run test`                 | Ejecutar las pruebas unitarias del espacio de trabajo    |
+| `bun run test:native-bundle`   | Ejecutar las pruebas compartidas del paquete del núcleo para hosts móviles nativos |
+| `bun run typecheck`            | Comprobar los tipos de todos los espacios de trabajo y contratos del host nativo |
+| `bun run typecheck:native-host`| Comprobar los tipos en TypeScript del host móvil nativo (`tsconfig.host.json`) |
+| `bun run lint:all`             | Ejecutar el linter en los paquetes core, cloud, desktop, mobile y MCP |
+| `bun run native:test`          | Ejecutar las pruebas en Rust de escritorio (Tauri)       |
+| `bun run verify`               | Ejecutar comprobación de tipos, linter, pruebas, pruebas en Rust, gobernanza y comprobaciones de esquema |
+| `bun mindwtr:cli`              | Ejecutar la herramienta CLI                              |
+| `bun mindwtr:api`              | Ejecutar el servidor de API local                        |
+| `bun mindwtr:mcp`              | Ejecutar el servidor MCP                                 |
+
+### iOS nativo (`apps/ios-native`)
+
+Ejecuta desde la raíz del repositorio en un Mac con Xcode instalado:
+
+| Comando | Descripción |
+| --- | --- |
+| `python3 apps/mobile/modules/whisper-engine/scripts/prepare_vendor.py node_modules/whisper.rn` | Copiar y verificar el paquete local fijado de Whisper |
+| `bun apps/ios-native/scripts/build-bundle.mjs` | Compilar el paquete del host para JavaScriptCore (`Resources/core-host.js`) |
+| `bash apps/ios-native/scripts/validate.sh` | Compilar el paquete del núcleo, ejecutar las pruebas en Swift de JavaScriptCore/SQLite y compilar la aplicación para el simulador |
+
+### Android nativo (`apps/android-native`)
+
+| Comando | Descripción |
+| --- | --- |
+| `node apps/android-native/scripts/build-bundle.mjs` | Compilar el paquete del host para QuickJS (`core-host.js`) desde la raíz del repositorio |
+| `./gradlew :app:assembleDebug` | Compilar el APK de depuración (ejecutar dentro de `apps/android-native/android`) |
+| `./gradlew :app:testDebugUnitTest` | Ejecutar las pruebas unitarias en JVM de Android (ejecutar dentro de `apps/android-native/android`) |
+| `./gradlew :app:checkVariantIdentity` | Verificar el manifiesto combinado, los accesos directos y la identidad de almacenamiento (ejecutar dentro de `apps/android-native/android`) |
 
 ### Escritorio (`apps/desktop`)
 
@@ -147,15 +190,6 @@ El [árbol `mindwtr-web/docs`](https://github.com/dongdongbh/mindwtr-web/tree/ma
 | `bun dev`   | Modo de desarrollo con recarga en caliente |
 | `bun run build` | Compilar para producción                 |
 | `bun run test` | Ejecutar las pruebas                     |
-
-### Móvil (`apps/mobile`)
-
-| Comando         | Descripción               |
-| --------------- | ------------------------- |
-| `bun start`     | Iniciar el servidor Expo  |
-| `bun android`   | Ejecutar en Android       |
-| `bun ios`       | Ejecutar en iOS           |
-| `ARCHS=arm64-v8a bash ./scripts/android_build.sh` | Compilar el APK de Android |
 
 ### Nube (`apps/cloud`)
 
@@ -170,18 +204,21 @@ El [árbol `mindwtr-web/docs`](https://github.com/dongdongbh/mindwtr-web/tree/ma
 | `bun run test` | Ejecutar las pruebas unitarias    |
 | `bun run build` | Compilar el paquete               |
 
+### Aplicación heredada en React Native (1.3.x, congelada)
+
+`apps/mobile` (y los scripts `mobile:*` de la raíz en `package.json`) es la aplicación heredada en React Native y Expo. Está congelada en `1.3.x` (última versión `1.3.9`), nunca publica `1.4.x` ni recibe funciones nuevas. Todos los cambios móviles nuevos van a `apps/ios-native` y `apps/android-native`. `apps/mobile` permanece por ahora en el repositorio porque las aplicaciones nativas aún compilan módulos compartidos de `apps/mobile/modules` (`sync-file-lock`, `attachment-file-installer`, `cloudkit-sync`, `watch-connectivity`, `whisper-engine`, `android-widget`) y el código fuente de los widgets de iOS y de Watch en `apps/mobile` (`widgets-ios`, `targets/watch`), las recetas de compilación de F-Droid e IzzyOnDroid siguen apuntando a ella hasta que cambien a la versión nativa, y los datos de prueba de paridad se capturaron a partir de ella. Se eliminará cuando las aplicaciones móviles nativas se hayan desplegado por completo durante al menos 30 días y se hayan publicado dos versiones nativas de mantenimiento.
+
 ---
 
 ## Pila tecnológica
 
-| Capa           | Escritorio         | Móvil                 | Nube             |
-| -------------- | ------------------ | --------------------- | ---------------- |
-| **Framework**  | React + Vite       | React Native + Expo   | Bun (HTTP nativo)|
-| **Estilos**    | Tailwind CSS       | NativeWind (Tailwind) | N/A              |
-| **Estado**     | Zustand (compartido) | Zustand (compartido) | N/A              |
-| **Plataforma** | Tauri v2 (Rust)    | Expo (iOS/Android)    | Bun              |
-| **Enrutador**  | Estado interno de vistas | Expo Router      | N/A              |
-| **Lenguaje**   | TypeScript         | TypeScript            | TypeScript       |
+| Capa                     | Escritorio                   | iOS (`apps/ios-native`)         | Android (`apps/android-native`) | Nube              |
+| ------------------------ | ---------------------------- | ------------------------------- | ------------------------------- | ----------------- |
+| **Interfaz**             | React + Vite + Tailwind CSS  | SwiftUI                         | Jetpack Compose                 | N/A               |
+| **Ejecución del núcleo** | WebView JS (`@mindwtr/core`) | JavaScriptCore (`core-host.js`) | QuickJS (`core-host.js`)        | Bun (HTTP nativo) |
+| **Estado**               | Zustand (compartido)         | Núcleo compartido vía contrato del host | Núcleo compartido vía contrato del host | N/A       |
+| **Plataforma**           | Tauri v2 (Rust)              | iOS / iPadOS / watchOS          | Android SDK + NDK               | Bun               |
+| **Lenguaje**             | TypeScript + Rust            | Swift + TypeScript              | Kotlin + TypeScript             | TypeScript        |
 
 ---
 
@@ -194,6 +231,7 @@ ADR actuales sobre sincronización que debes conocer antes de cambiar el comport
 - ADR 0003 define metadatos de sincronización que tienen en cuenta las revisiones (`rev`, `revBy`) y una fusión determinista que tiene en cuenta los marcadores de eliminación.
 - ADR 0007 define la regla publicada en la que prevalece el elemento activo para conflictos ambiguos entre un elemento eliminado y uno activo.
 - ADR 0008 deja constancia de que Mindwtr mantiene intencionadamente la sincronización basada en instantáneas por ahora, en lugar de añadir un registro de diferencias.
+- ADR 0029 define cómo las aplicaciones nativas de iOS y Android integran el núcleo compartido en TypeScript dentro de JavaScriptCore y QuickJS detrás de un contrato del host versionado.
 
 Quienes contribuyan deben tratar el transporte de instantáneas como una elección deliberada del producto, no como infraestructura ausente. Reconsidera ADR 0008 únicamente si los archivos de instantáneas superan habitualmente los 5 MB, los viajes de ida y vuelta de la sincronización superan los 5 segundos en redes habituales o Mindwtr necesita transmisión multidispositivo en tiempo real.
 
@@ -205,32 +243,40 @@ Quienes contribuyan deben tratar el transporte de instantáneas como una elecci�
 
 1. Crea una rama de función
 2. Realiza cambios en el paquete correspondiente
-3. Ejecuta las pruebas: `bun run test`
+3. Ejecuta las pruebas: `bun run test` y `bun run test:native-bundle`
 4. Prueba en escritorio: `bun desktop:dev`
-5. Prueba en móvil: `bun mobile:start`
+5. Prueba en móvil nativo: `bash apps/ios-native/scripts/validate.sh` (macOS) o `./gradlew :app:testDebugUnitTest` en `apps/android-native/android`
 6. Haz un commit con un mensaje descriptivo
 7. Abre una solicitud de incorporación de cambios
 
-Al añadir un nuevo tipo de entidad de nivel superior, actualiza toda la superficie de persistencia y sincronización en el mismo cambio: los tipos y la normalización de `AppData` del núcleo, el esquema SQLite de escritorio y sus pruebas de ida y vuelta del almacenamiento, el esquema SQLite móvil y la restauración de copias de seguridad, la validación y normalización en la nube, las herramientas MCP si se exponen, y la fuente de la documentación de la API principal en https://github.com/dongdongbh/mindwtr-web/tree/main/docs.
+Al añadir un nuevo tipo de entidad de nivel superior, actualiza toda la superficie de persistencia y sincronización en el mismo cambio: los tipos y la normalización de `AppData` del núcleo, el esquema SQLite de escritorio y sus pruebas de ida y vuelta del almacenamiento, el contrato del host móvil nativo y las pruebas de SQLite y restauración de copias de seguridad, la validación y normalización en la nube, las herramientas MCP si se exponen, y la fuente de la documentación de la API principal en https://github.com/dongdongbh/mindwtr-web/tree/main/docs.
 
 ### Estilo del código
 
-- TypeScript para todo el código
-- Componentes funcionales de React
-- Se prefieren las exportaciones con nombre
+- TypeScript para los paquetes del núcleo compartido, la interfaz de escritorio, la nube y MCP
+- Swift y SwiftUI para `apps/ios-native`; Kotlin y Jetpack Compose para `apps/android-native`
+- Componentes funcionales de React en escritorio y web
+- Se prefieren las exportaciones con nombre en TypeScript
 - Comentarios JSDoc para las API públicas
 
 ### Pruebas
 
 ```bash
-# Run all tests
+# Run workspace tests and native core-bundle tests
 bun run test
+bun run test:native-bundle
 
 # Run desktop tests
 cd apps/desktop && bun run test
 
 # Run core tests
 cd packages/core && bun run test
+
+# Run native Android JVM unit tests
+cd apps/android-native/android && ./gradlew :app:testDebugUnitTest
+
+# Run native iOS JavaScriptCore/SQLite tests and simulator compile (macOS)
+bash apps/ios-native/scripts/validate.sh
 ```
 
 ---
@@ -278,14 +324,32 @@ cargo tauri build --features diagnostics
 MINDWTR_DIAGNOSTICS=1 ./src-tauri/target/release/mindwtr
 ```
 
-### Móvil (APK de Android)
+### Compilaciones de desarrollo para móviles nativos
+
+Desde `1.4.0`, los clientes móviles son aplicaciones nativas en `apps/ios-native` y `apps/android-native`. Las compilaciones de lanzamiento conservan la identidad de aplicación `tech.dongdongbh.mindwtr` para que las actualizaciones sobre `1.3.x` mantengan los datos locales y los ajustes. Las compilaciones de desarrollo locales usan identidades aisladas y bases de datos separadas para no sobrescribir nunca una compilación instalada desde una tienda. `1.4.0` se encuentra actualmente en versiones candidatas (TestFlight en iOS; canales de pruebas de Google Play y APK de prelanzamiento en GitHub en Android).
+
+**iOS (`apps/ios-native`, macOS con Xcode):**
 
 ```bash
-cd apps/mobile
-ARCHS=arm64-v8a bash ./scripts/android_build.sh
+bun install
+python3 apps/mobile/modules/whisper-engine/scripts/prepare_vendor.py node_modules/whisper.rn
+bash apps/ios-native/scripts/validate.sh
 ```
 
-Consulta [Instalación móvil](/es/start/mobile-installation) para obtener instrucciones detalladas de compilación.
+`validate.sh` compila `Resources/core-host.js` y `Resources/label-keys.json`, ejecuta las pruebas de JavaScriptCore y SQLite del paquete Swift, y compila `apps/ios-native/MindwtrNative.xcodeproj` para el simulador. Los artefactos de compilación permanecen en `apps/ios-native/.build/`. Las compilaciones y pruebas nativas de iOS se ejecutan en equipos macOS, no en ejecutores de CI con Linux.
+
+**Android (`apps/android-native`):**
+
+```bash
+bun install --frozen-lockfile
+node apps/android-native/scripts/build-bundle.mjs
+cd apps/android-native/android
+./gradlew :app:assembleDebug
+```
+
+Esto genera `core-host.js` a partir de `packages/core` y escribe el APK de depuración en `apps/android-native/android/app/build/outputs/apk/play/debug/app-play-debug.apk` (o `apk/foss/debug/app-foss-debug.apk` para la variante FOSS), usando el paquete aislado `tech.dongdongbh.mindwtr.nativeclient.dev` y la base de datos `mindwtr-native-dev.db`. CI compila Android nativo y ejecuta sus pruebas en JVM y del paquete del núcleo.
+
+Consulta [Instalación móvil](/es/start/mobile-installation) para ver los canales de instalación para usuarios finales.
 
 ---
 

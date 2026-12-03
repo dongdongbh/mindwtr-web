@@ -21,11 +21,12 @@ Mindwtr 針對 `core`、各平台應用程式與整合介面採用分層測試�
 - 元件與檢視行為測試（Vitest + Testing Library）
 - 著重互動密集的檢視與同步協調包裝層
 
-## 行動版（`apps/mobile`）
+## 原生行動版（`apps/ios-native`、`apps/android-native`）
 
-- 工具與協調邏輯測試
-- 同步及任務編輯行為等關鍵流程的煙霧測試
-- 裝置特有的介面行為仍有一部分仰賴手動驗證
+- 共用 core-bundle 測試（`bun run test:native-bundle`）與宿主合約型別檢查（`bun run typecheck:native-host`）
+- 原生 Android JVM 單元測試（`./gradlew :app:testDebugUnitTest`，位於 `apps/android-native/android`），會在 CI 中建置及執行，另搭配 `apps/android-native/scripts/` 下的實機檢查指令碼
+- 原生 iOS Swift 套件 JavaScriptCore/SQLite 測試與模擬器編譯（`bash apps/ios-native/scripts/validate.sh`），在 macOS 機器上執行，不在 CI 中執行
+- 舊版 React Native（`apps/mobile`，凍結在 `1.3.x`）會在 `bun run test` 中保留既有單元測試，直到 `apps/mobile` 退役為止
 
 ## 雲端（`apps/cloud`）
 
@@ -44,7 +45,7 @@ Mindwtr 針對 `core`、各平台應用程式與整合介面採用分層測試�
 
 - `packages/core` 的自動化測試涵蓋最完整，應持續作為資料完整性迴歸的第一道防線。
 - 桌面版對關鍵檢視有良好的元件測試涵蓋，但並非每條互動路徑都有端對端測試。
-- 行動版的涵蓋刻意比桌面版／核心更精簡；無障礙功能、手勢與原生整合路徑仍需在裝置上手動檢查。
+- CI 會建置原生 Android 並執行其 JVM 與 core-bundle 測試，而原生 iOS 的建置與測試目前在 macOS 機器上執行。無障礙功能、手勢、原地升級與作業系統整合路徑仍需在實體裝置上檢查。
 - 雲端與 MCP 伺服器測試涵蓋核心處理常式與驗證路徑，但尚未模擬所有正式環境的並行或部署邊界情況。
 
 ## 優先測試項目

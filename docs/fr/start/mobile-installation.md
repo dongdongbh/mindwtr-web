@@ -79,24 +79,40 @@ Le maintien de la version iOS sur l’App Store impose toutefois des frais annue
 
 Pour contribuer à la pérennité et au développement futur de Mindwtr, vous pouvez soutenir le projet sur [GitHub Sponsors](https://github.com/sponsors/dongdongbh) ou [Ko-fi](https://ko-fi.com/D1D01T20WK).
 
-### Compiler pour iOS — développeurs
+---
+
+## Compiler depuis les sources (développeurs)
+
+Depuis la version `1.4.0`, les applications iPhone et Android sont des applications natives situées dans `apps/ios-native` (Swift + SwiftUI) et `apps/android-native` (Kotlin + Jetpack Compose). L’application React Native `1.3.x` dans `apps/mobile` est une version héritée figée.
+
+### iOS (`apps/ios-native`)
+
+Nécessite macOS avec Xcode, Bun et Python 3. Aucune étape Expo prebuild ni CocoaPods n’est utilisée. Depuis la racine du dépôt :
 
 ```bash
-# Clone repo
 git clone https://github.com/dongdongbh/Mindwtr.git
 cd Mindwtr
-
-# Install dependencies
 bun install
-
-# Run on iOS Simulator
-bun mobile:ios
-
-# Or open in Xcode for device builds
-cd apps/mobile
-npx expo prebuild --platform ios
-open ios/*.xcworkspace
+python3 apps/mobile/modules/whisper-engine/scripts/prepare_vendor.py node_modules/whisper.rn
+bash apps/ios-native/scripts/validate.sh
 ```
+
+Pour compiler ou signer pour un appareil dans Xcode, ouvrez `apps/ios-native/MindwtrNative.xcodeproj` (la signature sur appareil nécessite un compte Apple Developer).
+
+### Android (`apps/android-native`)
+
+Nécessite Bun, Node.js, un JDK et le SDK Android avec le NDK `27.1.12297006` (`ndk;27.1.12297006`) et CMake `3.22.1` (`cmake;3.22.1`). Depuis la racine du dépôt :
+
+```bash
+git clone https://github.com/dongdongbh/Mindwtr.git
+cd Mindwtr
+bun install --frozen-lockfile
+node apps/android-native/scripts/build-bundle.mjs
+cd apps/android-native/android
+./gradlew :app:assembleDebug
+```
+
+Consultez le [Guide du développeur](/fr/developers/developer-guide) pour les instructions complètes de compilation et de test mobile.
 
 ---
 

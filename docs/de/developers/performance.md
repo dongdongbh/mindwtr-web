@@ -18,7 +18,7 @@ Diese Seite dokumentiert praktische Leistungsmuster für Mindwtr (Desktop, Mobil
 4. Verwenden Sie Virtualisierung für große Listen und vermeiden Sie die dynamische Neuberechnung der Höhe in häufig durchlaufenen Pfaden.
 5. Vermeiden Sie das Erstellen neuer Inline-Callbacks/-Objekte in großen per Mapping erzeugten Listen.
 
-Die aktuellen Desktop-Listenzeilen stützen sich auf memoisiertes Rendern von `TaskItem`. Halten Sie daher die Props von Aufgabenzeilen stabil, wenn Sie Listen-, Projekt-, Agenda-, Kalender- oder Durchsichtsansichten ändern. Wenn eine Ansicht zusätzliche Metadaten pro Zeile benötigt, leiten Sie diese einmal auf Listenebene ab, statt bei jedem Rendern einer Zeile neue Objekte zu erstellen.
+Die aktuellen Desktop-Listenzeilen stützen sich auf memoisiertes Rendern von `TaskItem`. Halten Sie daher die Props von Aufgabenzeilen stabil, wenn Sie Listen-, Projekt-, Agenda-, Kalender- oder Durchsichtsansichten ändern. Wenn eine Ansicht zusätzliche Metadaten pro Zeile benötigt, leiten Sie diese einmal auf Listenebene ab, statt bei jedem Rendern einer Zeile neue Objekte zu erstellen. Die folgenden Schritte zu React-Selektoren und Memoisierung gelten für die Desktop- und Web-UI (die React-Native-App `1.3.x` in `apps/mobile` ist eingefrorener Legacy-Stand).
 
 ### Vorgehen zur Rendering-Optimierung
 
@@ -39,16 +39,16 @@ Wenn eine Ansicht langsam wirkt, gehen Sie in dieser Reihenfolge vor:
 - Vermeiden Sie verschachtelte Scroll-Container innerhalb von Projektabschnitten. Wenn eine virtuelle Liste unter Projektmetadaten oder einer Abschnittsüberschrift liegt, berücksichtigen Sie den Listenversatz mit einem Scroll-Rand.
 - Fügen Sie begrenzte Tests der Renderanzahl für Regressionen bei großen Listen hinzu. Ein Test sollte belegen, dass die Anzahl eingebundener Zeilen nahe am sichtbaren Fenster plus Overscan bleibt und nicht der Gesamtzahl der Aufgaben entspricht.
 
-### FlatList-/Virtualisierungsoptimierung (Mobilgeräte)
+### Fensterabfragen und Listen auf nativen Mobilgeräten
 
-- Legen Sie `initialNumToRender`, `maxToRenderPerBatch` und `windowSize` bewusst für jede Ansicht fest.
-- Stellen Sie `getItemLayout` bereit, wo dies sinnvoll ist (feste oder gemessene Ausweichlösung).
-- Aktivieren Sie `removeClippedSubviews` für größere Listen.
-- Halten Sie `keyExtractor` stabil und vermeiden Sie Indexschlüssel.
-- Vermeiden Sie anonyme Inline-Renderer in tief verschachtelten Elementbäumen.
+Seit `1.4.0` betten die Apps für iOS (`apps/ios-native`, SwiftUI) und Android (`apps/android-native`, Jetpack Compose) `@mindwtr/core` hinter einem fensterbasierten Host-Vertrag in JavaScriptCore und QuickJS ein (ADR 0029):
 
-Verwenden Sie für normale Aufgabenansichten weiterhin `FlatList`. Nutzen Sie für Aufgabenlisten, die in eine vorhandene `ScrollView` eingebettet sind, einen manuellen Ausschnitt des sichtbaren Fensters mit Abstandhalterzeilen, statt eine weitere vertikale virtualisierte Liste zu verschachteln. So behalten Wisch-, Pull-, Tastatur- und Ziehgesten einen einzigen Scroll-Eigentümer.
-Kalenderspezifische Regel: Virtualisieren Sie unbegrenzte Ergebnismengen, nicht ein festes Kalendergerüst. Die mobile Zeitplanansicht kann mit jeder sichtbaren Aufgabe/jedem sichtbaren Ereignis wachsen und sollte `FlatList` verwenden. Tages- und Wochenzeitleisten sind durch das sichtbare Stundenraster begrenzt, Monatszellen durch Kalenderwochen. Deshalb ist `ScrollView` dort vertretbar, solange Aufgaben-/Ereigniszeilen außerhalb der Renderschleife vorgefiltert werden.
+- Geben Sie begrenzte Zeilenfenster zurück (etwa die ersten 50 Zeilen, Abschnittszähler und eine Ergebnisrevision), statt den vollständigen Aufgaben-Store über die native Grenze zu serialisieren.
+- Laden Sie das vollständige Aufgabenmodell nur beim Öffnen des Aufgabeneditors oder der Vorschau.
+- Halten Sie Zeilenidentitäten anhand der Aufgaben-ID stabil, damit SwiftUI `List` und Compose `LazyColumn` unnötiges Neuaufbauen vermeiden und Einklapp- sowie Auswahlzustände erhalten.
+- Serialisieren Sie JavaScriptCore-/QuickJS- und SQLite-Arbeit außerhalb des Haupt-UI-Threads und stellen Sie sicher, dass periodische Aktualisierungen bereits geladene Fenster nicht verwerfen und aktive Bearbeitungen nicht unterbrechen.
+
+Die `FlatList`-Optimierung für React Native galt nur für die eingefrorene Legacy-App `1.3.x` unter `apps/mobile`.
 
 ## Hinweise zur Synchronisierungsleistung
 
@@ -81,7 +81,7 @@ Wenn sich die Synchronisierung verlangsamt:
 
 ## Profiling kritischer Abläufe im Release-Modus
 
-Erstellen Sie Profile echter Release-/Profil-Builds, bevor Sie breit angelegte Leistungsänderungen vornehmen. Entwicklungs-Builds und Test-Runner sind nützlich als Schutzmaßnahmen, können aber die tatsächlich dominierende Schicht verbergen: Datenableitung, React-Rendern/-Commit, Virtualisierung, Persistenz oder Arbeit im nativen/UI-Thread.
+Erstellen Sie Profile echter Release-/Profil-Builds, bevor Sie breit angelegte Leistungsänderungen vornehmen. Entwicklungs-Builds und Test-Runner sind nützlich als Schutzmaßnahmen, können aber die tatsächlich dominierende Schicht verbergen: Datenableitung, UI-Rendern/-Commit (React auf dem Desktop, SwiftUI unter iOS, Compose unter Android), Listen-Fensterung/Virtualisierung, Persistenz oder Arbeit im nativen/UI-Thread.
 
 ### Budgets für kritische Abläufe
 
@@ -103,8 +103,11 @@ Hängen Sie Erfassungen an das Issue oder Folge-Issue an. Jede Erfassung sollte 
 
 | Plattform | Erforderlicher Build | Werkzeuge | Erfassungsartefakt | Zu erfassende dominante Schicht |
 | --- | --- | --- | --- | --- |
-| Android | Release- oder Profil-APK/-AAB mit repräsentativen lokalen Daten | Android-Studio-Profiler, Hermes-Sampling oder Flipper, sofern verfügbar | CPU-Trace oder Hermes-Profil plus Bildschirmaufnahme/Zeitstempel | JavaScript-Ableitung, React-Rendern/-Commit, Listenvirtualisierung, SQLite/Persistenz, nativer/UI-Thread |
+| Android (`apps/android-native`) | Release- oder Profil-APK/-AAB mit repräsentativen lokalen Daten | Android Studio Profiler und System-Trace | CPU-/System-Trace plus Bildschirmaufnahme und Zeitstempel | QuickJS-Core-Ableitung, Serialisierung des Host-Vertrags, Compose-Layout/-Komposition, SQLite/Persistenz, Haupt-Thread |
+| iOS (`apps/ios-native`) | Release- oder Profil-Build auf physischem iPhone (macOS + Xcode) | Xcode Instruments (Time Profiler, Core Animation) | Instruments-Trace plus Bildschirmaufnahme und Zeitstempel | JavaScriptCore-Ableitung, Serialisierung des Host-Vertrags, SwiftUI-Layout, SQLite/Persistenz, Haupt-Thread |
 | Desktop | Tauri-Release-Build mit repräsentativen lokalen Daten | WebView-DevTools-Leistungsprofiler und App-Diagnoseprotokoll | Leistungs-Trace plus Diagnosezeitstempel | Datenableitung, React-Rendern/-Commit, Webvirtualisierung, SQLite/Persistenz, WebView/native Shell |
+
+Profiling mit Hermes und Flipper galt nur für die eingefrorene Legacy-App `1.3.x` unter `apps/mobile`.
 
 ### Vorlage für Erfassungshinweise
 
@@ -128,7 +131,7 @@ Follow-up issue:
 ### Klassifizierung der Schichten
 
 - Datenableitung: Das Profil zeigt wiederholte Scans des gesamten Stores, Sortierung/Filterung, Zählwertaggregation oder Selektoränderungen, bevor das Rendern beginnt. Bevorzugen Sie abfragebezogene Selektoren und abgeleitete Indizes. In #647 verfolgen.
-- React-Rendern/-Commit: Das Profil zeigt lange Commit-Zeiten, wiederholtes Rendern von Zeilen, instabile Props oder breite Abonnements. Memoisieren Sie Zeilen und verengen Sie Abonnements, bevor Sie Datenmodelle ändern.
+- UI-Rendern/-Commit: Das Profil zeigt lange Commit- oder Layout-Zeiten, wiederholtes Rendern von Zeilen, instabile Props oder breite Abonnements (React auf dem Desktop, SwiftUI unter iOS, Compose unter Android). Memoisieren Sie Zeilen, stabilisieren Sie Zeilen-IDs und verengen Sie Abonnements, bevor Sie Datenmodelle ändern.
 - Virtualisierung: Das Profil zeigt Tausende eingebundener Zeilenkomponenten für eine sichtbare Liste. Verwenden Sie Plattform-Virtualisierer und begrenzte Tests der Renderanzahl. In #648 verfolgen.
 - Persistenz: UI-Blockierungen fallen mit dem Leeren der Speicherwarteschlange, SQLite-Arbeit, Import/Export, Synchronisierungsschreibvorgängen oder JSON-Serialisierung zusammen. Trennen Sie dringende visuelle Aktualisierungen von Speicherarbeit.
 - Nativer/UI-Thread: Android-Trace oder Desktop-WebView-Trace zeigt Animations-/Layout-/Eingabeblockierungen außerhalb von JavaScript. Verringern Sie Layoutänderungen, verschachteltes Scrollen oder Datenverkehr über die native Bridge.

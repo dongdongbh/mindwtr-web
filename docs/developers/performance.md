@@ -18,7 +18,7 @@ This page documents practical performance patterns for Mindwtr (desktop, mobile,
 4. Use virtualization for large lists and avoid dynamic height recalculation in hot paths.
 5. Avoid creating new inline callbacks/objects in large mapped lists.
 
-Current desktop list rows rely on memoized `TaskItem` rendering, so keep task row props stable when changing list, project, agenda, calendar, or review views. If a view needs extra per-row metadata, derive it once at the list level instead of building new objects inside every row render.
+Current desktop list rows rely on memoized `TaskItem` rendering, so keep task row props stable when changing list, project, agenda, calendar, or review views. If a view needs extra per-row metadata, derive it once at the list level instead of building new objects inside every row render. The React selector and memoization steps below apply to the desktop and web UI (the `1.3.x` React Native app in `apps/mobile` is frozen legacy).
 
 ### Rendering Optimization Playbook
 
@@ -38,16 +38,16 @@ When a screen feels slow, use this order:
 - Avoid nested scroll containers inside project sections. If a virtual list is below project metadata or a section header, account for the list offset with scroll margin.
 - Add bounded render-count tests for large-list regressions. A test should prove the mounted row count stays near the visible window plus overscan, not the full task count.
 
-### FlatList / Virtualization Tuning (Mobile)
+### Native Mobile Windowing and Lists
 
-- Set `initialNumToRender`, `maxToRenderPerBatch`, `windowSize` intentionally by screen.
-- Provide `getItemLayout` where practical (fixed or measured fallback).
-- Enable `removeClippedSubviews` for larger lists.
-- Keep `keyExtractor` stable and avoid index keys.
-- Avoid inline anonymous renderers in deeply nested item trees.
+Since `1.4.0`, the iOS (`apps/ios-native`, SwiftUI) and Android (`apps/android-native`, Jetpack Compose) apps host `@mindwtr/core` in JavaScriptCore and QuickJS behind a windowed host contract (ADR 0029):
 
-Keep normal task screens on `FlatList`. For task lists embedded inside an existing `ScrollView`, use a manual visible-window slice with spacer rows rather than nesting another vertical virtualized list, so swipe, pull, keyboard, and drag gestures keep a single scroll owner.
-Calendar-specific rule: virtualize unbounded result sets, not fixed calendar scaffolding. The mobile Schedule view can grow with every visible task/event and should stay on `FlatList`; day and week timelines are bounded by the visible hour grid, and month cells are bounded by calendar weeks, so `ScrollView` is acceptable there as long as task/event rows are pre-filtered outside the render loop.
+- Return bounded row windows (such as the first 50 rows, section counts, and a result revision) instead of serializing the full task store across the native boundary.
+- Fetch the full task model only when opening the task editor or preview.
+- Keep row identities stable by task ID so SwiftUI `List` and Compose `LazyColumn` avoid unnecessary recomposition and preserve fold and selection state.
+- Serialize JavaScriptCore / QuickJS and SQLite work off the main UI thread, and make sure periodic refreshes do not drop already-loaded windows or interrupt active edits.
+
+React Native `FlatList` tuning applied only to the frozen `1.3.x` legacy `apps/mobile` app.
 
 ## Sync Performance Guidance
 
@@ -80,7 +80,7 @@ If sync latency regresses:
 
 ## Release-Mode Critical Journey Profiling
 
-Profile real release/profile builds before broad performance changes. Development builds and test runners are useful for guards, but they can hide the actual dominant layer: data derivation, React render/commit, virtualization, persistence, or native/UI-thread work.
+Profile real release/profile builds before broad performance changes. Development builds and test runners are useful for guards, but they can hide the actual dominant layer: data derivation, UI render/commit (React on desktop, SwiftUI on iOS, Compose on Android), list windowing/virtualization, persistence, or native/UI-thread work.
 
 ### Critical Journey Budgets
 
@@ -102,8 +102,11 @@ Keep captures attached to the issue or follow-up issue. Each capture should name
 
 | Platform | Required build | Tooling | Capture artifact | Dominant layer to record |
 | --- | --- | --- | --- | --- |
-| Android | Release or profile APK/AAB with representative local data | Android Studio profiler, Hermes sampling, or Flipper where available | CPU trace or Hermes profile plus screen recording/timestamps | JavaScript derivation, React render/commit, list virtualization, SQLite/persistence, native/UI thread |
+| Android (`apps/android-native`) | Release or profile APK/AAB with representative local data | Android Studio Profiler and system trace | CPU/system trace plus screen recording and timestamps | QuickJS core derivation, host-contract serialization, Compose layout/composition, SQLite/persistence, main thread |
+| iOS (`apps/ios-native`) | Release or profile build on physical iPhone (macOS + Xcode) | Xcode Instruments (Time Profiler, Core Animation) | Instruments trace plus screen recording and timestamps | JavaScriptCore derivation, host-contract serialization, SwiftUI layout, SQLite/persistence, main thread |
 | Desktop | Tauri release build with representative local data | WebView DevTools Performance profiler and app diagnostics log | Performance trace plus diagnostics timestamps | Data derivation, React render/commit, web virtualization, SQLite/persistence, WebView/native shell |
+
+Hermes and Flipper profiling applied only to the frozen `1.3.x` legacy `apps/mobile` app.
 
 ### Capture Notes Template
 
@@ -127,7 +130,7 @@ Follow-up issue:
 ### Layer Classification
 
 - Data derivation: profile shows repeated full-store scans, sorting/filtering, count aggregation, or selector churn before render starts. Prefer query-scoped selectors and derived indexes. Track in #647.
-- React render/commit: profile shows large commit time, repeated row renders, unstable props, or broad subscriptions. Memoize rows and narrow subscriptions before changing data models.
+- UI render/commit: profile shows large commit or layout time, repeated row renders, unstable props, or broad subscriptions (React on desktop, SwiftUI on iOS, Compose on Android). Memoize rows, stabilize row IDs, and narrow subscriptions before changing data models.
 - Virtualization: profile shows thousands of row components mounted for a visible list. Use platform virtualizers and bounded render-count tests. Track in #648.
 - Persistence: UI stalls align with save flushes, SQLite work, import/export, sync writes, or JSON serialization. Split urgent visual updates from storage work.
 - Native/UI thread: Android trace or desktop WebView trace shows animation/layout/input stalls outside JavaScript. Reduce layout churn, nested scrolling, or native bridge traffic.

@@ -13,7 +13,6 @@ This uses Dropbox OAuth with **App Folder** access, so Mindwtr only reads/writes
 
 - **Desktop (official builds):** Supported
 - **Mobile (official builds):** Supported
-- **Expo Go:** Not supported for Dropbox OAuth
 - **FOSS builds:** Dropbox sync may be disabled
 - **Docker/PWA web build:** not supported; use a native desktop/mobile build, self-hosted sync, or WebDAV instead
 

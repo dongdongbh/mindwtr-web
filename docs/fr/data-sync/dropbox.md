@@ -13,7 +13,6 @@ Cette fonction utilise OAuth avec un accès **App Folder** : Mindwtr ne lit et n
 
 - **Versions officielles pour ordinateur :** pris en charge
 - **Versions officielles pour mobile :** pris en charge
-- **Expo Go :** OAuth Dropbox non pris en charge
 - **Versions FOSS :** la synchronisation Dropbox peut être désactivée
 - **Version web Docker/PWA :** non prise en charge ; utilisez une version native, la synchronisation auto-hébergée ou WebDAV
 

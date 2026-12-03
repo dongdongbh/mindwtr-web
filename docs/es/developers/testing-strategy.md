@@ -21,11 +21,12 @@ Mindwtr usa una estrategia por capas en `core`, las aplicaciones de plataforma y
 - Pruebas de componentes y vistas con Vitest + Testing Library.
 - Atención a vistas con mucha interacción y envoltorios de orquestación de sincronización.
 
-## Móvil (`apps/mobile`)
+## Móvil nativo (`apps/ios-native`, `apps/android-native`)
 
-- Pruebas de utilidades y orquestación.
-- Pruebas básicas de flujos esenciales de sincronización y edición.
-- El comportamiento específico del dispositivo todavía depende en parte de verificaciones manuales.
+- Pruebas compartidas del paquete del núcleo (`bun run test:native-bundle`) y comprobaciones de tipos del contrato del host (`bun run typecheck:native-host`).
+- Pruebas unitarias en JVM de Android nativo (`./gradlew :app:testDebugUnitTest` en `apps/android-native/android`), compiladas y ejecutadas en CI, además de scripts de comprobación en dispositivos físicos en `apps/android-native/scripts/`.
+- Pruebas de paquetes Swift con JavaScriptCore y SQLite y compilación para el simulador de iOS nativo (`bash apps/ios-native/scripts/validate.sh`), ejecutadas en equipos macOS en lugar de en CI.
+- La aplicación heredada en React Native (`apps/mobile`, congelada en `1.3.x`) conserva sus pruebas unitarias actuales en `bun run test` hasta que `apps/mobile` se retire.
 
 ## Nube (`apps/cloud`)
 
@@ -44,7 +45,7 @@ Mindwtr usa una estrategia por capas en `core`, las aplicaciones de plataforma y
 
 - `packages/core` tiene la cobertura automatizada más sólida y debe seguir siendo la primera defensa ante regresiones de integridad.
 - El escritorio cubre bien componentes de vistas esenciales, pero no todas las interacciones de extremo a extremo.
-- La cobertura móvil es deliberadamente menor; accesibilidad, gestos e integraciones nativas aún exigen comprobaciones manuales.
+- CI compila Android nativo y ejecuta sus pruebas en JVM y del paquete del núcleo, mientras que las compilaciones y pruebas de iOS nativo se ejecutan actualmente en equipos macOS. La accesibilidad, los gestos, las actualizaciones en el mismo lugar y las rutas de integración con el sistema operativo siguen requiriendo comprobaciones en dispositivos físicos.
 - Las pruebas Cloud y MCP cubren controladores y validaciones principales, pero no todos los casos límite de concurrencia o despliegue en producción.
 
 ## Qué probar primero

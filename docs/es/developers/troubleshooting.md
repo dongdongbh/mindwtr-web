@@ -16,7 +16,7 @@ Esta página reúne los problemas locales más comunes y la forma más corta de 
 
 - Ejecuta las órdenes desde la raíz salvo que la documentación del paquete indique otra cosa.
 - Vuelve a ejecutar `bun install`.
-- Comprueba que el filtro coincida con el nombre del espacio (`mindwtr`, `mobile`, `@mindwtr/core`, etc.).
+- Comprueba que el filtro coincida con el nombre del espacio (`@mindwtr/core`, `mindwtr`, `mindwtr-cloud`, `mindwtr-mcp`).
 
 ---
 
@@ -51,17 +51,23 @@ Consulta [Datos y sincronización](/es/data-sync/) para ver las rutas de la base
 
 ## Desarrollo móvil
 
-### No se detectan las herramientas Android/iOS
+### Falta el paquete del host del núcleo o está desactualizado
 
-- Comprueba las rutas de Android Studio y el SDK.
-- Para iOS, comprueba que Xcode esté instalado.
-- Empieza con `bun mobile:start` desde la raíz.
+Ambas aplicaciones móviles nativas cargan un paquete JavaScript generado (`core-host.js`) compilado a partir de `packages/core`:
 
-### Problemas con Expo / Metro
+- **Android (`apps/android-native`):** ejecuta `node apps/android-native/scripts/build-bundle.mjs` desde la raíz del repositorio antes de ejecutar Gradle si falta `core-host.js` o ha cambiado el código del núcleo.
+- **iOS (`apps/ios-native`):** en macOS, ejecuta `bun apps/ios-native/scripts/build-bundle.mjs` o `bash apps/ios-native/scripts/validate.sh` desde la raíz del repositorio para regenerar `Resources/core-host.js` y `Resources/label-keys.json`.
 
-- Reinicia el servidor de Expo.
-- Vuelve a ejecutar `bun install`.
-- No mezcles instalaciones desde la raíz y desde la aplicación.
+### La compilación nativa de Android falla por NDK o CMake
+
+- `apps/android-native` compila el bloqueo compartido C++ de sincronización de archivos (`apps/mobile/modules/sync-file-lock/android/src/main/cpp`) en `libsync-file-lock.so`.
+- Instala Android NDK `27.1.12297006` (`ndk;27.1.12297006`) y CMake `3.22.1` (`cmake;3.22.1`) en el SDK de Android, y comprueba que la ruta del SDK esté configurada antes de ejecutar `./gradlew :app:assembleDebug` en `apps/android-native/android`.
+
+### Falla la compilación nativa de iOS o la preparación del paquete local de Whisper
+
+- Las compilaciones nativas de iOS requieren macOS con Xcode instalado; CI no ejecuta compilaciones nativas de iOS.
+- Ejecuta primero `bun install` desde la raíz del repositorio y después ejecuta `python3 apps/mobile/modules/whisper-engine/scripts/prepare_vendor.py node_modules/whisper.rn` antes de `bash apps/ios-native/scripts/validate.sh` o de abrir `apps/ios-native/MindwtrNative.xcodeproj`.
+- `prepare_vendor.py` no realiza descargas de red y rechaza archivos locales modificados, por lo que `node_modules/whisper.rn` debe coincidir con las dependencias fijadas.
 
 ### Un error nativo no se reproduce en pruebas
 
@@ -96,11 +102,6 @@ No saltes directamente a cambios de interfaz si el fallo está en la lógica com
 - Trátala como una regresión real hasta demostrar lo contrario.
 - Repite primero la prueba más específica.
 - Comprueba si falla el código o la infraestructura de pruebas.
-
-### Las pruebas de React Native generan ruido
-
-- Los avisos de obsolescencia de `react-test-renderer` son esperados actualmente.
-- Prefiere aserciones concretas a cambios masivos de instantáneas.
 
 ---
 

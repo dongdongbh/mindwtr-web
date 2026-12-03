@@ -18,7 +18,7 @@
 4. 大型列表使用虚拟化，并避免在高频路径中动态重新计算高度。
 5. 避免在大型映射列表中创建新的行内回调/对象。
 
-当前桌面端列表行依赖已缓存的 `TaskItem` 渲染，因此更改列表、项目、日程、日历或回顾视图时，应保持任务行 props 稳定。如果视图需要额外的逐行元数据，请在列表级一次性派生，而不是在每一行的渲染过程中构建新对象。
+当前桌面端列表行依赖已缓存的 `TaskItem` 渲染，因此更改列表、项目、日程、日历或回顾视图时，应保持任务行 props 稳定。如果视图需要额外的逐行元数据，请在列表级一次性派生，而不是在每一行的渲染过程中构建新对象。下方的 React selector 与缓存步骤适用于桌面端和 Web UI（`1.3.x` 版的 React Native 应用位于 `apps/mobile`，已冻结为旧版）。
 
 ### 渲染优化手册
 
@@ -38,16 +38,16 @@
 - 避免项目分区内出现嵌套滚动容器。如果虚拟列表位于项目元数据或分区标题下方，请用 scroll margin 考虑列表偏移。
 - 为大型列表回归添加有上限的渲染次数测试。测试应证明挂载的行数接近可见窗口加 overscan，而不是完整任务数。
 
-### FlatList / 虚拟化调优（移动端）
+### 原生移动端窗口化与列表
 
-- 按界面有意识地设置 `initialNumToRender`、`maxToRenderPerBatch` 和 `windowSize`。
-- 在可行时提供 `getItemLayout`（固定值或测量回退值）。
-- 对较大的列表启用 `removeClippedSubviews`。
-- 保持 `keyExtractor` 稳定，并避免使用索引 key。
-- 避免在深层嵌套的项目树中使用行内匿名 renderer。
+自 `1.4.0` 起，iOS（`apps/ios-native`，SwiftUI）和 Android（`apps/android-native`，Jetpack Compose）应用通过窗口化宿主契约（ADR 0029），在 JavaScriptCore 和 QuickJS 中承载 `@mindwtr/core`：
 
-普通任务界面应继续使用 `FlatList`。对于嵌入现有 `ScrollView` 的任务列表，请使用带占位行的手动可见窗口切片，而不是嵌套另一条纵向虚拟列表，这样滑动、下拉、键盘和拖放手势可以共用一个滚动所有者。
-日历特定规则：虚拟化无界结果集，而不是固定的日历脚手架。移动端日程视图会随每个可见任务/事件而增长，应继续使用 `FlatList`；日视图和周视图时间线受可见小时网格限制，月视图单元格受日历周数限制，因此可以使用 `ScrollView`，但任务/事件行必须在渲染循环之外预先筛选。
+- 返回有界的行窗口（例如前 50 行、分区计数和结果修订号），而不是跨原生边界序列化完整任务 store。
+- 仅在打开任务编辑器或预览时才获取完整任务模型。
+- 按任务 ID 保持行标识稳定，使 SwiftUI `List` 和 Compose `LazyColumn` 避免不必要的重组，并保留折叠和选择状态。
+- 在主 UI 线程之外串行执行 JavaScriptCore / QuickJS 与 SQLite 工作，确保定期刷新不会丢弃已加载窗口或打断正在进行的编辑。
+
+React Native `FlatList` 调优仅适用于已冻结的 `1.3.x` 旧版 `apps/mobile` 应用。
 
 ## 同步性能指南
 
@@ -80,7 +80,7 @@
 
 ## 发布模式关键旅程分析
 
-在进行大范围性能更改前，请分析真实的 release/profile 构建。开发构建和测试运行器适合用于防护，但可能掩盖真正的主导层：数据派生、React 渲染/提交、虚拟化、持久化或原生/UI 线程工作。
+在进行大范围性能更改前，请分析真实的 release/profile 构建。开发构建和测试运行器适合用于防护，但可能掩盖真正的主导层：数据派生、UI 渲染/提交（桌面端 React、iOS 端 SwiftUI、Android 端 Compose）、列表窗口化/虚拟化、持久化或原生/UI 线程工作。
 
 ### 关键旅程预算
 
@@ -102,8 +102,11 @@
 
 | 平台 | 所需构建 | 工具 | 捕获 artifact | 要记录的主导层 |
 | --- | --- | --- | --- | --- |
-| Android | 带有代表性本地数据的 Release 或 profile APK/AAB | Android Studio profiler、Hermes sampling，或可用时使用 Flipper | CPU trace 或 Hermes profile，以及屏幕录制/时间戳 | JavaScript 派生、React 渲染/提交、列表虚拟化、SQLite/持久化、原生/UI 线程 |
+| Android（`apps/android-native`） | 带有代表性本地数据的 Release 或 profile APK/AAB | Android Studio Profiler 与系统 trace | CPU/系统 trace，以及屏幕录制与时间戳 | QuickJS 核心派生、宿主契约序列化、Compose 布局/组合、SQLite/持久化、主线程 |
+| iOS（`apps/ios-native`） | 在实体 iPhone 上运行的 Release 或 profile 构建（macOS + Xcode） | Xcode Instruments（Time Profiler、Core Animation） | Instruments trace，以及屏幕录制与时间戳 | JavaScriptCore 派生、宿主契约序列化、SwiftUI 布局、SQLite/持久化、主线程 |
 | 桌面端 | 带有代表性本地数据的 Tauri release 构建 | WebView DevTools Performance profiler 和应用诊断日志 | Performance trace 以及诊断时间戳 | 数据派生、React 渲染/提交、Web 虚拟化、SQLite/持久化、WebView/原生 shell |
+
+Hermes 与 Flipper 分析仅适用于已冻结的 `1.3.x` 旧版 `apps/mobile` 应用。
 
 ### 捕获说明模板
 
@@ -127,7 +130,7 @@ Follow-up issue:
 ### 层级分类
 
 - 数据派生：profile 显示在渲染开始前，反复进行完整 store 扫描、排序/筛选、数量聚合或 selector 抖动。优先使用查询范围内的 selector 和派生索引。在 #647 中跟踪。
-- React 渲染/提交：profile 显示提交时间较长、行反复渲染、props 不稳定或订阅过宽。在更改数据模型前，先缓存行并缩小订阅范围。
+- UI 渲染/提交：profile 显示提交或布局时间较长、行反复渲染、props 不稳定或订阅过宽（桌面端 React、iOS 端 SwiftUI、Android 端 Compose）。在更改数据模型前，先缓存行、稳定行 ID 并缩小订阅范围。
 - 虚拟化：profile 显示为一个可见列表挂载了数千个行组件。使用平台虚拟化工具和有上限的渲染次数测试。在 #648 中跟踪。
 - 持久化：UI 卡顿与保存刷新、SQLite 工作、导入/导出、同步写入或 JSON 序列化同时发生。将紧急的视觉更新与存储工作分开。
 - 原生/UI 线程：Android trace 或桌面端 WebView trace 显示动画/布局/输入卡顿发生在 JavaScript 之外。减少布局抖动、嵌套滚动或原生桥接通信。

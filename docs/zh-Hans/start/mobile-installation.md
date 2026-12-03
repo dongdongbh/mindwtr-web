@@ -107,24 +107,40 @@ iOS App 包含已在配对实体手表上测试的原生 Apple Watch App。将�
 
 为了确保 Mindwtr 能够持续存在和发展，非常感谢你的支持。如果这款应用对你有价值，请考虑通过 [GitHub Sponsors](https://github.com/sponsors/dongdongbh) 或 [Ko-fi](https://ko-fi.com/D1D01T20WK) 支持项目。
 
-### 为 iOS 构建（开发者）
+---
+
+## 从源码构建（开发者）
+
+自 `1.4.0` 起，iPhone 和 Android 应用分别是位于 `apps/ios-native`（Swift + SwiftUI）和 `apps/android-native`（Kotlin + Jetpack Compose）的原生应用。`1.3.x` 版的 React Native 应用（位于 `apps/mobile`）已冻结为旧版。
+
+### iOS（`apps/ios-native`）
+
+需要安装有 Xcode、Bun 和 Python 3 的 macOS。无需执行 Expo prebuild 或 CocoaPods 步骤。在仓库根目录运行：
 
 ```bash
-# Clone repo
 git clone https://github.com/dongdongbh/Mindwtr.git
 cd Mindwtr
-
-# Install dependencies
 bun install
-
-# Run on iOS Simulator
-bun mobile:ios
-
-# Or open in Xcode for device builds
-cd apps/mobile
-npx expo prebuild --platform ios
-open ios/*.xcworkspace
+python3 apps/mobile/modules/whisper-engine/scripts/prepare_vendor.py node_modules/whisper.rn
+bash apps/ios-native/scripts/validate.sh
 ```
+
+如需在 Xcode 中为真机构建或签名，请打开 `apps/ios-native/MindwtrNative.xcodeproj`（设备签名需要 Apple Developer 账户）。
+
+### Android（`apps/android-native`）
+
+需要 Bun、Node.js、JDK，以及包含 NDK `27.1.12297006`（`ndk;27.1.12297006`）和 CMake `3.22.1`（`cmake;3.22.1`）的 Android SDK。在仓库根目录运行：
+
+```bash
+git clone https://github.com/dongdongbh/Mindwtr.git
+cd Mindwtr
+bun install --frozen-lockfile
+node apps/android-native/scripts/build-bundle.mjs
+cd apps/android-native/android
+./gradlew :app:assembleDebug
+```
+
+完整的移动端构建与测试说明请参阅[开发者指南](/zh-Hans/developers/developer-guide)。
 
 ---
 

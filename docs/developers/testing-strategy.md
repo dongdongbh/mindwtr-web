@@ -21,11 +21,12 @@ Mindwtr uses a layered testing strategy across `core`, platform apps, and integr
 - Component and view behavior tests (Vitest + Testing Library)
 - Focus on interaction-heavy views and sync orchestration wrappers
 
-## Mobile (`apps/mobile`)
+## Native Mobile (`apps/ios-native`, `apps/android-native`)
 
-- Utility and orchestration tests
-- Critical flow smoke tests for sync and task editing behavior
-- Device-specific UI behavior still relies partly on manual verification
+- Shared core-bundle tests (`bun run test:native-bundle`) and host-contract typechecks (`bun run typecheck:native-host`)
+- Native Android JVM unit tests (`./gradlew :app:testDebugUnitTest` in `apps/android-native/android`), built and run in CI, plus physical-device check scripts under `apps/android-native/scripts/`
+- Native iOS Swift package JavaScriptCore/SQLite tests and simulator compilation (`bash apps/ios-native/scripts/validate.sh`), run on macOS machines rather than in CI
+- Legacy React Native (`apps/mobile`, frozen at `1.3.x`) keeps its existing unit tests in `bun run test` until `apps/mobile` is retired
 
 ## Cloud (`apps/cloud`)
 
@@ -44,7 +45,7 @@ Mindwtr uses a layered testing strategy across `core`, platform apps, and integr
 
 - `packages/core` has the strongest automated coverage and should remain the first line of defense for data integrity regressions.
 - Desktop has good component coverage in critical views, but not every interaction path is covered end-to-end.
-- Mobile coverage is intentionally lighter than desktop/core coverage; accessibility, gestures, and native integration paths still need manual checks on devices.
+- CI builds native Android and runs its JVM and core-bundle tests, while native iOS builds and tests currently run on macOS machines. Accessibility, gestures, in-place upgrades, and OS integration paths still need physical-device checks.
 - Cloud and MCP server tests cover core handlers and validation paths, but do not yet simulate every production concurrency or deployment edge case.
 
 ## What to Test First

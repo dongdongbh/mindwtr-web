@@ -6,7 +6,7 @@
 
 ## 安裝
 
-核心套件由桌面版與行動版應用程式在內部使用：
+核心套件由桌面應用程式、雲端伺服器與 MCP 伺服器直接匯入。自 `1.4.0` 起，原生 iOS（`apps/ios-native`）與 Android（`apps/android-native`）應用程式會將 `@mindwtr/core` 打包為 `core-host.js`，並在 JavaScriptCore 與 QuickJS 內透過原生宿主合約呼叫（已凍結在 `1.3.x` 的舊版 `apps/mobile` 應用程式則是從 React Native 直接匯入）：
 
 ```typescript
 import {
@@ -252,7 +252,7 @@ interface AppData {
 
 ### useTaskStore
 
-用於存取狀態與動作的 Zustand 儲存區 hook。
+用於在 React 檢視（桌面版與網頁版，以及已凍結在 `1.3.x` 的舊版 React Native 應用程式）中存取狀態與動作的 Zustand 儲存區 hook。原生 iOS 與 Android 則透過純資料的宿主合約查詢與命令操作同一個儲存區。
 
 ```typescript
 import { useTaskStore } from '@mindwtr/core';

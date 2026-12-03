@@ -207,7 +207,7 @@ Der Bereich Wiederholungen ist der in der Historie am häufigsten erneut beschä
 - **#234:** AUR brach wiederholt (von CI injizierte Tauri-Konfiguration, Besonderheiten der Bun-`overrides`, dann instabile Tests in `check()`); die Lösung war ein **Release-Pipeline-Gate, das das AUR-Paket in einem sauberen Arch-Container baut** — das Vorbild für Kanal-Gates.
 - **#539:** Der F-Droid-Patcher für das JVM-Ziel übersah lokale Android-Module.
 - **#209:** Windows-Store-Absturz: Die Initialisierung von Tray/globalem Tastenkürzel war in der MSIX-Sandbox fatal; auch ein *Konflikt* eines registrierten Tastenkürzels konnte den Start beenden.
-- **#198:** Hermes-Absturz — `setTimeout` wurde auf Modulebene referenziert, bevor Timer-Globals vorhanden waren.
+- **#198:** Hermes-Absturz in der React-Native-Legacy-App (`setTimeout` wurde auf Modulebene referenziert, bevor Timer-Globals vorhanden waren).
 
 **Leitplanken:**
 
@@ -239,7 +239,7 @@ Der Bereich Wiederholungen ist der in der Historie am häufigsten erneut beschä
 
 Abgeleitet aus #727 (fehlender CloudKit-Index für Personen), #718-Korrektur 6 (Personen nicht in Desktop-SQLite persistiert → dauerhafte Änderungsschleife), #322 (SQLite-Speicherreihenfolge verletzte Fremdschlüsselreihenfolge und löschte Daten nach einem Neustart von FOSS-Android) und der Lücke beim Setzen der Revision für Cloud-`POST /v1/tasks`.
 
-Neue Entität (oder neues Feld) muss betreffen: Core-Typ + Setzen durch Factory; Normalisierung/Positivliste für Signaturen; SQLite-Schema **und FK-sichere Speicherreihenfolge**; data.json-Export; Synchronisierungszusammenführung + Tombstones; CloudKit-Datensatztyp + Indizes + Produktionsbereitstellung; Validierung/Setzen auf dem Cloud-Server; Stores beider Apps; i18n-Beschriftungen; Tests für Roundtrip und Zusammenführungskonvergenz.
+Neue Entität (oder neues Feld) muss betreffen: Core-Typ + Setzen durch Factory; Normalisierung/Positivliste für Signaturen; SQLite-Schema **und FK-sichere Speicherreihenfolge**; data.json-Export; Synchronisierungszusammenführung + Tombstones; CloudKit-Datensatztyp + Indizes + Produktionsbereitstellung; Validierung/Setzen auf dem Cloud-Server; Desktop-UI und native Mobil-Host-Verträge; i18n-Beschriftungen; Tests für Roundtrip und Zusammenführungskonvergenz.
 
 ---
 
@@ -251,7 +251,7 @@ Neue Entität (oder neues Feld) muss betreffen: Core-Typ + Setzen durch Factory;
 
 **Leitplanken:**
 
-- Neue Listenansichten werden virtualisiert und mit engen Selektoren ausgeliefert; keine `useTaskStore()`-Abonnements vollständiger Arrays in Ansichten.
+- Neue Listenansichten verwenden begrenzte Fenster oder Virtualisierung: enge Selektoren in React-Ansichten auf dem Desktop (keine `useTaskStore()`-Abonnements vollständiger Arrays in Ansichten) und seitenweise Host-Vertragsabfragen auf nativen Mobilgeräten.
 - Änderungspersistenz ist inkrementell; vollständige Snapshot-Speichervorgänge sind nur für Lebenszyklus-/Synchronisierungsgrenzen vorgesehen.
 - Jede periodische/Synchronisierungsphase hat bei fehlender Arbeit einen frühen Ausstieg.
 - Tipp-Handler sind idempotent (eingereihte doppelte Tipps sind harmlos).

@@ -18,7 +18,7 @@
 4. 大型清單使用虛擬化，並避免在熱路徑中動態重新計算高度。
 5. 避免在大型對應清單中建立新的行內回呼／物件。
 
-目前桌面版清單列依賴記憶化的 `TaskItem` 轉譯，因此變更清單、專案、議程、行事曆或回顧檢視時，請維持任務列 props 穩定。若檢視需要額外的逐列中繼資料，請在清單層級一次衍生，不要在每列轉譯時建立新物件。
+目前桌面版清單列依賴記憶化的 `TaskItem` 轉譯，因此變更清單、專案、議程、行事曆或回顧檢視時，請維持任務列 props 穩定。若檢視需要額外的逐列中繼資料，請在清單層級一次衍生，不要在每列轉譯時建立新物件。下方的 React 選擇器與記憶化步驟適用於桌面版與網頁版介面（`1.3.x` 的 `apps/mobile` React Native 應用程式已凍結為舊版）。
 
 ### 轉譯最佳化操作手冊
 
@@ -39,16 +39,16 @@
 - 避免專案區段內出現巢狀捲動容器。若虛擬清單位於專案中繼資料或區段標頭下方，請以捲動邊距計入清單位移。
 - 為大型清單迴歸加入有界轉譯次數測試。測試應證明掛載列數接近可見視窗加上過度掃描範圍，而不是完整任務數量。
 
-### FlatList／虛擬化調校（行動版）
+### 原生行動版視窗化與清單
 
-- 依畫面需求明確設定 `initialNumToRender`、`maxToRenderPerBatch`、`windowSize`。
-- 可行時提供 `getItemLayout`（固定值或測量後的備援值）。
-- 對較大型清單啟用 `removeClippedSubviews`。
-- 維持 `keyExtractor` 穩定，避免使用索引鍵值。
-- 在深層巢狀項目樹狀結構中避免行內匿名轉譯器。
+自 `1.4.0` 起，iOS（`apps/ios-native`，SwiftUI）與 Android（`apps/android-native`，Jetpack Compose）應用程式透過視窗化宿主合約（ADR 0029），在 JavaScriptCore 與 QuickJS 中執行 `@mindwtr/core`：
 
-一般任務畫面維持使用 `FlatList`。若任務清單嵌入既有 `ScrollView`，請使用含間隔列的手動可見視窗切片，不要再巢狀加入另一個垂直虛擬化清單，讓滑動、下拉、鍵盤與拖曳手勢共用單一捲動擁有者。
-行事曆專用規則：虛擬化無界的結果集，而不是固定的行事曆骨架。行動版排程檢視會隨每個可見任務／事件增長，應維持使用 `FlatList`；日與週時間軸受可見小時格線限制，月檢視儲存格則受行事曆週數限制，因此只要在轉譯迴圈外預先篩選任務／事件，就可使用 `ScrollView`。
+- 回傳有界的資料列視窗（例如前 50 列、區段數量與結果修訂版），避免跨越原生邊界序列化整個任務儲存區。
+- 只有在開啟任務編輯器或預覽時才載入完整任務模型。
+- 以任務 ID 維持資料列識別穩定，讓 SwiftUI `List` 與 Compose `LazyColumn` 避免不必要的重組，並保留摺疊與選取狀態。
+- 將 JavaScriptCore / QuickJS 與 SQLite 作業序列化並移出主介面執行緒，同時確保定期重新整理不會丟棄已載入的視窗或中斷進行中的編輯。
+
+React Native `FlatList` 調校僅適用於已凍結在 `1.3.x` 的舊版 `apps/mobile` 應用程式。
 
 ## 同步效能指引
 
@@ -81,7 +81,7 @@
 
 ## 發行模式關鍵歷程剖析
 
-廣泛變更效能前，請先剖析真實的發行版／剖析版組建。開發組建與測試執行器適合用作防護，但可能掩蓋真正的主導層：資料衍生、React 轉譯／提交、虛擬化、持久保存或原生／介面執行緒工作。
+廣泛變更效能前，請先剖析真實的發行版／剖析版組建。開發組建與測試執行器適合用作防護，但可能掩蓋真正的主導層：資料衍生、介面轉譯／提交（桌面版為 React、iOS 為 SwiftUI、Android 為 Compose）、清單視窗化／虛擬化、持久保存或原生／介面執行緒工作。
 
 ### 關鍵歷程預算
 
@@ -103,8 +103,11 @@
 
 | 平台 | 必要組建 | 工具 | 擷取成品 | 要記錄的主導層 |
 | --- | --- | --- | --- | --- |
-| Android | 含代表性本機資料的發行版或剖析版 APK/AAB | Android Studio profiler、Hermes sampling，或可用時使用 Flipper | CPU trace 或 Hermes profile，加上螢幕錄影／時間戳記 | JavaScript 衍生、React 轉譯／提交、清單虛擬化、SQLite／持久保存、原生／介面執行緒 |
+| Android（`apps/android-native`） | 含代表性本機資料的發行版或剖析版 APK/AAB | Android Studio Profiler 與系統追蹤 | CPU／系統追蹤加上螢幕錄影與時間戳記 | QuickJS 核心衍生、宿主合約序列化、Compose 版面／組合、SQLite／持久保存、主執行緒 |
+| iOS（`apps/ios-native`） | 實體 iPhone 上的發行版或剖析版組建（macOS + Xcode） | Xcode Instruments（Time Profiler、Core Animation） | Instruments 追蹤加上螢幕錄影與時間戳記 | JavaScriptCore 衍生、宿主合約序列化、SwiftUI 版面、SQLite／持久保存、主執行緒 |
 | 桌面版 | 含代表性本機資料的 Tauri 發行組建 | WebView DevTools Performance profiler 與應用程式診斷日誌 | 效能追蹤加上診斷時間戳記 | 資料衍生、React 轉譯／提交、網頁虛擬化、SQLite／持久保存、WebView／原生殼層 |
+
+Hermes 與 Flipper 剖析僅適用於已凍結在 `1.3.x` 的舊版 `apps/mobile` 應用程式。
 
 ### 擷取備註範本
 
@@ -128,7 +131,7 @@ Follow-up issue:
 ### 層級分類
 
 - 資料衍生：profile 顯示在轉譯開始前，反覆進行完整儲存區掃描、排序／篩選、數量彙總或選擇器抖動。優先使用查詢範圍明確的選擇器與衍生索引。於 #647 追蹤。
-- React 轉譯／提交：profile 顯示提交時間過長、列重複轉譯、props 不穩定或訂閱範圍過廣。變更資料模型前，先記憶化列並縮小訂閱範圍。
+- 介面轉譯／提交：profile 顯示提交或版面配置時間過長、列重複轉譯、props 不穩定或訂閱範圍過廣（桌面版為 React、iOS 為 SwiftUI、Android 為 Compose）。變更資料模型前，先記憶化列、穩定列 ID 並縮小訂閱範圍。
 - 虛擬化：profile 顯示可見清單掛載了數千個列元件。使用平台虛擬化工具及有界轉譯次數測試。於 #648 追蹤。
 - 持久保存：介面停頓與儲存排清、SQLite 作業、匯入／匯出、同步寫入或 JSON 序列化同時發生。將急迫的視覺更新與儲存工作拆開。
 - 原生／介面執行緒：Android trace 或桌面版 WebView trace 顯示動畫／版面／輸入停頓發生在 JavaScript 之外。減少版面抖動、巢狀捲動或原生橋接流量。

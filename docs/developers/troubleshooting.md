@@ -16,7 +16,7 @@ This page collects the most common local development problems and the shortest p
 
 - Check that you are running commands from the repo root unless the package docs say otherwise.
 - Re-run `bun install`.
-- Confirm the package filter matches the workspace name (`mindwtr`, `mobile`, `@mindwtr/core`, etc.).
+- Confirm the package filter matches the workspace name (`@mindwtr/core`, `mindwtr`, `mindwtr-cloud`, `mindwtr-mcp`).
 
 ---
 
@@ -51,17 +51,23 @@ See [Data and Sync](/data-sync/) for the per-OS database, JSON, and config paths
 
 ## Mobile Development Issues
 
-### Android/iOS tooling is not detected
+### Core host bundle is missing or out of date
 
-- Confirm Android Studio / SDK paths are set
-- Confirm Xcode is installed for iOS work
-- Start with `bun mobile:start` from the repo root
+Both native mobile apps load a generated JavaScript bundle (`core-host.js`) built from `packages/core`:
 
-### Expo / Metro issues
+- **Android (`apps/android-native`):** Run `node apps/android-native/scripts/build-bundle.mjs` from the repo root before running Gradle if `core-host.js` is missing or core code changed.
+- **iOS (`apps/ios-native`):** On macOS, run `bun apps/ios-native/scripts/build-bundle.mjs` or `bash apps/ios-native/scripts/validate.sh` from the repo root to regenerate `Resources/core-host.js` and `Resources/label-keys.json`.
 
-- Restart the Expo dev server
-- Re-run `bun install`
-- Make sure you are not mixing root and app-level install flows
+### Android native build fails on NDK or CMake
+
+- `apps/android-native` compiles the shared C++ file-sync lock (`apps/mobile/modules/sync-file-lock/android/src/main/cpp`) into `libsync-file-lock.so`.
+- Install Android NDK `27.1.12297006` (`ndk;27.1.12297006`) and CMake `3.22.1` (`cmake;3.22.1`) in the Android SDK, and confirm your SDK path is configured before running `./gradlew :app:assembleDebug` in `apps/android-native/android`.
+
+### iOS native build or Whisper vendor preparation fails
+
+- Native iOS builds require macOS with Xcode installed; CI does not run native iOS builds.
+- Run `bun install` from the repo root first, then run `python3 apps/mobile/modules/whisper-engine/scripts/prepare_vendor.py node_modules/whisper.rn` before `bash apps/ios-native/scripts/validate.sh` or opening `apps/ios-native/MindwtrNative.xcodeproj`.
+- `prepare_vendor.py` performs no network download and refuses changed existing vendor files, so `node_modules/whisper.rn` must match the locked dependencies.
 
 ### Native/device-only bug is not reproducible in tests
 
@@ -96,11 +102,6 @@ Do not jump straight to UI changes if the failure mode is actually in the shared
 - Treat the test failure as a real regression until disproven.
 - Re-run the narrowest package-level test first.
 - Check whether the failure is in the app code or the test harness.
-
-### React Native tests are noisy
-
-- `react-test-renderer` deprecation warnings are expected in current mobile tests.
-- Prefer focused assertions over broad snapshot churn.
 
 ---
 

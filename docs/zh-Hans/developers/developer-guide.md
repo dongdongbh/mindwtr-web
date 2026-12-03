@@ -33,8 +33,14 @@ bun install
 # Run desktop app (dev mode)
 bun desktop:dev
 
-# Run mobile app
-bun mobile:start
+# Build and check native iOS (macOS with Xcode)
+python3 apps/mobile/modules/whisper-engine/scripts/prepare_vendor.py node_modules/whisper.rn
+bash apps/ios-native/scripts/validate.sh
+
+# Build native Android debug APK
+node apps/android-native/scripts/build-bundle.mjs
+cd apps/android-native/android
+./gradlew :app:assembleDebug
 ```
 
 ---
@@ -78,9 +84,14 @@ brew install rust
 
 ### 移动端开发
 
-- [Expo Go](https://expo.dev/client) 应用（用于测试）
-- Android Studio（用于模拟器/设备构建）
-- Xcode（用于 iOS 开发）
+**iOS（`apps/ios-native`）：**
+- 安装了 Xcode 的 macOS
+- Python 3（用于从 `node_modules/whisper.rn` 准备本地 Whisper 软件包）
+- 无需 Expo prebuild 或 CocoaPods 步骤
+
+**Android（`apps/android-native`）：**
+- Android Studio 或 Android SDK 命令行工具，以及 JDK
+- Android NDK `27.1.12297006`（`ndk;27.1.12297006`）和 CMake `3.22.1`（`cmake;3.22.1`），用于编译位于 `apps/mobile/modules/sync-file-lock/android/src/main/cpp` 的共享 C++ 文件同步锁
 
 ---
 
@@ -89,7 +100,16 @@ brew install rust
 ```
 Mindwtr/
 ├── apps/
-│   ├── cloud/             # Sync server (Bun)
+│   ├── ios-native/        # Native iOS app (Swift + SwiftUI)
+│   │   ├── MindwtrNative.xcodeproj
+│   │   ├── Resources/     # Generated core-host.js and label-keys.json
+│   │   └── scripts/       # build-bundle.mjs, validate.sh
+│   │
+│   ├── android-native/    # Native Android app (Kotlin + Jetpack Compose)
+│   │   ├── android/       # Gradle project (:app, :widget)
+│   │   ├── bundle/        # QuickJS host entry and bridges
+│   │   └── scripts/       # build-bundle.mjs and device checks
+│   │
 │   ├── desktop/           # Tauri v2 + React + Vite
 │   │   ├── src/           # React source
 │   │   │   ├── components/
@@ -99,19 +119,16 @@ Mindwtr/
 │   │   ├── src-tauri/     # Rust backend
 │   │   └── package.json
 │   │
-│   └── mobile/            # Expo + React Native
-│       ├── app/           # Expo Router pages
-│       ├── components/
-│       ├── contexts/
-│       ├── lib/
-│       └── package.json
+│   ├── cloud/             # Sync server (Bun)
+│   ├── mcp-server/        # MCP server for AI tools
+│   └── mobile/            # Legacy React Native app (1.3.x, frozen) and shared modules
 │
 ├── packages/
 │   └── core/              # Shared business logic
 │       └── src/
 │           ├── store.ts   # Zustand store
 │           ├── types.ts   # TypeScript types
-│           ├── i18n/      # 翻译加载器和语言包
+│           ├── i18n/      # Translation loader and locales
 │           └── ...
 │
 ├── scripts/               # Utility scripts (CLI, API, release)
@@ -127,18 +144,44 @@ Mindwtr/
 
 ## 可用脚本
 
-### 根目录
+### 根目录（`package.json`）
 
-| 命令                 | 说明                 |
-| -------------------- | -------------------- |
-| `bun install`        | 安装所有依赖         |
-| `bun desktop:dev`    | 以开发模式运行桌面端 |
-| `bun mobile:start`   | 启动 Expo 开发服务器 |
-| `bun mobile:android` | 在 Android 上运行    |
-| `bun mobile:ios`     | 在 iOS 上运行        |
-| `bun run test`       | 运行所有测试         |
-| `bun mindwtr:cli`    | 运行 CLI 工具         |
-| `bun mindwtr:api`    | 运行本地 API 服务器   |
+| 命令 | 说明 |
+| --- | --- |
+| `bun install` | 安装所有工作区依赖 |
+| `bun desktop:dev` | 以开发模式运行桌面应用 |
+| `bun desktop:build` | 构建桌面应用生产版本 |
+| `bun desktop:web` | 运行 Web 应用（PWA）开发服务器 |
+| `bun desktop:web:build` | 构建 Web 应用（PWA） |
+| `bun run test` | 运行工作区单元测试 |
+| `bun run test:native-bundle` | 运行面向原生移动端宿主的共享核心产包测试 |
+| `bun run typecheck` | 对所有工作区和原生宿主契约执行类型检查 |
+| `bun run typecheck:native-host` | 对原生移动端宿主 TypeScript（`tsconfig.host.json`）执行类型检查 |
+| `bun run lint:all` | 对 core、cloud、desktop、mobile 和 MCP 软件包执行代码检查 |
+| `bun run native:test` | 运行 Tauri 桌面端 Rust 测试 |
+| `bun run verify` | 运行类型检查、代码检查、测试、Rust 测试、治理检查和结构检查 |
+| `bun mindwtr:cli` | 运行 CLI 工具 |
+| `bun mindwtr:api` | 运行本地 API 服务器 |
+| `bun mindwtr:mcp` | 运行 MCP 服务器 |
+
+### 原生 iOS（`apps/ios-native`）
+
+在安装了 Xcode 的 Mac 上于仓库根目录运行：
+
+| 命令 | 说明 |
+| --- | --- |
+| `python3 apps/mobile/modules/whisper-engine/scripts/prepare_vendor.py node_modules/whisper.rn` | 复制并校验锁定的本地 Whisper 第三方依赖包 |
+| `bun apps/ios-native/scripts/build-bundle.mjs` | 构建 JavaScriptCore 宿主产包（`Resources/core-host.js`） |
+| `bash apps/ios-native/scripts/validate.sh` | 构建核心产包、运行 Swift JavaScriptCore/SQLite 测试并编译模拟器应用 |
+
+### 原生 Android（`apps/android-native`）
+
+| 命令 | 说明 |
+| --- | --- |
+| `node apps/android-native/scripts/build-bundle.mjs` | 在仓库根目录构建 QuickJS 宿主产包（`core-host.js`） |
+| `./gradlew :app:assembleDebug` | 构建调试版 APK（在 `apps/android-native/android` 目录内运行） |
+| `./gradlew :app:testDebugUnitTest` | 运行 Android JVM 单元测试（在 `apps/android-native/android` 目录内运行） |
+| `./gradlew :app:checkVariantIdentity` | 校验合并后的清单、快捷方式和存储标识（在 `apps/android-native/android` 目录内运行） |
 
 ### 桌面端（`apps/desktop`）
 
@@ -147,15 +190,6 @@ Mindwtr/
 | `bun dev`   | 使用热重载的开发模式   |
 | `bun run build` | 构建生产版本           |
 | `bun run test` | 运行测试               |
-
-### 移动端（`apps/mobile`）
-
-| 命令                                              | 说明               |
-| ------------------------------------------------- | ------------------ |
-| `bun start`                                       | 启动 Expo 服务器   |
-| `bun android`                                     | 在 Android 上运行  |
-| `bun ios`                                         | 在 iOS 上运行      |
-| `ARCHS=arm64-v8a bash ./scripts/android_build.sh` | 构建 Android APK   |
 
 ### 云端（`apps/cloud`）
 
@@ -170,18 +204,21 @@ Mindwtr/
 | `bun run test` | 运行单元测试 |
 | `bun run build` | 构建软件包   |
 
+### 旧版 React Native 应用（1.3.x，已冻结）
+
+`apps/mobile`（以及根级 `mobile:*` 脚本，位于 `package.json` 中）是旧版 React Native 与 Expo 应用。它已冻结在 `1.3.x`（最后一个版本为 `1.3.9`），不会发布 `1.4.x`，也不再接收新功能开发。所有新的移动端改动均在 `apps/ios-native` 和 `apps/android-native` 中进行。`apps/mobile` 目前仍保留在仓库中，原因是原生应用仍需编译 `apps/mobile/modules` 中的共享模块（`sync-file-lock`、`attachment-file-installer`、`cloudkit-sync`、`watch-connectivity`、`whisper-engine`、`android-widget`）以及 `apps/mobile` 下的 iOS 小组件和 Watch 源码（`widgets-ios`、`targets/watch`），F-Droid 与 IzzyOnDroid 的构建配方在切换到原生版本前仍指向该目录，且一致性测试夹具也采集自该版本。待原生移动端全面推送满至少 30 天且发布两个原生维护版本后，该目录将被移除。
+
 ---
 
 ## 技术栈
 
-| 层级       | 桌面端           | 移动端                | 云端             |
-| ---------- | ---------------- | --------------------- | ---------------- |
-| **框架**   | React + Vite     | React Native + Expo   | Bun（原生 HTTP） |
-| **样式**   | Tailwind CSS     | NativeWind (Tailwind) | 不适用           |
-| **状态**   | Zustand（共享）  | Zustand（共享）       | 不适用           |
-| **平台**   | Tauri v2 (Rust)  | Expo (iOS/Android)    | Bun              |
-| **路由**   | 内部视图状态     | Expo Router           | 不适用           |
-| **语言**   | TypeScript       | TypeScript            | TypeScript       |
+| 层级 | 桌面端 | iOS（`apps/ios-native`） | Android（`apps/android-native`） | 云端 |
+| --- | --- | --- | --- | --- |
+| **UI** | React + Vite + Tailwind CSS | SwiftUI | Jetpack Compose | 不适用 |
+| **核心运行时** | WebView JS（`@mindwtr/core`） | JavaScriptCore（`core-host.js`） | QuickJS（`core-host.js`） | Bun（原生 HTTP） |
+| **状态** | Zustand（共享） | 通过宿主契约调用共享核心 | 通过宿主契约调用共享核心 | 不适用 |
+| **平台** | Tauri v2 (Rust) | iOS / iPadOS / watchOS | Android SDK + NDK | Bun |
+| **语言** | TypeScript + Rust | Swift + TypeScript | Kotlin + TypeScript | TypeScript |
 
 ---
 
@@ -194,6 +231,7 @@ Mindwtr/
 - ADR 0003 定义了可感知修订版本的同步元数据（`rev`、`revBy`）以及可确定处理墓碑记录的合并方式。
 - ADR 0007 定义了已发布的“存活记录优先”规则，用于解决含义不明确的删除记录与存活记录冲突。
 - ADR 0008 记录了 Mindwtr 目前有意继续采用基于快照的同步，而不添加增量日志。
+- ADR 0029 定义了原生 iOS 和 Android 应用如何通过版本化宿主契约，在 JavaScriptCore 和 QuickJS 中嵌入共享 TypeScript 核心。
 
 贡献者应将快照传输视为一项有意为之的产品选择，而不是缺失的基础设施。只有当快照文件经常超过 5 MB、典型网络上的同步往返时间超过 5 秒，或 Mindwtr 需要实时多设备流式同步时，才应重新审视 ADR 0008。
 
@@ -205,32 +243,40 @@ Mindwtr/
 
 1. 创建功能分支
 2. 在相关软件包中进行更改
-3. 运行测试：`bun run test`
+3. 运行测试：`bun run test` 和 `bun run test:native-bundle`
 4. 在桌面端测试：`bun desktop:dev`
-5. 在移动端测试：`bun mobile:start`
+5. 在原生移动端测试：`bash apps/ios-native/scripts/validate.sh`（macOS），或运行 `./gradlew :app:testDebugUnitTest`（位于 `apps/android-native/android` 目录）
 6. 使用描述清楚的消息提交更改
 7. 创建拉取请求
 
-添加新的顶层实体类型时，应在同一项更改中更新完整的持久化与同步表面：核心 `AppData` 类型和规范化、桌面端 SQLite 架构/存储往返测试、移动端 SQLite 架构/备份恢复、云端验证/规范化、对外提供时的 MCP 工具，以及位于 <https://github.com/dongdongbh/mindwtr-web/tree/main/docs> 的 Core API 文档源。
+添加新的顶层实体类型时，应在同一项更改中更新完整的持久化与同步表面：核心 `AppData` 类型和规范化、桌面端 SQLite 架构/存储往返测试、原生移动端宿主契约与 SQLite/备份恢复测试、云端验证/规范化、对外提供时的 MCP 工具，以及位于 <https://github.com/dongdongbh/mindwtr-web/tree/main/docs> 的 Core API 文档源。
 
 ### 代码风格
 
-- 所有代码均使用 TypeScript
-- 使用函数式 React 组件
-- 优先使用命名导出
+- 共享核心、桌面端 UI、云端和 MCP 软件包使用 TypeScript
+- Swift 和 SwiftUI 用于 `apps/ios-native`；Kotlin 和 Jetpack Compose 用于 `apps/android-native`
+- 桌面端和 Web 端使用函数式 React 组件
+- TypeScript 中优先使用命名导出
 - 公共 API 使用 JSDoc 注释
 
 ### 测试
 
 ```bash
-# Run all tests
+# Run workspace tests and native core-bundle tests
 bun run test
+bun run test:native-bundle
 
 # Run desktop tests
 cd apps/desktop && bun run test
 
 # Run core tests
 cd packages/core && bun run test
+
+# Run native Android JVM unit tests
+cd apps/android-native/android && ./gradlew :app:testDebugUnitTest
+
+# Run native iOS JavaScriptCore/SQLite tests and simulator compile (macOS)
+bash apps/ios-native/scripts/validate.sh
 ```
 
 ---
@@ -278,14 +324,32 @@ cargo tauri build --features diagnostics
 MINDWTR_DIAGNOSTICS=1 ./src-tauri/target/release/mindwtr
 ```
 
-### 移动端（Android APK）
+### 原生移动端开发构建
+
+自 `1.4.0` 起，移动端客户端改为位于 `apps/ios-native` 和 `apps/android-native` 的原生应用。发布构建保留 `tech.dongdongbh.mindwtr` 应用标识，因此在 `1.3.x` 之上更新时会保留本地数据和设置。本地开发构建使用隔离的应用标识和独立数据库，绝不会覆盖已安装的商店版本。`1.4.0` 目前处于候选发布阶段（iOS 提供 TestFlight；Android 提供 Google Play 测试轨道和 GitHub 预发布 APK）。
+
+**iOS（`apps/ios-native`，安装了 Xcode 的 macOS）：**
 
 ```bash
-cd apps/mobile
-ARCHS=arm64-v8a bash ./scripts/android_build.sh
+bun install
+python3 apps/mobile/modules/whisper-engine/scripts/prepare_vendor.py node_modules/whisper.rn
+bash apps/ios-native/scripts/validate.sh
 ```
 
-有关详细构建说明，请参阅[移动端安装](/zh-Hans/start/mobile-installation)。
+`validate.sh` 会构建 `Resources/core-host.js` 和 `Resources/label-keys.json`，运行 Swift 包的 JavaScriptCore 与 SQLite 测试，并为模拟器编译 `apps/ios-native/MindwtrNative.xcodeproj`。构建产物保留在 `apps/ios-native/.build/` 下。原生 iOS 构建和测试在 macOS 机器上运行，不在 Linux CI 运行器上执行。
+
+**Android（`apps/android-native`）：**
+
+```bash
+bun install --frozen-lockfile
+node apps/android-native/scripts/build-bundle.mjs
+cd apps/android-native/android
+./gradlew :app:assembleDebug
+```
+
+以上步骤会生成 `core-host.js`（源自 `packages/core`），并在 `apps/android-native/android/app/build/outputs/apk/play/debug/app-play-debug.apk`（FOSS 变体为 `apk/foss/debug/app-foss-debug.apk`）输出调试版 APK，使用隔离的 `tech.dongdongbh.mindwtr.nativeclient.dev` 包名和 `mindwtr-native-dev.db` 数据库。CI 会构建原生 Android 并运行其 JVM 测试和核心产包测试。
+
+终端用户安装渠道请参阅[移动端安装](/zh-Hans/start/mobile-installation)。
 
 ---
 

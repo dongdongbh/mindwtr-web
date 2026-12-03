@@ -6,7 +6,7 @@ Documentation de l'API du paquet `@mindwtr/core`.
 
 ## Installation
 
-Le paquet du noyau est utilisé en interne par les applications de bureau et mobiles :
+Le paquet du noyau est importé directement par l'application de bureau, le serveur cloud et le serveur MCP. Depuis la version `1.4.0`, les applications natives iOS (`apps/ios-native`) et Android (`apps/android-native`) intègrent `@mindwtr/core` dans `core-host.js` et l'appellent via le contrat d'hôte natif dans JavaScriptCore et QuickJS (l'application héritée figée en `1.3.x` dans `apps/mobile` l'importait directement depuis React Native) :
 
 ```typescript
 import {
@@ -252,7 +252,7 @@ interface AppData {
 
 ### useTaskStore
 
-Hook du store Zustand permettant d'accéder à l'état et aux actions.
+Hook du store Zustand permettant d'accéder à l'état et aux actions dans les vues React (bureau et web, ainsi que l'application React Native héritée figée en `1.3.x`). Les applications natives iOS et Android pilotent ce même store au moyen de requêtes et de commandes simples du contrat d'hôte.
 
 ```typescript
 import { useTaskStore } from '@mindwtr/core';

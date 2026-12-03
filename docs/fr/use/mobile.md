@@ -4,7 +4,7 @@ description: "GTD guidé sur iPhone et Android : boîte de réception carte par 
 
 # Guide d’utilisation : mobile
 
-L’application mobile Mindwtr offre l’ensemble du flux GTD guidé sur iPhone et Android : capture, traitement carte par carte de la boîte de réception avec la règle des deux minutes, Projets, Priorités, Revue quotidienne et l’assistant guidé de Revue hebdomadaire. Android est entièrement pris en charge ; iOS est disponible sur l’App Store et par l’intermédiaire de la version bêta TestFlight. Mindwtr est conçue avec React Native et Expo.
+L’application mobile Mindwtr offre l’ensemble du flux GTD guidé sur iPhone et Android : capture, traitement carte par carte de la boîte de réception avec la règle des deux minutes, Projets, Priorités, Revue quotidienne et l’assistant guidé de Revue hebdomadaire. Android est entièrement pris en charge ; iOS est disponible sur l’App Store et par l’intermédiaire de la version bêta TestFlight. Depuis la version 1.4.0, les applications iPhone et Android sont construites nativement avec SwiftUI et Jetpack Compose sur un cœur TypeScript partagé.
 
 ## Vue d’ensemble
 

@@ -80,24 +80,40 @@ However, maintaining the iOS version on the App Store requires a substantial ann
 
 To ensure Mindwtr's continued existence and future development, your support is greatly appreciated. If you find value in the app, please consider supporting the project via [GitHub Sponsors](https://github.com/sponsors/dongdongbh) or [Ko-fi](https://ko-fi.com/D1D01T20WK).
 
-### Building for iOS (Developers)
+---
+
+## Building from Source (Developers)
+
+Since `1.4.0`, the iPhone and Android apps are native apps in `apps/ios-native` (Swift + SwiftUI) and `apps/android-native` (Kotlin + Jetpack Compose). The `1.3.x` React Native app in `apps/mobile` is frozen legacy.
+
+### iOS (`apps/ios-native`)
+
+Requires macOS with Xcode, Bun, and Python 3. No Expo prebuild or CocoaPods step is used. From the repository root:
 
 ```bash
-# Clone repo
 git clone https://github.com/dongdongbh/Mindwtr.git
 cd Mindwtr
-
-# Install dependencies
 bun install
-
-# Run on iOS Simulator
-bun mobile:ios
-
-# Or open in Xcode for device builds
-cd apps/mobile
-npx expo prebuild --platform ios
-open ios/*.xcworkspace
+python3 apps/mobile/modules/whisper-engine/scripts/prepare_vendor.py node_modules/whisper.rn
+bash apps/ios-native/scripts/validate.sh
 ```
+
+To build or sign for a device in Xcode, open `apps/ios-native/MindwtrNative.xcodeproj` (device signing requires an Apple Developer account).
+
+### Android (`apps/android-native`)
+
+Requires Bun, Node.js, a JDK, and the Android SDK with NDK `27.1.12297006` (`ndk;27.1.12297006`) and CMake `3.22.1` (`cmake;3.22.1`). From the repository root:
+
+```bash
+git clone https://github.com/dongdongbh/Mindwtr.git
+cd Mindwtr
+bun install --frozen-lockfile
+node apps/android-native/scripts/build-bundle.mjs
+cd apps/android-native/android
+./gradlew :app:assembleDebug
+```
+
+See [Developer Guide](/developers/developer-guide) for full mobile build and test instructions.
 
 ---
 

@@ -183,7 +183,7 @@ The recurrence cluster is the most re-broken feature area in the history:
 - **#234:** AUR broke repeatedly (CI-injected tauri config, bun `overrides` quirks, then flaky tests in `check()`); resolution was a **release-pipeline gate building the AUR package in a clean Arch container** — the model for channel gates.
 - **#539:** F-Droid JVM-target patcher missed local Android modules.
 - **#209:** Windows Store crash: tray/global-shortcut init was fatal in the MSIX sandbox; a registered-shortcut *conflict* could also kill startup.
-- **#198:** Hermes crash — `setTimeout` referenced at module scope before timer globals existed.
+- **#198:** Hermes crash in the legacy React Native app (`setTimeout` referenced at module scope before timer globals existed).
 
 **Guardrails:**
 - Startup never hard-depends on optional capabilities (tray, global shortcuts, keyring, notifications, timers-at-module-scope). Detect → degrade → log; never exit.
@@ -210,7 +210,7 @@ The recurrence cluster is the most re-broken feature area in the history:
 ### P18 — "Add an entity type" is a checklist, not a type definition
 Derived from #727 (missing CloudKit index for People), #718-fix-6 (People not persisted in desktop SQLite → permanent dirty-loop), #322 (SQLite save order violating FK ordering erased data on FOSS Android restart), and the cloud `POST /v1/tasks` rev-stamping gap.
 
-New entity (or new field) must touch: core type + factory stamping; normalization/signature allowlist; SQLite schema **and FK-safe save order**; data.json export; sync merge + tombstones; CloudKit record type + indexes + production deploy; cloud server validation/stamping; both apps' stores; i18n labels; tests for round-trip and merge convergence.
+New entity (or new field) must touch: core type + factory stamping; normalization/signature allowlist; SQLite schema **and FK-safe save order**; data.json export; sync merge + tombstones; CloudKit record type + indexes + production deploy; cloud server validation/stamping; desktop UI and native mobile host contracts; i18n labels; tests for round-trip and merge convergence.
 
 ---
 
@@ -220,7 +220,7 @@ New entity (or new field) must touch: core type + factory stamping; normalizatio
 - **#594 (discussion) + #643–#649, #195, #224:** a normal-sized user DB (186 kB JSON!) made every tap freeze for up to a second. Causes found: every project row scanning the full task list; editor open rescanning all tasks repeatedly; full-snapshot persistence on each mutation; broad store subscriptions waking whole screens on unrelated changes; SAF directory re-listed per attachment; attachment sync phases entered with zero pending work; non-idempotent tap handlers piling up (15 blank checklist items from queued taps).
 
 **Guardrails:**
-- New list views ship virtualized with narrow selectors; no full-array `useTaskStore()` subscriptions in screens.
+- New list views use bounded windows or virtualization: narrow selectors on desktop React views (no full-array `useTaskStore()` subscriptions in screens) and paged host-contract queries on native mobile.
 - Mutation persistence is incremental; full-snapshot saves are for lifecycle/sync boundaries only.
 - Every periodic/sync phase has a no-work early exit.
 - Tap handlers are idempotent (queued duplicate taps are harmless).

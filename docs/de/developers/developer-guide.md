@@ -33,8 +33,14 @@ bun install
 # Run desktop app (dev mode)
 bun desktop:dev
 
-# Run mobile app
-bun mobile:start
+# Build and check native iOS (macOS with Xcode)
+python3 apps/mobile/modules/whisper-engine/scripts/prepare_vendor.py node_modules/whisper.rn
+bash apps/ios-native/scripts/validate.sh
+
+# Build native Android debug APK
+node apps/android-native/scripts/build-bundle.mjs
+cd apps/android-native/android
+./gradlew :app:assembleDebug
 ```
 
 ---
@@ -78,9 +84,14 @@ Installieren Sie [Rust](https://rustup.rs/), die [Visual Studio 2022 Build Tools
 
 ### Entwicklung für Mobilgeräte
 
-- [Expo Go](https://expo.dev/client)-App (zum Testen)
-- Android Studio (für Emulator-/Geräte-Builds)
-- Xcode (für die iOS-Entwicklung)
+**iOS (`apps/ios-native`):**
+- macOS mit installiertem Xcode
+- Python 3 (bereitet das lokale Whisper-Paket aus `node_modules/whisper.rn` vor)
+- Kein Expo-Prebuild- oder CocoaPods-Schritt erforderlich
+
+**Android (`apps/android-native`):**
+- Android Studio oder die Befehlszeilenwerkzeuge des Android SDK sowie ein JDK
+- Android NDK `27.1.12297006` (`ndk;27.1.12297006`) und CMake `3.22.1` (`cmake;3.22.1`), um die gemeinsame C++-Dateisynchronisierungssperre in `apps/mobile/modules/sync-file-lock/android/src/main/cpp` zu kompilieren
 
 ---
 
@@ -89,7 +100,16 @@ Installieren Sie [Rust](https://rustup.rs/), die [Visual Studio 2022 Build Tools
 ```
 Mindwtr/
 ├── apps/
-│   ├── cloud/             # Sync server (Bun)
+│   ├── ios-native/        # Native iOS app (Swift + SwiftUI)
+│   │   ├── MindwtrNative.xcodeproj
+│   │   ├── Resources/     # Generated core-host.js and label-keys.json
+│   │   └── scripts/       # build-bundle.mjs, validate.sh
+│   │
+│   ├── android-native/    # Native Android app (Kotlin + Jetpack Compose)
+│   │   ├── android/       # Gradle project (:app, :widget)
+│   │   ├── bundle/        # QuickJS host entry and bridges
+│   │   └── scripts/       # build-bundle.mjs and device checks
+│   │
 │   ├── desktop/           # Tauri v2 + React + Vite
 │   │   ├── src/           # React source
 │   │   │   ├── components/
@@ -99,12 +119,9 @@ Mindwtr/
 │   │   ├── src-tauri/     # Rust backend
 │   │   └── package.json
 │   │
-│   └── mobile/            # Expo + React Native
-│       ├── app/           # Expo Router pages
-│       ├── components/
-│       ├── contexts/
-│       ├── lib/
-│       └── package.json
+│   ├── cloud/             # Sync server (Bun)
+│   ├── mcp-server/        # MCP server for AI tools
+│   └── mobile/            # Legacy React Native app (1.3.x, frozen) and shared modules
 │
 ├── packages/
 │   └── core/              # Shared business logic
@@ -127,18 +144,44 @@ Der [`mindwtr-web/docs`-Baum](https://github.com/dongdongbh/mindwtr-web/tree/mai
 
 ## Verfügbare Skripte
 
-### Stammebene
+### Stammebene (`package.json`)
 
-| Befehl               | Beschreibung              |
-| -------------------- | ------------------------ |
-| `bun install`        | Alle Abhängigkeiten installieren |
-| `bun desktop:dev`    | Desktop im Entwicklungsmodus ausführen  |
-| `bun mobile:start`   | Expo-Entwicklungsserver starten    |
-| `bun mobile:android` | Unter Android ausführen           |
-| `bun mobile:ios`     | Unter iOS ausführen               |
-| `bun run test`       | Alle Tests ausführen            |
-| `bun mindwtr:cli`    | CLI-Werkzeug ausführen             |
-| `bun mindwtr:api`    | Lokalen API-Server ausführen     |
+| Befehl                         | Beschreibung                                             |
+| ------------------------------ | -------------------------------------------------------- |
+| `bun install`                  | Alle Workspace-Abhängigkeiten installieren               |
+| `bun desktop:dev`              | Desktop-App im Entwicklungsmodus ausführen               |
+| `bun desktop:build`            | Desktop-App für die Produktion bauen                     |
+| `bun desktop:web`              | Entwicklungsserver der Web-App (PWA) starten             |
+| `bun desktop:web:build`        | Web-App (PWA) bauen                                      |
+| `bun run test`                 | Unit-Tests des Workspaces ausführen                      |
+| `bun run test:native-bundle`   | Gemeinsame Core-Bundle-Tests für native Mobil-Hosts ausführen |
+| `bun run typecheck`            | Typprüfung für alle Workspaces und nativen Host-Verträge ausführen |
+| `bun run typecheck:native-host`| Typprüfung für das TypeScript des nativen Mobil-Hosts (`tsconfig.host.json`) ausführen |
+| `bun run lint:all`             | Core-, Cloud-, Desktop-, Mobile- und MCP-Pakete linten   |
+| `bun run native:test`          | Rust-Tests der Tauri-Desktop-App ausführen               |
+| `bun run verify`               | Typprüfung, Lint, Tests, Rust-Tests, Governance- und Schemaprüfungen ausführen |
+| `bun mindwtr:cli`              | CLI-Werkzeug ausführen                                   |
+| `bun mindwtr:api`              | Lokalen API-Server ausführen                             |
+| `bun mindwtr:mcp`              | MCP-Server ausführen                                     |
+
+### Natives iOS (`apps/ios-native`)
+
+Im Stammverzeichnis des Repositorys auf einem Mac mit installiertem Xcode ausführen:
+
+| Befehl | Beschreibung |
+| --- | --- |
+| `python3 apps/mobile/modules/whisper-engine/scripts/prepare_vendor.py node_modules/whisper.rn` | Gesperrtes lokales Whisper-Vendor-Paket kopieren und prüfen |
+| `bun apps/ios-native/scripts/build-bundle.mjs` | JavaScriptCore-Host-Bundle (`Resources/core-host.js`) bauen |
+| `bash apps/ios-native/scripts/validate.sh` | Core-Bundle bauen, Swift-Tests für JavaScriptCore/SQLite ausführen und die Simulator-App kompilieren |
+
+### Natives Android (`apps/android-native`)
+
+| Befehl | Beschreibung |
+| --- | --- |
+| `node apps/android-native/scripts/build-bundle.mjs` | QuickJS-Host-Bundle (`core-host.js`) aus dem Stammverzeichnis des Repositorys bauen |
+| `./gradlew :app:assembleDebug` | Debug-APK bauen (in `apps/android-native/android` ausführen) |
+| `./gradlew :app:testDebugUnitTest` | Android-JVM-Unit-Tests ausführen (in `apps/android-native/android` ausführen) |
+| `./gradlew :app:checkVariantIdentity` | Zusammengeführtes Manifest, Verknüpfungen und Speicheridentität prüfen (in `apps/android-native/android` ausführen) |
 
 ### Desktop (`apps/desktop`)
 
@@ -147,15 +190,6 @@ Der [`mindwtr-web/docs`-Baum](https://github.com/dongdongbh/mindwtr-web/tree/mai
 | `bun dev`   | Entwicklungsmodus mit Hot Reload |
 | `bun run build` | Für die Produktion bauen     |
 | `bun run test` | Tests ausführen                |
-
-### Mobilgeräte (`apps/mobile`)
-
-| Befehl          | Beschreibung       |
-| --------------- | ----------------- |
-| `bun start`     | Expo-Server starten |
-| `bun android`   | Unter Android ausführen    |
-| `bun ios`       | Unter iOS ausführen        |
-| `ARCHS=arm64-v8a bash ./scripts/android_build.sh` | Android-APK bauen |
 
 ### Cloud (`apps/cloud`)
 
@@ -170,18 +204,21 @@ Der [`mindwtr-web/docs`-Baum](https://github.com/dongdongbh/mindwtr-web/tree/mai
 | `bun run test` | Unit-Tests ausführen |
 | `bun run build` | Paket bauen  |
 
+### Legacy-React-Native-App (1.3.x, eingefroren)
+
+`apps/mobile` (sowie die `mobile:*`-Skripte auf Stammebene in `package.json`) ist die bisherige React-Native- und Expo-App. Sie ist auf dem Stand `1.3.x` eingefroren (letztes Release `1.3.9`), wird niemals als `1.4.x` veröffentlicht und erhält keine neuen Funktionen mehr. Alle neuen mobilen Änderungen fließen in `apps/ios-native` und `apps/android-native`. `apps/mobile` verbleibt vorerst im Repository, weil die nativen Apps weiterhin gemeinsame Module aus `apps/mobile/modules` (`sync-file-lock`, `attachment-file-installer`, `cloudkit-sync`, `watch-connectivity`, `whisper-engine`, `android-widget`) sowie iOS-Widget- und Watch-Quellen unter `apps/mobile` (`widgets-ios`, `targets/watch`) kompilieren. Zudem verweisen die Build-Rezepte von F-Droid und IzzyOnDroid bis zur Umstellung auf die nativen Apps noch darauf, und die Test-Fixtures für die Funktionsparität wurden daraus aufgezeichnet. Das Verzeichnis wird entfernt, sobald die nativen Mobil-Apps seit mindestens 30 Tagen vollständig ausgerollt sind und zwei native Wartungs-Releases veröffentlicht wurden.
+
 ---
 
 ## Technologie-Stack
 
-| Schicht       | Desktop          | Mobilgeräte            | Cloud            |
-| ------------- | ---------------- | --------------------- | ---------------- |
-| **Framework** | React + Vite     | React Native + Expo   | Bun (Native HTTP)|
-| **Styling**   | Tailwind CSS     | NativeWind (Tailwind) | N/A              |
-| **Zustand**   | Zustand (gemeinsam) | Zustand (gemeinsam) | N/A              |
-| **Plattform** | Tauri v2 (Rust)  | Expo (iOS/Android)    | Bun              |
-| **Router**    | Interner Ansichtszustand | Expo Router    | N/A              |
-| **Sprache**   | TypeScript       | TypeScript            | TypeScript       |
+| Schicht          | Desktop              | iOS (`apps/ios-native`)            | Android (`apps/android-native`)    | Cloud              |
+| ---------------- | -------------------- | ---------------------------------- | ---------------------------------- | ------------------ |
+| **UI**           | React + Vite + Tailwind CSS | SwiftUI                     | Jetpack Compose                    | N/A                |
+| **Core-Laufzeit**| WebView JS (`@mindwtr/core`) | JavaScriptCore (`core-host.js`) | QuickJS (`core-host.js`)      | Bun (Native HTTP)  |
+| **Zustand**      | Zustand (gemeinsam)  | Gemeinsamer Core über Host-Vertrag | Gemeinsamer Core über Host-Vertrag | N/A                |
+| **Plattform**    | Tauri v2 (Rust)      | iOS / iPadOS / watchOS             | Android SDK + NDK                  | Bun                |
+| **Sprache**      | TypeScript + Rust    | Swift + TypeScript                 | Kotlin + TypeScript                | TypeScript         |
 
 ---
 
@@ -196,6 +233,7 @@ Aktuelle Synchronisierungs-ADRs, die vor einer Änderung des Zusammenführungs- 
 - ADR 0003 definiert revisionsbewusste Synchronisierungsmetadaten (`rev`, `revBy`) und eine deterministische, Tombstone-bewusste Zusammenführung.
 - ADR 0007 definiert die ausgelieferte Live-Wins-Regel für mehrdeutige Konflikte zwischen Löschung und aktivem Datensatz.
 - ADR 0008 hält fest, dass Mindwtr vorerst bewusst bei der Snapshot-basierten Synchronisierung bleibt, statt ein Delta-Protokoll hinzuzufügen.
+- ADR 0029 definiert, wie die nativen iOS- und Android-Apps den gemeinsamen TypeScript-Core hinter einem versionierten Host-Vertrag in JavaScriptCore und QuickJS einbetten.
 
 Mitwirkende sollten den Snapshot-Transport als bewusste Produktentscheidung behandeln, nicht als fehlende Infrastruktur. Bewerten Sie ADR 0008 nur neu, wenn Snapshot-Dateien regelmäßig 5 MB überschreiten, Synchronisierungs-Roundtrips in typischen Netzwerken länger als 5 Sekunden dauern oder Mindwtr Echtzeit-Streaming zwischen mehreren Geräten benötigt.
 
@@ -207,32 +245,40 @@ Mitwirkende sollten den Snapshot-Transport als bewusste Produktentscheidung beha
 
 1. Einen Feature-Branch erstellen
 2. Änderungen im betreffenden Paket vornehmen
-3. Tests ausführen: `bun run test`
+3. Tests ausführen: `bun run test` und `bun run test:native-bundle`
 4. Auf dem Desktop testen: `bun desktop:dev`
-5. Auf Mobilgeräten testen: `bun mobile:start`
+5. Auf nativen Mobilgeräten testen: `bash apps/ios-native/scripts/validate.sh` (macOS) oder `./gradlew :app:testDebugUnitTest` in `apps/android-native/android`
 6. Mit einer aussagekräftigen Nachricht committen
 7. Einen Pull Request öffnen
 
-Aktualisieren Sie beim Hinzufügen eines neuen Entitätstyps auf oberster Ebene in derselben Änderung die gesamte Persistenz- und Synchronisierungsoberfläche: Core-`AppData`-Typen und Normalisierung, Desktop-SQLite-Schema/-Speicher-Roundtrip-Tests, mobiles SQLite-Schema/Wiederherstellung aus Sicherung, Cloud-Validierung/-Normalisierung, MCP-Werkzeuge, sofern verfügbar gemacht, sowie die Quelle der Core-API-Dokumentation unter https://github.com/dongdongbh/mindwtr-web/tree/main/docs.
+Aktualisieren Sie beim Hinzufügen eines neuen Entitätstyps auf oberster Ebene in derselben Änderung die gesamte Persistenz- und Synchronisierungsoberfläche: Core-`AppData`-Typen und Normalisierung, Desktop-SQLite-Schema/-Speicher-Roundtrip-Tests, nativen Mobil-Host-Vertrag sowie SQLite-/Sicherungswiederherstellungstests, Cloud-Validierung/-Normalisierung, MCP-Werkzeuge, sofern verfügbar gemacht, sowie die Quelle der Core-API-Dokumentation unter https://github.com/dongdongbh/mindwtr-web/tree/main/docs.
 
 ### Codestil
 
-- TypeScript für den gesamten Code
-- Funktionale React-Komponenten
-- Benannte Exporte werden bevorzugt
+- TypeScript für gemeinsamen Core, Desktop-UI, Cloud- und MCP-Pakete
+- Swift und SwiftUI für `apps/ios-native`; Kotlin und Jetpack Compose für `apps/android-native`
+- Funktionale React-Komponenten für Desktop und Web
+- Benannte Exporte in TypeScript bevorzugt
 - JSDoc-Kommentare für öffentliche APIs
 
 ### Tests
 
 ```bash
-# Run all tests
+# Run workspace tests and native core-bundle tests
 bun run test
+bun run test:native-bundle
 
 # Run desktop tests
 cd apps/desktop && bun run test
 
 # Run core tests
 cd packages/core && bun run test
+
+# Run native Android JVM unit tests
+cd apps/android-native/android && ./gradlew :app:testDebugUnitTest
+
+# Run native iOS JavaScriptCore/SQLite tests and simulator compile (macOS)
+bash apps/ios-native/scripts/validate.sh
 ```
 
 ---
@@ -280,14 +326,32 @@ cargo tauri build --features diagnostics
 MINDWTR_DIAGNOSTICS=1 ./src-tauri/target/release/mindwtr
 ```
 
-### Mobilgeräte (Android-APK)
+### Native Entwicklungs-Builds für Mobilgeräte
+
+Seit `1.4.0` sind die mobilen Clients native Apps in `apps/ios-native` und `apps/android-native`. Release-Builds behalten die App-Identität `tech.dongdongbh.mindwtr`, sodass Updates über `1.3.x` lokale Daten und Einstellungen bewahren. Lokale Entwicklungs-Builds verwenden isolierte Identitäten und eigene Datenbanken, damit sie niemals einen installierten Store-Build überschreiben. `1.4.0` befindet sich derzeit in der Release-Candidate-Phase (TestFlight unter iOS; Google-Play-Test-Tracks und GitHub-Prerelease-APKs unter Android).
+
+**iOS (`apps/ios-native`, macOS mit Xcode):**
 
 ```bash
-cd apps/mobile
-ARCHS=arm64-v8a bash ./scripts/android_build.sh
+bun install
+python3 apps/mobile/modules/whisper-engine/scripts/prepare_vendor.py node_modules/whisper.rn
+bash apps/ios-native/scripts/validate.sh
 ```
 
-Ausführliche Build-Anweisungen finden Sie unter [Mobile Installation](/de/start/mobile-installation).
+`validate.sh` baut `Resources/core-host.js` und `Resources/label-keys.json`, führt die Swift-Pakettests für JavaScriptCore und SQLite aus und kompiliert `apps/ios-native/MindwtrNative.xcodeproj` für den Simulator. Build-Artefakte bleiben unter `apps/ios-native/.build/`. Native iOS-Builds und -Tests laufen auf macOS-Rechnern, nicht auf Linux-CI-Runnern.
+
+**Android (`apps/android-native`):**
+
+```bash
+bun install --frozen-lockfile
+node apps/android-native/scripts/build-bundle.mjs
+cd apps/android-native/android
+./gradlew :app:assembleDebug
+```
+
+Dadurch wird `core-host.js` aus `packages/core` erzeugt und die Debug-APK unter `apps/android-native/android/app/build/outputs/apk/play/debug/app-play-debug.apk` abgelegt (oder `apk/foss/debug/app-foss-debug.apk` für die FOSS-Variante). Dabei werden das isolierte Paket `tech.dongdongbh.mindwtr.nativeclient.dev` und die Datenbank `mindwtr-native-dev.db` verwendet. Die CI baut die native Android-App und führt deren JVM- und Core-Bundle-Tests aus.
+
+Installationskanäle für Endbenutzer finden Sie unter [Mobile Installation](/de/start/mobile-installation).
 
 ---
 

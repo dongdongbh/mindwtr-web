@@ -183,7 +183,7 @@ El grupo de recurrencia es el área de funciones que más veces se ha vuelto a r
 - **#234:** AUR falló repetidamente (configuración de Tauri inyectada por CI, peculiaridades de `overrides` de Bun y después pruebas inestables en `check()`); la solución fue una **condición de la canalización de publicación que compilaba el paquete AUR en un contenedor Arch limpio**, el modelo para las condiciones de canal.
 - **#539:** el parcheador del objetivo JVM de F-Droid ignoraba módulos locales de Android.
 - **#209:** fallo en Windows Store: la inicialización de la bandeja o el atajo global era fatal en la zona aislada MSIX; un *conflicto* con un atajo registrado también podía impedir el inicio.
-- **#198:** fallo de Hermes: `setTimeout` se consultaba en el ámbito del módulo antes de que existieran las variables globales de los temporizadores.
+- **#198:** fallo de Hermes en la aplicación heredada en React Native (`setTimeout` se consultaba en el ámbito del módulo antes de que existieran las variables globales de los temporizadores).
 
 **Protecciones:**
 - El inicio nunca depende de forma estricta de capacidades opcionales (bandeja, atajos globales, llavero, notificaciones, temporizadores en el ámbito del módulo). Detectar → degradar → registrar; nunca salir.
@@ -210,7 +210,7 @@ El grupo de recurrencia es el área de funciones que más veces se ha vuelto a r
 ### P18 — «Añadir un tipo de entidad» es una lista de comprobación, no una definición de tipo
 Derivado de #727 (falta de índice de CloudKit para Persona), #718-corrección-6 (Persona no se persistía en SQLite de escritorio → bucle permanente de estado modificado), #322 (el orden de guardado de SQLite infringía el orden de las claves foráneas y borraba datos tras reiniciar en Android FOSS) y la falta de asignación de revisiones de `POST /v1/tasks` en la nube.
 
-Una entidad nueva (o un campo nuevo) debe afectar a: tipo del núcleo y asignación de valores en la fábrica; normalización y lista de firmas permitidas; esquema de SQLite **y orden de guardado seguro respecto a claves foráneas**; exportación a data.json; fusión de sincronización y registros de eliminación; tipo de registro, índices y despliegue en producción de CloudKit; validación y asignación de valores del servidor en la nube; almacenes de ambas aplicaciones; etiquetas i18n; pruebas de ciclo completo y convergencia de la fusión.
+Una entidad nueva (o un campo nuevo) debe afectar a: tipo del núcleo y asignación de valores en la fábrica; normalización y lista de firmas permitidas; esquema de SQLite **y orden de guardado seguro respecto a claves foráneas**; exportación a data.json; fusión de sincronización y registros de eliminación; tipo de registro, índices y despliegue en producción de CloudKit; validación y asignación de valores del servidor en la nube; interfaz de escritorio y contratos del host móvil nativo; etiquetas i18n; pruebas de ciclo completo y convergencia de la fusión.
 
 ---
 
@@ -220,7 +220,7 @@ Una entidad nueva (o un campo nuevo) debe afectar a: tipo del núcleo y asignaci
 - **#594 (debate) + #643–#649, #195, #224:** una base de datos de usuario de tamaño normal (¡186 kB de JSON!) hacía que cada toque bloqueara la aplicación hasta un segundo. Causas encontradas: cada fila de proyecto exploraba la lista completa de tareas; abrir el editor volvía a explorar repetidamente todas las tareas; persistencia de la instantánea completa en cada modificación; suscripciones amplias al almacén activaban pantallas enteras por cambios no relacionados; el directorio SAF se volvía a enumerar para cada adjunto; se iniciaban fases de sincronización de adjuntos sin trabajo pendiente; los controladores de toques no idempotentes acumulaban acciones (15 elementos en blanco en una lista de comprobación por toques en cola).
 
 **Protecciones:**
-- Las vistas de listas nuevas se publican virtualizadas y con selectores específicos; no hay suscripciones `useTaskStore()` a matrices completas en las pantallas.
+- Las vistas de listas nuevas usan ventanas acotadas o virtualización: selectores específicos en las vistas React de escritorio (sin suscripciones `useTaskStore()` a matrices completas en las pantallas) y consultas paginadas del contrato del host en móvil nativo.
 - La persistencia de modificaciones es incremental; los guardados de instantáneas completas quedan reservados para los límites del ciclo de vida y la sincronización.
 - Cada fase periódica o de sincronización termina antes si no hay trabajo.
 - Los controladores de toques son idempotentes (los toques duplicados en cola son inocuos).

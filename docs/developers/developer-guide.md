@@ -33,8 +33,14 @@ bun install
 # Run desktop app (dev mode)
 bun desktop:dev
 
-# Run mobile app
-bun mobile:start
+# Build and check native iOS (macOS with Xcode)
+python3 apps/mobile/modules/whisper-engine/scripts/prepare_vendor.py node_modules/whisper.rn
+bash apps/ios-native/scripts/validate.sh
+
+# Build native Android debug APK
+node apps/android-native/scripts/build-bundle.mjs
+cd apps/android-native/android
+./gradlew :app:assembleDebug
 ```
 
 ---
@@ -78,9 +84,14 @@ Install [Rust](https://rustup.rs/), [Visual Studio 2022 Build Tools](https://vis
 
 ### Mobile Development
 
-- [Expo Go](https://expo.dev/client) app (for testing)
-- Android Studio (for emulator/device builds)
-- Xcode (for iOS development)
+**iOS (`apps/ios-native`):**
+- macOS with Xcode installed
+- Python 3 (stages the local Whisper package from `node_modules/whisper.rn`)
+- No Expo prebuild or CocoaPods step is needed
+
+**Android (`apps/android-native`):**
+- Android Studio or Android SDK command-line tools and a JDK
+- Android NDK `27.1.12297006` (`ndk;27.1.12297006`) and CMake `3.22.1` (`cmake;3.22.1`) to compile the shared C++ file-sync lock in `apps/mobile/modules/sync-file-lock/android/src/main/cpp`
 
 ---
 
@@ -89,7 +100,16 @@ Install [Rust](https://rustup.rs/), [Visual Studio 2022 Build Tools](https://vis
 ```
 Mindwtr/
 ├── apps/
-│   ├── cloud/             # Sync server (Bun)
+│   ├── ios-native/        # Native iOS app (Swift + SwiftUI)
+│   │   ├── MindwtrNative.xcodeproj
+│   │   ├── Resources/     # Generated core-host.js and label-keys.json
+│   │   └── scripts/       # build-bundle.mjs, validate.sh
+│   │
+│   ├── android-native/    # Native Android app (Kotlin + Jetpack Compose)
+│   │   ├── android/       # Gradle project (:app, :widget)
+│   │   ├── bundle/        # QuickJS host entry and bridges
+│   │   └── scripts/       # build-bundle.mjs and device checks
+│   │
 │   ├── desktop/           # Tauri v2 + React + Vite
 │   │   ├── src/           # React source
 │   │   │   ├── components/
@@ -99,12 +119,9 @@ Mindwtr/
 │   │   ├── src-tauri/     # Rust backend
 │   │   └── package.json
 │   │
-│   └── mobile/            # Expo + React Native
-│       ├── app/           # Expo Router pages
-│       ├── components/
-│       ├── contexts/
-│       ├── lib/
-│       └── package.json
+│   ├── cloud/             # Sync server (Bun)
+│   ├── mcp-server/        # MCP server for AI tools
+│   └── mobile/            # Legacy React Native app (1.3.x, frozen) and shared modules
 │
 ├── packages/
 │   └── core/              # Shared business logic
@@ -127,18 +144,44 @@ The [`mindwtr-web/docs` tree](https://github.com/dongdongbh/mindwtr-web/tree/mai
 
 ## Available Scripts
 
-### Root Level
+### Root Level (`package.json`)
 
-| Command              | Description              |
-| -------------------- | ------------------------ |
-| `bun install`        | Install all dependencies |
-| `bun desktop:dev`    | Run desktop in dev mode  |
-| `bun mobile:start`   | Start Expo dev server    |
-| `bun mobile:android` | Run on Android           |
-| `bun mobile:ios`     | Run on iOS               |
-| `bun run test`       | Run all tests            |
-| `bun mindwtr:cli`    | Run CLI tool             |
-| `bun mindwtr:api`    | Run local API server     |
+| Command                        | Description                                              |
+| ------------------------------ | -------------------------------------------------------- |
+| `bun install`                  | Install all workspace dependencies                       |
+| `bun desktop:dev`              | Run desktop app in dev mode                              |
+| `bun desktop:build`            | Build desktop app for production                         |
+| `bun desktop:web`              | Run web app (PWA) dev server                             |
+| `bun desktop:web:build`        | Build web app (PWA)                                      |
+| `bun run test`                 | Run workspace unit tests                                 |
+| `bun run test:native-bundle`   | Run shared core-bundle tests for native mobile hosts     |
+| `bun run typecheck`            | Typecheck all workspaces and native host contracts       |
+| `bun run typecheck:native-host`| Typecheck native mobile host TypeScript (`tsconfig.host.json`) |
+| `bun run lint:all`             | Lint core, cloud, desktop, mobile, and MCP packages      |
+| `bun run native:test`          | Run Tauri desktop Rust tests                             |
+| `bun run verify`               | Run typecheck, lint, tests, Rust tests, governance, and schema checks |
+| `bun mindwtr:cli`              | Run CLI tool                                             |
+| `bun mindwtr:api`              | Run local API server                                     |
+| `bun mindwtr:mcp`              | Run MCP server                                           |
+
+### Native iOS (`apps/ios-native`)
+
+Run from the repository root on a Mac with Xcode installed:
+
+| Command | Description |
+| --- | --- |
+| `python3 apps/mobile/modules/whisper-engine/scripts/prepare_vendor.py node_modules/whisper.rn` | Copy and verify the locked local Whisper vendor package |
+| `bun apps/ios-native/scripts/build-bundle.mjs` | Build the JavaScriptCore host bundle (`Resources/core-host.js`) |
+| `bash apps/ios-native/scripts/validate.sh` | Build the core bundle, run Swift JavaScriptCore/SQLite tests, and compile the simulator app |
+
+### Native Android (`apps/android-native`)
+
+| Command | Description |
+| --- | --- |
+| `node apps/android-native/scripts/build-bundle.mjs` | Build the QuickJS host bundle (`core-host.js`) from the repo root |
+| `./gradlew :app:assembleDebug` | Build debug APK (run inside `apps/android-native/android`) |
+| `./gradlew :app:testDebugUnitTest` | Run Android JVM unit tests (run inside `apps/android-native/android`) |
+| `./gradlew :app:checkVariantIdentity` | Verify merged manifest, shortcuts, and storage identity (run inside `apps/android-native/android`) |
 
 ### Desktop (`apps/desktop`)
 
@@ -147,15 +190,6 @@ The [`mindwtr-web/docs` tree](https://github.com/dongdongbh/mindwtr-web/tree/mai
 | `bun dev`   | Dev mode with hot reload |
 | `bun run build` | Build for production     |
 | `bun run test` | Run tests                |
-
-### Mobile (`apps/mobile`)
-
-| Command         | Description       |
-| --------------- | ----------------- |
-| `bun start`     | Start Expo server |
-| `bun android`   | Run on Android    |
-| `bun ios`       | Run on iOS        |
-| `ARCHS=arm64-v8a bash ./scripts/android_build.sh` | Build Android APK |
 
 ### Cloud (`apps/cloud`)
 
@@ -170,18 +204,21 @@ The [`mindwtr-web/docs` tree](https://github.com/dongdongbh/mindwtr-web/tree/mai
 | `bun run test` | Run unit tests |
 | `bun run build` | Build package  |
 
+### Legacy React Native app (1.3.x, frozen)
+
+`apps/mobile` (and the root `mobile:*` scripts in `package.json`) is the legacy React Native and Expo app. It is frozen at `1.3.x` (last release `1.3.9`), never ships `1.4.x`, and gets no new feature work. All new mobile changes go to `apps/ios-native` and `apps/android-native`. `apps/mobile` remains in the repository for now because the native apps still compile shared modules from `apps/mobile/modules` (`sync-file-lock`, `attachment-file-installer`, `cloudkit-sync`, `watch-connectivity`, `whisper-engine`, `android-widget`) and iOS widget and Watch sources under `apps/mobile` (`widgets-ios`, `targets/watch`), the F-Droid and IzzyOnDroid build recipes still point to it until they switch to native, and parity test fixtures were captured from it. It will be removed once native mobile has been rolled out in full for at least 30 days and two native maintenance releases have shipped.
+
 ---
 
 ## Tech Stack
 
-| Layer         | Desktop          | Mobile                | Cloud            |
-| ------------- | ---------------- | --------------------- | ---------------- |
-| **Framework** | React + Vite     | React Native + Expo   | Bun (Native HTTP)|
-| **Styling**   | Tailwind CSS     | NativeWind (Tailwind) | N/A              |
-| **State**     | Zustand (shared) | Zustand (shared)      | N/A              |
-| **Platform**  | Tauri v2 (Rust)  | Expo (iOS/Android)    | Bun              |
-| **Router**    | Internal view state | Expo Router        | N/A              |
-| **Language**  | TypeScript       | TypeScript            | TypeScript       |
+| Layer            | Desktop              | iOS (`apps/ios-native`)            | Android (`apps/android-native`)    | Cloud              |
+| ---------------- | -------------------- | ---------------------------------- | ---------------------------------- | ------------------ |
+| **UI**           | React + Vite + Tailwind CSS | SwiftUI                     | Jetpack Compose                    | N/A                |
+| **Core runtime** | WebView JS (`@mindwtr/core`) | JavaScriptCore (`core-host.js`) | QuickJS (`core-host.js`)      | Bun (Native HTTP)  |
+| **State**        | Zustand (shared)     | Shared core via host contract      | Shared core via host contract      | N/A                |
+| **Platform**     | Tauri v2 (Rust)      | iOS / iPadOS / watchOS             | Android SDK + NDK                  | Bun                |
+| **Language**     | TypeScript + Rust    | Swift + TypeScript                 | Kotlin + TypeScript                | TypeScript         |
 
 ---
 
@@ -194,6 +231,7 @@ Current sync ADRs to know before changing merge or transport behavior:
 - ADR 0003 defines revision-aware sync metadata (`rev`, `revBy`) and deterministic tombstone-aware merge.
 - ADR 0007 defines the shipped live-wins rule for ambiguous delete-vs-live conflicts.
 - ADR 0008 records that Mindwtr intentionally stays on snapshot-based sync for now instead of adding a delta log.
+- ADR 0029 defines how the native iOS and Android apps embed the shared TypeScript core inside JavaScriptCore and QuickJS behind a versioned host contract.
 
 Contributors should treat the snapshot transport as a deliberate product choice, not missing infrastructure. Revisit ADR 0008 only if snapshot files regularly exceed 5 MB, sync round-trips exceed 5 seconds on typical networks, or Mindwtr needs real-time multi-device streaming.
 
@@ -205,32 +243,40 @@ Contributors should treat the snapshot transport as a deliberate product choice,
 
 1. Create a feature branch
 2. Make changes in the relevant package
-3. Run tests: `bun run test`
+3. Run tests: `bun run test` and `bun run test:native-bundle`
 4. Test on desktop: `bun desktop:dev`
-5. Test on mobile: `bun mobile:start`
-6. Commit with descriptive message
+5. Test on native mobile: `bash apps/ios-native/scripts/validate.sh` (macOS) or `./gradlew :app:testDebugUnitTest` in `apps/android-native/android`
+6. Commit with a descriptive message
 7. Open a pull request
 
-When adding a new top-level entity type, update the full persistence and sync surface in the same change: core `AppData` types and normalization, desktop SQLite schema/storage round-trip tests, mobile SQLite schema/backup restore, cloud validation/normalization, MCP tools if exposed, and the Core API docs source at https://github.com/dongdongbh/mindwtr-web/tree/main/docs.
+When adding a new top-level entity type, update the full persistence and sync surface in the same change: core `AppData` types and normalization, desktop SQLite schema/storage round-trip tests, native mobile host contract and SQLite/backup restore tests, cloud validation/normalization, MCP tools if exposed, and the Core API docs source at https://github.com/dongdongbh/mindwtr-web/tree/main/docs.
 
 ### Code Style
 
-- TypeScript for all code
-- Functional React components
-- Named exports preferred
+- TypeScript for shared core, desktop UI, cloud, and MCP packages
+- Swift and SwiftUI for `apps/ios-native`; Kotlin and Jetpack Compose for `apps/android-native`
+- Functional React components on desktop and web
+- Named exports preferred in TypeScript
 - JSDoc comments for public APIs
 
 ### Testing
 
 ```bash
-# Run all tests
+# Run workspace tests and native core-bundle tests
 bun run test
+bun run test:native-bundle
 
 # Run desktop tests
 cd apps/desktop && bun run test
 
 # Run core tests
 cd packages/core && bun run test
+
+# Run native Android JVM unit tests
+cd apps/android-native/android && ./gradlew :app:testDebugUnitTest
+
+# Run native iOS JavaScriptCore/SQLite tests and simulator compile (macOS)
+bash apps/ios-native/scripts/validate.sh
 ```
 
 ---
@@ -278,14 +324,32 @@ cargo tauri build --features diagnostics
 MINDWTR_DIAGNOSTICS=1 ./src-tauri/target/release/mindwtr
 ```
 
-### Mobile (Android APK)
+### Native Mobile Development Builds
+
+Since `1.4.0`, the mobile clients are native apps in `apps/ios-native` and `apps/android-native`. Release builds keep the `tech.dongdongbh.mindwtr` app identity so updates over `1.3.x` preserve local data and settings. Local development builds use isolated identities and separate databases so they never overwrite an installed store build. `1.4.0` is currently in release candidates (TestFlight on iOS; Google Play testing tracks and GitHub prerelease APKs on Android).
+
+**iOS (`apps/ios-native`, macOS with Xcode):**
 
 ```bash
-cd apps/mobile
-ARCHS=arm64-v8a bash ./scripts/android_build.sh
+bun install
+python3 apps/mobile/modules/whisper-engine/scripts/prepare_vendor.py node_modules/whisper.rn
+bash apps/ios-native/scripts/validate.sh
 ```
 
-See [Mobile Installation](/start/mobile-installation) for detailed build instructions.
+`validate.sh` builds `Resources/core-host.js` and `Resources/label-keys.json`, runs the Swift package JavaScriptCore and SQLite tests, and compiles `apps/ios-native/MindwtrNative.xcodeproj` for the simulator. Build artifacts stay under `apps/ios-native/.build/`. Native iOS builds and tests run on macOS machines, not on Linux CI runners.
+
+**Android (`apps/android-native`):**
+
+```bash
+bun install --frozen-lockfile
+node apps/android-native/scripts/build-bundle.mjs
+cd apps/android-native/android
+./gradlew :app:assembleDebug
+```
+
+This generates `core-host.js` from `packages/core` and writes the debug APK under `apps/android-native/android/app/build/outputs/apk/play/debug/app-play-debug.apk` (or `apk/foss/debug/app-foss-debug.apk` for the FOSS flavor), using the isolated `tech.dongdongbh.mindwtr.nativeclient.dev` package and `mindwtr-native-dev.db` database. CI builds native Android and runs its JVM and core-bundle tests.
+
+See [Mobile Installation](/start/mobile-installation) for end-user install channels.
 
 ---
 

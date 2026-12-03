@@ -183,7 +183,7 @@ Le groupe de fonctionnalités lié à la récurrence est celui qui a été le pl
 - **#234 :** AUR a cassé à plusieurs reprises (configuration Tauri injectée par la CI, particularités des `overrides` Bun, puis tests instables dans `check()`) ; la solution a été une **barrière du pipeline de publication qui construit le paquet AUR dans un conteneur Arch propre** — le modèle des barrières de canal.
 - **#539 :** l’outil de modification de la cible JVM de F-Droid omettait les modules Android locaux.
 - **#209 :** plantage du Windows Store : l’initialisation de la zone de notification/du raccourci global était fatale dans le bac à sable MSIX ; un *conflit* de raccourci enregistré pouvait également interrompre le démarrage.
-- **#198 :** plantage Hermes — `setTimeout` référencé au niveau du module avant que les variables globales des minuteurs n’existent.
+- **#198 :** plantage Hermes dans l’application React Native héritée (`setTimeout` référencé au niveau du module avant que les variables globales des minuteurs n’existent).
 
 **Garde-fous :**
 - Le démarrage ne dépend jamais de manière stricte de capacités facultatives (zone de notification, raccourcis globaux, trousseau, notifications, minuteurs au niveau du module). Détecter → dégrader → journaliser ; ne jamais quitter.
@@ -210,7 +210,7 @@ Le groupe de fonctionnalités lié à la récurrence est celui qui a été le pl
 ### P18 — « Ajouter un type d’entité » est une liste de contrôle, pas une définition de type
 Dérivé de #727 (index CloudKit manquant pour les personnes), #718-correctif-6 (personnes non persistées dans SQLite sur ordinateur → boucle permanente de modifications), #322 (l’ordre d’enregistrement SQLite violait l’ordre des clés étrangères et effaçait les données au redémarrage d’Android FOSS) et de l’absence de marquage de révision dans `POST /v1/tasks` sur le cloud.
 
-Une nouvelle entité (ou un nouveau champ) doit concerner : le type du cœur et le marquage par la fabrique ; la normalisation/liste autorisée de signatures ; le schéma SQLite **et l’ordre d’enregistrement respectant les clés étrangères** ; l’exportation data.json ; la fusion de synchronisation et les pierres tombales ; le type d’enregistrement CloudKit, ses index et son déploiement en production ; la validation/le marquage du serveur cloud ; les stores des deux applications ; les libellés i18n ; les tests d’aller-retour et de convergence de la fusion.
+Une nouvelle entité (ou un nouveau champ) doit concerner : le type du cœur et le marquage par la fabrique ; la normalisation/liste autorisée de signatures ; le schéma SQLite **et l’ordre d’enregistrement respectant les clés étrangères** ; l’exportation data.json ; la fusion de synchronisation et les pierres tombales ; le type d’enregistrement CloudKit, ses index et son déploiement en production ; la validation/le marquage du serveur cloud ; l’interface pour ordinateur et les contrats d’hôte mobiles natifs ; les libellés i18n ; les tests d’aller-retour et de convergence de la fusion.
 
 ---
 
@@ -220,7 +220,7 @@ Une nouvelle entité (ou un nouveau champ) doit concerner : le type du cœur et 
 - **#594 (discussion) + #643–#649, #195, #224 :** une base de données utilisateur de taille normale (186 kB de JSON !) faisait geler chaque toucher pendant une seconde au maximum. Causes trouvées : chaque ligne de projet parcourait toute la liste des tâches ; l’ouverture de l’éditeur reparcourait plusieurs fois toutes les tâches ; persistance de l’instantané complet à chaque modification ; abonnements larges au store qui réveillaient des écrans entiers pour des modifications sans rapport ; dossier SAF relisté pour chaque pièce jointe ; phases de synchronisation des pièces jointes lancées alors qu’aucun travail n’était en attente ; gestionnaires de toucher non idempotents qui s’accumulaient (15 éléments vides de liste de contrôle à cause de touchers mis en file).
 
 **Garde-fous :**
-- Les nouvelles vues de liste sont livrées virtualisées avec des sélecteurs ciblés ; aucun abonnement `useTaskStore()` à un tableau complet dans les écrans.
+- Les nouvelles vues de liste utilisent des fenêtres bornées ou la virtualisation : sélecteurs ciblés dans les vues React sur ordinateur (aucun abonnement `useTaskStore()` à un tableau complet dans les écrans) et requêtes paginées du contrat d’hôte sur mobile natif.
 - La persistance des modifications est incrémentielle ; les enregistrements d’instantanés complets sont réservés aux limites de cycle de vie/synchronisation.
 - Chaque phase périodique/de synchronisation quitte immédiatement lorsqu’il n’y a aucun travail.
 - Les gestionnaires de toucher sont idempotents (des touchers en double mis en file sont sans effet).

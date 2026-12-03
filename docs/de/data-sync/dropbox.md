@@ -13,7 +13,6 @@ Sie verwendet Dropbox OAuth mit Zugriff auf den **App-Ordner**, sodass Mindwtr D
 
 - **Desktop (offizielle Builds):** Unterstützt
 - **Mobilgeräte (offizielle Builds):** Unterstützt
-- **Expo Go:** Für Dropbox OAuth nicht unterstützt
 - **FOSS-Builds:** Die Dropbox-Synchronisierung kann deaktiviert sein
 - **Docker-/PWA-Web-Build:** Nicht unterstützt; verwenden Sie stattdessen einen nativen Desktop-/Mobil-Build, eine selbst gehostete Synchronisierung oder WebDAV
 

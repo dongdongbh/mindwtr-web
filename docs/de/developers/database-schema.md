@@ -1,6 +1,6 @@
 # Datenbankschema
 
-Mindwtr hält das lokale Datenmodell bewusst klein und synchronisierungsfreundlich. Die Desktop-App verwendet SQLite als primären Speicher; auf Mobilgeräten kommt dasselbe Core-Schema zum Einsatz, sofern SQLite verfügbar ist.
+Mindwtr hält das lokale Datenmodell bewusst klein und synchronisierungsfreundlich. Die Desktop-App sowie die nativen iOS- und Android-Apps verwenden alle SQLite als primären Speicher mit demselben Core-Schema (ebenso die eingefrorene React-Native-Legacy-App der Linie `1.3.x`).
 
 Die maßgebliche Quelle für das SQLite-Schema befindet sich in:
 

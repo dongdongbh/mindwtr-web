@@ -90,6 +90,7 @@ Mindwtr currently supports these language options, listed roughly by total speak
 - Français
 - Português (Brasil)
 - Русский
+- Bahasa Indonesia
 - Deutsch
 - 日本語
 - فارسی

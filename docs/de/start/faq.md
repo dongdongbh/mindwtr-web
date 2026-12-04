@@ -90,6 +90,7 @@ Mindwtr bietet derzeit folgende Sprachoptionen, ungefähr nach der weltweiten Ge
 - Français
 - Português (Brasil)
 - Русский
+- Bahasa Indonesia
 - Deutsch
 - 日本語
 - فارسی

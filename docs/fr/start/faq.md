@@ -90,6 +90,7 @@ Mindwtr propose actuellement les langues suivantes, classées approximativement 
 - Français
 - Português (Brasil)
 - Русский
+- Bahasa Indonesia
 - Deutsch
 - 日本語
 - فارسی

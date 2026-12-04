@@ -120,6 +120,7 @@ Android 導覽會依應用程式視窗的可用空間調整：空間充足時使
 | `due:<=`    | `due:<=7d`         | 未來 7 天內到期的任務        |
 | `start:`    | `start:>=tomorrow` | 自該日開始的任務             |
 | `created:`  | `created:>=30d`    | 過去 30 天建立的任務         |
+| `date:none` | `date:none`        | 未設定截止、開始或回顧日期的任務（也支援 `due:none`、`start:none`、`review:none`） |
 | `OR`        | `@home OR @work`   | 符合任一條件                 |
 
 在任何運算子前加 `-` 即可反向篩選，不限於表中列出的兩個：`-context:@computer` 只列出不需要 `@computer` 的任務，`-tag:#deep` 隱藏某個標籤，`-project:HomeReno` 排除某個專案。

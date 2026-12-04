@@ -335,6 +335,7 @@ El texto de búsqueda es opcional. Abre **Filtros** para mostrar los elementos q
 | `due:<=`    | `due:<=7d`         | Tareas que vencen en 7 días         |
 | `start:`    | `start:>=tomorrow` | Tareas que comienzan desde una fecha|
 | `created:`  | `created:>=30d`    | Tareas creadas en los últimos 30 días |
+| `date:none` | `date:none`        | Tareas sin fecha de vencimiento, inicio ni revisión (también `due:none`, `start:none`, `review:none`) |
 | `OR`        | `@home OR @work`   | Coincide con cualquiera de las condiciones |
 
 Un `-` inicial niega cualquier operador, no solo los dos mostrados: `-context:@computer` lista solo tareas que no requieren `@computer`, `-tag:#deep` oculta una etiqueta, `-project:HomeReno` excluye un proyecto.

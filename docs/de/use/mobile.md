@@ -118,6 +118,7 @@ Die Suche blendet erledigte und archivierte Einträge standardmäßig aus. Bei T
 | `due:<=` | `due:<=7d` | Innerhalb 7 Tagen fällig |
 | `start:` | `start:>=tomorrow` | Ab Datum beginnende Aufgaben |
 | `created:` | `created:>=30d` | In letzten 30 Tagen erstellt |
+| `date:none` | `date:none` | Aufgaben ohne Fälligkeits-, Start- oder Prüfdatum (auch `due:none`, `start:none`, `review:none`) |
 | `OR` | `@home OR @work` | Eine Bedingung erfüllen |
 
 Ein vorangestelltes `-` negiert jeden Operator, nicht nur die beiden gezeigten: `-context:@computer` listet nur Aufgaben, die kein `@computer` benötigen, `-tag:#deep` blendet ein Tag aus, `-project:HomeReno` schließt ein Projekt aus.

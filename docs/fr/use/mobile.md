@@ -120,6 +120,7 @@ Utilisez des opérateurs pour effectuer des filtrages puissants :
 | `due:<=`    | `due:<=7d`         | Tâches arrivant à échéance sous 7 jours  |
 | `start:`    | `start:>=tomorrow` | Tâches commençant à partir d’une date    |
 | `created:`  | `created:>=30d`    | Tâches créées au cours des 30 derniers jours |
+| `date:none` | `date:none`        | Tâches sans date d’échéance, de début ni de revue (aussi `due:none`, `start:none`, `review:none`) |
 | `OR`        | `@home OR @work`   | Correspondre à l’une ou l’autre condition |
 
 Un `-` en tête nie n’importe quel opérateur, pas seulement les deux affichés : `-context:@computer` ne liste que les tâches qui ne nécessitent pas `@computer`, `-tag:#deep` masque une étiquette, `-project:HomeReno` exclut un projet.

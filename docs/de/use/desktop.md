@@ -335,6 +335,7 @@ Suchtext ist optional. Öffnen Sie **Filter**, um passende Einträge nach Status
 | `due:<=` | `due:<=7d` | Innerhalb von 7 Tagen fällige Aufgaben |
 | `start:` | `start:>=tomorrow` | Ab einem Datum beginnende Aufgaben |
 | `created:` | `created:>=30d` | In den letzten 30 Tagen erstellte Aufgaben |
+| `date:none` | `date:none` | Aufgaben ohne Fälligkeits-, Start- oder Prüfdatum (auch `due:none`, `start:none`, `review:none`) |
 | `OR` | `@home OR @work` | Eine der Bedingungen erfüllen |
 
 Ein vorangestelltes `-` negiert jeden Operator, nicht nur die beiden gezeigten: `-context:@computer` listet nur Aufgaben, die kein `@computer` benötigen, `-tag:#deep` blendet ein Tag aus, `-project:HomeReno` schließt ein Projekt aus.

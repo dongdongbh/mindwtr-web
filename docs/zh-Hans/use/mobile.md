@@ -120,6 +120,7 @@ Android 导航会根据应用窗口的可用空间调整：空间充足时使用
 | `due:<=`    | `due:<=7d`         | 7 天内到期的任务 |
 | `start:`    | `start:>=tomorrow` | 从某日开始的任务 |
 | `created:`  | `created:>=30d`    | 最近 30 天内创建的任务 |
+| `date:none` | `date:none`        | 未设置截止、开始或回顾日期的任务（也支持 `due:none`、`start:none`、`review:none`） |
 | `OR`        | `@home OR @work`   | 匹配任一条件  |
 
 在任何操作符前加 `-` 即可取反，不限于表中列出的两个：`-context:@computer` 只列出不需要 `@computer` 的任务，`-tag:#deep` 隐藏某个标签，`-project:HomeReno` 排除某个项目。

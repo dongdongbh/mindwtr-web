@@ -349,6 +349,7 @@ Search hides Done and Archived items by default. When hidden items match your qu
 | `due:<=`    | `due:<=7d`         | Tasks due within 7 days       |
 | `start:`    | `start:>=tomorrow` | Tasks starting from date      |
 | `created:`  | `created:>=30d`    | Tasks created in last 30 days |
+| `date:none` | `date:none`        | Tasks with no due, start, or review date (also `due:none`, `start:none`, `review:none`) |
 | `OR`        | `@home OR @work`   | Match either condition        |
 
 A leading `-` negates any operator, not just the two shown: `-context:@computer` lists only tasks that don't require `@computer`, `-tag:#deep` hides a tag, `-project:HomeReno` excludes a project.

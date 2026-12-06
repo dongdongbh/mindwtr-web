@@ -382,7 +382,9 @@ Los valores predeterminados siguen las convenciones de cada plataforma:
 - Windows: desactivado de forma predeterminada para que Mindwtr nunca quite silenciosamente una combinación de teclas a otras aplicaciones; `Ctrl+Alt+M` es la opción recomendada al activarlo
 - Evita la opción antigua `Ctrl+Shift+A`: Chrome, Word y Excel la usan, y un atajo global prevalece sobre ellos en todo el sistema
 
-**Nota sobre Flatpak/Wayland:** algunos compositores no permiten atajos globales registrados por aplicaciones. En ese caso, vincula el atajo del escritorio a `flatpak run tech.dongdongbh.mindwtr --quick-add`.
+Para usar tu propia combinación, haz clic en **Grabar** junto al ajuste y pulsa las teclas. Mindwtr rechaza las combinaciones que escriben un carácter, una letra o un número con un solo modificador (como `Ctrl+C`) y, en macOS, `Cmd+Space`, `Ctrl+Space` y `Cmd+Tab`. En Windows y Linux, si otra aplicación ya usa la combinación, tu atajo anterior sigue funcionando y Mindwtr te lo indica.
+
+**Nota sobre Flatpak/Wayland:** algunos compositores no permiten atajos globales registrados por aplicaciones. En ese caso, vincula el atajo del escritorio a `mindwtr --quick-add` (Flatpak: `flatpak run tech.dongdongbh.mindwtr --quick-add`).
 
 ### Icono de la bandeja
 

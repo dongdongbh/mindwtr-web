@@ -396,7 +396,9 @@ Defaults follow platform conventions:
 - Windows: disabled by default so Mindwtr never silently takes a key combination away from other apps; `Ctrl+Alt+M` is the recommended choice when you enable one
 - Avoid the legacy `Ctrl+Shift+A` option: Chrome, Word, and Excel all use it, and a global hotkey overrides them system-wide
 
-**Flatpak/Wayland note:** Some compositors do not allow app-registered global shortcuts. In that case, bind your desktop shortcut to `flatpak run tech.dongdongbh.mindwtr --quick-add` instead.
+To use your own combination, click **Record** next to the setting and press the keys. Mindwtr refuses a combination that types a character, a letter or digit with only one modifier (such as `Ctrl+C`), and `Cmd+Space`, `Ctrl+Space` and `Cmd+Tab` on macOS. On Windows and Linux, if another app already uses the combination, your previous shortcut keeps working and Mindwtr tells you.
+
+**Flatpak/Wayland note:** Some compositors do not allow app-registered global shortcuts. In that case, bind your desktop shortcut to `mindwtr --quick-add` instead (Flatpak: `flatpak run tech.dongdongbh.mindwtr --quick-add`).
 
 ### Tray Icon
 

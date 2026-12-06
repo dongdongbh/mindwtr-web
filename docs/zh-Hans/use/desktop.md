@@ -382,7 +382,9 @@ Mindwtr 可以在日历视图中叠加显示外部日历。在 macOS 上，它�
 - Windows：默认禁用，因此 Mindwtr 绝不会在未告知的情况下占用其他应用的组合键；启用快捷键时，推荐选择 `Ctrl+Alt+M`
 - 避免使用旧版 `Ctrl+Shift+A` 选项：Chrome、Word 和 Excel 都在使用它，而全局热键会在整个系统中覆盖这些应用的快捷键
 
-**Flatpak/Wayland 注意事项**：某些合成器不允许应用注册全局快捷键。在这种情况下，请将桌面快捷键绑定到 `flatpak run tech.dongdongbh.mindwtr --quick-add`。
+要使用自己的组合键，请点击该设置旁的**录制**，然后按下按键。Mindwtr 会拒绝会输入字符的组合、只带一个修饰键的字母或数字（例如 `Ctrl+C`），以及 macOS 上的 `Cmd+Space`、`Ctrl+Space` 和 `Cmd+Tab`。在 Windows 和 Linux 上，如果其他应用已经占用该组合，原来的快捷键会继续生效，Mindwtr 也会提示你。
+
+**Flatpak/Wayland 注意事项**：某些合成器不允许应用注册全局快捷键。在这种情况下，请将桌面快捷键绑定到 `mindwtr --quick-add`（Flatpak：`flatpak run tech.dongdongbh.mindwtr --quick-add`）。
 
 ### 托盘图标
 

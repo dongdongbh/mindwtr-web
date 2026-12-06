@@ -382,7 +382,9 @@ Les valeurs par défaut suivent les conventions de la plateforme :
 - Windows : désactivé par défaut afin que Mindwtr ne s’approprie jamais silencieusement une combinaison de touches utilisée par d’autres applications ; `Ctrl+Alt+M` est le choix recommandé lorsque vous en activez une
 - Évitez l’ancien raccourci `Ctrl+Shift+A` : Chrome, Word et Excel l’utilisent tous, et un raccourci global le remplace dans tout le système
 
-**Remarque sur Flatpak/Wayland :** certains compositeurs n’autorisent pas les raccourcis globaux enregistrés par les applications. Dans ce cas, associez plutôt votre raccourci de bureau à `flatpak run tech.dongdongbh.mindwtr --quick-add`.
+Pour utiliser votre propre combinaison, cliquez sur **Enregistrer** à côté du réglage et appuyez sur les touches. Mindwtr refuse les combinaisons qui saisissent un caractère, une lettre ou un chiffre avec un seul modificateur (comme `Ctrl+C`) et, sous macOS, `Cmd+Space`, `Ctrl+Space` et `Cmd+Tab`. Sous Windows et Linux, si une autre application utilise déjà la combinaison, votre raccourci précédent continue de fonctionner et Mindwtr vous le signale.
+
+**Remarque sur Flatpak/Wayland :** certains compositeurs n’autorisent pas les raccourcis globaux enregistrés par les applications. Dans ce cas, associez plutôt votre raccourci de bureau à `mindwtr --quick-add` (Flatpak : `flatpak run tech.dongdongbh.mindwtr --quick-add`).
 
 ### Icône de la zone de notification
 

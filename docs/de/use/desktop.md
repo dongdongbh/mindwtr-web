@@ -382,7 +382,9 @@ Standardwerte folgen Plattformkonventionen:
 - Windows: standardmäßig deaktiviert, damit Mindwtr anderen Apps keine Tastenkombination entzieht; `Ctrl+Alt+M` wird bei Aktivierung empfohlen
 - Vermeiden Sie `Ctrl+Shift+A`: Chrome, Word und Excel verwenden es, und ein globales Kürzel überschreibt sie systemweit.
 
-**Flatpak-/Wayland-Hinweis:** Einige Compositoren erlauben keine von Apps registrierten globalen Kürzel. Legen Sie dann `flatpak run tech.dongdongbh.mindwtr --quick-add` als Desktop-Kürzel fest.
+Für eine eigene Kombination klicken Sie neben der Einstellung auf **Aufnehmen** und drücken die Tasten. Mindwtr lehnt Kombinationen ab, die ein Zeichen eingeben, Buchstaben oder Ziffern mit nur einer Zusatztaste (etwa `Ctrl+C`) sowie unter macOS `Cmd+Space`, `Ctrl+Space` und `Cmd+Tab`. Unter Windows und Linux bleibt Ihr bisheriges Kürzel aktiv, wenn eine andere App die Kombination schon verwendet, und Mindwtr weist Sie darauf hin.
+
+**Flatpak-/Wayland-Hinweis:** Einige Compositoren erlauben keine von Apps registrierten globalen Kürzel. Legen Sie dann `mindwtr --quick-add` (Flatpak: `flatpak run tech.dongdongbh.mindwtr --quick-add`) als Desktop-Kürzel fest.
 
 ### Taskleistensymbol
 

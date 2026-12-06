@@ -382,7 +382,9 @@ Mindwtr 可在「行事曆」檢視疊加外部行事曆。macOS 可透過 Event
 - Windows：預設停用，以免 Mindwtr 默默搶走其他應用程式的按鍵組合；啟用時建議選擇 `Ctrl+Alt+M`
 - 避免舊版 `Ctrl+Shift+A` 選項：Chrome、Word 與 Excel 都會使用，而全域快速鍵會在整個系統中覆寫它們
 
-**Flatpak/Wayland 注意事項**：部分 compositor 不允許應用程式註冊全域快速鍵。此時請改為將桌面快速鍵綁定至 `flatpak run tech.dongdongbh.mindwtr --quick-add`。
+若要使用自己的按鍵組合，請點按該設定旁的**錄製**，然後按下按鍵。Mindwtr 會拒絕會輸入字元的組合、只搭配一個輔助鍵的字母或數字（例如 `Ctrl+C`），以及 macOS 上的 `Cmd+Space`、`Ctrl+Space` 與 `Cmd+Tab`。在 Windows 與 Linux 上，若其他應用程式已在使用該組合，原本的快速鍵會繼續運作，Mindwtr 也會提示你。
+
+**Flatpak/Wayland 注意事項**：部分 compositor 不允許應用程式註冊全域快速鍵。此時請改為將桌面快速鍵綁定至 `mindwtr --quick-add`（Flatpak：`flatpak run tech.dongdongbh.mindwtr --quick-add`）。
 
 ### 系統匣圖示
 

@@ -189,7 +189,7 @@ Tablero Kanban con columnas y función de arrastrar y soltar:
 - **Algún día/Tal vez**: elementos aplazados
 - **Terminadas**: tareas completadas
 
-Arrastra tarjetas dentro de una columna para establecer el orden manual del tablero. Mover una tarea a otro estado borra su orden en la columna anterior para que pueda ordenarse en la nueva.
+Arrastra tarjetas dentro de una columna para establecer el orden manual del tablero. Mover una tarea a otro estado borra su orden en la columna anterior para que pueda ordenarse en la nueva. Usa las flechas del encabezado de una columna para plegarla en una franja estrecha con su número de tareas; **Hecho** empieza plegada. Aún puedes soltar una tarjeta sobre una franja plegada.
 
 Usa el campo de búsqueda del Tablero para limitar las tarjetas visibles por título, notas, proyecto, contexto o etiqueta. El botón de filtro abre filtros rápidos de contextos, etiquetas, fechas de vencimiento y proyectos; las fichas de contexto y etiqueta pasan por los estados incluir, excluir (tachado) y desactivado, y **Borrar filtros** elimina tanto el texto de búsqueda como los filtros activos.
 

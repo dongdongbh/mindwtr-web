@@ -189,7 +189,7 @@ Kanban-Board mit Ziehen und Ablegen:
 - **Irgendwann/Vielleicht**: Zurückgestellte Einträge
 - **Erledigt**: Abgeschlossene Aufgaben
 
-Ziehen Sie Karten innerhalb einer Spalte, um die manuelle Board-Reihenfolge festzulegen. Beim Wechsel des Status wird die alte Spaltenreihenfolge entfernt, damit die Aufgabe in der neuen Spalte neu eingeordnet werden kann.
+Ziehen Sie Karten innerhalb einer Spalte, um die manuelle Board-Reihenfolge festzulegen. Beim Wechsel des Status wird die alte Spaltenreihenfolge entfernt, damit die Aufgabe in der neuen Spalte neu eingeordnet werden kann. Mit den Pfeilen im Spaltenkopf falten Sie eine Spalte zu einem schmalen Streifen mit ihrer Aufgabenzahl zusammen; **Erledigt** ist anfangs zusammengefaltet. Karten können Sie trotzdem auf einen zusammengefalteten Streifen ziehen.
 
 Das Board-Suchfeld filtert sichtbare Karten nach Titel, Notizen, Projekt, Kontext oder Tag. Die Filterschaltfläche bietet Schnellfilter für Kontexte, Tags, Fälligkeitsdaten und Projekte; Kontext- und Tag-Chips durchlaufen die Zustände Einschließen, Ausschließen (durchgestrichen) und Aus, und **Filter löschen** entfernt Suchtext und aktive Filter.
 

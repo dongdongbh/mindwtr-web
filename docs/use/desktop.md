@@ -197,7 +197,7 @@ Kanban-style drag-and-drop board with columns:
 - **Someday/Maybe**: Deferred items
 - **Done**: Completed tasks
 
-Drag cards within a column to set manual board order. Moving a task to another status clears its old column order so it can be ordered in the new column.
+Drag cards within a column to set manual board order. Moving a task to another status clears its old column order so it can be ordered in the new column. Use the arrows in a column header to fold the column into a thin strip with its task count; **Done** starts folded. You can still drop a card on a folded strip.
 
 Use the Board search field to narrow visible cards by title, notes, project, context, or tag. The filter button opens quick filters for contexts, tags, due dates, and projects; context and tag chips cycle through include, exclude (struck through), and off, and **Clear filters** removes both search text and active filters.
 

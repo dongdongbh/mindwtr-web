@@ -189,7 +189,7 @@ Tableau à colonnes de type Kanban avec glisser-déposer :
 - **Un jour/Peut-être** : éléments différés
 - **Terminé** : tâches terminées
 
-Faites glisser les cartes dans une colonne pour définir manuellement leur ordre dans le tableau. Déplacer une tâche vers un autre statut efface son ordre dans l’ancienne colonne afin qu’elle puisse être ordonnée dans la nouvelle.
+Faites glisser les cartes dans une colonne pour définir manuellement leur ordre dans le tableau. Déplacer une tâche vers un autre statut efface son ordre dans l’ancienne colonne afin qu’elle puisse être ordonnée dans la nouvelle. Utilisez les flèches de l’en-tête d’une colonne pour la replier en une bande étroite avec son nombre de tâches ; **Terminé** est repliée au départ. Vous pouvez toujours déposer une carte sur une bande repliée.
 
 Utilisez le champ de recherche du Tableau pour limiter les cartes visibles selon le titre, les notes, le projet, le contexte ou l’étiquette. Le bouton de filtre ouvre des filtres rapides pour les contextes, les étiquettes, les échéances et les projets ; les pastilles de contexte et d’étiquette passent par les états inclure, exclure (barré) et désactivé, et **Effacer les filtres** supprime à la fois le texte de recherche et les filtres actifs.
 

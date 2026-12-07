@@ -553,7 +553,7 @@ Focus keeps future-start tasks and later tasks in sequential projects out of its
 
 Default Next Actions order is due-soon actions first, undated actions next, and far-future due actions last. Within the same bucket, Focus uses priority when enabled, then start time, creation date, title, and id. See [GTD Workflow in Mindwtr](/use/gtd-workflow#how-focus-sorts-available-actions) for the full logic.
 
-The list icon beside **Filters** in the Focus header toggles **Details**: turn it off and every row collapses to its title, hiding the description preview and metadata line, with each device remembering the choice.
+The Focus filter bar places **Filters**, the **Details** list toggle, and your saved filter chips in a consistent row. Turn **Details** off and every row collapses to its title, hiding the description preview and metadata line, with each device remembering the choice.
 
 ### Features
 
@@ -603,7 +603,7 @@ This works the same on Android and iOS. Explicit Edit actions still open Edit, a
 
 In Preview, tap **Mark Done** in the status card to save your current edits and complete the task. This includes pending checklist changes. The editor closes after saving succeeds; if saving fails, it keeps the draft so you can retry. The action is unavailable for Reference, finished, or read-only tasks.
 
-The editor starts minimal. Tap **More options** to reveal advanced fields; any field with existing content stays visible.
+The editor starts minimal. Single-value fields (Status, Destination, Section, dates, Repeat, Priority, Energy, Estimate, and Person) appear on compact one-line rows that open a small menu or bottom sheet when tapped. Tap **More options** to reveal advanced fields; any field with existing content stays visible.
 
 Tap the **Focus** star in the mobile editor to choose whether a task belongs in Today's Focus. The change takes effect when you tap **Save**; leaving the editor without saving discards it. If the task has a future start date, saving the star queues it for that day without using one of today's Focus slots. A due date alone does not defer it.
 
@@ -753,6 +753,8 @@ Starting with v1.3.4, **Convert to section…** in the project actions menu move
 Conversion requires active projects. Parallel projects can be converted into parallel destinations. A sequential project can also be converted into a destination already set to **Sequential → Within sections**: the new section keeps its task sequence, while other sections continue independently. A sequential project converted into a **Per section** destination becomes a Sequential section. Conversion never changes the destination’s flow mode. The source cannot have sections or project metadata that a section cannot retain, such as attachments, dates, tags, a priority star, or a custom task sort. Task attachments and dates do not block conversion. **Undo** also restores the source project’s sequential mode and task order.
 
 Starting with v1.4.0, **Convert to project** in a section’s **⋯** menu turns that section into its own project. The new project takes the section’s name and notes, plus the original project’s Area and status. It is Sequential if the section was sequential, and Parallel otherwise. All non-deleted tasks in the section move into it in the same order, and the section is removed. A message shows the new project’s name and task count, with **Undo**. The original project must be active.
+
+Starting with v1.4.0, **Move to project** in a section’s **⋯** menu moves that section and all its non-deleted tasks into another active project in the same order, keeping the section’s notes and offering **Undo**.
 
 The **Project Section** field in the task editor assigns a task to one of the sections in its current project. It only matters after the task belongs to a project that has sections; otherwise, leave it blank.
 
@@ -919,7 +921,7 @@ Starting with v1.3.4, Android discards one-time reminders that arrive more than 
 ### General
 
 - **Appearance**: System, Light, Dark, Material 3 (Light), Material 3 (Dark), E-Ink, Nord, Catppuccin Macchiato, Dracula, Gruvbox Light, Gruvbox Dark, Sepia, or OLED / Midnight. Choose **System (Light / OLED Dark)** for the normal light palette in light mode and OLED in dark mode. **OLED / Midnight** stays black in either mode.
-- **Language**: English, Chinese (Simplified), Chinese (Traditional), Hindi, Spanish, Arabic, French, Portuguese (Brazil), Russian, German, Japanese, Persian, Vietnamese, Turkish, Korean, Italian, Polish, Dutch, Czech, Swedish, Danish, Hungarian, Ukrainian
+- **Language**: 24 languages: English, Chinese (Simplified), Chinese (Traditional), Hindi, Spanish, Arabic, French, Portuguese (Brazil), Russian, German, Japanese, Persian, Vietnamese, Turkish, Korean, Italian, Polish, Dutch, Czech, Swedish, Danish, Hungarian, Ukrainian, and Indonesian
 - **Date format**: On iOS, **System** uses supported Gregorian short-date preferences from the device. After changing the device preference, return to Mindwtr to refresh task dates and the Settings preview. An explicit format overrides System; unsupported patterns use the locale fallback.
 - **App lock**: Asks for your device lock (fingerprint, face or passcode) when you open Mindwtr or return to it. It protects what the app shows, not the database on the phone. While App lock is on, **Require unlock** sets how long Mindwtr can stay in the background before it asks again: **Immediately** (the default), **After 1 minute**, **After 5 minutes** or **After 15 minutes**. Opening Mindwtr after it was closed always asks. This setting stays on this phone. It does not sync, and restoring a backup does not change it.
 

@@ -139,6 +139,8 @@ Conversion requires active projects. Parallel projects can be converted into par
 
 Starting with v1.4.0, **Convert to project** in a section’s **⋯** menu turns that section into its own project. The new project takes the section’s name and notes, plus the original project’s Area and status. It is Sequential if the section was sequential, and Parallel otherwise. All non-deleted tasks in the section move into it in the same order, and the section is removed. A message shows the new project’s name and task count, with **Undo**. The original project must be active.
 
+Starting with v1.4.0, **Move to project** in a section’s **⋯** menu moves that section and all its non-deleted tasks into another active project in the same order, keeping the section’s notes and offering **Undo**.
+
 The **Project Section** field in the task editor assigns a task to one of the sections in its current project. It only has a useful value after the task belongs to a project that has sections.
 
 drag the grip on a section header to reorder sections within the same project, in either list or columns view. The section menu’s Move up/down (or left/right) actions remain available. Dragging uses the same saved section order as those actions. To create a task directly in a section, use that section header’s **+** button; the project and section are filled in for you.
@@ -631,7 +633,7 @@ Use the sort dropdown to order tasks by:
 - Due date
 - Start date
 - Review date
-- Priority (highest first, tasks without a priority last; shown while Priorities is enabled; not offered in Done, Archive or as a project's own sort)
+- Priority (highest first, tasks without a priority last; shown while Priorities is enabled; available in projects too, not offered in Done or Archive)
 - Time estimate (shortest first, tasks without an estimate last; shown while Time estimates is enabled)
 - Title (alphabetical)
 - Created (oldest/newest)
@@ -697,8 +699,8 @@ Access Settings from the sidebar.
 - **Appearance**: System, Light, Dark, E-Ink, Nord, Catppuccin Macchiato, Dracula, Gruvbox Light, Gruvbox Dark, Sepia, or OLED / Midnight. Choose **System (Light / OLED Dark)** for the normal light palette in light mode and OLED in dark mode. **OLED / Midnight** stays black in either mode.
 - **Font**: Pick any font installed on this computer, or keep the app default. Click the field to browse the list or start typing to narrow it. The list comes from the operating system, and a chosen font that is later uninstalled falls back to the default.
 - **Density**: Comfortable, Compact, or Condensed list rows
-- **Language**: English, Chinese (Simplified), Chinese (Traditional), Hindi, Spanish, Arabic, French, Portuguese (Brazil), Russian, German, Japanese, Persian, Vietnamese, Turkish, Korean, Italian, Polish, Dutch, Czech, Swedish, Danish, Hungarian, Ukrainian
-- **Sidebar views**: Hide sidebar entries you don't use, such as Someday/Maybe, Calendar, or Board. Inbox and Projects always stay visible. The choice applies to this device only, and hidden views keep their data and are still reachable from search. In the upcoming desktop update, an ordinary launch opens Inbox if the view Mindwtr would otherwise open is hidden. An explicit view link still opens its destination.
+- **Language**: 24 languages: English, Chinese (Simplified), Chinese (Traditional), Hindi, Spanish, Arabic, French, Portuguese (Brazil), Russian, German, Japanese, Persian, Vietnamese, Turkish, Korean, Italian, Polish, Dutch, Czech, Swedish, Danish, Hungarian, Ukrainian, and Indonesian
+- **Sidebar views**: Hide sidebar entries you don't use, such as Someday/Maybe, Calendar, or Board, or turn on **Next Actions** as its own sidebar item under Lists (off by default). Inbox and Projects always stay visible. The choice applies to this device only, and hidden views keep their data and are still reachable from search. An ordinary launch opens Inbox if the view Mindwtr would otherwise open is hidden. An explicit view link still opens its destination.
 
 ### Notifications
 

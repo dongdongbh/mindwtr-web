@@ -739,6 +739,8 @@ Ouvrez les Projets depuis **Menu → Projets**.
 - Terminez le projet depuis **Actions** dans les détails du projet — les tâches restantes sont terminées avec lui, le projet passe dans la section **Terminés** en bas de la liste des projets, et **Réactiver** annule cette action
 - Dupliquez le projet — faites glisser sa ligne vers la droite dans la liste des projets, ou utilisez **Dupliquer** dans la fiche de détail — pour copier ses sections et ses tâches dans une nouvelle copie (voir [Listes réutilisables](/fr/use/reusable-lists))
 
+À partir de v1.4.0, **Convertir en projet** dans le menu **⋯** d’une section transforme cette section en projet à part entière. Le nouveau projet reprend le nom et les notes de la section, ainsi que le domaine et le statut du projet d’origine. Il est Séquentiel si la section était séquentielle, et Parallèle dans le cas contraire. Toutes les tâches non supprimées de la section passent dans le nouveau projet dans le même ordre, et la section est supprimée. Une notification affiche le nom du nouveau projet et le nombre de tâches, avec **Annuler**. Le projet d’origine doit être actif.
+
 Le champ **Section du projet** de l’éditeur de tâche affecte une tâche à l’une des sections de son projet actuel. Il n’a d’importance qu’une fois la tâche rattachée à un projet comportant des sections ; sinon, laissez-le vide.
 
 ### Séquentiel ou parallèle

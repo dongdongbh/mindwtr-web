@@ -739,6 +739,8 @@ Abre Proyectos desde **Menú → Proyectos**.
 - Completa el proyecto desde **Acciones** en los detalles del proyecto; las tareas restantes se completan con él, el proyecto pasa a la sección **Completados** al final de la lista de proyectos y **Reactivar** lo deshace
 - Duplica el proyecto: desliza su fila hacia la derecha en la lista de proyectos, o usa **Duplicar** en la ficha de detalle, para copiar sus secciones y tareas en una copia nueva (consulta [Listas reutilizables](/es/use/reusable-lists))
 
+A partir de v1.4.0, **Convertir en proyecto** en el menú **⋯** de una sección convierte esa sección en un proyecto propio. El proyecto nuevo toma el nombre y las notas de la sección, además del área y el estado del proyecto original. Es Secuencial si la sección era secuencial, y Paralelo en caso contrario. Todas las tareas no eliminadas de la sección pasan al proyecto nuevo en el mismo orden, y la sección se elimina. Un aviso muestra el nombre del proyecto nuevo y el número de tareas, con **Deshacer**. El proyecto original debe estar activo.
+
 El campo **Sección del proyecto** del editor asigna una tarea a una de las secciones de su proyecto actual. Solo importa cuando la tarea pertenece a un proyecto con secciones; de lo contrario, déjalo vacío.
 
 ### Secuencial frente a paralelo

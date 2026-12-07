@@ -752,6 +752,8 @@ Starting with v1.3.4, **Convert to section…** in the project actions menu move
 
 Conversion requires active projects. Parallel projects can be converted into parallel destinations. A sequential project can also be converted into a destination already set to **Sequential → Within sections**: the new section keeps its task sequence, while other sections continue independently. A sequential project converted into a **Per section** destination becomes a Sequential section. Conversion never changes the destination’s flow mode. The source cannot have sections or project metadata that a section cannot retain, such as attachments, dates, tags, a priority star, or a custom task sort. Task attachments and dates do not block conversion. **Undo** also restores the source project’s sequential mode and task order.
 
+Starting with v1.4.0, **Convert to project** in a section’s **⋯** menu turns that section into its own project. The new project takes the section’s name and notes, plus the original project’s Area and status. It is Sequential if the section was sequential, and Parallel otherwise. All non-deleted tasks in the section move into it in the same order, and the section is removed. A message shows the new project’s name and task count, with **Undo**. The original project must be active.
+
 The **Project Section** field in the task editor assigns a task to one of the sections in its current project. It only matters after the task belongs to a project that has sections; otherwise, leave it blank.
 
 ### Sequential vs Parallel

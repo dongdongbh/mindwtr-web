@@ -692,6 +692,8 @@ Unter **Menü → Projekte**.
 - Projekt über **Aktionen** in den Projektdetails abschließen; übrige Aufgaben werden mit abgeschlossen, das Projekt wandert in den Abschnitt **Abgeschlossen** am Ende der Projektliste, und **Reaktivieren** macht dies rückgängig
 - Projekt duplizieren — Projektzeile in der Liste nach rechts wischen oder **Duplizieren** in der Projektdetailansicht verwenden —, um Abschnitte und Aufgaben in eine frische Kopie zu übernehmen (siehe [Wiederverwendbare Listen](/de/use/reusable-lists))
 
+Ab v1.4.0 verwandelt **In Projekt umwandeln** im **⋯**-Menü eines Abschnitts diesen Abschnitt in ein eigenes Projekt. Das neue Projekt übernimmt Namen und Notizen des Abschnitts sowie Bereich und Status des ursprünglichen Projekts. Es ist Sequenziell, wenn der Abschnitt sequenziell war, sonst Parallel. Alle nicht gelöschten Aufgaben des Abschnitts wechseln in derselben Reihenfolge in das neue Projekt, und der Abschnitt wird entfernt. Eine Meldung zeigt Namen und Aufgabenzahl des neuen Projekts mit **Rückgängig**. Das ursprüngliche Projekt muss aktiv sein.
+
 **Projektabschnitt** ist nur bei Aufgaben in Projekten mit Abschnitten relevant.
 
 ### Sequenziell und parallel

@@ -131,6 +131,8 @@ Resultados de varios pasos que contienen tareas relacionadas.
 - **Completar**: usa **Completar** en el menú **...** del encabezado del proyecto cuando se alcance el resultado; sus tareas restantes se completan con él, el proyecto pasa a la sección **Completados** al final de la barra lateral y **Reactivar** lo deshace
 - **Duplicar**: haz clic derecho en un proyecto de la barra lateral, o usa **Duplicar** en el menú **...** de la cabecera del proyecto, para copiar el proyecto entero con sus secciones y tareas. La copia empieza de cero: consulta [Listas reutilizables](/es/use/reusable-lists)
 
+A partir de v1.4.0, **Convertir en proyecto** en el menú **⋯** de una sección convierte esa sección en un proyecto propio. El proyecto nuevo toma el nombre y las notas de la sección, además del área y el estado del proyecto original. Es Secuencial si la sección era secuencial, y Paralelo en caso contrario. Todas las tareas no eliminadas de la sección pasan al proyecto nuevo en el mismo orden, y la sección se elimina. Un aviso muestra el nombre del proyecto nuevo y el número de tareas, con **Deshacer**. El proyecto original debe estar activo.
+
 El campo **Sección del proyecto** del editor asigna una tarea a una de las secciones de su proyecto actual. Solo tiene un valor útil cuando la tarea pertenece a un proyecto que contiene secciones.
 
 arrastra el asa de la cabecera de una sección para reordenarla dentro del mismo proyecto, en vista de lista o columnas. El menú conserva las acciones de mover arriba/abajo (o izquierda/derecha). Arrastrar cambia el mismo orden guardado que esas acciones. Para crear una tarea directamente en una sección, usa el botón **+** de su cabecera; el proyecto y la sección ya estarán seleccionados.

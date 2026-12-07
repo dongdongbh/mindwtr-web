@@ -565,6 +565,7 @@ mindwtr-mcp permite conservar o cambiar el título de un enlace existente a un r
 - **`mindwtr_add_task`**: Crea una tarea nueva. Admite lenguaje natural en `quickAdd` (por ejemplo, "Buy milk @errands /due:tomorrow"). También admite adjuntos de enlace mediante `attachments`.
 - **`mindwtr_update_task`**: Actualiza una tarea existente, incluidos campos de programación como `dueDate`, `startTime`, `reviewAt` e `isFocusedToday` (permite borrar campos con `null`). `attachments` define los adjuntos de enlace: la lista que envías es el conjunto completo de enlaces, los enlaces que omitas se eliminan, los adjuntos de archivo nunca se tocan y `null` borra todos los enlaces.
 - **`mindwtr_complete_task`**: Marca una tarea como completada.
+- **`mindwtr_reopen_task`**: Reabre una tarea ordinaria completada o archivada (API local y MCP integrado de escritorio; las tareas recurrentes en estado final requieren la app).
 - **`mindwtr_delete_task`**: Elimina una tarea de forma lógica.
 - **`mindwtr_restore_task`**: Restaura una tarea eliminada de forma lógica.
 - **`mindwtr_add_project`**: Crea un proyecto nuevo, incluidos `startDate`, `dueDate` y `reviewAt` opcionales. También acepta adjuntos de enlace mediante `attachments`.
@@ -606,6 +607,7 @@ Usa esta matriz para decidir si ejecutar el servidor en modo de solo lectura o c
 | `mindwtr_add_task`      | Tabla de tareas           | Inserción              | Denegado         | Permitido        |
 | `mindwtr_update_task`   | Tabla de tareas           | Actualización              | Denegado         | Permitido        |
 | `mindwtr_complete_task` | Tabla de tareas           | Actualización del estado       | Denegado         | Permitido        |
+| `mindwtr_reopen_task`   | Tabla de tareas (API local / MCP de escritorio) | Reapertura de estado | Denegado | Permitido |
 | `mindwtr_delete_task`   | Tabla de tareas           | Eliminación lógica         | Denegado         | Permitido        |
 | `mindwtr_restore_task`  | Tabla de tareas           | Restauración de eliminación lógica | Denegado         | Permitido        |
 | `mindwtr_add_project`   | Tabla de proyectos        | Inserción              | Denegado         | Permitido        |
@@ -898,7 +900,7 @@ Las herramientas para crear y actualizar tareas y proyectos aceptan `viewSection
 - `energyLevel`: `low | medium | high`
 - `assignedTo`: string
 - `timeEstimate`: `5min | 10min | 15min | 30min | 1hr | 2hr | 3hr | 4hr | 4hr+`
-- Otros campos editables: `areaId`, `reviewAt`, `taskMode`, `relativeStartOffset`, `showFutureRecurrence`, `pushCount`, `checklist`, `textDirection`, `location`, `isFocusedToday`, `timeSpentMinutes`, `suppressMindwtrReminders`, `repeatReminderMinutes`, `viewSectionIds`, `attachments`
+- Otros campos editables: `areaId`, `reviewAt`, `cancelledAt`, `taskMode`, `relativeStartOffset`, `showFutureRecurrence`, `pushCount`, `checklist`, `textDirection`, `location`, `isFocusedToday`, `timeSpentMinutes`, `suppressMindwtrReminders`, `reminderPolicy` (`inherit | send | skip | start | due`), `repeatReminderMinutes`, `dueReminderLeadMinutes`, `startReminderLeadMinutes`, `viewSectionIds`, `attachments`
 
 **Ejemplo**
 
@@ -913,7 +915,7 @@ Las herramientas para crear y actualizar tareas y proyectos aceptan `viewSection
 **Campos de entrada**
 
 - `id`: string (UUID de la tarea)
-- `title`, `status`, `projectId`, `sectionId`, `areaId`, `dueDate`, `startTime`, `contexts`, `tags`, `description`, `priority`, `energyLevel`, `assignedTo`, `timeEstimate`, `reviewAt`, `taskMode`, `relativeStartOffset`, `showFutureRecurrence`, `pushCount`, `checklist`, `textDirection`, `location`, `isFocusedToday`, `timeSpentMinutes`, `suppressMindwtrReminders`, `repeatReminderMinutes`, `order`, `boardOrder`, `focusOrder`, `viewSectionIds`, `attachments`
+- `title`, `status`, `projectId`, `sectionId`, `areaId`, `dueDate`, `startTime`, `cancelledAt`, `contexts`, `tags`, `description`, `priority`, `energyLevel`, `assignedTo`, `timeEstimate`, `reviewAt`, `taskMode`, `relativeStartOffset`, `showFutureRecurrence`, `pushCount`, `checklist`, `textDirection`, `location`, `isFocusedToday`, `timeSpentMinutes`, `suppressMindwtrReminders`, `reminderPolicy` (`inherit | send | skip | start | due`), `repeatReminderMinutes`, `dueReminderLeadMinutes`, `startReminderLeadMinutes`, `order`, `boardOrder`, `focusOrder`, `viewSectionIds`, `attachments`
 - `recurrence`: objeto de recurrencia, cadena RRULE de RFC 5545 o `null` para borrarla
 
 **Notas**
@@ -958,6 +960,7 @@ Disponible en el MCP integrado de escritorio y en el modo API local independient
 
 - `title`: string
 - `color`: string (opcional)
+- `colorOverride`: cadena hexadecimal `#RRGGBB` o `null` para seguir el color del Área (opcional; modos SQLite y Cloud)
 - `status`: `active | someday | waiting | archived` (opcional)
 - `areaId`: string or `null`
 - `isSequential`: boolean (opcional)
@@ -973,7 +976,7 @@ Disponible en el MCP integrado de escritorio y en el modo API local independient
 **Campos de entrada**
 
 - `id`: string (UUID del proyecto)
-- `title`, `color`, `status`, `areaId`, `isSequential`, `isFocused`, `startDate`, `dueDate`, `reviewAt`, `supportNotes`, `viewSectionIds`, `attachments`
+- `title`, `color`, `colorOverride`, `status`, `areaId`, `isSequential`, `isFocused`, `startDate`, `dueDate`, `reviewAt`, `supportNotes`, `viewSectionIds`, `attachments`
 
 ### `mindwtr_delete_project` (escritura)
 

@@ -20,9 +20,12 @@ Verwenden Sie in der Produktion `MINDWTR_CLOUD_AUTH_TOKENS` oder `MINDWTR_CLOUD_
 
 ```text
 GET /health
+GET /ready
 ```
 
-Gibt den Zustand des Servers ohne Authentifizierung zurück.
+`GET /health` gibt den Zustand des Servers ohne Authentifizierung zurück.
+
+`GET /ready` prüft ohne Authentifizierung (mit Ratenbegrenzung), ob das Datenverzeichnis intakt und beschreibbar ist. Es liefert `200` mit `{ "ok": true }`, oder `503` mit `{ "ok": false }`, wenn der Speicher nicht verfügbar ist.
 
 ## Snapshot-Synchronisierung
 
@@ -58,13 +61,15 @@ Abfrageparameter für Listen:
 | `isFocusedToday` | `true`/`1` liefert markierte Aufgaben, einschließlich nächster Aktionen mit zukünftigem Start, die für den Fokus vorgemerkt sind; `false`/`0` liefert die übrigen. Weglassen bedeutet kein Filter. |
 | `limit`, `offset` | Seitengröße und Startversatz. |
 
+`GET /v1/tasks` sortiert passende Aufgaben nach Status (`inbox`, `next`, `waiting`, `someday`, `reference`, `done`, `archived`), dann nach Fälligkeitsdatum und Erstellungszeit, bevor `limit` und `offset` angewendet werden.
+
 Beim Erstellen werden entweder `title` oder die Schnelleingabe `input` sowie optional `props` akzeptiert. Patch akzeptiert Aufgabenfelder, die von der Cloud-Validierungsschicht unterstützt werden, und erhöht die Metadaten der Synchronisierungsrevision.
 
-Beim Erstellen akzeptiert `props` diese Aufgabenfelder: `status`, `projectId`, `sectionId`, `areaId`, `description`, `priority`, `dueDate`, `startTime`, `relativeStartOffset`, `reviewAt`, `recurrence`, `showFutureRecurrence`, `contexts`, `tags`, `checklist`, `attachments`, `assignedTo`, `location`, `energyLevel`, `timeEstimate`, `timeSpentMinutes`, `taskMode`, `textDirection`, `isFocusedToday`, `pushCount`, `repeatReminderMinutes`, `suppressMindwtrReminders` und `viewSectionIds`. `title` ist ein Feld auf oberster Ebene, kein Prop. Patch akzeptiert dieselben Felder sowie `title`, `order`, `orderNum`, `boardOrder` und `focusOrder`. Servergesteuerte Felder wie `id`, `createdAt`, `updatedAt`, `completedAt`, `deletedAt` und `rev` können vom Client nie geschrieben werden. Die Listen stammen aus dem `cloudWrite`-Flag in `packages/core/src/task-sync-schema.ts`; diese Datei ist daher die aktuelle Referenz.
+Beim Erstellen akzeptiert `props` diese Aufgabenfelder: `status`, `projectId`, `sectionId`, `areaId`, `description`, `priority`, `dueDate`, `startTime`, `relativeStartOffset`, `reviewAt`, `cancelledAt`, `recurrence`, `showFutureRecurrence`, `contexts`, `tags`, `checklist`, `attachments`, `assignedTo`, `location`, `energyLevel`, `timeEstimate`, `timeSpentMinutes`, `taskMode`, `textDirection`, `isFocusedToday`, `pushCount`, `reminderPolicy`, `repeatReminderMinutes`, `dueReminderLeadMinutes`, `startReminderLeadMinutes`, `suppressMindwtrReminders` und `viewSectionIds`. `title` ist ein Feld auf oberster Ebene, kein Prop. Patch akzeptiert dieselben Felder sowie `title`, `order`, `orderNum`, `boardOrder` und `focusOrder`. Servergesteuerte Felder wie `id`, `createdAt`, `updatedAt`, `completedAt`, `deletedAt` und `rev` können vom Client nie geschrieben werden. Die Listen stammen aus dem `cloudWrite`-Flag in `packages/core/src/task-sync-schema.ts`; diese Datei ist daher die aktuelle Referenz.
 
 `assignedTo` ist der Name einer einzelnen Person als Zeichenfolge, zum Beispiel `"Alex"`, kein Array von Personen-IDs. Mit `null` oder `""` wird die Zuweisung entfernt. Beim Erstellen und Aktualisieren von Aufgaben über REST werden Arrays, Objekte, Zahlen und boolesche Werte mit HTTP 400 abgelehnt. Die Suche ignoriert bereits gespeicherte Zuweisungen mit ungültigem Datentyp, ohne sie umzuschreiben.
 
-Ab Mindwtr Cloud 1.2.8 liefern `GET /v1/tasks/:id` und `GET /v1/projects/:id` einen starken `ETag`. Um die gelesene Version zu ändern, sende diesen Wert im Header `If-Match` beim zugehörigen `PATCH`. Der Server prüft den aktuellen Datensatz innerhalb seiner Schreibsperre. Hat sich der Datensatz geändert, auch nur ein Anhang, antwortet er mit `412 Precondition Failed`, ohne zu schreiben. Lies den Datensatz erneut und erstelle die Änderung neu, bevor du es noch einmal versuchst. Ohne `If-Match` bleibt das bisherige bedingungslose Patch-Verhalten erhalten.
+`GET /v1/tasks/:id`, `GET /v1/projects/:id`, `GET /v1/sections/:id` und `GET /v1/areas/:id` liefern einen starken `ETag` (Aufgaben und Projekte ab 1.2.8, Abschnitte und Bereiche ab 1.4.0). Um die gelesene Version zu ändern, sende diesen Wert im Header `If-Match` beim zugehörigen `PATCH`. Der Server prüft den aktuellen Datensatz innerhalb seiner Schreibsperre. Hat sich der Datensatz geändert, auch nur ein Anhang, antwortet er mit `412 Precondition Failed`, ohne zu schreiben. Lies den Datensatz erneut und erstelle die Änderung neu, bevor du es noch einmal versuchst. Ohne `If-Match` bleibt das bisherige bedingungslose Patch-Verhalten erhalten.
 
 Setze bei Automatisierungen `status` innerhalb von `props` und lasse `dueDate` weg, wenn es keine Frist gibt. `attachments` muss ein Array von Anhangsobjekten sein, keine URL-Zeichenfolge. Ein Link-Anhang benötigt eine ID, `kind: "link"`, Titel, URI sowie Erstellungs- und Änderungszeit wie im Beispiel. Erzeuge für jeden neuen Anhang eine eindeutige ID und behalte sie beim Bearbeiten desselben Links bei. Eine URL kann auch in `props.description` stehen, wenn sie nur in den Aufgabennotizen benötigt wird.
 

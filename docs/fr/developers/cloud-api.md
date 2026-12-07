@@ -20,9 +20,12 @@ Utilisez `MINDWTR_CLOUD_AUTH_TOKENS` ou `MINDWTR_CLOUD_AUTH_TOKENS_FILE` en prod
 
 ```text
 GET /health
+GET /ready
 ```
 
-Renvoie l’état du serveur sans authentification.
+`GET /health` renvoie l’état du serveur sans authentification.
+
+`GET /ready` vérifie sans authentification (avec limitation de débit) que le répertoire de données est intact et accessible en écriture. Il renvoie `200` avec `{ "ok": true }`, ou `503` avec `{ "ok": false }` si le stockage est indisponible.
 
 ## Synchronisation des instantanés
 
@@ -58,13 +61,15 @@ Paramètres de requête de la liste :
 | `isFocusedToday` | `true`/`1` renvoie les tâches étoilées, y compris les actions suivantes à début futur en attente de Focus ; `false`/`0` renvoie les autres. Omettez-le pour ne pas filtrer. |
 | `limit`, `offset` | Taille de la page et décalage de départ. |
 
+`GET /v1/tasks` trie les tâches correspondantes par statut (`inbox`, `next`, `waiting`, `someday`, `reference`, `done`, `archived`), puis par date d’échéance et date de création, avant d’appliquer `limit` et `offset`.
+
 La création accepte soit `title`, soit l’`input` d’ajout rapide, ainsi que des `props` facultatives. La modification accepte les champs de tâche pris en charge par la couche de validation du cloud et incrémente les métadonnées de révision de synchronisation.
 
-À la création, `props` accepte ces champs de tâche : `status`, `projectId`, `sectionId`, `areaId`, `description`, `priority`, `dueDate`, `startTime`, `relativeStartOffset`, `reviewAt`, `recurrence`, `showFutureRecurrence`, `contexts`, `tags`, `checklist`, `attachments`, `assignedTo`, `location`, `energyLevel`, `timeEstimate`, `timeSpentMinutes`, `taskMode`, `textDirection`, `isFocusedToday`, `pushCount`, `repeatReminderMinutes`, `suppressMindwtrReminders` et `viewSectionIds`. `title` est un champ de premier niveau, pas une prop. La modification accepte les mêmes champs plus `title`, `order`, `orderNum`, `boardOrder` et `focusOrder`. Les champs gérés par le serveur, comme `id`, `createdAt`, `updatedAt`, `completedAt`, `deletedAt` et `rev`, ne sont jamais modifiables par le client. Les listes proviennent de l’indicateur `cloudWrite` dans `packages/core/src/task-sync-schema.ts` ; ce fichier est donc la référence actuelle.
+À la création, `props` accepte ces champs de tâche : `status`, `projectId`, `sectionId`, `areaId`, `description`, `priority`, `dueDate`, `startTime`, `relativeStartOffset`, `reviewAt`, `cancelledAt`, `recurrence`, `showFutureRecurrence`, `contexts`, `tags`, `checklist`, `attachments`, `assignedTo`, `location`, `energyLevel`, `timeEstimate`, `timeSpentMinutes`, `taskMode`, `textDirection`, `isFocusedToday`, `pushCount`, `reminderPolicy`, `repeatReminderMinutes`, `dueReminderLeadMinutes`, `startReminderLeadMinutes`, `suppressMindwtrReminders` et `viewSectionIds`. `title` est un champ de premier niveau, pas une prop. La modification accepte les mêmes champs plus `title`, `order`, `orderNum`, `boardOrder` et `focusOrder`. Les champs gérés par le serveur, comme `id`, `createdAt`, `updatedAt`, `completedAt`, `deletedAt` et `rev`, ne sont jamais modifiables par le client. Les listes proviennent de l’indicateur `cloudWrite` dans `packages/core/src/task-sync-schema.ts` ; ce fichier est donc la référence actuelle.
 
 `assignedTo` contient le nom d’une seule personne sous forme de chaîne, par exemple `"Alex"`, et non un tableau d’identifiants de personnes. Utilisez `null` ou `""` pour supprimer l’affectation. La création et la modification de tâches via REST rejettent les tableaux, objets, nombres et booléens avec HTTP 400. La recherche ignore les affectations déjà stockées dont le type est incorrect, sans les réécrire.
 
-Mindwtr Cloud 1.2.8 et les versions suivantes renvoient un `ETag` fort pour `GET /v1/tasks/:id` et `GET /v1/projects/:id`. Pour modifier la version que vous avez lue, transmettez cette valeur dans `If-Match` avec le `PATCH` correspondant. Le serveur vérifie le contenu actuel sous son verrou d’écriture et renvoie `412 Precondition Failed` sans écrire si le contenu a changé, y compris si seule une pièce jointe a changé. Relisez le contenu et reconstruisez votre modification avant de réessayer. Sans `If-Match`, le comportement précédent de modification sans condition reste inchangé.
+`GET /v1/tasks/:id`, `GET /v1/projects/:id`, `GET /v1/sections/:id` et `GET /v1/areas/:id` renvoient un `ETag` fort (tâches et projets depuis 1.2.8, sections et domaines depuis 1.4.0). Pour modifier la version que vous avez lue, transmettez cette valeur dans `If-Match` avec le `PATCH` correspondant. Le serveur vérifie le contenu actuel sous son verrou d’écriture et renvoie `412 Precondition Failed` sans écrire si le contenu a changé, y compris si seule une pièce jointe a changé. Relisez le contenu et reconstruisez votre modification avant de réessayer. Sans `If-Match`, le comportement précédent de modification sans condition reste inchangé.
 
 Pour les automatisations, placez `status` dans `props` et omettez `dueDate` si aucune échéance n’est définie. `attachments` doit être un tableau d’objets de pièce jointe, pas une chaîne contenant une URL. Pour joindre un lien, fournissez un ID, `kind: "link"`, un titre, une URI et les dates de création et de modification, comme dans l’exemple. Générez un ID unique pour chaque nouvelle pièce jointe et conservez-le lors de la modification de ce lien. Vous pouvez aussi placer l’URL dans `props.description` si elle doit seulement figurer dans les notes de la tâche.
 

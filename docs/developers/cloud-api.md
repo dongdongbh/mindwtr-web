@@ -20,9 +20,12 @@ Use `MINDWTR_CLOUD_AUTH_TOKENS` or `MINDWTR_CLOUD_AUTH_TOKENS_FILE` in productio
 
 ```text
 GET /health
+GET /ready
 ```
 
-Returns server health without authentication.
+`GET /health` returns server liveness without authentication.
+
+`GET /ready` checks that the configured data directory is intact and writable without authentication, subject to unauthenticated IP rate limiting. It returns `200` with `{ "ok": true }` when storage is ready, or `503` with `{ "ok": false }` when storage is unavailable.
 
 ## Snapshot Sync
 
@@ -58,13 +61,15 @@ List query parameters:
 | `isFocusedToday` | `true`/`1` returns starred tasks, including future-start Next actions queued for Focus; `false`/`0` returns the rest. Omit for no filter. |
 | `limit`, `offset` | Page size and start offset. |
 
+`GET /v1/tasks` sorts matching tasks by status (`inbox`, `next`, `waiting`, `someday`, `reference`, `done`, `archived`), then by due date and creation time, before applying `limit` and `offset`.
+
 Create accepts either `title` or quick-add `input`, plus optional `props`. Patch accepts task fields supported by the cloud validation layer and bumps sync revision metadata.
 
-On create, `props` accepts these task fields: `status`, `projectId`, `sectionId`, `areaId`, `description`, `priority`, `dueDate`, `startTime`, `relativeStartOffset`, `reviewAt`, `recurrence`, `showFutureRecurrence`, `contexts`, `tags`, `checklist`, `attachments`, `assignedTo`, `location`, `energyLevel`, `timeEstimate`, `timeSpentMinutes`, `taskMode`, `textDirection`, `isFocusedToday`, `pushCount`, `repeatReminderMinutes`, `suppressMindwtrReminders`, and `viewSectionIds`. `title` is a top-level field, not a prop. Patch accepts the same fields plus `title`, `order`, `orderNum`, `boardOrder`, and `focusOrder`. Server-managed fields such as `id`, `createdAt`, `updatedAt`, `completedAt`, `deletedAt`, and `rev` are never client-writable. The lists come from the `cloudWrite` flag in `packages/core/src/task-sync-schema.ts`, so that file is the current reference.
+On create, `props` accepts these task fields: `status`, `projectId`, `sectionId`, `areaId`, `description`, `priority`, `dueDate`, `startTime`, `relativeStartOffset`, `reviewAt`, `cancelledAt`, `recurrence`, `showFutureRecurrence`, `contexts`, `tags`, `checklist`, `attachments`, `assignedTo`, `location`, `energyLevel`, `timeEstimate`, `timeSpentMinutes`, `taskMode`, `textDirection`, `isFocusedToday`, `pushCount`, `reminderPolicy`, `repeatReminderMinutes`, `dueReminderLeadMinutes`, `startReminderLeadMinutes`, `suppressMindwtrReminders`, and `viewSectionIds`. `title` is a top-level field, not a prop. Patch accepts the same fields plus `title`, `order`, `orderNum`, `boardOrder`, and `focusOrder`. Server-managed fields such as `id`, `createdAt`, `updatedAt`, `completedAt`, `deletedAt`, and `rev` are never client-writable. The lists come from the `cloudWrite` flag in `packages/core/src/task-sync-schema.ts`, so that file is the current reference.
 
 `assignedTo` is a single person's name as a string, for example `"Alex"`, not an array of person IDs. Use `null` or `""` to clear it. REST task creation and updates reject arrays, objects, numbers, and booleans with HTTP 400. Search ignores malformed non-string assignments already in storage without rewriting them.
 
-Mindwtr Cloud 1.2.8 and later return a strong `ETag` on `GET /v1/tasks/:id` and `GET /v1/projects/:id`. To update the version you read, send that tag in `If-Match` on the corresponding `PATCH`. The server checks the current record inside its write lock and returns `412 Precondition Failed` without writing if the record changed, including an attachment-only change. Read the record again and rebuild your update before retrying. Omitting `If-Match` keeps the existing unconditional patch behavior.
+`GET /v1/tasks/:id`, `GET /v1/projects/:id`, `GET /v1/sections/:id`, and `GET /v1/areas/:id` return a strong `ETag` header (tasks and projects since 1.2.8, sections and areas since 1.4.0). To update the version you read, send that tag in `If-Match` on the corresponding `PATCH`. The server checks the current record inside its write lock and returns `412 Precondition Failed` without writing if the record changed, including an attachment-only change. Read the record again and rebuild your update before retrying. Omitting `If-Match` keeps the existing unconditional patch behavior.
 
 For automation, put `status` inside `props` and omit `dueDate` when no deadline is set. `attachments` must be an array of attachment objects, not a URL string. For a link attachment, supply an ID, `kind: "link"`, title, URI, and creation/update timestamps as shown below. Generate a unique ID for each new attachment and keep it when editing that link. You can also put a URL in `props.description` if you only need it in the task notes.
 

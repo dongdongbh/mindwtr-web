@@ -20,9 +20,12 @@ En producción, usa `MINDWTR_CLOUD_AUTH_TOKENS` o `MINDWTR_CLOUD_AUTH_TOKENS_FIL
 
 ```text
 GET /health
+GET /ready
 ```
 
-Devuelve el estado del servidor sin autenticación.
+`GET /health` devuelve el estado del servidor sin autenticación.
+
+`GET /ready` comprueba sin autenticación (con límite de solicitudes) que el directorio de datos esté intacto y sea escribible. Devuelve `200` con `{ "ok": true }`, o `503` con `{ "ok": false }` si el almacenamiento no está disponible.
 
 ## Sincronización de instantáneas
 
@@ -58,13 +61,15 @@ Parámetros de lista:
 | `isFocusedToday` | `true`/`1` devuelve las tareas marcadas con estrella, incluidas las próximas acciones con inicio futuro en espera de Foco; `false`/`0` devuelve el resto. Omítelo para no filtrar. |
 | `limit`, `offset` | Tamaño de página y desplazamiento inicial. |
 
+`GET /v1/tasks` ordena las tareas coincidentes por estado (`inbox`, `next`, `waiting`, `someday`, `reference`, `done`, `archived`), luego por fecha límite y fecha de creación, antes de aplicar `limit` y `offset`.
+
 La creación acepta `title` o un `input` de adición rápida, además de `props` opcional. El parche acepta campos compatibles con la validación de nube y aumenta los metadatos de revisión.
 
-Al crear, `props` acepta estos campos de tarea: `status`, `projectId`, `sectionId`, `areaId`, `description`, `priority`, `dueDate`, `startTime`, `relativeStartOffset`, `reviewAt`, `recurrence`, `showFutureRecurrence`, `contexts`, `tags`, `checklist`, `attachments`, `assignedTo`, `location`, `energyLevel`, `timeEstimate`, `timeSpentMinutes`, `taskMode`, `textDirection`, `isFocusedToday`, `pushCount`, `repeatReminderMinutes`, `suppressMindwtrReminders` y `viewSectionIds`. `title` es un campo de nivel superior, no un prop. El parche acepta los mismos campos más `title`, `order`, `orderNum`, `boardOrder` y `focusOrder`. Los campos gestionados por el servidor, como `id`, `createdAt`, `updatedAt`, `completedAt`, `deletedAt` y `rev`, nunca pueden escribirse desde el cliente. Las listas provienen del indicador `cloudWrite` en `packages/core/src/task-sync-schema.ts`, así que ese archivo es la referencia actual.
+Al crear, `props` acepta estos campos de tarea: `status`, `projectId`, `sectionId`, `areaId`, `description`, `priority`, `dueDate`, `startTime`, `relativeStartOffset`, `reviewAt`, `cancelledAt`, `recurrence`, `showFutureRecurrence`, `contexts`, `tags`, `checklist`, `attachments`, `assignedTo`, `location`, `energyLevel`, `timeEstimate`, `timeSpentMinutes`, `taskMode`, `textDirection`, `isFocusedToday`, `pushCount`, `reminderPolicy`, `repeatReminderMinutes`, `dueReminderLeadMinutes`, `startReminderLeadMinutes`, `suppressMindwtrReminders` y `viewSectionIds`. `title` es un campo de nivel superior, no un prop. El parche acepta los mismos campos más `title`, `order`, `orderNum`, `boardOrder` y `focusOrder`. Los campos gestionados por el servidor, como `id`, `createdAt`, `updatedAt`, `completedAt`, `deletedAt` y `rev`, nunca pueden escribirse desde el cliente. Las listas provienen del indicador `cloudWrite` en `packages/core/src/task-sync-schema.ts`, así que ese archivo es la referencia actual.
 
 `assignedTo` es el nombre de una sola persona como cadena, por ejemplo `"Alex"`, no un array de identificadores de personas. Usa `null` o `""` para quitar la asignación. La creación y actualización de tareas por REST rechazan arrays, objetos, números y booleanos con HTTP 400. La búsqueda ignora las asignaciones ya almacenadas con un tipo incorrecto sin reescribirlas.
 
-Mindwtr Cloud 1.2.8 y versiones posteriores devuelven un `ETag` fuerte en `GET /v1/tasks/:id` y `GET /v1/projects/:id`. Para actualizar la versión que leíste, envía esa etiqueta en `If-Match` con el `PATCH` correspondiente. El servidor comprueba el registro actual dentro de su bloqueo de escritura y devuelve `412 Precondition Failed` sin escribir si el registro cambió, incluso si solo cambió un adjunto. Vuelve a leer el registro y reconstruye la actualización antes de reintentar. Si omites `If-Match`, se mantiene el comportamiento anterior de actualización incondicional.
+`GET /v1/tasks/:id`, `GET /v1/projects/:id`, `GET /v1/sections/:id` y `GET /v1/areas/:id` devuelven un `ETag` fuerte (tareas y proyectos desde 1.2.8, secciones y áreas desde 1.4.0). Para actualizar la versión que leíste, envía esa etiqueta en `If-Match` con el `PATCH` correspondiente. El servidor comprueba el registro actual dentro de su bloqueo de escritura y devuelve `412 Precondition Failed` sin escribir si el registro cambió, incluso si solo cambió un adjunto. Vuelve a leer el registro y reconstruye la actualización antes de reintentar. Si omites `If-Match`, se mantiene el comportamiento anterior de actualización incondicional.
 
 En las automatizaciones, coloca `status` dentro de `props` y omite `dueDate` si no hay fecha límite. `attachments` debe ser un array de objetos de adjunto, no una cadena con una URL. Para adjuntar un enlace, proporciona un ID, `kind: "link"`, título, URI y las fechas de creación y actualización, como en el ejemplo. Genera un ID único para cada adjunto nuevo y consérvalo al editar ese enlace. También puedes poner la URL en `props.description` si solo la necesitas en las notas de la tarea.
 

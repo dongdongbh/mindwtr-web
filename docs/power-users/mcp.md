@@ -565,6 +565,7 @@ mindwtr-mcp allows an existing network-share link to be kept or renamed when upd
 - **`mindwtr_add_task`**: Create a new task. Supports natural language `quickAdd` (e.g., "Buy milk @errands /due:tomorrow"). Link attachments can be attached with `attachments`.
 - **`mindwtr_update_task`**: Update an existing task, including scheduling fields like `dueDate`, `startTime`, `reviewAt`, and `isFocusedToday` (supports clearing fields with `null`). `attachments` sets the link attachments: the list you pass is the complete set of links, links you leave out are removed, file attachments are never touched, and `null` clears every link.
 - **`mindwtr_complete_task`**: Mark a task as done.
+- **`mindwtr_reopen_task`**: Reopen an ordinary done or archived task (Local API and built-in desktop MCP; recurring terminal tasks require the app).
 - **`mindwtr_delete_task`**: Soft-delete a task.
 - **`mindwtr_restore_task`**: Restore a soft-deleted task.
 - **`mindwtr_add_project`**: Create a new project, including optional `startDate`, `dueDate`, and `reviewAt`. It also accepts link attachments through `attachments`.
@@ -606,6 +607,7 @@ Use this matrix when deciding whether to run the server in read-only mode or wit
 | `mindwtr_add_task`      | Task table           | Insert              | Denied         | Allowed        |
 | `mindwtr_update_task`   | Task table           | Update              | Denied         | Allowed        |
 | `mindwtr_complete_task` | Task table           | Update status       | Denied         | Allowed        |
+| `mindwtr_reopen_task`   | Task table (Local API / desktop MCP) | Reopen status | Denied | Allowed |
 | `mindwtr_delete_task`   | Task table           | Soft-delete         | Denied         | Allowed        |
 | `mindwtr_restore_task`  | Task table           | Restore soft-delete | Denied         | Allowed        |
 | `mindwtr_add_project`   | Project table        | Insert              | Denied         | Allowed        |
@@ -898,7 +900,7 @@ Task and project create/update tools accept `viewSectionIds`, for example `{"som
 - `energyLevel`: `low | medium | high`
 - `assignedTo`: string
 - `timeEstimate`: `5min | 10min | 15min | 30min | 1hr | 2hr | 3hr | 4hr | 4hr+`
-- Additional writable fields: `areaId`, `reviewAt`, `taskMode`, `relativeStartOffset`, `showFutureRecurrence`, `pushCount`, `checklist`, `textDirection`, `location`, `isFocusedToday`, `timeSpentMinutes`, `suppressMindwtrReminders`, `repeatReminderMinutes`, `viewSectionIds`, `attachments`
+- Additional writable fields: `areaId`, `reviewAt`, `cancelledAt`, `taskMode`, `relativeStartOffset`, `showFutureRecurrence`, `pushCount`, `checklist`, `textDirection`, `location`, `isFocusedToday`, `timeSpentMinutes`, `suppressMindwtrReminders`, `reminderPolicy` (`inherit | send | skip | start | due`), `repeatReminderMinutes`, `dueReminderLeadMinutes`, `startReminderLeadMinutes`, `viewSectionIds`, `attachments`
 
 **Example**
 
@@ -913,7 +915,7 @@ Task and project create/update tools accept `viewSectionIds`, for example `{"som
 **Input fields**
 
 - `id`: string (task UUID)
-- `title`, `status`, `projectId`, `sectionId`, `areaId`, `dueDate`, `startTime`, `contexts`, `tags`, `description`, `priority`, `energyLevel`, `assignedTo`, `timeEstimate`, `reviewAt`, `taskMode`, `relativeStartOffset`, `showFutureRecurrence`, `pushCount`, `checklist`, `textDirection`, `location`, `isFocusedToday`, `timeSpentMinutes`, `suppressMindwtrReminders`, `repeatReminderMinutes`, `order`, `boardOrder`, `focusOrder`, `viewSectionIds`, `attachments`
+- `title`, `status`, `projectId`, `sectionId`, `areaId`, `dueDate`, `startTime`, `cancelledAt`, `contexts`, `tags`, `description`, `priority`, `energyLevel`, `assignedTo`, `timeEstimate`, `reviewAt`, `taskMode`, `relativeStartOffset`, `showFutureRecurrence`, `pushCount`, `checklist`, `textDirection`, `location`, `isFocusedToday`, `timeSpentMinutes`, `suppressMindwtrReminders`, `reminderPolicy` (`inherit | send | skip | start | due`), `repeatReminderMinutes`, `dueReminderLeadMinutes`, `startReminderLeadMinutes`, `order`, `boardOrder`, `focusOrder`, `viewSectionIds`, `attachments`
 - `recurrence`: recurrence object, RFC 5545 RRULE string, or `null` to clear it
 
 **Notes**
@@ -958,6 +960,7 @@ Available in built-in desktop MCP and standalone Local API mode. Input: `id` (re
 
 - `title`: string
 - `color`: string (optional)
+- `colorOverride`: `#RRGGBB` hex string or `null` to follow the Area color (optional; SQLite and Cloud modes)
 - `status`: `active | someday | waiting | archived` (optional)
 - `areaId`: string or `null`
 - `isSequential`: boolean (optional)
@@ -973,7 +976,7 @@ Available in built-in desktop MCP and standalone Local API mode. Input: `id` (re
 **Input fields**
 
 - `id`: string (project UUID)
-- `title`, `color`, `status`, `areaId`, `isSequential`, `isFocused`, `startDate`, `dueDate`, `reviewAt`, `supportNotes`, `viewSectionIds`, `attachments`
+- `title`, `color`, `colorOverride`, `status`, `areaId`, `isSequential`, `isFocused`, `startDate`, `dueDate`, `reviewAt`, `supportNotes`, `viewSectionIds`, `attachments`
 
 ### `mindwtr_delete_project` (write)
 

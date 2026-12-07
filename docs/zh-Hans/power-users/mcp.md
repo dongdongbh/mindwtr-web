@@ -565,6 +565,7 @@ mindwtr-mcp 允许在更新任务或项目时保留已有的网络共享链接�
 - **`mindwtr_add_task`**：创建新任务。支持自然语言 `quickAdd`（例如“Buy milk @errands /due:tomorrow”）。同时支持通过 `attachments` 添加链接附件。
 - **`mindwtr_update_task`**：更新现有任务，包括 `dueDate`、`startTime`、`reviewAt` 和 `isFocusedToday` 等日程字段（支持使用 `null` 清除字段）。`attachments` 用于设置链接附件：你传入的列表就是链接的完整集合，未列出的链接会被移除，文件附件不受影响，传入 `null` 会清除所有链接。
 - **`mindwtr_complete_task`**：将任务标记为已完成。
+- **`mindwtr_reopen_task`**：重新打开普通的已完成或已归档任务（Local API 和内置桌面 MCP；带有重复规则的终态任务需在应用中处理）。
 - **`mindwtr_delete_task`**：软删除任务。
 - **`mindwtr_restore_task`**：恢复软删除任务。
 - **`mindwtr_add_project`**：创建新项目，包括可选的 `startDate`、`dueDate` 和 `reviewAt`。还可以通过 `attachments` 添加链接附件。
@@ -606,6 +607,7 @@ Schema 说明：
 | `mindwtr_add_task`      | 任务表             | 插入              | 拒绝     | 允许           |
 | `mindwtr_update_task`   | 任务表             | 更新              | 拒绝     | 允许           |
 | `mindwtr_complete_task` | 任务表             | 更新状态          | 拒绝     | 允许           |
+| `mindwtr_reopen_task`   | 任务表（Local API / 桌面 MCP） | 重新打开状态 | 拒绝 | 允许 |
 | `mindwtr_delete_task`   | 任务表             | 软删除            | 拒绝     | 允许           |
 | `mindwtr_restore_task`  | 任务表             | 恢复软删除        | 拒绝     | 允许           |
 | `mindwtr_add_project`   | 项目表             | 插入              | 拒绝     | 允许           |
@@ -898,7 +900,7 @@ MCP 1.1.13 尚不支持此功能；请使用包含 [#1439 修复](https://github
 - `energyLevel`：`low | medium | high`
 - `assignedTo`：string
 - `timeEstimate`：`5min | 10min | 15min | 30min | 1hr | 2hr | 3hr | 4hr | 4hr+`
-- 其他可写字段：`areaId`、`reviewAt`、`taskMode`、`relativeStartOffset`、`showFutureRecurrence`、`pushCount`、`checklist`、`textDirection`、`location`、`isFocusedToday`、`timeSpentMinutes`、`suppressMindwtrReminders`、`repeatReminderMinutes`、`viewSectionIds`、`attachments`
+- 其他可写字段：`areaId`、`reviewAt`、`cancelledAt`、`taskMode`、`relativeStartOffset`、`showFutureRecurrence`、`pushCount`、`checklist`、`textDirection`、`location`、`isFocusedToday`、`timeSpentMinutes`、`suppressMindwtrReminders`、`reminderPolicy`（`inherit | send | skip | start | due`）、`repeatReminderMinutes`、`dueReminderLeadMinutes`、`startReminderLeadMinutes`、`viewSectionIds`、`attachments`
 
 **示例**
 
@@ -913,7 +915,7 @@ MCP 1.1.13 尚不支持此功能；请使用包含 [#1439 修复](https://github
 **输入字段**
 
 - `id`：string（任务 UUID）
-- `title`、`status`、`projectId`、`sectionId`、`areaId`、`dueDate`、`startTime`、`contexts`、`tags`、`description`、`priority`、`energyLevel`、`assignedTo`、`timeEstimate`、`reviewAt`、`taskMode`、`relativeStartOffset`、`showFutureRecurrence`、`pushCount`、`checklist`、`textDirection`、`location`、`isFocusedToday`、`timeSpentMinutes`、`suppressMindwtrReminders`、`repeatReminderMinutes`、`order`、`boardOrder`、`focusOrder`、`viewSectionIds`、`attachments`
+- `title`、`status`、`projectId`、`sectionId`、`areaId`、`dueDate`、`startTime`、`cancelledAt`、`contexts`、`tags`、`description`、`priority`、`energyLevel`、`assignedTo`、`timeEstimate`、`reviewAt`、`taskMode`、`relativeStartOffset`、`showFutureRecurrence`、`pushCount`、`checklist`、`textDirection`、`location`、`isFocusedToday`、`timeSpentMinutes`、`suppressMindwtrReminders`、`reminderPolicy`（`inherit | send | skip | start | due`）、`repeatReminderMinutes`、`dueReminderLeadMinutes`、`startReminderLeadMinutes`、`order`、`boardOrder`、`focusOrder`、`viewSectionIds`、`attachments`
 - `recurrence`：重复规则对象、RFC 5545 RRULE 字符串，或用 `null` 清除
 
 **说明**
@@ -958,6 +960,7 @@ MCP 1.1.13 尚不支持此功能；请使用包含 [#1439 修复](https://github
 
 - `title`：string
 - `color`：string（可选）
+- `colorOverride`：`#RRGGBB` 十六进制颜色或 `null` 以跟随领域颜色（可选；SQLite 和 Cloud 模式）
 - `status`：`active | someday | waiting | archived`（可选）
 - `areaId`：string 或 `null`
 - `isSequential`：boolean（可选）
@@ -973,7 +976,7 @@ MCP 1.1.13 尚不支持此功能；请使用包含 [#1439 修复](https://github
 **输入字段**
 
 - `id`：string（项目 UUID）
-- `title`、`color`、`status`、`areaId`、`isSequential`、`isFocused`、`startDate`、`dueDate`、`reviewAt`、`supportNotes`、`viewSectionIds`、`attachments`
+- `title`、`color`、`colorOverride`、`status`、`areaId`、`isSequential`、`isFocused`、`startDate`、`dueDate`、`reviewAt`、`supportNotes`、`viewSectionIds`、`attachments`
 
 ### `mindwtr_delete_project`（写入）
 

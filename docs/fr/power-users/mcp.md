@@ -565,6 +565,7 @@ mindwtr-mcp permet de conserver ou de renommer un lien existant vers un partage 
 - **`mindwtr_add_task`** : créer une tâche. Prend en charge `quickAdd` en langage naturel (par exemple « Buy milk @errands /due:tomorrow »). Prend aussi en charge les pièces jointes de type lien via `attachments`.
 - **`mindwtr_update_task`** : mettre à jour une tâche existante, notamment des champs de planification comme `dueDate`, `startTime`, `reviewAt` et `isFocusedToday` (les champs peuvent être effacés avec `null`). `attachments` définit les pièces jointes de type lien : la liste transmise est la liste complète des liens, les liens omis sont supprimés, les pièces jointes de type fichier ne sont jamais modifiées, et `null` supprime tous les liens.
 - **`mindwtr_complete_task`** : marquer une tâche comme terminée.
+- **`mindwtr_reopen_task`** : rouvrir une tâche ordinaire terminée ou archivée (API locale et MCP intégré de bureau ; les tâches récurrentes terminales nécessitent l’application).
 - **`mindwtr_delete_task`** : supprimer logiquement une tâche.
 - **`mindwtr_restore_task`** : restaurer une tâche supprimée logiquement.
 - **`mindwtr_add_project`** : créer un projet, notamment avec les champs facultatifs `startDate`, `dueDate` et `reviewAt`. Accepte aussi les pièces jointes de type lien via `attachments`.
@@ -606,6 +607,7 @@ Utilisez cette matrice pour décider d’exécuter le serveur en lecture seule o
 | `mindwtr_add_task`      | Table des tâches              | Insertion                         | Refusé            | Autorisé       |
 | `mindwtr_update_task`   | Table des tâches              | Mise à jour                       | Refusé            | Autorisé       |
 | `mindwtr_complete_task` | Table des tâches              | Mise à jour du statut             | Refusé            | Autorisé       |
+| `mindwtr_reopen_task`   | Table des tâches (API locale / MCP bureau) | Réouverture du statut | Refusé | Autorisé |
 | `mindwtr_delete_task`   | Table des tâches              | Suppression logique               | Refusé            | Autorisé       |
 | `mindwtr_restore_task`  | Table des tâches              | Restauration après suppression logique | Refusé       | Autorisé       |
 | `mindwtr_add_project`   | Table des projets             | Insertion                         | Refusé            | Autorisé       |
@@ -898,7 +900,7 @@ Les outils de création et de mise à jour des tâches et projets acceptent `vie
 - `energyLevel` : `low | medium | high`
 - `assignedTo` : chaîne
 - `timeEstimate` : `5min | 10min | 15min | 30min | 1hr | 2hr | 3hr | 4hr | 4hr+`
-- Autres champs modifiables : `areaId`, `reviewAt`, `taskMode`, `relativeStartOffset`, `showFutureRecurrence`, `pushCount`, `checklist`, `textDirection`, `location`, `isFocusedToday`, `timeSpentMinutes`, `suppressMindwtrReminders`, `repeatReminderMinutes`, `viewSectionIds`, `attachments`
+- Autres champs modifiables : `areaId`, `reviewAt`, `cancelledAt`, `taskMode`, `relativeStartOffset`, `showFutureRecurrence`, `pushCount`, `checklist`, `textDirection`, `location`, `isFocusedToday`, `timeSpentMinutes`, `suppressMindwtrReminders`, `reminderPolicy` (`inherit | send | skip | start | due`), `repeatReminderMinutes`, `dueReminderLeadMinutes`, `startReminderLeadMinutes`, `viewSectionIds`, `attachments`
 
 **Exemple**
 
@@ -913,7 +915,7 @@ Les outils de création et de mise à jour des tâches et projets acceptent `vie
 **Champs d’entrée**
 
 - `id` : chaîne (UUID de la tâche)
-- `title`, `status`, `projectId`, `sectionId`, `areaId`, `dueDate`, `startTime`, `contexts`, `tags`, `description`, `priority`, `energyLevel`, `assignedTo`, `timeEstimate`, `reviewAt`, `taskMode`, `relativeStartOffset`, `showFutureRecurrence`, `pushCount`, `checklist`, `textDirection`, `location`, `isFocusedToday`, `timeSpentMinutes`, `suppressMindwtrReminders`, `repeatReminderMinutes`, `order`, `boardOrder`, `focusOrder`, `viewSectionIds`, `attachments`
+- `title`, `status`, `projectId`, `sectionId`, `areaId`, `dueDate`, `startTime`, `cancelledAt`, `contexts`, `tags`, `description`, `priority`, `energyLevel`, `assignedTo`, `timeEstimate`, `reviewAt`, `taskMode`, `relativeStartOffset`, `showFutureRecurrence`, `pushCount`, `checklist`, `textDirection`, `location`, `isFocusedToday`, `timeSpentMinutes`, `suppressMindwtrReminders`, `reminderPolicy` (`inherit | send | skip | start | due`), `repeatReminderMinutes`, `dueReminderLeadMinutes`, `startReminderLeadMinutes`, `order`, `boardOrder`, `focusOrder`, `viewSectionIds`, `attachments`
 - `recurrence` : objet de récurrence, chaîne RRULE RFC 5545 ou `null` pour l’effacer
 
 **Remarques**
@@ -958,6 +960,7 @@ Disponible dans le MCP intégré de bureau et en mode API locale autonome sur le
 
 - `title` : chaîne
 - `color` : chaîne (facultatif)
+- `colorOverride` : chaîne hexadécimale `#RRGGBB` ou `null` pour suivre la couleur du domaine (facultatif ; modes SQLite et Cloud)
 - `status` : `active | someday | waiting | archived` (facultatif)
 - `areaId` : chaîne ou `null`
 - `isSequential` : booléen (facultatif)
@@ -973,7 +976,7 @@ Disponible dans le MCP intégré de bureau et en mode API locale autonome sur le
 **Champs d’entrée**
 
 - `id` : chaîne (UUID du projet)
-- `title`, `color`, `status`, `areaId`, `isSequential`, `isFocused`, `startDate`, `dueDate`, `reviewAt`, `supportNotes`, `viewSectionIds`, `attachments`
+- `title`, `color`, `colorOverride`, `status`, `areaId`, `isSequential`, `isFocused`, `startDate`, `dueDate`, `reviewAt`, `supportNotes`, `viewSectionIds`, `attachments`
 
 ### `mindwtr_delete_project` (écriture)
 

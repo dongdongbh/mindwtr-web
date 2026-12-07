@@ -27,11 +27,11 @@ Use Settings when you want to manage saved Areas directly.
 1. Open **Settings**.
 2. Open **Manage**.
 3. Expand **Areas**.
-4. Add a new Area, rename one, change its color, or delete an Area you no longer use.
+4. Add a new Area, rename one, change or clear its color, reorder or sort the list, or delete an Area you no longer use. Renaming an Area to the name of another Area merges the two.
 
 Deleting an Area keeps its tasks and projects. Mindwtr moves them to unassigned instead of deleting the work.
 
-On mobile, you can also manage Areas directly from **Projects**. Tap the menu beside an Area heading to rename it, change its color, or move it up or down. Use **Manage areas** to create Areas; deleting from this manager is available only when no projects use the Area. To move a project without opening its details, tap its menu and choose **Area**, then select the destination.
+Settings is the one place to manage Areas on desktop, iOS and Android. On mobile, each Area row has a **…** menu with **Move up**, **Move down** and **Color: None**, and a **Sort** menu sits above the list. On desktop, drag an Area to reorder it. You can still create an Area from any Area picker. To move a project without opening its details, tap its menu and choose **Area**, then select the destination.
 
 ### Filter by Area
 

@@ -27,11 +27,11 @@ Verwenden Sie die Einstellungen, wenn Sie gespeicherte Bereiche direkt verwalten
 1. Öffnen Sie **Einstellungen**.
 2. Öffnen Sie **Verwalten**.
 3. Klappen Sie **Bereiche** auf.
-4. Fügen Sie einen neuen Bereich hinzu, benennen Sie einen um, ändern Sie seine Farbe oder löschen Sie einen nicht mehr benötigten Bereich.
+4. Fügen Sie einen neuen Bereich hinzu, benennen Sie einen um, ändern oder entfernen Sie seine Farbe, ordnen oder sortieren Sie die Liste, oder löschen Sie einen nicht mehr benötigten Bereich. Wenn Sie einen Bereich in den Namen eines anderen Bereichs umbenennen, werden beide zusammengeführt.
 
 Beim Löschen eines Bereichs bleiben seine Aufgaben und Projekte erhalten. Mindwtr hebt ihre Zuweisung auf, statt die Arbeit zu löschen.
 
-Auf Mobilgeräten können Sie Bereiche auch direkt unter **Projekte** verwalten. Tippen Sie auf das Menü neben einer Bereichsüberschrift, um den Bereich umzubenennen, seine Farbe zu ändern oder ihn nach oben oder unten zu verschieben. Über **Bereiche verwalten** können Sie Bereiche erstellen; Löschen ist hier nur möglich, wenn kein Projekt den Bereich verwendet. Um ein Projekt ohne Öffnen seiner Details zu verschieben, wählen Sie im Projektmenü **Bereich** und anschließend den Zielbereich.
+Die Einstellungen sind auf Desktop, iOS und Android der einzige Ort, an dem Sie Bereiche verwalten. Auf Mobilgeräten hat jede Bereichszeile ein **…**-Menü mit **Nach oben**, **Nach unten** und **Farbe: Keine**, und über der Liste befindet sich ein **Sortieren**-Menü. Auf dem Desktop ziehen Sie einen Bereich, um ihn neu anzuordnen. Einen neuen Bereich können Sie weiterhin in jeder Bereichsauswahl erstellen. Um ein Projekt ohne Öffnen seiner Details zu verschieben, tippen Sie auf sein Menü, wählen **Bereich** und dann das Ziel.
 
 ### Nach Bereich filtern
 

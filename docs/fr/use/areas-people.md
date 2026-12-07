@@ -27,11 +27,11 @@ Utilisez les Paramètres pour gérer directement les domaines enregistrés.
 1. Ouvrez **Paramètres**.
 2. Ouvrez **Gérer**.
 3. Développez **Domaines**.
-4. Ajoutez un domaine, renommez-le, changez sa couleur ou supprimez-en un devenu inutile.
+4. Ajoutez un domaine, renommez-le, changez ou retirez sa couleur, réordonnez ou triez la liste, ou supprimez-en un devenu inutile. Renommer un domaine avec le nom d’un autre domaine fusionne les deux.
 
 Supprimer un domaine conserve ses tâches et ses projets. Mindwtr les rend non attribués au lieu de supprimer le travail.
 
-Sur mobile, vous pouvez aussi gérer les domaines depuis **Projets**. Ouvrez le menu à côté du titre d’un domaine pour le renommer, changer sa couleur ou le déplacer vers le haut ou le bas. Utilisez **Gérer les domaines** pour en créer ; ce gestionnaire permet la suppression uniquement si aucun projet n’utilise le domaine. Pour déplacer un projet sans ouvrir ses détails, ouvrez son menu, choisissez **Domaine**, puis la destination.
+Les Paramètres sont le seul endroit où gérer les domaines sur ordinateur, iOS et Android. Sur mobile, chaque ligne de domaine a un menu **…** avec **Monter**, **Descendre** et **Couleur : aucune**, et un menu **Trier** se trouve au-dessus de la liste. Sur ordinateur, faites glisser un domaine pour le réordonner. Vous pouvez toujours créer un domaine depuis n’importe quel sélecteur de domaine. Pour déplacer un projet sans ouvrir ses détails, ouvrez son menu, choisissez **Domaine**, puis la destination.
 
 ### Filtrer par domaine
 

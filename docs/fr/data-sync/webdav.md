@@ -33,4 +33,5 @@ Saisissez l’adresse WebDAV, pas l’adresse de la page du navigateur. Dans Nex
 - Vérifiez la validité du certificat du serveur.
 - Vérifiez les autorisations de téléversement et d’écrasement.
 - Surveillez les limites de débit ou les verrouillages de fichiers imposés par le fournisseur.
+- Si votre serveur filtre les clients par `User-Agent`, autorisez `Mindwtr`.
 - Exportez une sauvegarde avant de supprimer des fichiers sur le serveur.

@@ -33,4 +33,5 @@ Introduce la dirección WebDAV, no la dirección de la página del navegador. En
 - Comprueba la validez del certificado del servidor.
 - Confirma los permisos para subir y sobrescribir archivos.
 - Ten en cuenta los límites de frecuencia o bloqueos de archivos del proveedor.
+- Si tu servidor filtra los clientes por `User-Agent`, permite `Mindwtr`.
 - Exporta una copia antes de eliminar archivos del servidor.

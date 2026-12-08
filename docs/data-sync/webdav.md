@@ -35,5 +35,6 @@ On desktop, remove saved WebDAV settings by clearing the URL in **Settings → S
 - Check server certificate validity.
 - Confirm upload and overwrite permissions.
 - Watch for provider-side rate limits or file locking.
+- If your server filters clients by `User-Agent`, allow `Mindwtr`.
 - Export a backup before deleting server-side files.
 

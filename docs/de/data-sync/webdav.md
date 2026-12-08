@@ -33,4 +33,5 @@ Geben Sie die WebDAV-Adresse ein, nicht die Adresse der Browserseite. Öffnen Si
 - Prüfen Sie die Gültigkeit des Serverzertifikats.
 - Vergewissern Sie sich, dass Hochladen und Überschreiben erlaubt sind.
 - Achten Sie auf Ratengrenzen oder Dateisperren des Anbieters.
+- Falls Ihr Server Clients nach `User-Agent` filtert, erlauben Sie `Mindwtr`.
 - Exportieren Sie eine Sicherung, bevor Sie Dateien auf dem Server löschen.

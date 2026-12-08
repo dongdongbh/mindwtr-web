@@ -328,7 +328,7 @@ Mindwtr 可在「行事曆」檢視疊加外部行事曆。macOS 可透過 Event
 | `tag:`      | `tag:#focused`     | 依標籤篩選                 |
 | `@` `#` `%` | `@home #focused %Tom` | `context:`、`tag:`、`person:` 的簡寫 |
 | `assigned:` | `assigned:Tom`     | 依人員篩選                 |
-| `project:`  | `project:HomeReno` | 依專案名稱或 ID 篩選       |
+| `project:`  | `project:HomeReno` | 依專案名稱或 ID 篩選（也支援 `project:none`） |
 | `location:` | `location:office`  | 依任務地點篩選             |
 | `where:`    | `where:office`     | 任務地點別名               |
 | `id:`       | `id:abc123`        | 尋找確切任務 ID            |

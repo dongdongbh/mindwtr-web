@@ -111,7 +111,7 @@ Android 導覽會依應用程式視窗的可用空間調整：空間充足時使
 | `tag:`      | `tag:#focused`     | 依標籤篩選                   |
 | `@` `#` `%` | `@home #focused %Tom` | `context:`、`tag:`、`person:` 的簡寫 |
 | `assigned:` | `assigned:Tom`     | 依人員篩選                   |
-| `project:`  | `project:HomeReno` | 依專案篩選                   |
+| `project:`  | `project:HomeReno` | 依專案篩選（也支援 `project:none`） |
 | `location:` | `location:office`  | 依任務地點篩選               |
 | `where:`    | `where:office`     | 任務地點別名                 |
 | `id:`       | `id:abc123`        | 尋找確切任務 ID              |

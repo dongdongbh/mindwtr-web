@@ -344,7 +344,7 @@ Search hides Done and Archived items by default. When hidden items match your qu
 | `tag:`      | `tag:#focused`     | Filter by tag                 |
 | `@` `#` `%` | `@home #focused %Tom` | Short for `context:`, `tag:` and `person:` |
 | `assigned:` | `assigned:Tom`     | Filter by person              |
-| `project:`  | `project:HomeReno` | Filter by project name or ID  |
+| `project:`  | `project:HomeReno` | Filter by project name or ID (also `project:none`) |
 | `location:` | `location:office`  | Filter by task location       |
 | `where:`    | `where:office`     | Alias for task location       |
 | `id:`       | `id:abc123`        | Find an exact task ID         |

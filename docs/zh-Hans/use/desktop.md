@@ -328,7 +328,7 @@ Mindwtr 可以在日历视图中叠加显示外部日历。在 macOS 上，它�
 | `tag:`      | `tag:#focused`     | 按标签筛选           |
 | `@` `#` `%` | `@home #focused %Tom` | `context:`、`tag:`、`person:` 的简写 |
 | `assigned:` | `assigned:Tom`     | 按人员筛选           |
-| `project:`  | `project:HomeReno` | 按项目名称或 ID 筛选 |
+| `project:`  | `project:HomeReno` | 按项目名称或 ID 筛选（也支持 `project:none`） |
 | `location:` | `location:office`  | 按任务地点筛选       |
 | `where:`    | `where:office`     | 任务地点的别名       |
 | `id:`       | `id:abc123`        | 查找确切的任务 ID    |

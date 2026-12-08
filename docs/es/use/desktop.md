@@ -328,7 +328,7 @@ El texto de búsqueda es opcional. Abre **Filtros** para mostrar los elementos q
 | `tag:`      | `tag:#focused`     | Filtra por etiqueta                 |
 | `@` `#` `%` | `@home #focused %Tom` | Atajo de `context:`, `tag:` y `person:` |
 | `assigned:` | `assigned:Tom`     | Filtra por persona                  |
-| `project:`  | `project:HomeReno` | Filtra por nombre o ID de proyecto  |
+| `project:`  | `project:HomeReno` | Filtra por nombre o ID de proyecto (también `project:none`) |
 | `location:` | `location:office`  | Filtra por ubicación de la tarea    |
 | `where:`    | `where:office`     | Alias de ubicación de la tarea      |
 | `id:`       | `id:abc123`        | Busca un ID de tarea exacto         |

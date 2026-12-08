@@ -328,7 +328,7 @@ Suchtext ist optional. Öffnen Sie **Filter**, um passende Einträge nach Status
 | `tag:` | `tag:#focused` | Nach Tag filtern |
 | `@` `#` `%` | `@home #focused %Tom` | Kurzform für `context:`, `tag:` und `person:` |
 | `assigned:` | `assigned:Tom` | Nach Person filtern |
-| `project:` | `project:HomeReno` | Nach Projektname oder ID filtern |
+| `project:` | `project:HomeReno` | Nach Projektname oder ID filtern (auch `project:none`) |
 | `location:` | `location:office` | Nach Aufgabenort filtern |
 | `where:` | `where:office` | Alias für Aufgabenort |
 | `id:` | `id:abc123` | Exakte Aufgaben-ID finden |

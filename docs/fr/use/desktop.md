@@ -328,7 +328,7 @@ Le texte de recherche est facultatif. Ouvrez **Filtres** pour afficher les élé
 | `tag:`      | `tag:#focused`     | Filtrer par étiquette                    |
 | `@` `#` `%` | `@home #focused %Tom` | Raccourci de `context:`, `tag:` et `person:` |
 | `assigned:` | `assigned:Tom`     | Filtrer par personne                     |
-| `project:`  | `project:HomeReno` | Filtrer par nom ou identifiant de projet |
+| `project:`  | `project:HomeReno` | Filtrer par nom ou identifiant de projet (aussi `project:none`) |
 | `location:` | `location:office`  | Filtrer par lieu de la tâche             |
 | `where:`    | `where:office`     | Alias du lieu de la tâche                |
 | `id:`       | `id:abc123`        | Trouver un identifiant exact de tâche    |

@@ -109,7 +109,7 @@ Die Suche blendet erledigte und archivierte Einträge standardmäßig aus. Bei T
 | `tag:` | `tag:#focused` | Nach Tag filtern |
 | `@` `#` `%` | `@home #focused %Tom` | Kurzform für `context:`, `tag:` und `person:` |
 | `assigned:` | `assigned:Tom` | Nach Person filtern |
-| `project:` | `project:HomeReno` | Nach Projekt filtern |
+| `project:` | `project:HomeReno` | Nach Projekt filtern (auch `project:none`) |
 | `location:` | `location:office` | Nach Aufgabenort filtern |
 | `where:` | `where:office` | Alias für Aufgabenort |
 | `id:` | `id:abc123` | Exakte Aufgaben-ID |

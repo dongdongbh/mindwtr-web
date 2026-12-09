@@ -13,9 +13,9 @@ On wide windows, Projects and Contexts have a separate navigation pane beside th
 ## Interaction Patterns
 
 - On macOS, open **Mindwtr → Settings…** or press **⌘,** while Mindwtr is active.
-- Use **Copy Title** in a task’s **Other Options** menu, or press `Ctrl+C` / `Cmd+C` with a task highlighted. When multiple tasks are selected, the shortcut copies their titles one per line. A toast confirms the copy; copying selected text or text in an editor still works normally.
-- Choose **Copy description** to copy just the task description, including its Markdown and line breaks.
-- Choose **Copy task details** in the same menu to copy the title, project, start and due dates, description, and checklist as plain text. Empty fields are omitted and checklist completion marks are included.
+- Use **Copy… → Copy Title** in a task’s **Other Options** menu, or press `Ctrl+C` / `Cmd+C` with a task highlighted. When multiple tasks are selected, the shortcut copies their titles one per line. A toast confirms the copy; copying selected text or text in an editor still works normally.
+- Choose **Copy… → Copy description** to copy just the task description, including its Markdown and line breaks.
+- Choose **Copy… → Copy task details** in the same submenu to copy the title, project, start and due dates, description, and checklist as plain text. Empty fields are omitted and checklist completion marks are included.
 - **Single click** toggles task details.
 - `Ctrl+click` (Windows/Linux) or `Cmd+click` (macOS) on a task title or empty row space selects or deselects it without pressing **Select** first. After selecting a task, `Shift+click` selects the range to another task. Plain clicks still toggle details.
 - **Double click** on a task opens full edit mode. To rename just the title in place, pick **Rename task** from the task's `⋯` menu (Enter saves, Esc cancels).
@@ -31,7 +31,7 @@ Most task lists share the same control row for selecting tasks, filtering, sorti
 
 Drag a task onto **Inbox**, **Someday/Maybe**, **Waiting For**, **Reference**, or **History** in the sidebar to change its status; dropping it on **History** marks it done, and the toast offers **Undo**. Drag the task over the header of a folded sidebar group, such as **More**, to open that group while you drag. **Trash** is not a drop target. Drop the task on **Calendar**, or pause over Calendar while dragging, to open today with the task still in hand. Schedule view switches to Week so you can drop it on a day and time.
 
-Hovering briefly over Dates, Move to, Contexts, or Priority in a task menu opens its panel. Click and keyboard navigation still work. Opening a start or due date deliberately also opens its calendar; changing a date and time still requires **Save**. Hovering does not apply changes or replace an edited draft.
+Hovering briefly over Start Date, Due Date, Review Date, Move to, Contexts, Priority, or Copy in a task menu opens its panel. Click and keyboard navigation still work, and single-letter hotkeys activate items in the menu and Copy submenu (underlined when opened or navigated with the keyboard). Opening a date shows its calendar inline inside the panel; changing a date and time still requires **Save**. Hovering does not apply changes or replace an edited draft.
 
 ## Reference
 

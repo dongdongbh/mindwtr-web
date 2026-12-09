@@ -13,9 +13,9 @@ In einem ausreichend hohen Fenster erscheint die Liste der Projekte oder Kontext
 ## Interaktionsmuster
 
 - Unter macOS öffnest du die Einstellungen über **Mindwtr → Settings…** oder mit **⌘,**, wenn Mindwtr aktiv ist.
-- Verwende **Titel kopieren** im Menü **Weitere Optionen** einer Aufgabe oder drücke `Ctrl+C` / `Cmd+C`, wenn eine Aufgabe hervorgehoben ist. Sind mehrere Aufgaben ausgewählt, kopiert das Tastenkürzel ihre Titel zeilenweise. Eine Meldung bestätigt das Kopieren; ausgewählter Text und Text im Editor lassen sich weiterhin wie gewohnt kopieren.
-- Mit **Beschreibung kopieren** kopierst du nur die Aufgabenbeschreibung mit Markdown und Zeilenumbrüchen.
-- Wähle im selben Menü **Aufgabendetails kopieren**, um Titel, Projekt, Start- und Fälligkeitsdatum, Beschreibung und Checkliste als Klartext zu kopieren. Leere Felder werden ausgelassen; abgeschlossene und offene Checklistenpunkte sind entsprechend markiert.
+- Verwende **Kopieren… → Titel kopieren** im Menü **Weitere Optionen** einer Aufgabe oder drücke `Ctrl+C` / `Cmd+C`, wenn eine Aufgabe hervorgehoben ist. Sind mehrere Aufgaben ausgewählt, kopiert das Tastenkürzel ihre Titel zeilenweise. Eine Meldung bestätigt das Kopieren; ausgewählter Text und Text im Editor lassen sich weiterhin wie gewohnt kopieren.
+- Mit **Kopieren… → Beschreibung kopieren** kopierst du nur die Aufgabenbeschreibung mit Markdown und Zeilenumbrüchen.
+- Wähle im selben Untermenü **Kopieren… → Aufgabendetails kopieren**, um Titel, Projekt, Start- und Fälligkeitsdatum, Beschreibung und Checkliste als Klartext zu kopieren. Leere Felder werden ausgelassen; abgeschlossene und offene Checklistenpunkte sind entsprechend markiert.
 - **Einfachklick** schaltet Aufgabendetails um.
 - Mit `Ctrl+click` (Windows/Linux) oder `Cmd+click` (macOS) auf den Aufgabentitel oder eine freie Stelle der Zeile wählen Sie eine Aufgabe aus oder ab, ohne zuerst **Auswählen** zu drücken. Nach der ersten Auswahl markiert `Shift+click` den Bereich bis zu einer anderen Aufgabe. Ein einfacher Klick schaltet weiterhin die Details um.
 - **Doppelklick** auf eine Aufgabe öffnet den vollständigen Bearbeitungsmodus. Um nur den Titel direkt umzubenennen, wählen Sie **Aufgabe umbenennen** im `⋯`-Menü der Aufgabe (`Enter` speichert, `Esc` bricht ab).
@@ -31,7 +31,7 @@ Die meisten Aufgabenlisten verwenden dieselbe Steuerungszeile zum Auswählen, Fi
 
 Ziehen Sie eine Aufgabe in der Seitenleiste auf **Eingang**, **Irgendwann/Vielleicht**, **Warten**, **Referenz** oder **Verlauf**, um ihren Status zu ändern; beim Ablegen auf **Verlauf** wird sie als erledigt markiert, und die Meldung bietet **Rückgängig**. Ziehen Sie die Aufgabe über die Überschrift einer eingeklappten Gruppe der Seitenleiste, etwa **Mehr**, um diese Gruppe während des Ziehens zu öffnen. Der **Papierkorb** ist kein Ablageziel. Ziehen Sie die Aufgabe auf **Kalender** oder halten Sie sie beim Ziehen kurz darüber, um den heutigen Tag zu öffnen. Aus der Terminplanansicht wechselt Mindwtr in die Wochenansicht, damit Sie die Aufgabe auf einem Tag und einer Uhrzeit ablegen können.
 
-Kurzes Verweilen mit der Maus über Datum, Verschieben, Kontexten oder Priorität im Aufgabenmenü öffnet den jeweiligen Bereich. Klicks und Tastaturbedienung bleiben verfügbar. Beim gezielten Öffnen eines Start- oder Fälligkeitsdatums öffnet sich auch der Kalender; Änderungen an Datum und Uhrzeit erfordern weiterhin **Speichern**. Verweilen übernimmt keine Änderungen und ersetzt keinen bearbeiteten Entwurf.
+Kurzes Verweilen mit der Maus über Startdatum, Fälligkeitsdatum, Review-Datum, Verschieben, Kontexten, Priorität oder Kopieren im Aufgabenmenü öffnet den jeweiligen Bereich. Klicks und Tastaturbedienung bleiben verfügbar, und Einzelbuchstaben-Tastenkürzel lösen Einträge im Menü und im Kopieren-Untermenü aus (beim Öffnen oder Navigieren per Tastatur unterstrichen). Beim Öffnen eines Datums erscheint der Kalender direkt im selben Panel; Änderungen an Datum und Uhrzeit erfordern weiterhin **Speichern**. Verweilen übernimmt keine Änderungen und ersetzt keinen bearbeiteten Entwurf.
 
 ## Referenz
 

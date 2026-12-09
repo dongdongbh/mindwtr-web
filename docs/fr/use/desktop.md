@@ -13,9 +13,9 @@ Dans une fenêtre assez haute, la liste des Projets ou des Contextes apparaît s
 ## Modes d’interaction
 
 - Sur macOS, ouvrez **Mindwtr → Settings…** ou appuyez sur **⌘,** lorsque Mindwtr est au premier plan.
-- utilisez **Copier le titre** dans le menu **Autres options** d’une tâche, ou appuyez sur `Ctrl+C` / `Cmd+C` lorsqu’une tâche est surlignée. Si plusieurs tâches sont sélectionnées, le raccourci copie leurs titres, un par ligne. Un message confirme la copie ; la copie du texte sélectionné ou du texte dans un éditeur fonctionne toujours normalement.
-- Choisissez **Copier la description** pour copier uniquement la description de la tâche, avec son Markdown et ses sauts de ligne.
-- Choisissez **Copier les détails de la tâche** dans le même menu pour copier le titre, le projet, les dates de début et d’échéance, la description et la checklist en texte brut. Les champs vides sont omis et l’état d’achèvement des éléments de la checklist est indiqué.
+- Utilisez **Copier… → Copier le titre** dans le menu **Autres options** d’une tâche, ou appuyez sur `Ctrl+C` / `Cmd+C` lorsqu’une tâche est surlignée. Si plusieurs tâches sont sélectionnées, le raccourci copie leurs titres, un par ligne. Un message confirme la copie ; la copie du texte sélectionné ou du texte dans un éditeur fonctionne toujours normalement.
+- Choisissez **Copier… → Copier la description** pour copier uniquement la description de la tâche, avec son Markdown et ses sauts de ligne.
+- Choisissez **Copier… → Copier les détails de la tâche** dans le même sous-menu pour copier le titre, le projet, les dates de début et d’échéance, la description et la checklist en texte brut. Les champs vides sont omis et l’état d’achèvement des éléments de la checklist est indiqué.
 - Un **simple clic** affiche ou masque les détails d’une tâche.
 - `Ctrl+click` (Windows/Linux) ou `Cmd+click` (macOS) sur le titre d’une tâche ou un espace vide de sa ligne la sélectionne ou la désélectionne sans appuyer d’abord sur **Sélectionner**. Après avoir sélectionné une tâche, `Shift+click` sélectionne la plage jusqu’à une autre tâche. Un clic simple continue d’afficher ou masquer les détails.
 - Un **double clic** sur une tâche ouvre le mode d’édition complet. Pour renommer uniquement le titre sur place, choisissez **Renommer la tâche** dans le menu `⋯` de la tâche (Entrée enregistre, Échap annule).
@@ -31,7 +31,7 @@ La plupart des listes de tâches partagent la même rangée de commandes pour s�
 
 Faites glisser une tâche dans la barre latérale vers **Boîte de réception**, **Un jour/Peut-être**, **En attente**, **Références** ou **Historique** pour changer son statut ; la déposer sur **Historique** la marque comme terminée, et la notification propose **Annuler**. Faites glisser la tâche sur l’en-tête d’un groupe replié de la barre latérale, comme **Plus**, pour ouvrir ce groupe pendant le déplacement. La **Corbeille** n’accepte pas les dépôts. Déposez la tâche sur **Calendrier**, ou marquez une pause au-dessus du Calendrier pendant le déplacement, pour ouvrir aujourd’hui. La vue Planning passe à Semaine afin que vous puissiez déposer la tâche sur un jour et une heure.
 
-Survoler brièvement Dates, Déplacer vers, Contextes ou Priorité dans le menu d’une tâche ouvre le panneau correspondant. Le clic et le clavier restent disponibles. Ouvrir explicitement une date de début ou d’échéance ouvre aussi le calendrier ; modifier la date et l’heure nécessite toujours **Enregistrer**. Le survol n’applique aucune modification et ne remplace pas un brouillon modifié.
+Survoler brièvement Date de début, Date d’échéance, Date de revue, Déplacer vers, Contextes, Priorité ou Copier dans le menu d’une tâche ouvre le panneau correspondant. Le clic et le clavier restent disponibles, et des raccourcis d’une lettre activent les actions du menu et du sous-menu Copier (soulignés à l’ouverture ou à la navigation au clavier). Ouvrir une date affiche son calendrier directement dans le panneau ; modifier la date et l’heure nécessite toujours **Enregistrer**. Le survol n’applique aucune modification et ne remplace pas un brouillon modifié.
 
 ## Référence
 

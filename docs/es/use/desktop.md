@@ -13,9 +13,9 @@ Si la ventana es suficientemente alta, la lista de Proyectos o Contextos aparece
 ## Patrones de interacción
 
 - En macOS, abre **Mindwtr → Settings…** o pulsa **⌘,** con Mindwtr activo.
-- usa **Copiar título** en el menú **Otras opciones** de una tarea, o pulsa `Ctrl+C` / `Cmd+C` con una tarea resaltada. Si hay varias tareas seleccionadas, el atajo copia sus títulos, uno por línea. Un aviso confirma la copia; copiar texto seleccionado o texto dentro de un editor sigue funcionando como siempre.
-- Elige **Copiar descripción** para copiar solo la descripción, con su Markdown y sus saltos de línea.
-- Elige **Copiar detalles de la tarea** en el mismo menú para copiar el título, el proyecto, las fechas de inicio y vencimiento, la descripción y la lista de verificación como texto sin formato. Los campos vacíos se omiten y se indica qué elementos de la lista están completados.
+- Usa **Copiar… → Copiar título** en el menú **Otras opciones** de una tarea, o pulsa `Ctrl+C` / `Cmd+C` con una tarea resaltada. Si hay varias tareas seleccionadas, el atajo copia sus títulos, uno por línea. Un aviso confirma la copia; copiar texto seleccionado o texto dentro de un editor sigue funcionando como siempre.
+- Elige **Copiar… → Copiar descripción** para copiar solo la descripción, con su Markdown y sus saltos de línea.
+- Elige **Copiar… → Copiar detalles de la tarea** en el mismo submenú para copiar el título, el proyecto, las fechas de inicio y vencimiento, la descripción y la lista de verificación como texto sin formato. Los campos vacíos se omiten y se indica qué elementos de la lista están completados.
 - Un **solo clic** alterna los detalles de la tarea.
 - `Ctrl+click` (Windows/Linux) o `Cmd+click` (macOS) en el título de una tarea o en una zona vacía de su fila la selecciona o deselecciona sin pulsar antes **Seleccionar**. Después de seleccionar una tarea, `Shift+click` selecciona el intervalo hasta otra tarea. Un clic normal sigue alternando los detalles.
 - Un **doble clic** en una tarea abre el modo de edición completo. Para cambiar solo el título en el mismo lugar, elige **Cambiar nombre de la tarea** en el menú `⋯` de la tarea (Enter guarda y Esc cancela).
@@ -31,7 +31,7 @@ La mayoría de las listas de tareas comparten la misma fila de controles para se
 
 Arrastra una tarea en la barra lateral hasta **Bandeja de entrada**, **Algún día/Tal vez**, **En espera**, **Referencia** o **Historial** para cambiar su estado; al soltarla en **Historial** se marca como hecha, y el aviso ofrece **Deshacer**. Arrastra la tarea sobre el encabezado de un grupo plegado de la barra lateral, como **Más**, para abrir ese grupo mientras arrastras. **Papelera** no acepta tareas arrastradas. Suelta la tarea en **Calendario**, o mantenla un momento sobre Calendario mientras la arrastras, para abrir hoy. La vista Agenda cambia a Semana para que puedas soltarla en un día y una hora.
 
-Mantener brevemente el puntero sobre Fechas, Mover a, Contextos o Prioridad en el menú de una tarea abre su panel. El clic y el teclado siguen funcionando. Al abrir expresamente una fecha de inicio o vencimiento, también se abre el calendario; los cambios de fecha y hora siguen requiriendo **Guardar**. Pasar el puntero no aplica cambios ni sustituye un borrador editado.
+Mantener brevemente el puntero sobre Fecha de inicio, Fecha de vencimiento, Fecha de revisión, Mover a, Contextos, Prioridad o Copiar en el menú de una tarea abre su panel. El clic y el teclado siguen funcionando, y los atajos de una sola letra activan las acciones del menú y del submenú Copiar (subrayados al abrirlo o navegar con el teclado). Al abrir una fecha, el calendario aparece integrado en el mismo panel; los cambios de fecha y hora siguen requiriendo **Guardar**. Pasar el puntero no aplica cambios ni sustituye un borrador editado.
 
 ## Referencia
 

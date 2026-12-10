@@ -342,7 +342,7 @@ Formato de difusión de Android:
 | Campo | Valor |
 | --- | --- |
 | Paquete | `tech.dongdongbh.mindwtr` |
-| Clase | `tech.dongdongbh.mindwtr.ContextAutomationReceiver` |
+| Clase | `tech.dongdongbh.mindwtr.contextautomation.ContextAutomationReceiver` |
 | Destino | Broadcast Receiver |
 | Acción de activación | `tech.dongdongbh.mindwtr.action.ACTIVATE_CONTEXT` |
 | Acción de desactivación | `tech.dongdongbh.mindwtr.action.DEACTIVATE_CONTEXT` |
@@ -351,8 +351,8 @@ Formato de difusión de Android:
 Ejemplos de ADB:
 
 ```bash
-adb shell am broadcast -n tech.dongdongbh.mindwtr/.ContextAutomationReceiver -a tech.dongdongbh.mindwtr.action.ACTIVATE_CONTEXT --es context parents
-adb shell am broadcast -n tech.dongdongbh.mindwtr/.ContextAutomationReceiver -a tech.dongdongbh.mindwtr.action.DEACTIVATE_CONTEXT --es context parents
+adb shell am broadcast -n tech.dongdongbh.mindwtr/.contextautomation.ContextAutomationReceiver -a tech.dongdongbh.mindwtr.action.ACTIVATE_CONTEXT --es context parents
+adb shell am broadcast -n tech.dongdongbh.mindwtr/.contextautomation.ContextAutomationReceiver -a tech.dongdongbh.mindwtr.action.DEACTIVATE_CONTEXT --es context parents
 ```
 
 Formato de URL:

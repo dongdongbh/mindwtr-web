@@ -342,7 +342,7 @@ Formulaire de diffusion Android :
 | Champ | Valeur |
 | --- | --- |
 | Paquet | `tech.dongdongbh.mindwtr` |
-| Classe | `tech.dongdongbh.mindwtr.ContextAutomationReceiver` |
+| Classe | `tech.dongdongbh.mindwtr.contextautomation.ContextAutomationReceiver` |
 | Cible | Récepteur de diffusion |
 | Action d’activation | `tech.dongdongbh.mindwtr.action.ACTIVATE_CONTEXT` |
 | Action de désactivation | `tech.dongdongbh.mindwtr.action.DEACTIVATE_CONTEXT` |
@@ -351,8 +351,8 @@ Formulaire de diffusion Android :
 Exemples ADB :
 
 ```bash
-adb shell am broadcast -n tech.dongdongbh.mindwtr/.ContextAutomationReceiver -a tech.dongdongbh.mindwtr.action.ACTIVATE_CONTEXT --es context parents
-adb shell am broadcast -n tech.dongdongbh.mindwtr/.ContextAutomationReceiver -a tech.dongdongbh.mindwtr.action.DEACTIVATE_CONTEXT --es context parents
+adb shell am broadcast -n tech.dongdongbh.mindwtr/.contextautomation.ContextAutomationReceiver -a tech.dongdongbh.mindwtr.action.ACTIVATE_CONTEXT --es context parents
+adb shell am broadcast -n tech.dongdongbh.mindwtr/.contextautomation.ContextAutomationReceiver -a tech.dongdongbh.mindwtr.action.DEACTIVATE_CONTEXT --es context parents
 ```
 
 Forme URL :

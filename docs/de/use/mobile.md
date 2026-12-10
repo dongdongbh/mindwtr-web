@@ -327,15 +327,15 @@ Automatisierungs-Apps wie Tasker, MacroDroid oder Phone Profiles können einen M
 | Feld | Wert |
 | --- | --- |
 | Paket | `tech.dongdongbh.mindwtr` |
-| Klasse | `tech.dongdongbh.mindwtr.ContextAutomationReceiver` |
+| Klasse | `tech.dongdongbh.mindwtr.contextautomation.ContextAutomationReceiver` |
 | Ziel | Broadcast Receiver |
 | Aktivieren | `tech.dongdongbh.mindwtr.action.ACTIVATE_CONTEXT` |
 | Deaktivieren | `tech.dongdongbh.mindwtr.action.DEACTIVATE_CONTEXT` |
 | String-Extra | `context=parents` oder `context=@parents` |
 
 ```bash
-adb shell am broadcast -n tech.dongdongbh.mindwtr/.ContextAutomationReceiver -a tech.dongdongbh.mindwtr.action.ACTIVATE_CONTEXT --es context parents
-adb shell am broadcast -n tech.dongdongbh.mindwtr/.ContextAutomationReceiver -a tech.dongdongbh.mindwtr.action.DEACTIVATE_CONTEXT --es context parents
+adb shell am broadcast -n tech.dongdongbh.mindwtr/.contextautomation.ContextAutomationReceiver -a tech.dongdongbh.mindwtr.action.ACTIVATE_CONTEXT --es context parents
+adb shell am broadcast -n tech.dongdongbh.mindwtr/.contextautomation.ContextAutomationReceiver -a tech.dongdongbh.mindwtr.action.DEACTIVATE_CONTEXT --es context parents
 ```
 
 URL-Form:

@@ -342,7 +342,7 @@ Android 广播形式：
 | 字段 | 值 |
 | --- | --- |
 | Package | `tech.dongdongbh.mindwtr` |
-| Class | `tech.dongdongbh.mindwtr.ContextAutomationReceiver` |
+| Class | `tech.dongdongbh.mindwtr.contextautomation.ContextAutomationReceiver` |
 | Target | Broadcast Receiver |
 | Activate action | `tech.dongdongbh.mindwtr.action.ACTIVATE_CONTEXT` |
 | Deactivate action | `tech.dongdongbh.mindwtr.action.DEACTIVATE_CONTEXT` |
@@ -351,8 +351,8 @@ Android 广播形式：
 ADB 示例：
 
 ```bash
-adb shell am broadcast -n tech.dongdongbh.mindwtr/.ContextAutomationReceiver -a tech.dongdongbh.mindwtr.action.ACTIVATE_CONTEXT --es context parents
-adb shell am broadcast -n tech.dongdongbh.mindwtr/.ContextAutomationReceiver -a tech.dongdongbh.mindwtr.action.DEACTIVATE_CONTEXT --es context parents
+adb shell am broadcast -n tech.dongdongbh.mindwtr/.contextautomation.ContextAutomationReceiver -a tech.dongdongbh.mindwtr.action.ACTIVATE_CONTEXT --es context parents
+adb shell am broadcast -n tech.dongdongbh.mindwtr/.contextautomation.ContextAutomationReceiver -a tech.dongdongbh.mindwtr.action.DEACTIVATE_CONTEXT --es context parents
 ```
 
 URL 形式：

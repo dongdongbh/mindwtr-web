@@ -103,7 +103,7 @@ Frühere Fehler derselben Klasse: **#309** (Watcher führte das app-eigene `data
 
 ## 3. Anhänge (Zweiphasenregel für Binärdaten + Metadaten)
 
-### P8 — Erst Bytes hochladen, dann Metadaten veröffentlichen; 404 ist endgültig
+### P8 — Erst Bytes hochladen, dann Metadaten veröffentlichen; eine fehlende entfernte Datei ist keine Löschung
 
 - **#176:** Die Synchronisierung bereinigte den Anhangs-`uri` zu `""` und veröffentlichte Metadaten, *bevor* der Upload abgeschlossen war → Anhänge ohne `cloudKey`, ohne Datei irgendwo, nicht wiederherstellbar. Danach deckte die Korrektur „bis zum Upload blockieren“ Uploads auf, die nie ausgeführt wurden (`content://`-URIs mit fehlenden Größenmetadaten) → Synchronisierung dauerhaft blockiert. Insgesamt vier Korrekturen.
 - **#213 / #128:** Veraltete `pendingRemoteDeletes` und Metadaten für fehlende entfernte Dateien verursachten endlose Wiederholungsschleifen; manuelles Löschen der Daten half nicht, weil die Synchronisierung sie wiederherstellte.
@@ -113,7 +113,7 @@ Frühere Fehler derselben Klasse: **#309** (Watcher führte das app-eigene `data
 **Leitplanken:**
 
 - Die Reihenfolge ist invariant: Bytes hochgeladen → `cloudKey` erfasst → Metadaten veröffentlicht. Niemals umgekehrt.
-- Jeder Fehler bei entfernten Dateien wird als wiederholbar (begrenzt, mit Backoff) oder endgültig klassifiziert (404 → als nicht wiederherstellbar markieren, stoppen). Nirgendwo im Anhangscode sind unbegrenzte Wiederholungen zulässig.
+- Jeder Fehler bei entfernten Dateien ist begrenzt. Die meisten Fehler werden mit Backoff wiederholt. Seit v1.3.8 behält ein 404 bei der normalen Synchronisierung die Anhangszeile und setzt einen begrenzten Download-Backoff. Die Zeile bleibt sichtbar, sie erholt sich, wenn die Datei zurückkommt, und das 404 wird nie zu einer synchronisierten Löschung. Nur die Prüfung eines neuen Synchronisierungsorts vor dem Wechsel markiert eine fehlende Datei als nicht wiederherstellbar. Ein 404 beim Löschen einer entfernten Datei gilt als erledigt. Nirgendwo im Anhangscode sind unbegrenzte Wiederholungen zulässig.
 - Identitätsprüfungen verwenden maßgebliche IDs/Schlüssel, niemals URI-Zeichenfolgenformen des Anbieters (SAF-Schlussschrägstriche, Besonderheiten von `content://`).
 - Anhangsphasen werden übersprungen, wenn die Metadaten keine ausstehende Arbeit zeigen (Leistung *und* Schleifensicherheit).
 - Gemeinsam genutzte Anhangsdaten bleiben erhalten, solange eine aktive oder wiederherstellbare Aufgabe bzw. ein Projekt auf ihre kanonische URI oder ihren `cloudKey` verweist. Die Bereinigung prüft diese Referenzen vor lokalem oder entferntem Löschen. Behalten Sie diesen Schutz bei neuen Pfaden mit gemeinsam genutzten Dateien bei.
@@ -309,4 +309,4 @@ Beantworten Sie vor der Implementierung:
 7. **Einstellungen:** Synchronisiert, gerätelokal oder sitzungsbezogen? Kann ein Standardwert jemals einen expliziten Wert übertreffen? (P14)
 8. **Kanäle:** Betrifft dies Start, native Fähigkeiten oder Abhängigkeiten? Welche Kanäle benötigen einen Smoke-Test? (P15–P17)
 9. **Skalierung:** Welche Kosten entstehen bei 5.000 Aufgaben? Gibt es einen frühen Ausstieg bei fehlender Arbeit? (P19)
-10. **Fehler:** Ist jede Wiederholung begrenzt, jedes 404 endgültig und jede Wiederherstellung neu autorisiert? (P8, P22)
+10. **Fehler:** Ist jede Wiederholung begrenzt, behält jedes 404 die Zeile, statt sie zu löschen, und ist jede Wiederherstellung neu autorisiert? (P8, P22)

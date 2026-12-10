@@ -92,7 +92,7 @@ Bogues antérieurs de la même catégorie : **#309** (l’observateur fusionnait
 
 ## 3. Pièces jointes (règle en deux phases pour le binaire et les métadonnées)
 
-### P8 — Téléverser d’abord les octets ; publier ensuite les métadonnées ; une 404 est définitive
+### P8 — Téléverser d’abord les octets ; publier ensuite les métadonnées ; un fichier distant manquant n’est pas une suppression
 - **#176 :** la synchronisation remplaçait l’`uri` de la pièce jointe par `""` et publiait les métadonnées *avant* la fin du téléversement → pièces jointes sans `cloudKey`, fichier absent partout, irrécupérables. Puis le correctif « bloquer jusqu’au téléversement » a révélé des téléversements qui ne s’exécutaient jamais (URI `content://` sans métadonnées de taille) → synchronisation bloquée pour toujours. Quatre correctifs au total.
 - **#213 / #128 :** des `pendingRemoteDeletes` périmés et des métadonnées de fichiers distants manquants provoquaient des boucles infinies de nouvelles tentatives ; supprimer les données à la main ne servait à rien, car la synchronisation les restaurait.
 - **#399 :** les URI de documents SAF avec barre oblique finale rendaient invisible le dossier existant des pièces jointes → une *nouvelle copie complète de toutes les pièces jointes à chaque synchronisation*.
@@ -100,7 +100,7 @@ Bogues antérieurs de la même catégorie : **#309** (l’observateur fusionnait
 
 **Garde-fous :**
 - L’ordre est invariant : octets téléversés → `cloudKey` enregistré → métadonnées publiées. Jamais l’inverse.
-- Chaque échec de fichier distant est classé comme récupérable (borné, avec temporisation progressive) ou définitif (404 → marquer comme irrécupérable, arrêter). Aucune nouvelle tentative non bornée dans le code des pièces jointes.
+- Chaque échec de fichier distant est borné. La plupart des échecs sont retentés avec une temporisation progressive. Depuis v1.3.8, une 404 pendant une synchronisation normale conserve la ligne de la pièce jointe et fixe une temporisation de téléchargement bornée. La ligne reste visible, elle se rétablit quand le fichier revient, et la 404 ne devient jamais une suppression synchronisée. Seule la vérification d’un nouvel emplacement de synchronisation, avant le changement, marque un fichier manquant comme irrécupérable. Une 404 lors de la suppression d’un fichier distant compte comme réussie. Aucune nouvelle tentative non bornée dans le code des pièces jointes.
 - Les contrôles d’identité utilisent des ID/clés canoniques, jamais les formes de chaîne des URI des fournisseurs (barres obliques finales SAF, particularités de `content://`).
 - Les phases des pièces jointes sont ignorées lorsque les métadonnées n’indiquent aucun travail en attente (pour les performances *et* pour éviter les boucles).
 - Les octets des pièces jointes partagées sont conservés tant qu’une tâche ou un projet actif ou restaurable référence leur URI canonique ou leur `cloudKey`. Le nettoyage vérifie ces références avant toute suppression locale ou distante ; conservez cette protection pour les nouveaux chemins partageant des fichiers.
@@ -273,4 +273,4 @@ Avant l’implémentation, répondez aux questions suivantes :
 7. **Réglages :** synchronisés, propres à l’appareil ou à la session ? Une valeur par défaut peut-elle jamais l’emporter sur une valeur explicite ? (P14)
 8. **Canaux :** cela touche-t-il le démarrage, les capacités natives ou les dépendances ? Quels canaux nécessitent un test élémentaire ? (P15–P17)
 9. **Échelle :** quel est le coût avec 5 000 tâches ? Existe-t-il une sortie immédiate lorsqu’il n’y a aucun travail ? (P19)
-10. **Échec :** chaque nouvelle tentative est-elle bornée, chaque 404 définitive, chaque restauration réattribuée ? (P8, P22)
+10. **Échec :** chaque nouvelle tentative est-elle bornée, chaque 404 conserve-t-elle la ligne au lieu de la supprimer, chaque restauration est-elle réattribuée ? (P8, P22)

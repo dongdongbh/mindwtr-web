@@ -92,7 +92,7 @@ Errores anteriores de la misma clase: **#309** (el observador volvía a fusionar
 
 ## 3. Adjuntos (regla de dos fases para binarios y metadatos)
 
-### P8 — Sube primero los bytes; publica después los metadatos; un 404 es terminal
+### P8 — Sube primero los bytes; publica después los metadatos; un archivo remoto que falta no es un borrado
 - **#176:** la sincronización saneaba el `uri` del adjunto a `""` y publicaba los metadatos *antes* de que terminara la carga → adjuntos sin `cloudKey` ni archivo en ningún lugar, irrecuperables. Después, la corrección de «bloquear hasta que se cargue» reveló cargas que nunca se ejecutaban (URI `content://` sin metadatos de tamaño) → la sincronización quedaba bloqueada para siempre. Cuatro correcciones en total.
 - **#213 / #128:** los `pendingRemoteDeletes` obsoletos y los metadatos remotos ausentes provocaban bucles infinitos de reintentos; eliminar los datos a mano no servía porque la sincronización los restauraba.
 - **#399:** los URI de documentos SAF con una barra final hacían invisible el directorio de adjuntos existente → una *nueva copia completa de todos los adjuntos en cada sincronización*.
@@ -100,7 +100,7 @@ Errores anteriores de la misma clase: **#309** (el observador volvía a fusionar
 
 **Protecciones:**
 - El orden es invariable: bytes cargados → `cloudKey` registrado → metadatos publicados. Nunca al revés.
-- Cada fallo de archivo remoto se clasifica como reintentable (con límites y espera progresiva) o terminal (404 → marcar como irrecuperable y detener). No hay reintentos sin límite en ninguna parte del código de adjuntos.
+- Cada fallo de archivo remoto tiene un límite. La mayoría de los fallos se reintentan con espera progresiva. Desde v1.3.8, un 404 durante la sincronización normal conserva la fila del adjunto y fija una espera de descarga limitada. La fila sigue visible, se recupera cuando el archivo vuelve y el 404 nunca se convierte en un borrado sincronizado. Solo la comprobación de una nueva ubicación de sincronización, antes del cambio, marca como irrecuperable un archivo que falta. Un 404 al borrar un archivo remoto cuenta como hecho. No hay reintentos sin límite en ninguna parte del código de adjuntos.
 - Las comprobaciones de identidad usan ID o claves canónicas, nunca formas textuales del URI del proveedor (barras finales de SAF, peculiaridades de `content://`).
 - Las fases de adjuntos se omiten cuando los metadatos indican que no hay trabajo pendiente (por rendimiento *y* seguridad del bucle).
 - Los bytes de los adjuntos compartidos se conservan mientras una tarea o proyecto activo o restaurable haga referencia a su URI canónico o `cloudKey`. La limpieza comprueba esas referencias antes de borrar archivos locales o remotos; conserva esta protección al añadir rutas que compartan archivos.
@@ -273,4 +273,4 @@ Antes de implementar, responde:
 7. **Ajustes:** ¿sincronizado, local del dispositivo o de sesión? ¿Puede un valor predeterminado imponerse alguna vez a uno explícito? (P14)
 8. **Canales:** ¿afecta al inicio, a las capacidades nativas o a las dependencias? ¿Qué canales necesitan una prueba rápida? (P15–P17)
 9. **Escala:** ¿cuál es el coste con 5.000 tareas? ¿Hay una salida temprana cuando no hay trabajo? (P19)
-10. **Fallos:** ¿todos los reintentos están limitados, todos los 404 son terminales y todas las restauraciones vuelven a atribuir la autoría? (P8, P22)
+10. **Fallos:** ¿todos los reintentos están limitados, todos los 404 conservan la fila en lugar de borrarla y todas las restauraciones vuelven a atribuir la autoría? (P8, P22)

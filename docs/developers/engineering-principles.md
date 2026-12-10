@@ -92,7 +92,7 @@ Earlier same-class bugs: **#309** (watcher merging the app's own `data.json` bac
 
 ## 3. Attachments (binary + metadata two-phase rule)
 
-### P8 — Upload bytes first; publish metadata second; 404 is terminal
+### P8 — Upload bytes first; publish metadata second; a missing remote file is not a deletion
 - **#176:** sync sanitized attachment `uri` to `""` and published metadata *before* upload completed → attachments with no `cloudKey`, no file anywhere, unrecoverable. Then the "block until uploaded" fix exposed uploads that never ran (`content://` URIs with missing size metadata) → sync blocked forever. Four fixes total.
 - **#213 / #128:** stale `pendingRemoteDeletes` and missing-remote metadata caused infinite retry loops; deleting the data by hand didn't help because sync restored it.
 - **#399:** SAF trailing-slash document URIs made the existing attachments dir invisible → a *new full copy of all attachments every sync*.
@@ -100,7 +100,7 @@ Earlier same-class bugs: **#309** (watcher merging the app's own `data.json` bac
 
 **Guardrails:**
 - Order is invariant: bytes uploaded → `cloudKey` recorded → metadata published. Never the reverse.
-- Every remote-file failure classifies as retryable (bounded, with backoff) or terminal (404 → mark unrecoverable, stop). No unbounded retries anywhere in attachment code.
+- Every remote-file failure is bounded. Most failures retry with backoff. Since v1.3.8, a 404 during normal sync keeps the attachment row and sets a bounded download backoff. The row stays visible, it recovers when the file comes back, and the 404 never becomes a synced deletion. Only the check of a new sync location, before the switch, marks a missing file unrecoverable. A 404 on a remote delete counts as done. No unbounded retries anywhere in attachment code.
 - Identity checks use canonical IDs/keys, never provider URI string forms (SAF trailing slashes, `content://` quirks).
 - Attachment phases skip when metadata shows no pending work (perf *and* loop safety).
 - Shared attachment bytes are retained while a live or restorable task/project references their canonical URI or `cloudKey`. Cleanup checks those references before local or remote deletion; preserve this guard when adding paths that share files.
@@ -273,4 +273,4 @@ Before implementing, answer:
 7. **Settings:** synced, device-local, or session? Can a default ever beat an explicit value? (P14)
 8. **Channels:** does this touch startup, native capabilities, or dependencies? Which channels need a smoke test? (P15–P17)
 9. **Scale:** what's the cost at 5k tasks? Is there a no-work early exit? (P19)
-10. **Failure:** is every retry bounded, every 404 terminal, every restore re-authored? (P8, P22)
+10. **Failure:** is every retry bounded, does every 404 keep the row instead of deleting it, is every restore re-authored? (P8, P22)

@@ -51,7 +51,7 @@ Paketseite:
 
 - [mindwtr-beta-bin im AUR](https://aur.archlinux.org/packages/mindwtr-beta-bin)
 
-Wenn Sie die Beta vor der Umbenennung installiert haben, nutzen Sie noch das frühere Paket `mindwtr-bin-beta`. Es erhält während der Übergangszeit dieselben Updates, Sie können aber jederzeit zum aktuellen Namen wechseln:
+Wenn Sie die Beta vor der Umbenennung installiert haben, nutzen Sie noch das frühere Paket `mindwtr-bin-beta`. Dieses Paket wird nicht mehr gepflegt und erhält keine Updates mehr. Wechseln Sie zum aktuellen Namen:
 
 ```bash
 sudo pacman -R mindwtr-bin-beta

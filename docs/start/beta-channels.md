@@ -51,7 +51,7 @@ Package page:
 
 - [mindwtr-beta-bin on AUR](https://aur.archlinux.org/packages/mindwtr-beta-bin)
 
-If you installed the beta before the rename, you are on the legacy package `mindwtr-bin-beta`. It still receives the same updates during the transition, but you can switch to the current name at any time:
+If you installed the beta before the rename, you are on the legacy package `mindwtr-bin-beta`. That package is retired and no longer gets updates. Switch to the current name:
 
 ```bash
 sudo pacman -R mindwtr-bin-beta

@@ -92,6 +92,8 @@ npm install -g --allow-scripts=better-sqlite3 mindwtr-mcp
 
 上面的 macOS 和 Windows 路徑適用於 v1.3.2 及更新版本。v1.3.2 之前，資料庫直接放在 `mindwtr` 資料夾裡，例如 `%APPDATA%\mindwtr\mindwtr.db`。Linux 沒有變化。
 
+桌面工作區：如果桌面應用目前開啟的是其他工作區，伺服器會開啟該工作區的資料庫（資料資料夾中的 `workspaces/<id>/mindwtr.db`），並在 stderr 輸出它的路徑。伺服器在啟動時讀取目前開啟的工作區，所以在應用中切換工作區後請重新啟動伺服器。
+
 你可以使用下列方式覆寫本機資料庫位置：
 
 - `--db /path/to/mindwtr.db`

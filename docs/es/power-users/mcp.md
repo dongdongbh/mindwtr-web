@@ -92,6 +92,8 @@ Ruta adicional de macOS para compilaciones aisladas:
 
 Las rutas de macOS y Windows de arriba son para v1.3.2 y posteriores. Antes de v1.3.2 la base de datos estaba directamente en la carpeta `mindwtr`, por ejemplo `%APPDATA%\mindwtr\mindwtr.db`. En Linux no cambió nada.
 
+Espacios de trabajo de escritorio: cuando la app de escritorio tiene abierto otro espacio de trabajo, el servidor abre la base de datos de ese espacio (`workspaces/<id>/mindwtr.db` dentro de la carpeta de datos) e indica su ruta en stderr. El servidor lee el espacio abierto al iniciarse, así que reinícialo después de cambiar de espacio en la app.
+
 Puedes sobrescribir la ubicación de la base de datos local con:
 
 - `--db /path/to/mindwtr.db`

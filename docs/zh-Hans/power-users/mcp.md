@@ -92,6 +92,8 @@ npm install -g --allow-scripts=better-sqlite3 mindwtr-mcp
 
 上面的 macOS 和 Windows 路径适用于 v1.3.2 及更新版本。v1.3.2 之前，数据库直接放在 `mindwtr` 目录里，例如 `%APPDATA%\mindwtr\mindwtr.db`。Linux 没有变化。
 
+桌面工作区：如果桌面应用当前打开的是其他工作区，服务器会打开该工作区的数据库（数据目录中的 `workspaces/<id>/mindwtr.db`），并在 stderr 输出它的路径。服务器在启动时读取当前打开的工作区，所以在应用中切换工作区后请重启服务器。
+
 你可以通过以下方式覆盖本地数据库位置：
 
 - `--db /path/to/mindwtr.db`

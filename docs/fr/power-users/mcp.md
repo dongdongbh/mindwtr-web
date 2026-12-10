@@ -92,6 +92,8 @@ Chemin macOS supplémentaire pour les versions isolées :
 
 Les chemins macOS et Windows ci-dessus valent pour la v1.3.2 et les versions suivantes. Avant la v1.3.2, la base se trouvait directement dans le dossier `mindwtr`, par exemple `%APPDATA%\mindwtr\mindwtr.db`. Sous Linux, rien n’a changé.
 
+Espaces de travail de bureau : quand l’application de bureau a un autre espace de travail ouvert, le serveur ouvre la base de cet espace (`workspaces/<id>/mindwtr.db` dans le dossier de données) et indique son chemin sur stderr. Le serveur lit l’espace ouvert au démarrage ; redémarrez-le après avoir changé d’espace dans l’application.
+
 Vous pouvez remplacer l’emplacement de la base locale avec :
 
 - `--db /path/to/mindwtr.db`

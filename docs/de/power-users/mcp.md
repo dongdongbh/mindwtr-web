@@ -92,6 +92,8 @@ Zusätzlicher macOS-Pfad für sandboxed Builds:
 
 Die macOS- und Windows-Pfade oben gelten für v1.3.2 und neuer. Vor v1.3.2 lag die Datenbank direkt im Ordner `mindwtr`, zum Beispiel `%APPDATA%\mindwtr\mindwtr.db`. Unter Linux hat sich nichts geändert.
 
+Desktop-Arbeitsbereiche: Wenn die Desktop-App einen anderen Arbeitsbereich geöffnet hat, öffnet der Server dessen Datenbank (`workspaces/<id>/mindwtr.db` im Datenordner) und meldet den Pfad auf stderr. Der Server liest den geöffneten Arbeitsbereich beim Start. Starten Sie ihn daher neu, nachdem Sie in der App den Arbeitsbereich gewechselt haben.
+
 Sie können den lokalen Datenbankspeicherort überschreiben mit:
 
 - `--db /path/to/mindwtr.db`

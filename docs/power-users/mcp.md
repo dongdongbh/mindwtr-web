@@ -92,6 +92,8 @@ Additional macOS path for sandboxed builds:
 
 The macOS and Windows paths above are for v1.3.2 and later. Before v1.3.2 the database sat directly in the `mindwtr` folder, for example `%APPDATA%\mindwtr\mindwtr.db`. Linux did not change.
 
+Desktop workspaces: when the desktop app has another workspace open, the server opens that workspace's database (`workspaces/<id>/mindwtr.db` inside the data folder) and reports its path on stderr. The server reads the open workspace when it starts, so restart it after you switch workspaces in the app.
+
 You can override the local database location with:
 
 - `--db /path/to/mindwtr.db`

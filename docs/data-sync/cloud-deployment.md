@@ -69,7 +69,7 @@ Optional but useful:
 | `MINDWTR_CLOUD_CORS_ORIGIN` | Allowed browser origin for CORS. | `http://localhost:5173` in non-production |
 | `MINDWTR_CLOUD_DATA_DIR` | Directory for JSON namespaces, attachments, and locks. | `./data` |
 | `MINDWTR_CLOUD_TRUST_PROXY_HEADERS` | Trust `X-Forwarded-For`/proxy IP headers for auth-failure rate limiting. | `false` |
-| `MINDWTR_CLOUD_TRUSTED_PROXY_IPS` | Comma-separated proxy IP allowlist used when proxy headers are trusted. | Empty; forwarded IPs are ignored unless the direct peer is trusted. |
+| `MINDWTR_CLOUD_TRUSTED_PROXY_IPS` | Comma-separated list of every proxy IP in front of the server, used when proxy headers are trusted. List exact addresses; ranges are not supported. | Empty; forwarded IPs are ignored unless the direct peer is trusted. |
 
 ### Request limits
 
@@ -114,7 +114,7 @@ Operational guidance:
 - Keep proxy body limits aligned with `MINDWTR_CLOUD_MAX_BODY_BYTES`, `MINDWTR_CLOUD_MAX_DATA_BODY_BYTES`, and `MINDWTR_CLOUD_MAX_ATTACHMENT_BYTES`.
 - A reverse proxy in front of the server has its own request body limit, and it must be at least `MINDWTR_CLOUD_MAX_DATA_BODY_BYTES`: nginx `client_max_body_size` (default 1 MB), Caddy `request_body` `max_size`, Traefik buffering `maxRequestBodyBytes`. For nginx, add `client_max_body_size 50m;` to the server block.
 - Leave room in the container's memory limit (`mem_limit: 512m` in the compose files) to parse the largest sync document.
-- Leave `MINDWTR_CLOUD_TRUST_PROXY_HEADERS=false` unless the server is only reachable through your reverse proxy. If you enable it, set `MINDWTR_CLOUD_TRUSTED_PROXY_IPS` to the proxy addresses that are allowed to supply forwarded client IPs.
+- Leave `MINDWTR_CLOUD_TRUST_PROXY_HEADERS=false` unless the server is only reachable through your reverse proxy. If you enable it, set `MINDWTR_CLOUD_TRUSTED_PROXY_IPS` to the proxy addresses that are allowed to supply forwarded client IPs. List every proxy in front of the server. With two proxies, for example a CDN in front of nginx, list the addresses of both. The server reads `X-Forwarded-For` from the right and skips the listed proxies. If a proxy address is missing, the server takes that proxy for the client, so all clients behind it share one failed sign-in limit.
 - If you rotate from `MINDWTR_CLOUD_TOKEN` to `MINDWTR_CLOUD_AUTH_TOKENS`, remember that token changes also change the namespace key.
 - Avoid `MINDWTR_CLOUD_ALLOW_ANY_TOKEN=true` for public deployments. It is capped by `MINDWTR_CLOUD_ANY_TOKEN_MAX_NAMESPACES`, but fixed token allowlists are still the production model.
 

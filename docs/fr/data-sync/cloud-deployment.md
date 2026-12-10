@@ -69,7 +69,7 @@ Facultatif, mais utile :
 | `MINDWTR_CLOUD_CORS_ORIGIN` | Origine de navigateur autorisée pour CORS. | `http://localhost:5173` hors production |
 | `MINDWTR_CLOUD_DATA_DIR` | Répertoire des espaces de noms JSON, pièces jointes et verrous. | `./data` |
 | `MINDWTR_CLOUD_TRUST_PROXY_HEADERS` | Faire confiance à `X-Forwarded-For`/aux en-têtes d’adresse IP du proxy pour limiter le débit des échecs d’authentification. | `false` |
-| `MINDWTR_CLOUD_TRUSTED_PROXY_IPS` | Liste d’autorisation d’adresses IP de proxy séparées par des virgules, utilisée lorsque les en-têtes de proxy sont approuvés. | Vide ; les adresses IP transférées sont ignorées sauf si le pair direct est approuvé. |
+| `MINDWTR_CLOUD_TRUSTED_PROXY_IPS` | Liste, séparée par des virgules, de toutes les adresses IP de proxy placées devant le serveur, utilisée lorsque les en-têtes de proxy sont approuvés. Indiquez des adresses exactes ; les plages ne sont pas prises en charge. | Vide ; les adresses IP transférées sont ignorées sauf si le pair direct est approuvé. |
 
 ### Limites des requêtes
 
@@ -114,7 +114,7 @@ Conseils d’exploitation :
 - Maintenez les limites de taille du corps des requêtes du proxy alignées sur `MINDWTR_CLOUD_MAX_BODY_BYTES`, `MINDWTR_CLOUD_MAX_DATA_BODY_BYTES` et `MINDWTR_CLOUD_MAX_ATTACHMENT_BYTES`.
 - Un proxy inverse devant le serveur a sa propre limite de taille du corps des requêtes, et elle doit être au moins égale à `MINDWTR_CLOUD_MAX_DATA_BODY_BYTES` : nginx `client_max_body_size` (1 Mo par défaut), Caddy `request_body` `max_size`, buffering Traefik `maxRequestBodyBytes`. Pour nginx, ajoutez `client_max_body_size 50m;` dans le bloc server.
 - Laissez de la marge dans la limite de mémoire du conteneur (`mem_limit: 512m` dans les fichiers compose) pour analyser le plus grand document de synchronisation.
-- Laissez `MINDWTR_CLOUD_TRUST_PROXY_HEADERS=false` sauf si le serveur n’est accessible que par votre proxy inverse. Si vous l’activez, définissez `MINDWTR_CLOUD_TRUSTED_PROXY_IPS` avec les adresses des proxys autorisés à fournir les adresses IP transférées des clients.
+- Laissez `MINDWTR_CLOUD_TRUST_PROXY_HEADERS=false` sauf si le serveur n’est accessible que par votre proxy inverse. Si vous l’activez, définissez `MINDWTR_CLOUD_TRUSTED_PROXY_IPS` avec les adresses des proxys autorisés à fournir les adresses IP transférées des clients. Indiquez chaque proxy placé devant le serveur. Avec deux proxys, par exemple un CDN devant nginx, indiquez les adresses des deux. Le serveur lit `X-Forwarded-For` en partant de la droite et ignore les proxys de la liste. S’il manque l’adresse d’un proxy, le serveur prend ce proxy pour le client, et tous les clients situés derrière partagent une seule limite de connexions échouées.
 - Si vous passez de `MINDWTR_CLOUD_TOKEN` à `MINDWTR_CLOUD_AUTH_TOKENS`, n’oubliez pas que modifier le jeton change également la clé de l’espace de noms.
 - Évitez `MINDWTR_CLOUD_ALLOW_ANY_TOKEN=true` pour les déploiements publics. Ce mode est limité par `MINDWTR_CLOUD_ANY_TOKEN_MAX_NAMESPACES`, mais les listes d’autorisation de jetons fixes restent le modèle de production.
 

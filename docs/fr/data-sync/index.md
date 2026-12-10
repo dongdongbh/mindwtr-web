@@ -132,7 +132,7 @@ Que faire :
 1. Ouvrez **Réglages → Synchronisation** et consultez le dernier état/historique de synchronisation pour repérer les conflits.
 2. Si la tâche réapparue reste indésirable, supprimez-la de nouveau une fois la synchronisation terminée sur tous les appareils.
 3. Si les deux appareils sont toujours en désaccord, synchronisez manuellement chaque appareil, l’un après l’autre, puis conservez la version souhaitée et effectuez de nouveau la suppression/restauration.
-4. Si vous devez récupérer des données plus anciennes, utilisez **Réglages → Données** ou **Réglages → Synchronisation → Instantanés de récupération** avant d’effectuer d’autres modifications.
+4. Si vous devez récupérer des données plus anciennes, utilisez **Réglages → Données** ou **Réglages → Synchronisation → Instantanés de récupération** avant d’effectuer d’autres modifications. Sur iPhone et iPad à partir de v1.4.0, les instantanés de récupération se trouvent dans **Réglages → Données → Sauvegarde**.
 
 ### 1. Synchronisation iCloud / CloudKit native (Apple uniquement)
 

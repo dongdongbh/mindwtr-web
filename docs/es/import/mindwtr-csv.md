@@ -84,7 +84,7 @@ Ese archivo crea un área, un proyecto dentro de ella con dos secciones, dos tar
 3. Lee la vista previa. Indica cuántas tareas, áreas, proyectos, secciones y elementos de comprobación se crearán, cuántas tareas quedarán fuera de proyectos, los primeros proyectos con su recuento de tareas y todos los avisos.
 4. Confirma la importación, o cancélala si los recuentos no cuadran.
 
-Mindwtr guarda una instantánea de recuperación antes de escribir. Si el resultado no es el que buscabas, restáurala desde **Ajustes → Sincronización → Instantáneas de recuperación**.
+Mindwtr guarda una instantánea de recuperación antes de escribir. Si el resultado no es el que buscabas, restáurala desde **Ajustes → Sincronización → Instantáneas de recuperación**. En iPhone y iPad con v1.4.0 o posterior, usa **Ajustes → Datos → Copia de seguridad → Instantáneas de recuperación**.
 
 ## Volver a importar el mismo archivo
 

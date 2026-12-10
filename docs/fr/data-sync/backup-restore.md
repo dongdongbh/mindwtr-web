@@ -73,7 +73,8 @@ Utilisez la fusion pour regrouper une seconde installation de Mindwtr (un télé
 Les applications natives pour ordinateur et mobile créent automatiquement des instantanés avant la restauration d’une sauvegarde et les imports de données pris en charge, notamment les imports des Paramètres et la capture groupée de texte confirmée. La version navigateur/PWA ne possède pas de répertoire local d’instantanés.
 
 - **Ordinateur :** dans **Paramètres → Synchronisation → Instantanés de récupération**
-- **Mobile :** dans **Paramètres → Synchronisation → Instantanés de récupération**
+- **Android :** dans **Paramètres → Synchronisation → Instantanés de récupération**
+- **iPhone et iPad :** à partir de v1.4.0, dans **Paramètres → Données → Sauvegarde → Instantanés de récupération** ; les versions antérieures les affichent dans **Paramètres → Synchronisation → Instantanés de récupération**
 
 Utilisez-les si vous avez restauré le mauvais fichier ou souhaitez annuler un import ou une restauration locale.
 

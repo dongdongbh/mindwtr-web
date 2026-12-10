@@ -132,7 +132,7 @@ Qué hacer:
 1. Abre **Ajustes → Sincronización** y comprueba si hay conflictos en el estado/historial de la última sincronización.
 2. Si sigues sin querer la tarea devuelta, elimínala de nuevo después de que todos los dispositivos hayan terminado de sincronizar.
 3. Si ambos dispositivos siguen sin coincidir, sincroniza manualmente cada dispositivo de uno en uno, conserva la versión que quieras y vuelve a eliminar/restaurar.
-4. Si necesitas recuperar datos anteriores, usa **Ajustes → Datos** o **Ajustes → Sincronización → Instantáneas de recuperación** antes de hacer más cambios.
+4. Si necesitas recuperar datos anteriores, usa **Ajustes → Datos** o **Ajustes → Sincronización → Instantáneas de recuperación** antes de hacer más cambios. En iPhone y iPad con v1.4.0 o posterior, las instantáneas de recuperación están en **Ajustes → Datos → Copia de seguridad**.
 
 ### 1. Sincronización nativa con iCloud / CloudKit (solo Apple)
 

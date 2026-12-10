@@ -132,7 +132,7 @@ Vorgehen:
 1. Unter **Einstellungen → Synchronisierung** den letzten Synchronisierungsstatus und -verlauf auf Konflikte prüfen.
 2. Ist die wieder erschienene Aufgabe weiterhin unerwünscht, sie erneut löschen, nachdem alle Geräte vollständig synchronisiert wurden.
 3. Weichen beide Geräte weiterhin voneinander ab, jedes Gerät einzeln und nacheinander manuell synchronisieren, dann die gewünschte Version behalten und noch einmal löschen oder wiederherstellen.
-4. Müssen ältere Daten wiederhergestellt werden, vor weiteren Änderungen **Einstellungen → Daten** oder **Einstellungen → Synchronisierung → Wiederherstellungsmomentaufnahmen** verwenden.
+4. Müssen ältere Daten wiederhergestellt werden, vor weiteren Änderungen **Einstellungen → Daten** oder **Einstellungen → Synchronisierung → Wiederherstellungsmomentaufnahmen** verwenden. Auf iPhone und iPad ab v1.4.0 liegen Wiederherstellungsmomentaufnahmen unter **Einstellungen → Daten → Sicherung**.
 
 ### 1. Native iCloud-/CloudKit-Synchronisierung (nur Apple)
 

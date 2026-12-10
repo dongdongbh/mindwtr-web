@@ -73,7 +73,8 @@ Usa la combinación para volcar una segunda instancia de Mindwtr (un móvil de t
 Las aplicaciones nativas de escritorio y móvil crean instantáneas de recuperación automáticamente antes de restaurar copias y de las importaciones de datos compatibles, incluidas las importaciones de Ajustes y la captura masiva de texto confirmada. La versión de navegador/PWA no tiene un directorio local de instantáneas.
 
 - **Escritorio:** aparecen en **Ajustes → Sincronizar → Instantáneas de recuperación**.
-- **Dispositivos móviles:** aparecen en **Ajustes → Sincronizar → Instantáneas de recuperación**.
+- **Android:** aparecen en **Ajustes → Sincronizar → Instantáneas de recuperación**.
+- **iPhone y iPad:** a partir de v1.4.0 aparecen en **Ajustes → Datos → Copia de seguridad → Instantáneas de recuperación**. Las versiones anteriores las muestran en **Ajustes → Sincronizar → Instantáneas de recuperación**.
 
 Úsalas si restauraste el archivo equivocado o quieres revertir una importación o restauración local.
 

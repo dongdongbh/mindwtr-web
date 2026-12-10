@@ -84,7 +84,7 @@ That file creates one area, one project inside it with two sections, two tasks i
 3. Read the preview. It lists how many tasks, areas, projects, sections, and checklist items will be created, how many tasks stay outside projects, the first few projects with their task counts, and every warning.
 4. Confirm the import, or cancel if the counts look wrong.
 
-Mindwtr saves a recovery snapshot before it writes. If the result is not what you wanted, restore it from **Settings → Sync → Recovery Snapshots**.
+Mindwtr saves a recovery snapshot before it writes. If the result is not what you wanted, restore it from **Settings → Sync → Recovery Snapshots**. On iPhone and iPad with v1.4.0 or later, use **Settings → Data → Backup → Recovery Snapshots**.
 
 ## Re-Importing the Same File
 

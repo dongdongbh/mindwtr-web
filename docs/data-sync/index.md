@@ -132,7 +132,7 @@ What to do:
 1. Open **Settings → Sync** and check the latest sync status/history for conflicts.
 2. If the returned task is still unwanted, delete it again after all devices have finished syncing.
 3. If both devices still disagree, sync each device manually one at a time, then keep the version you want and delete/restore once more.
-4. If you need to recover older data, use **Settings → Data** or **Settings → Sync → Recovery snapshots** before making more edits.
+4. If you need to recover older data, use **Settings → Data** or **Settings → Sync → Recovery snapshots** before making more edits. On iPhone and iPad with v1.4.0 or later, recovery snapshots are in **Settings → Data → Backup**.
 
 ### 1. Native iCloud / CloudKit Sync (Apple-only)
 

@@ -84,7 +84,7 @@ Diese Datei erzeugt einen Bereich, darin ein Projekt mit zwei Abschnitten, zwei 
 3. Lesen Sie die Vorschau. Sie nennt die Anzahl der entstehenden Aufgaben, Bereiche, Projekte, Abschnitte und Checklisteneinträge, wie viele Aufgaben außerhalb von Projekten bleiben, die ersten Projekte mit ihrer Aufgabenzahl sowie jede Warnung.
 4. Bestätigen Sie den Import oder brechen Sie ab, wenn die Zahlen nicht stimmen.
 
-Mindwtr legt vor dem Schreiben einen Wiederherstellungspunkt an. Falls das Ergebnis nicht Ihren Vorstellungen entspricht, stellen Sie ihn unter **Einstellungen → Synchronisierung → Wiederherstellungspunkte** wieder her.
+Mindwtr legt vor dem Schreiben einen Wiederherstellungspunkt an. Falls das Ergebnis nicht Ihren Vorstellungen entspricht, stellen Sie ihn unter **Einstellungen → Synchronisierung → Wiederherstellungspunkte** wieder her. Auf iPhone und iPad ab v1.4.0 finden Sie ihn unter **Einstellungen → Daten → Sicherung → Wiederherstellungspunkte**.
 
 ## Dieselbe Datei erneut importieren
 

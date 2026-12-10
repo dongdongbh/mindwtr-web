@@ -73,7 +73,8 @@ Use merge to consolidate a second Mindwtr instance (a work phone, a travel lapto
 Native desktop and mobile apps create recovery snapshots automatically before backup restore and supported data imports, including Settings imports and confirmed bulk text capture. The browser/PWA build has no local snapshot directory.
 
 - **Desktop**: snapshots appear in **Settings → Sync → Recovery Snapshots**
-- **Mobile**: snapshots appear in **Settings → Sync → Recovery Snapshots**
+- **Android**: snapshots appear in **Settings → Sync → Recovery Snapshots**
+- **iPhone and iPad**: starting with v1.4.0, snapshots appear in **Settings → Data → Backup → Recovery Snapshots**. Earlier versions show them in **Settings → Sync → Recovery Snapshots**
 
 Use these when you restored the wrong file or want to roll back a local import/restore operation.
 

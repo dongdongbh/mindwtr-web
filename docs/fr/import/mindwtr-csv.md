@@ -84,7 +84,7 @@ Ce fichier crée un domaine, un projet à l’intérieur avec deux sections, deu
 3. Lisez l’aperçu. Il indique combien de tâches, domaines, projets, sections et éléments de contrôle seront créés, combien de tâches resteront hors projet, les premiers projets avec leur nombre de tâches, ainsi que chaque avertissement.
 4. Confirmez l’import, ou annulez si les décomptes semblent faux.
 
-Mindwtr enregistre un instantané de récupération avant d’écrire. Si le résultat ne vous convient pas, restaurez-le depuis **Paramètres → Synchronisation → Instantanés de récupération**.
+Mindwtr enregistre un instantané de récupération avant d’écrire. Si le résultat ne vous convient pas, restaurez-le depuis **Paramètres → Synchronisation → Instantanés de récupération**. Sur iPhone et iPad à partir de v1.4.0, utilisez **Paramètres → Données → Sauvegarde → Instantanés de récupération**.
 
 ## Réimporter le même fichier
 

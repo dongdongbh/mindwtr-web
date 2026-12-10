@@ -73,7 +73,8 @@ Verwenden Sie das Zusammenführen, um eine zweite Mindwtr-Installation (ein Dien
 Die nativen Desktop- und Mobil-Apps erstellen automatisch Wiederherstellungsmomentaufnahmen vor der Wiederherstellung einer Sicherung und vor unterstützten Datenimporten, einschließlich Importen in den Einstellungen und bestätigter Text-Massenerfassung. Der Browser-/PWA-Build besitzt kein lokales Momentaufnahmeverzeichnis.
 
 - **Desktop**: Momentaufnahmen erscheinen unter **Einstellungen → Synchronisierung → Wiederherstellungsmomentaufnahmen**.
-- **Mobilgeräte**: Momentaufnahmen erscheinen unter **Einstellungen → Synchronisierung → Wiederherstellungsmomentaufnahmen**.
+- **Android**: Momentaufnahmen erscheinen unter **Einstellungen → Synchronisierung → Wiederherstellungsmomentaufnahmen**.
+- **iPhone und iPad**: Ab v1.4.0 erscheinen Momentaufnahmen unter **Einstellungen → Daten → Sicherung → Wiederherstellungsmomentaufnahmen**. Ältere Versionen zeigen sie unter **Einstellungen → Synchronisierung → Wiederherstellungsmomentaufnahmen**.
 
 Verwenden Sie sie, wenn Sie die falsche Datei wiederhergestellt haben oder einen lokalen Import-/Wiederherstellungsvorgang zurücknehmen möchten.
 

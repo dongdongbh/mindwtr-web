@@ -875,7 +875,7 @@ La pastille se met à jour après les modifications des tâches, à votre retour
 3. Touchez **Enregistrer**. Dans **Paramètres → Notifications**, activez les notifications de tâches et les rappels d’échéance. Sur iOS, autorisez aussi les notifications Mindwtr dans les réglages de l’appareil.
 4. Attendez l’heure d’échéance. Si vous avez modifié la tâche sur un autre appareil, ouvrez Mindwtr sur ce téléphone pour synchroniser la nouvelle heure avant l’alerte.
 
-Touchez le corps de la notification pour accéder directement à l’écran **Revue**.
+Touchez le corps de la notification pour ouvrir cette tâche.
 
 Les rappels sont planifiés sur le téléphone lui-même. Il n’existe aucun serveur de notifications push. Si vous terminez ou replanifiez une tâche sur un autre appareil (par exemple, en cochant une tâche quotidienne récurrente sur ordinateur), le téléphone met à jour ses alarmes dès que la modification y est synchronisée ; laissez donc le téléphone se synchroniser avant l’heure du prochain rappel (il suffit d’ouvrir l’application une fois).
 

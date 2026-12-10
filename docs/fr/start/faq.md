@@ -438,7 +438,7 @@ Oui ! Mindwtr envoie des notifications push pour :
 - les rappels de revue hebdomadaire
 
 Vous pouvez reporter les notifications directement depuis la notification.
-Toucher le corps de la notification ouvre l’écran **Révision**.
+Toucher un rappel de tâche ouvre cette tâche. Un rappel de date de revue ouvre l’écran **Revue**, le résumé quotidien ouvre **Revue quotidienne** et le rappel de revue hebdomadaire ouvre **Revue hebdomadaire**.
 
 ---
 

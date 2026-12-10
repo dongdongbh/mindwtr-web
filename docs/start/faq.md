@@ -438,7 +438,7 @@ Yes! Mindwtr sends push notifications for:
 - Weekly review reminders
 
 You can snooze notifications directly from the notification.  
-Tapping the notification body opens the **Review** screen.
+Tapping a task reminder opens that task. A review-date reminder opens **Review**, the daily digest opens **Daily Review**, and the weekly review reminder opens **Weekly Review**.
 
 ---
 

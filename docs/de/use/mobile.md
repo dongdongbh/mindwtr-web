@@ -816,7 +816,7 @@ Die Zahl wird nach Aufgabenänderungen, bei der Rückkehr zu Mindwtr und um loka
 3. **Speichern** tippen. Unter **Einstellungen → Benachrichtigungen** Aufgaben- und Fälligkeitserinnerungen aktivieren. Auf iOS Mindwtr-Benachrichtigungen auch in den Geräteeinstellungen erlauben.
 4. Bis zur Fälligkeitszeit warten. Wurde die Aufgabe auf einem anderen Gerät geändert, Mindwtr auf diesem Telefon öffnen, damit die neue Zeit vorher synchronisiert wird.
 
-Tippen auf den Benachrichtigungstext öffnet **Durchsicht**.
+Tippen auf den Benachrichtigungstext öffnet diese Aufgabe.
 
 Erinnerungen werden auf dem Telefon geplant; es gibt keinen Push-Server. Wenn Sie eine Aufgabe auf einem anderen Gerät abschließen oder umplanen, aktualisiert das Telefon seine Alarme nach der Synchronisierung. Lassen Sie es daher vor der nächsten Erinnerung synchronisieren (einmaliges Öffnen genügt).
 

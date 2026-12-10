@@ -438,7 +438,7 @@ Consulta [Datos y sincronización](/es/data-sync/).
 - Recordatorios de la revisión semanal
 
 Puedes posponer las notificaciones directamente desde la notificación.
-Al tocar el cuerpo de la notificación se abre la pantalla **Revisión**.
+Al tocar un recordatorio de tarea se abre esa tarea. Un recordatorio de fecha de revisión abre **Revisión**, el resumen diario abre **Revisión diaria** y el recordatorio de revisión semanal abre **Revisión semanal**.
 
 ---
 

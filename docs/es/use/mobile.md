@@ -875,7 +875,7 @@ La insignia se actualiza tras los cambios en las tareas, al volver a Mindwtr y a
 3. Toca **Guardar**. En **Ajustes → Notificaciones**, activa las notificaciones de tareas y los avisos de vencimiento. En iOS, permite también las notificaciones de Mindwtr en los ajustes del dispositivo.
 4. Espera a la hora de vencimiento. Si cambiaste la tarea en otro dispositivo, abre Mindwtr en este teléfono para sincronizar la nueva hora antes del aviso.
 
-Toca el cuerpo de la notificación para ir directamente a la pantalla **Revisión**.
+Toca el cuerpo de la notificación para abrir esa tarea.
 
 Los recordatorios se programan en el propio teléfono. No hay un servidor de notificaciones push. Si completas o reprogramas una tarea en otro dispositivo (por ejemplo, si completas en el escritorio una tarea diaria recurrente), el teléfono actualiza sus alarmas en cuanto se sincroniza el cambio; deja que el teléfono se sincronice antes del próximo recordatorio (basta con abrir la aplicación una vez).
 

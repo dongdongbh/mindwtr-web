@@ -430,7 +430,7 @@ Ja. Mindwtr sendet Push-Benachrichtigungen für:
 - Erinnerungen an den Wochenrückblick
 
 Sie können Benachrichtigungen direkt auf später verschieben.
-Beim Tippen auf den Benachrichtigungstext öffnet sich die Ansicht **Durchsicht**.
+Beim Tippen auf eine Aufgabenerinnerung öffnet sich diese Aufgabe. Eine Erinnerung an ein Durchsichtsdatum öffnet **Durchsicht**, die tägliche Übersicht öffnet **Tägliche Durchsicht** und die Erinnerung an den Wochenrückblick öffnet **Wochenrückblick**.
 
 ---
 

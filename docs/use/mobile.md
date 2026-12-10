@@ -895,7 +895,7 @@ The badge updates after task changes, when you return to Mindwtr, and at local m
 3. Tap **Save**. In **Settings → Notifications**, make sure task notifications and due reminders are enabled. On iOS, also allow Mindwtr notifications in the device’s Settings.
 4. Wait for the due time. If you changed the task on another device, open Mindwtr on this phone so the new time syncs before the alert.
 
-Tap the notification body to jump directly to the **Review** screen.
+Tap the notification body to open that task.
 
 Reminders are scheduled on the phone itself. There is no push server. If you complete or reschedule a task on another device (for example, checking off a daily recurring task on desktop), the phone updates its alarms as soon as that change syncs over, so let the phone sync before the next reminder time (opening the app once is enough).
 

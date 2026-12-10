@@ -165,7 +165,7 @@ Konfigurieren Sie Ihren MCP-Client so, dass er das Token über seine Umgebung ü
 }
 ```
 
-Verwenden Sie den in den Einstellungen angezeigten Port. `MINDWTR_MCP_API_URL` kann `--api-url` ersetzen. URLs müssen die wörtliche Adresse `127.0.0.1` oder `[::1]` verwenden und dürfen keine Zugangsdaten, Pfade, Abfragen oder Fragmente enthalten; Weiterleitungen werden abgelehnt. Kombinieren Sie API-Optionen nicht mit Cloud-/`--db`-Optionen. Vorhandene Umgebungsvariablen für Datenbankpfade werden im API-Modus ignoriert.
+Verwenden Sie den in den Einstellungen angezeigten Port. `MINDWTR_MCP_API_URL` kann `--api-url` ersetzen. URLs müssen die wörtliche Adresse `127.0.0.1` verwenden (die lokale Desktop-API lauscht nur dort) und dürfen keine Zugangsdaten, Pfade, Abfragen oder Fragmente enthalten; Weiterleitungen werden abgelehnt. Kombinieren Sie API-Optionen nicht mit Cloud-/`--db`-Optionen. Vorhandene Umgebungsvariablen für Datenbankpfade werden im API-Modus ignoriert.
 
 Schreibzugriffe bleiben deaktiviert, solange sie nicht ausdrücklich mit `--write` aktiviert werden. Wenn die App geschlossen oder das Token ungültig ist, gibt das Hilfsprogramm einen Fehler zurück. Ein Schreibzugriff mit Zeitüberschreitung kann die App bereits erreicht haben: Prüfen Sie die Aufgabe vor einem erneuten Versuch, da das Hilfsprogramm Schreibzugriffe nicht automatisch wiederholt.
 

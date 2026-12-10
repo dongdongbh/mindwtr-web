@@ -165,7 +165,7 @@ Configura tu cliente MCP para pasar el token mediante su entorno, en lugar de in
 }
 ```
 
-Usa el puerto que aparece en Ajustes. `MINDWTR_MCP_API_URL` puede sustituir a `--api-url`. Las URL deben usar literalmente `127.0.0.1` o `[::1]`, sin credenciales, ruta, consulta ni fragmento; se rechazan las redirecciones. No combines las opciones de API con las de Cloud/`--db`. En el modo API se ignoran las variables de entorno existentes para rutas de bases de datos.
+Usa el puerto que aparece en Ajustes. `MINDWTR_MCP_API_URL` puede sustituir a `--api-url`. Las URL deben usar literalmente `127.0.0.1` (la API local de escritorio solo escucha ahí), sin credenciales, ruta, consulta ni fragmento; se rechazan las redirecciones. No combines las opciones de API con las de Cloud/`--db`. En el modo API se ignoran las variables de entorno existentes para rutas de bases de datos.
 
 Las escrituras permanecen desactivadas salvo que se activen explícitamente con `--write`. Si la aplicación está cerrada o el token no es válido, el asistente devuelve un error. Una escritura cuyo tiempo de espera se haya agotado puede haber llegado a la aplicación: revisa la tarea antes de volver a intentarlo, ya que el asistente no reintenta las escrituras automáticamente.
 

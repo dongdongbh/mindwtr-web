@@ -165,7 +165,7 @@ Configurez votre client MCP pour transmettre le jeton via son environnement, plu
 }
 ```
 
-Utilisez le port affiché dans les Réglages. `MINDWTR_MCP_API_URL` peut remplacer `--api-url`. Les URL doivent utiliser littéralement `127.0.0.1` ou `[::1]`, sans identifiants, chemin, paramètres de requête ni fragment ; les redirections sont refusées. Ne combinez pas les options API et Cloud/`--db`. Les variables d’environnement existantes indiquant le chemin de la base de données sont ignorées en mode API.
+Utilisez le port affiché dans les Réglages. `MINDWTR_MCP_API_URL` peut remplacer `--api-url`. Les URL doivent utiliser littéralement `127.0.0.1` (l’API locale de bureau n’écoute que là), sans identifiants, chemin, paramètres de requête ni fragment ; les redirections sont refusées. Ne combinez pas les options API et Cloud/`--db`. Les variables d’environnement existantes indiquant le chemin de la base de données sont ignorées en mode API.
 
 Les écritures restent désactivées tant qu’elles ne sont pas explicitement activées avec `--write`. Si l’application est fermée ou le jeton invalide, l’utilitaire renvoie une erreur. Une écriture ayant dépassé le délai d’attente peut avoir atteint l’application : vérifiez la tâche avant de réessayer, car l’utilitaire ne relance pas automatiquement les écritures.
 

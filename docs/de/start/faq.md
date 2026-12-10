@@ -453,9 +453,9 @@ Siehe [Sicherung und Wiederherstellung](/de/data-sync/backup-restore).
 
 ### Kann ich gelöschte Aufgaben wiederherstellen?
 
-Es gibt noch keine Oberfläche zum Wiederherstellen einer einzelnen Aufgabe, aber Sie können Ihre lokalen Daten aus einer früheren Sicherung oder Wiederherstellungsmomentaufnahme wiederherstellen.
+Ja. Gelöschte Aufgaben und Projekte landen im **Papierkorb**. Öffnen Sie den **Papierkorb**, um einen Eintrag wiederherzustellen, oder nutzen Sie **Auswählen**, um mehrere auf einmal wiederherzustellen. Einträge bleiben 90 Tage im Papierkorb, danach entfernt Mindwtr sie endgültig.
 
-Siehe [Sicherung und Wiederherstellung](/de/data-sync/backup-restore).
+Das Wiederherstellen einer Sicherung oder eines Wiederherstellungspunkts setzt die ganze Bibliothek zurück. Es entfernt Einträge, die nach der Sicherung hinzukamen, und macht spätere Änderungen rückgängig. Die nächste Synchronisierung überträgt diese Änderungen auf Ihre anderen Geräte. Nutzen Sie es nur, wenn Sie die ganze Bibliothek auf den alten Stand zurücksetzen möchten. Siehe [Sicherung und Wiederherstellung](/de/data-sync/backup-restore).
 
 ### Kann ich aus TickTick importieren?
 

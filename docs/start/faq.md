@@ -461,9 +461,9 @@ See [Backup and Restore](/data-sync/backup-restore).
 
 ### Can I restore deleted tasks?
 
-There’s no single-task undelete UI yet, but you can restore your local data from a previous backup or recovery snapshot.
+Yes. Deleted tasks and projects go to **Trash**. Open **Trash** to restore one item, or use **Select** to restore several at once. Items stay in Trash for 90 days, then Mindwtr removes them for good.
 
-See [Backup and Restore](/data-sync/backup-restore).
+Restoring a backup or recovery snapshot rolls back the whole library. It removes records added after the backup was made and undoes later edits, and the next sync carries those changes to your other devices. Use it only when you want the whole library back as it was. See [Backup and Restore](/data-sync/backup-restore).
 
 ### Can I import from TickTick?
 

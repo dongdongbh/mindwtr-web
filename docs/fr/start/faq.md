@@ -461,9 +461,9 @@ Consultez [Sauvegarde et restauration](/fr/data-sync/backup-restore).
 
 ### Puis-je restaurer des tâches supprimées ?
 
-Il n’existe pas encore d’interface pour restaurer une tâche individuelle, mais vous pouvez restaurer vos données locales depuis une sauvegarde antérieure ou un instantané de récupération.
+Oui. Les tâches et projets supprimés vont dans la **Corbeille**. Ouvrez la **Corbeille** pour restaurer un élément, ou utilisez **Sélectionner** pour en restaurer plusieurs à la fois. Les éléments restent 90 jours dans la Corbeille, puis Mindwtr les supprime définitivement.
 
-Consultez [Sauvegarde et restauration](/fr/data-sync/backup-restore).
+Restaurer une sauvegarde ou un instantané de récupération ramène toute la bibliothèque à un état antérieur. Cela supprime les éléments ajoutés après la sauvegarde et annule les modifications ultérieures, et la synchronisation suivante transmet ces changements à vos autres appareils. Ne l’utilisez que si vous voulez retrouver toute la bibliothèque telle qu’elle était. Consultez [Sauvegarde et restauration](/fr/data-sync/backup-restore).
 
 ### Puis-je importer mes données depuis TickTick ?
 

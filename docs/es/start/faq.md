@@ -461,9 +461,9 @@ Consulta [Copias de seguridad y restauración](/es/data-sync/backup-restore).
 
 ### ¿Puedo restaurar tareas eliminadas?
 
-Todavía no hay una interfaz para recuperar una sola tarea, pero puedes restaurar tus datos locales desde una copia de seguridad o instantánea de recuperación anterior.
+Sí. Las tareas y proyectos eliminados van a la **Papelera**. Abre la **Papelera** para restaurar un elemento, o usa **Seleccionar** para restaurar varios a la vez. Los elementos se quedan en la Papelera 90 días; después, Mindwtr los elimina definitivamente.
 
-Consulta [Copias de seguridad y restauración](/es/data-sync/backup-restore).
+Restaurar una copia de seguridad o una instantánea de recuperación devuelve toda la biblioteca a un estado anterior. Elimina los registros añadidos después de la copia y deshace los cambios posteriores, y la siguiente sincronización lleva esos cambios a tus otros dispositivos. Úsalo solo cuando quieras recuperar toda la biblioteca tal como estaba. Consulta [Copias de seguridad y restauración](/es/data-sync/backup-restore).
 
 ### ¿Puedo importar desde TickTick?
 

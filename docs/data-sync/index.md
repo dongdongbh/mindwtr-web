@@ -592,7 +592,7 @@ In Mindwtr Desktop, import a Tasks CSV exported from classic Outlook for Windows
 
 ### Apple Reminders Import (iOS)
 
-On iPhone and iPad, Mindwtr can import incomplete Apple Reminders from **Settings → Data → Import from Apple Reminders**.
+On iPhone and iPad, Mindwtr can import incomplete Apple Reminders. Starting with v1.4.0, open **Settings → Sync → Apple Reminders**. On earlier versions, open **Settings → Data → Import from Apple Reminders**.
 
 - Choose the Apple Reminders list to use as the capture source
 - Adds new incomplete reminders to Mindwtr **Inbox**

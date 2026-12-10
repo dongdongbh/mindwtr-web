@@ -510,7 +510,7 @@ Ja, in der Desktop-App. Exportieren Sie Aufgaben aus dem klassischen Outlook fü
 
 ### Kann ich aus Apple Erinnerungen importieren?
 
-Ja, auf iPhone und iPad. Mindwtr importiert unerledigte Apple-Erinnerungen unter **Einstellungen → Daten → Aus Apple Erinnerungen importieren**.
+Ja, auf iPhone und iPad. Mindwtr importiert unerledigte Apple-Erinnerungen. Ab v1.4.0 öffnen Sie **Einstellungen → Synchronisierung → Apple Erinnerungen**. In älteren Versionen öffnen Sie **Einstellungen → Daten → Aus Apple Erinnerungen importieren**.
 
 - Wählen Sie die zu importierende Erinnerungsliste.
 - Importierte Erinnerungen werden zu Mindwtr-Aufgaben.

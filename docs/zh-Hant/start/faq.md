@@ -516,7 +516,7 @@ Mindwtr 遵循各平台慣例：
 
 ### 可以從 Apple 提醒事項匯入嗎？
 
-可以，支援 iPhone 與 iPad。Mindwtr 可從**設定 → 資料 → 從 Apple 提醒事項匯入**，匯入尚未完成的 Apple 提醒事項。
+可以，支援 iPhone 與 iPad。Mindwtr 可匯入尚未完成的 Apple 提醒事項。從 v1.4.0 起，請開啟**設定 → 同步 → Apple 提醒事項**。在更早的版本中，請開啟**設定 → 資料 → 從 Apple 提醒事項匯入**。
 
 - 選擇要匯入的「提醒事項」清單
 - 匯入的提醒事項會成為 Mindwtr 任務

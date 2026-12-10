@@ -518,7 +518,7 @@ Oui, dans l’application pour ordinateur. Exportez un CSV de tâches à partir 
 
 ### Puis-je importer mes données depuis Apple Reminders ?
 
-Oui, sur iPhone et iPad. Mindwtr peut importer les rappels Apple Reminders incomplets depuis **Paramètres → Données → Importer depuis Apple Reminders**.
+Oui, sur iPhone et iPad. Mindwtr peut importer les rappels Apple Reminders incomplets. À partir de v1.4.0, ouvrez **Paramètres → Synchronisation → Rappels Apple**. Dans les versions antérieures, ouvrez **Paramètres → Données → Importer depuis Apple Reminders**.
 
 - Choisissez la liste de rappels à importer
 - Les rappels importés deviennent des tâches Mindwtr

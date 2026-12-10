@@ -588,7 +588,7 @@ Mindwtr 可從**設定 → 資料 → 從 OmniFocus 匯入**匯入 OmniFocus 匯
 
 ### Apple 提醒事項匯入（iOS）
 
-在 iPhone 與 iPad 上，Mindwtr 可從**設定 → 資料 → 從 Apple 提醒事項匯入**，匯入尚未完成的 Apple 提醒事項。
+在 iPhone 與 iPad 上，Mindwtr 可匯入尚未完成的 Apple 提醒事項。從 v1.4.0 起，請開啟**設定 → 同步 → Apple 提醒事項**。在更早的版本中，請開啟**設定 → 資料 → 從 Apple 提醒事項匯入**。
 
 - 選擇作為收集來源的 Apple 提醒事項清單
 - 將新的未完成提醒事項加入 Mindwtr 的**收集箱**

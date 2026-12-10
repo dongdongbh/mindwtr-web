@@ -588,7 +588,7 @@ Dans Mindwtr pour ordinateur, importez un CSV de tâches exporté à partir d’
 
 ### Importation depuis Rappels Apple (iOS)
 
-Sur iPhone et iPad, Mindwtr peut importer les rappels Apple non terminés depuis **Réglages → Données → Importer depuis Rappels Apple**.
+Sur iPhone et iPad, Mindwtr peut importer les rappels Apple non terminés. À partir de v1.4.0, ouvrez **Réglages → Synchronisation → Rappels Apple**. Dans les versions antérieures, ouvrez **Réglages → Données → Importer depuis Rappels Apple**.
 
 - Choisissez la liste Rappels Apple à utiliser comme source de capture
 - Ajoute les nouveaux rappels non terminés à la **Boîte de réception** de Mindwtr

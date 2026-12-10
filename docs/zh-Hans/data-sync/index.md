@@ -588,7 +588,7 @@ Mindwtr 可以从**设置 → 数据 → 从 OmniFocus 导入**中导入 OmniFoc
 
 ### Apple 提醒事项导入 (iOS)
 
-在 iPhone 和 iPad 上，Mindwtr 可以从**设置 → 数据 → 从 Apple 提醒事项导入**中导入未完成的 Apple 提醒事项。
+在 iPhone 和 iPad 上，Mindwtr 可以导入未完成的 Apple 提醒事项。从 v1.4.0 起，请打开**设置 → 同步 → Apple 提醒事项**。在更早的版本中，请打开**设置 → 数据 → 从 Apple 提醒事项导入**。
 
 - 选择要用作收集来源的 Apple 提醒事项列表
 - 将新的未完成提醒事项添加到 Mindwtr 的**收集箱**

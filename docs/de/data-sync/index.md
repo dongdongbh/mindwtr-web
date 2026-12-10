@@ -589,7 +589,7 @@ Importieren Sie in Mindwtr Desktop eine Aufgaben-CSV aus dem klassischen Outlook
 
 ### Import aus Apple Erinnerungen (iOS)
 
-Auf iPhone und iPad kann Mindwtr unerledigte Apple-Erinnerungen unter **Einstellungen → Daten → Aus Apple Erinnerungen importieren** importieren.
+Auf iPhone und iPad kann Mindwtr unerledigte Apple-Erinnerungen importieren. Ab v1.4.0 öffnen Sie **Einstellungen → Synchronisierung → Apple Erinnerungen**. In älteren Versionen öffnen Sie **Einstellungen → Daten → Aus Apple Erinnerungen importieren**.
 
 - Die Apple-Erinnerungsliste auswählen, die als Erfassungsquelle dienen soll.
 - Neue unerledigte Erinnerungen zum Mindwtr-**Eingang** hinzufügen.

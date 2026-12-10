@@ -518,7 +518,7 @@ Sí, en la aplicación de escritorio. Exporta un CSV de tareas desde Outlook cl�
 
 ### ¿Puedo importar desde Recordatorios de Apple?
 
-Sí, en iPhone y iPad. Mindwtr puede importar recordatorios incompletos de Apple desde **Ajustes → Datos → Importar desde Recordatorios de Apple**.
+Sí, en iPhone y iPad. Mindwtr puede importar recordatorios incompletos de Apple. A partir de v1.4.0, abre **Ajustes → Sincronización → Recordatorios de Apple**. En versiones anteriores, abre **Ajustes → Datos → Importar desde Recordatorios de Apple**.
 
 - Elige la lista de Recordatorios desde la que quieres importar
 - Los recordatorios importados se convierten en tareas de Mindwtr

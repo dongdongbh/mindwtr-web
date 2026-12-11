@@ -83,7 +83,7 @@ URL base habituales:
 - **LM Studio**: `http://localhost:1234/v1`
 - **LocalAI / vLLM**: `http://localhost:8080/v1`
 
-La fila **Parámetros adicionales de solicitud** (véase más abajo) también aparece solo con **Compatible con OpenAI**. El proveedor oficial **OpenAI** ignora la URL base y los parámetros adicionales.
+La fila **Parámetros adicionales de la solicitud** (véase más abajo) también aparece solo con **Compatible con OpenAI**. El proveedor oficial **OpenAI** ignora la URL base y los parámetros adicionales.
 
 Ejemplo para endpoints alojados al estilo GLM:
 
@@ -111,7 +111,7 @@ El límite se aplica a las respuestas del asistente y de Copilot, no a la transc
 
 Un tiempo de espera mayor da más tiempo al modelo, pero no reduce lo que genera. Algunos modelos consumen tokens de razonamiento antes de producir la respuesta breve que ves.
 
-Con **Proveedor → Compatible con OpenAI**, abre **Parámetros adicionales de solicitud** en los ajustes del asistente de IA, pega un objeto JSON y guarda los parámetros. Mindwtr incorpora estos campos directamente a las solicitudes del asistente y de Copilot; no los envuelvas en `extra_body`. Mindwtr sigue controlando `model`, `messages` y `response_format`.
+Con **Proveedor → Compatible con OpenAI**, abre **Parámetros adicionales de la solicitud** en los ajustes del asistente de IA, pega un objeto JSON y guarda los parámetros. Mindwtr incorpora estos campos directamente a las solicitudes del asistente y de Copilot; no los envuelvas en `extra_body`. Mindwtr sigue controlando `model`, `messages` y `response_format`.
 
 Para **llama.cpp con un modelo Qwen cuya plantilla de chat permita desactivar el razonamiento**, prueba este punto de partida:
 
@@ -183,7 +183,7 @@ Configura el proveedor de voz en OpenAI y luego completa la URL base: la raíz d
 
 - Deja la clave de API vacía si tu servidor no la usa.
 - El selector de modelos muestra lo que tu servidor informa en `/v1/models` cuando responde; si no, recurre a sugerencias. Siempre puedes escribir cualquier nombre de modelo — la lista no es un conjunto fijo.
-- **Análisis inteligente** también necesita un modelo de lenguaje en el servidor de voz. El análisis usa la URL base de voz para el análisis y los reintentos, con el modelo seleccionado en el asistente de IA de OpenAI. Para un servidor que solo transcribe, usa **Solo transcripción**.
+- **Análisis inteligente** también necesita un modelo de lenguaje en el servidor de voz. El análisis usa la URL base de voz para el análisis y los reintentos, con el modelo seleccionado en el asistente de IA cuando su proveedor es OpenAI o Compatible con OpenAI. Para un servidor que solo transcribe, usa **Solo transcripción**.
 
 En v1.3.8, el análisis inteligente envía por error solicitudes a OpenAI incluso con una URL de voz personalizada; pueden incluir la transcripción y la credencial de API del servidor personalizado. Usa **Solo transcripción** con servidores personalizados hasta instalar una versión con la corrección.
 

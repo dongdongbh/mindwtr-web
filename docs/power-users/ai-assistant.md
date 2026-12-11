@@ -37,62 +37,69 @@ A Proxmox VM is optional. If you later need server access, see the MCP guide's s
 
 ## Supported Providers
 
-- **OpenAI**
+- **OpenAI**: the official OpenAI API only.
 - **Google Gemini**
 - **Anthropic (Claude)**
+- **OpenAI-compatible**: any server that offers the OpenAI Chat Completions API, such as llama.cpp, Ollama, LM Studio, OpenRouter, vLLM, or GLM. This is the only provider with a base URL.
 
 Configure it in **Settings → AI assistant** on desktop or **Menu → Settings → Advanced → AI assistant** on mobile:
 
 - Enable/disable AI
 - Provider
 - Model
-- Optional custom OpenAI-compatible base URL
+- **Custom OpenAI-compatible base URL** (shown only for OpenAI-compatible)
 - API key (stored locally only)
 - Reasoning effort / thinking budget (provider-dependent)
 - Optional **“Enable thinking”** toggle for Claude/Gemini (adds extended reasoning)
 
+F-Droid and other FOSS builds offer only **OpenAI-compatible**.
+
 AI assistant and Copilot use the existing app language for generated prose, falling back to English if that language is unsupported. There is no separate AI language setting; existing context and tag names stay unchanged. Speech transcription continues to use its separate **Audio language** setting.
 
-## OpenAI-Compatible Endpoints (Local or Hosted)
+## OpenAI-Compatible Servers (Local or Hosted)
 
-Mindwtr can talk to any service that exposes an **OpenAI-compatible Chat Completions API**. This includes local servers and some hosted providers.
+Choose the **OpenAI-compatible** provider to use your own base URL. A base URL is the web address of a server. An OpenAI-compatible server is any service that offers the OpenAI Chat Completions API. This includes local servers and some hosted providers.
 
 Use this setup for:
 
-- **Official OpenAI**: leave **Custom base URL** blank and use your OpenAI API key.
-- **Local servers**: llama.cpp, Ollama, LM Studio, LocalAI, vLLM, and similar.
-- **Hosted OpenAI-compatible providers**: for example xAI (Grok), GLM, or other vendors that expose an OpenAI-compatible endpoint.
+- **Local servers**: llama.cpp, Ollama, LM Studio, LocalAI, vLLM and similar.
+- **Hosted OpenAI-compatible providers**: for example OpenRouter, xAI (Grok), GLM, or other vendors that offer an OpenAI-compatible endpoint.
+- **Official OpenAI**: choose the **OpenAI** provider instead. It has no base URL field.
 
 1. If needed, start or obtain access to an OpenAI-compatible endpoint.
 2. In **Settings → AI assistant** on desktop or **Menu → Settings → Advanced → AI assistant** on mobile:
-   - Set **Provider** to **OpenAI**
+   - Set **Provider** to **OpenAI-compatible**
    - Set **Model** to the model name exposed by that service
-   - Set **Custom base URL** to the service's base URL
+   - Set **Custom OpenAI-compatible base URL** to the service's base URL
    - Enter an **API key** if that service requires bearer auth
-3. Leave **Custom base URL** blank only for official OpenAI.
-4. Leave **API key** blank only if your custom endpoint allows unauthenticated requests.
+3. Leave **API key** blank only if your endpoint allows unauthenticated requests.
 
 Mindwtr appends `/chat/completions` automatically, so use the provider base URL rather than the full chat-completions path unless your service requires the full path.
 
 Common base URLs:
+
 - **llama.cpp**: `http://localhost:8080/v1`
 - **Ollama**: `http://localhost:11434/v1`
 - **LM Studio**: `http://localhost:1234/v1`
 - **LocalAI / vLLM**: `http://localhost:8080/v1`
 
+The **Extra request parameters** row (see below) also shows only for **OpenAI-compatible**. The official **OpenAI** provider ignores the base URL and the extra parameters.
+
 Example for GLM-style hosted endpoints:
 
-- **Provider**: `OpenAI`
+- **Provider**: `OpenAI-compatible`
 - **Model**: the GLM model id exposed by your provider, such as `GLM-4.7`
-- **Custom base URL**: your provider's OpenAI-compatible base URL
+- **Custom OpenAI-compatible base URL**: your provider's OpenAI-compatible base URL
 - **API key**: your provider key if required
 
 Example for xAI (Grok):
 
-- **Provider**: `OpenAI`
+- **Provider**: `OpenAI-compatible`
 - **Model**: a Grok model id from xAI's model list, such as `grok-4.6`
-- **Custom base URL**: `https://api.x.ai/v1`
+- **Custom OpenAI-compatible base URL**: `https://api.x.ai/v1`
 - **API key**: your xAI API key
+
+**Upgrading:** If you used **OpenAI** with a custom base URL, Mindwtr moves that device to **OpenAI-compatible** automatically. It keeps your model, base URL, and extra request parameters. Your API key moves to the new provider. It also stays with OpenAI while speech to text uses OpenAI. Sync shares the provider as "OpenAI". Each device keeps its own choice between official OpenAI and OpenAI-compatible, and its own base URL.
 
 ## Slow models and request timeouts
 
@@ -104,7 +111,7 @@ This limit covers AI assistant and Copilot responses, not speech transcription o
 
 A longer timeout gives a model more time; it does not reduce how much it generates. Some models spend tokens on thinking before producing the short answer you see.
 
-With **Provider → OpenAI**, open **Extra request parameters** in the AI assistant settings, paste a JSON object, and choose **Save parameters**. Mindwtr merges these fields directly into AI assistant and Copilot requests; do not wrap them in `extra_body`. The fields `model`, `messages`, and `response_format` remain controlled by Mindwtr.
+With **Provider → OpenAI-compatible**, open **Extra request parameters** in the AI assistant settings, paste a JSON object, and choose **Save parameters**. Mindwtr merges these fields directly into AI assistant and Copilot requests; do not wrap them in `extra_body`. The fields `model`, `messages`, and `response_format` remain controlled by Mindwtr.
 
 For **llama.cpp with a Qwen model whose chat template supports disabling thinking**, try this starting point:
 

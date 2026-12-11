@@ -37,62 +37,69 @@ Proxmox 虛擬機是選用項目。以後需要伺服器存取時，可參閱 MC
 
 ## 支援的服務供應商
 
-- **OpenAI**
+- **OpenAI**：僅限官方 OpenAI API。
 - **Google Gemini**
 - **Anthropic (Claude)**
+- **OpenAI 相容**：任何提供 OpenAI Chat Completions API 的伺服器，例如 llama.cpp、Ollama、LM Studio、OpenRouter、vLLM 或 GLM。只有這個服務供應商有基礎 URL。
 
 請在桌面版的**設定 → AI 助理**或行動版的**選單 → 設定 → 進階 → AI 助理**中設定：
 
 - 啟用／停用 AI
 - 服務供應商
 - 模型
-- 選用的自訂 OpenAI 相容 base URL
+- **自訂 OpenAI 相容基礎 URL**（僅在選擇 OpenAI 相容時顯示）
 - API key（僅儲存在本機）
 - 推理強度／思考額度（依服務供應商而定）
 - Claude／Gemini 選用的<strong>「啟用思考」</strong>開關（加入延伸推理）
 
+F-Droid 和其他 FOSS 版本只提供 **OpenAI 相容**。
+
 AI 助理和 Copilot 產生的文字將使用現有的應用程式語言；若不支援該語言，則改用英文。不會新增獨立的 AI 語言設定，現有的情境和標籤名稱維持不變。語音轉錄仍使用獨立的**音訊語言**設定。
 
-## OpenAI 相容端點（本機或託管）
+## OpenAI 相容伺服器（本機或託管）
 
-Mindwtr 可連接任何公開 **OpenAI 相容 Chat Completions API** 的服務，包括本機伺服器及部分託管服務供應商。
+選擇 **OpenAI 相容**服務供應商，即可使用你自己的基礎 URL。基礎 URL 是伺服器的網址。OpenAI 相容伺服器是指提供 OpenAI Chat Completions API 的任何服務，包括本機伺服器及部分託管服務供應商。
 
 以下情況可使用這項設定：
 
-- **官方 OpenAI**：將**自訂 base URL** 留空，並使用你的 OpenAI API key。
-- **本機伺服器**：llama.cpp、Ollama、LM Studio、LocalAI、vLLM 及類似服務。
-- **OpenAI 相容託管服務供應商**：例如 xAI（Grok）、GLM，或其他公開 OpenAI 相容端點的供應商。
+- **本機伺服器**： llama.cpp, Ollama, LM Studio, LocalAI, vLLM 及類似服務。
+- **OpenAI 相容託管服務供應商**： 例如 OpenRouter、xAI（Grok）、GLM，或其他提供 OpenAI 相容端點的供應商。
+- **官方 OpenAI**： 請改選 **OpenAI** 服務供應商。它沒有基礎 URL 欄位。
 
 1. 視需要啟動 OpenAI 相容端點，或取得其存取權。
 2. 在桌面版的**設定 → AI 助理**或行動版的**選單 → 設定 → 進階 → AI 助理**中：
-   - 將**服務供應商**設為 **OpenAI**
+   - 將**服務供應商**設為 **OpenAI 相容**
    - 將**模型**設為該服務公開的模型名稱
-   - 將**自訂 base URL** 設為該服務的 base URL
+   - 將**自訂 OpenAI 相容基礎 URL** 設為該服務的基礎 URL
    - 若服務要求 bearer auth，請輸入 **API key**
-3. 只有使用官方 OpenAI 時，才將**自訂 base URL** 留空。
-4. 只有自訂端點允許未經驗證的要求時，才將 **API key** 留空。
+3. 只有端點允許未經驗證的要求時，才將 **API key** 留空。
 
 Mindwtr 會自動附加 `/chat/completions`，因此除非服務要求完整路徑，否則請使用供應商的 base URL，而非完整的 chat-completions 路徑。
 
 常見 base URL：
-- **llama.cpp**：`http://localhost:8080/v1`
-- **Ollama**：`http://localhost:11434/v1`
-- **LM Studio**：`http://localhost:1234/v1`
-- **LocalAI / vLLM**：`http://localhost:8080/v1`
+
+- **llama.cpp**： `http://localhost:8080/v1`
+- **Ollama**： `http://localhost:11434/v1`
+- **LM Studio**： `http://localhost:1234/v1`
+- **LocalAI / vLLM**： `http://localhost:8080/v1`
+
+**額外請求參數**一列（見下文）同樣只在選擇 **OpenAI 相容**時顯示。官方 **OpenAI** 服務供應商會忽略基礎 URL 和額外參數。
 
 GLM 類託管端點範例：
 
-- **服務供應商**：`OpenAI`
-- **模型**：供應商公開的 GLM 模型 id，例如 `GLM-4.7`
-- **自訂 base URL**：供應商的 OpenAI 相容 base URL
-- **API key**：供應商要求時使用其金鑰
+- **服務供應商**： `OpenAI 相容`
+- **模型**： 供應商公開的 GLM 模型 id，例如 `GLM-4.7`
+- **自訂 OpenAI 相容基礎 URL**： 供應商的 OpenAI 相容 base URL
+- **API key**： 供應商要求時使用其金鑰
 
 xAI（Grok）範例：
 
-- **服務供應商**：`OpenAI`
-- **模型**：xAI 模型清單中的 Grok 模型 id，例如 `grok-4.6`
-- **自訂 base URL**：`https://api.x.ai/v1`
-- **API key**：你的 xAI API key
+- **服務供應商**： `OpenAI 相容`
+- **模型**： xAI 模型清單中的 Grok 模型 id，例如 `grok-4.6`
+- **自訂 OpenAI 相容基礎 URL**： `https://api.x.ai/v1`
+- **API key**： 你的 xAI API key
+
+**升級說明：**如果你以前使用 **OpenAI** 並設定了自訂基礎 URL，Mindwtr 會自動把該裝置切換為 **OpenAI 相容**。你的模型、基礎 URL 和額外請求參數都會保留。你的 API key 會移到新的服務供應商。只要語音轉文字仍使用 OpenAI，金鑰也會繼續保留在 OpenAI 下。同步時，服務供應商以「OpenAI」共享。每台裝置各自保留自己在官方 OpenAI 與 OpenAI 相容之間的選擇，以及自己的基礎 URL。
 
 ## 慢速模型與請求逾時
 
@@ -104,7 +111,7 @@ xAI（Grok）範例：
 
 延長逾時只會給模型更多時間，並不會減少產生的內容。有些模型會先消耗 token 進行思考，再輸出你看到的簡短答案。
 
-選擇**供應商 → OpenAI**，在 AI 助理設定中開啟**額外請求參數**，貼上 JSON 物件並儲存參數。Mindwtr 會將這些欄位直接合併到 AI 助理與 Copilot 的請求中，不要再用 `extra_body` 包住。`model`、`messages` 和 `response_format` 仍由 Mindwtr 控制。
+選擇**供應商 → OpenAI 相容**，在 AI 助理設定中開啟**額外請求參數**，貼上 JSON 物件並儲存參數。Mindwtr 會將這些欄位直接合併到 AI 助理與 Copilot 的請求中，不要再用 `extra_body` 包住。`model`、`messages` 和 `response_format` 仍由 Mindwtr 控制。
 
 對於**使用 llama.cpp，且聊天範本支援關閉思考的 Qwen 模型**，可以從以下設定開始嘗試：
 

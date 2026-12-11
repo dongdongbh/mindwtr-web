@@ -37,62 +37,69 @@ Eine Proxmox-VM ist optional. Wenn Sie später Serverzugriff benötigen, finden 
 
 ## Unterstützte Anbieter
 
-- **OpenAI**
+- **OpenAI**: nur die offizielle OpenAI-API.
 - **Google Gemini**
 - **Anthropic (Claude)**
+- **OpenAI-kompatibel**: jeder Server, der die OpenAI-Chat-Completions-API anbietet, etwa llama.cpp, Ollama, LM Studio, OpenRouter, vLLM oder GLM. Nur dieser Anbieter hat eine Basis-URL.
 
 Konfigurieren Sie den Assistenten auf dem Desktop unter **Einstellungen → KI-Assistent** oder auf Mobilgeräten unter **Menü → Einstellungen → Erweitert → KI-Assistent**:
 
 - KI aktivieren/deaktivieren
 - Anbieter
 - Modell
-- optionale benutzerdefinierte OpenAI-kompatible Basis-URL
+- **Benutzerdefinierte URL** (nur bei OpenAI-kompatibel sichtbar)
 - API-Schlüssel (wird nur lokal gespeichert)
 - Schlussfolgerungsaufwand/Thinking-Budget (anbieterabhängig)
 - optionaler Schalter **„Denken aktivieren“** für Claude/Gemini (fügt erweitertes Schlussfolgern hinzu)
 
+F-Droid und andere FOSS-Builds bieten nur **OpenAI-kompatibel** an.
+
 KI-Assistent und Copilot verwenden für generierte Texte die vorhandene App-Sprache; wird diese nicht unterstützt, verwenden sie Englisch. Es gibt keine separate KI-Spracheinstellung; bestehende Kontext- und Tagnamen bleiben unverändert. Für die Sprachtranskription gilt weiterhin die eigene Einstellung **Audiosprache**.
 
-## OpenAI-kompatible Endpunkte (lokal oder gehostet)
+## OpenAI-kompatible Server (lokal oder gehostet)
 
-Mindwtr kann mit jedem Dienst kommunizieren, der eine **OpenAI-kompatible Chat Completions API** bereitstellt. Dazu gehören lokale Server und einige gehostete Anbieter.
+Wählen Sie den Anbieter **OpenAI-kompatibel**, um Ihre eigene Basis-URL zu verwenden. Eine Basis-URL ist die Webadresse eines Servers. Ein OpenAI-kompatibler Server ist jeder Dienst, der die OpenAI-Chat-Completions-API anbietet. Dazu gehören lokale Server und einige gehostete Anbieter.
 
 Verwenden Sie diese Einrichtung für:
 
-- **Offizielles OpenAI**: Lassen Sie **Benutzerdefinierte Basis-URL** leer und verwenden Sie Ihren OpenAI-API-Schlüssel.
 - **Lokale Server**: llama.cpp, Ollama, LM Studio, LocalAI, vLLM und ähnliche.
-- **Gehostete OpenAI-kompatible Anbieter**: beispielsweise xAI (Grok), GLM oder andere Anbieter mit einem OpenAI-kompatiblen Endpunkt.
+- **Gehostete OpenAI-kompatible Anbieter**: beispielsweise OpenRouter, xAI (Grok), GLM oder andere Anbieter mit einem OpenAI-kompatiblen Endpunkt.
+- **Offizielles OpenAI**: wählen Sie stattdessen den Anbieter **OpenAI**. Er hat kein Feld für eine Basis-URL.
 
 1. Starten Sie bei Bedarf einen OpenAI-kompatiblen Endpunkt oder verschaffen Sie sich Zugriff darauf.
 2. Auf dem Desktop unter **Einstellungen → KI-Assistent** oder auf Mobilgeräten unter **Menü → Einstellungen → Erweitert → KI-Assistent**:
-   - Setzen Sie **Anbieter** auf **OpenAI**.
+   - Setzen Sie **Anbieter** auf **OpenAI-kompatibel**.
    - Setzen Sie **Modell** auf den Modellnamen, den dieser Dienst bereitstellt.
-   - Setzen Sie **Benutzerdefinierte Basis-URL** auf die Basis-URL des Dienstes.
+   - Setzen Sie **Benutzerdefinierte URL** auf die Basis-URL des Dienstes.
    - Geben Sie einen **API-Schlüssel** ein, falls der Dienst Bearer-Authentifizierung verlangt.
-3. Lassen Sie **Benutzerdefinierte Basis-URL** nur für das offizielle OpenAI leer.
-4. Lassen Sie **API-Schlüssel** nur leer, wenn Ihr benutzerdefinierter Endpunkt nicht authentifizierte Anfragen erlaubt.
+3. Lassen Sie **API-Schlüssel** nur leer, wenn Ihr Endpunkt nicht authentifizierte Anfragen erlaubt.
 
 Mindwtr hängt `/chat/completions` automatisch an. Verwenden Sie daher die Basis-URL des Anbieters statt des vollständigen Chat-Completions-Pfads, sofern Ihr Dienst nicht den vollständigen Pfad verlangt.
 
 Übliche Basis-URLs:
+
 - **llama.cpp**: `http://localhost:8080/v1`
 - **Ollama**: `http://localhost:11434/v1`
 - **LM Studio**: `http://localhost:1234/v1`
-- **LocalAI/vLLM**: `http://localhost:8080/v1`
+- **LocalAI / vLLM**: `http://localhost:8080/v1`
+
+Die Zeile **Zusätzliche Anfrageparameter** (siehe unten) erscheint ebenfalls nur bei **OpenAI-kompatibel**. Der offizielle Anbieter **OpenAI** ignoriert die Basis-URL und die zusätzlichen Parameter.
 
 Beispiel für gehostete Endpunkte im GLM-Stil:
 
-- **Anbieter**: `OpenAI`
+- **Anbieter**: `OpenAI-kompatibel`
 - **Modell**: die von Ihrem Anbieter bereitgestellte GLM-Modell-ID, etwa `GLM-4.7`
-- **Benutzerdefinierte Basis-URL**: die OpenAI-kompatible Basis-URL Ihres Anbieters
+- **Benutzerdefinierte URL**: die OpenAI-kompatible Basis-URL Ihres Anbieters
 - **API-Schlüssel**: falls erforderlich, der Schlüssel Ihres Anbieters
 
 Beispiel für xAI (Grok):
 
-- **Anbieter**: `OpenAI`
+- **Anbieter**: `OpenAI-kompatibel`
 - **Modell**: eine Grok-Modell-ID aus der Modellliste von xAI, etwa `grok-4.6`
-- **Benutzerdefinierte Basis-URL**: `https://api.x.ai/v1`
+- **Benutzerdefinierte URL**: `https://api.x.ai/v1`
 - **API-Schlüssel**: Ihr xAI-API-Schlüssel
+
+**Aktualisierung:** Wenn Sie **OpenAI** mit einer benutzerdefinierten Basis-URL verwendet haben, stellt Mindwtr dieses Gerät automatisch auf **OpenAI-kompatibel** um. Modell, Basis-URL und zusätzliche Anfrageparameter bleiben erhalten. Ihr API-Schlüssel wechselt zum neuen Anbieter. Er bleibt auch bei OpenAI, solange die Spracherkennung OpenAI nutzt. Die Synchronisierung überträgt den Anbieter als „OpenAI“. Jedes Gerät behält seine eigene Wahl zwischen dem offiziellen OpenAI und OpenAI-kompatibel sowie seine eigene Basis-URL.
 
 ## Langsame Modelle und Zeitlimits
 
@@ -104,7 +111,7 @@ Das Limit gilt für Antworten des KI-Assistenten und von Copilot, nicht für Tra
 
 Ein längeres Zeitlimit gibt dem Modell mehr Zeit, verringert aber nicht die erzeugte Textmenge. Manche Modelle verbrauchen Tokens für das Nachdenken, bevor die kurze sichtbare Antwort entsteht.
 
-Wählen Sie **Anbieter → OpenAI**, öffnen Sie **Zusätzliche Anfrageparameter** in den KI-Assistenten-Einstellungen, fügen Sie ein JSON-Objekt ein und speichern Sie die Parameter. Mindwtr fügt diese Felder direkt in Anfragen des KI-Assistenten und von Copilot ein; umschließen Sie sie nicht mit `extra_body`. Die Felder `model`, `messages` und `response_format` werden weiterhin von Mindwtr festgelegt.
+Wählen Sie **Anbieter → OpenAI-kompatibel**, öffnen Sie **Zusätzliche Anfrageparameter** in den KI-Assistenten-Einstellungen, fügen Sie ein JSON-Objekt ein und speichern Sie die Parameter. Mindwtr fügt diese Felder direkt in Anfragen des KI-Assistenten und von Copilot ein; umschließen Sie sie nicht mit `extra_body`. Die Felder `model`, `messages` und `response_format` werden weiterhin von Mindwtr festgelegt.
 
 Für **llama.cpp mit einem Qwen-Modell, dessen Chat-Vorlage das Abschalten des Nachdenkens unterstützt**, können Sie hiermit beginnen:
 

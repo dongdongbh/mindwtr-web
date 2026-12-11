@@ -37,63 +37,69 @@ Una máquina virtual de Proxmox es opcional. Si más adelante necesitas acceso m
 
 ## Proveedores compatibles
 
-- **OpenAI**
+- **OpenAI**: solo la API oficial de OpenAI.
 - **Google Gemini**
 - **Anthropic (Claude)**
+- **Compatible con OpenAI**: cualquier servidor que ofrezca la API Chat Completions de OpenAI, como llama.cpp, Ollama, LM Studio, OpenRouter, vLLM o GLM. Es el único proveedor con URL base.
 
 Configúralo en **Ajustes → Asistente de IA** en escritorio o en **Menú → Ajustes → Avanzado → Asistente de IA** en móvil:
 
 - activar o desactivar la IA;
 - proveedor;
 - modelo;
-- URL base personalizada opcional compatible con OpenAI;
+- **URL base personalizada compatible con OpenAI** (solo con Compatible con OpenAI);
 - clave de API, guardada solo localmente;
 - esfuerzo de razonamiento o presupuesto de pensamiento, según el proveedor;
 - opción **«Activar pensamiento»** para Claude/Gemini, que añade razonamiento extendido.
 
+F-Droid y otras compilaciones FOSS ofrecen solo **Compatible con OpenAI**.
+
 El asistente de IA y Copilot usan el idioma actual de la aplicación para el texto que generan; si no se admite, usan el inglés. No hay un ajuste de idioma de IA aparte y los nombres existentes de contextos y etiquetas no cambiarán. La transcripción de voz seguirá usando su propio ajuste **Idioma del audio**.
 
-## Endpoints compatibles con OpenAI (locales o alojados)
+## Servidores compatibles con OpenAI (locales o alojados)
 
-Mindwtr puede comunicarse con cualquier servicio que exponga una **API Chat Completions compatible con OpenAI**, incluidos servidores locales y algunos proveedores alojados.
+Elige el proveedor **Compatible con OpenAI** para usar tu propia URL base. Una URL base es la dirección web de un servidor. Un servidor compatible con OpenAI es cualquier servicio que ofrece la API Chat Completions de OpenAI. Incluye servidores locales y algunos proveedores alojados.
 
 Usa esta configuración para:
 
-- **OpenAI oficial:** deja vacía **URL base personalizada** y usa tu clave de OpenAI.
-- **Servidores locales:** llama.cpp, Ollama, LM Studio, LocalAI, vLLM y similares.
-- **Proveedores alojados compatibles con OpenAI:** por ejemplo, xAI (Grok), GLM u otros que expongan un endpoint compatible.
+- **Servidores locales**: llama.cpp, Ollama, LM Studio, LocalAI, vLLM y similares.
+- **Proveedores alojados compatibles con OpenAI**: por ejemplo, OpenRouter, xAI (Grok), GLM u otros que ofrezcan un endpoint compatible.
+- **OpenAI oficial**: elige en su lugar el proveedor **OpenAI**. No tiene campo de URL base.
 
 1. Si hace falta, inicia u obtén acceso a un endpoint compatible.
 2. En **Ajustes → Asistente de IA** en escritorio o en **Menú → Ajustes → Avanzado → Asistente de IA** en móvil:
-   - establece **Proveedor** en **OpenAI**;
+   - establece **Proveedor** en **Compatible con OpenAI**;
    - indica en **Modelo** el nombre expuesto por el servicio;
-   - establece **URL base personalizada** en la URL base del servicio;
+   - establece **URL base personalizada compatible con OpenAI** en la URL base del servicio;
    - introduce una **clave de API** si el servicio requiere autenticación al portador.
-3. Deja vacía **URL base personalizada** únicamente para OpenAI oficial.
-4. Deja vacía **Clave de API** únicamente si el endpoint personalizado admite solicitudes sin autenticar.
+3. Deja vacía **Clave de API** únicamente si el endpoint admite solicitudes sin autenticar.
 
 Mindwtr añade `/chat/completions` automáticamente. Usa la URL base del proveedor en vez de la ruta completa, salvo que el servicio exija esta última.
 
 URL base habituales:
 
-- **llama.cpp:** `http://localhost:8080/v1`
-- **Ollama:** `http://localhost:11434/v1`
-- **LM Studio:** `http://localhost:1234/v1`
-- **LocalAI / vLLM:** `http://localhost:8080/v1`
+- **llama.cpp**: `http://localhost:8080/v1`
+- **Ollama**: `http://localhost:11434/v1`
+- **LM Studio**: `http://localhost:1234/v1`
+- **LocalAI / vLLM**: `http://localhost:8080/v1`
+
+La fila **Parámetros adicionales de solicitud** (véase más abajo) también aparece solo con **Compatible con OpenAI**. El proveedor oficial **OpenAI** ignora la URL base y los parámetros adicionales.
 
 Ejemplo para endpoints alojados al estilo GLM:
 
-- **Proveedor:** `OpenAI`.
-- **Modelo:** el identificador GLM expuesto, como `GLM-4.7`.
-- **URL base personalizada:** la URL base compatible con OpenAI.
-- **Clave de API:** la clave del proveedor, si la exige.
+- **proveedor;**: `Compatible con OpenAI`
+- **modelo;**: el identificador GLM expuesto, como `GLM-4.7`.
+- **URL base personalizada compatible con OpenAI**: la URL base compatible con OpenAI de tu proveedor.
+- **Clave de API**: la clave del proveedor, si la exige.
 
 Ejemplo para xAI (Grok):
 
-- **Proveedor:** `OpenAI`.
-- **Modelo:** un identificador de modelo Grok de la lista de modelos de xAI, como `grok-4.6`.
-- **URL base personalizada:** `https://api.x.ai/v1`.
-- **Clave de API:** tu clave de API de xAI.
+- **proveedor;**: `Compatible con OpenAI`
+- **modelo;**: un identificador de modelo Grok de la lista de modelos de xAI, como `grok-4.6`.
+- **URL base personalizada compatible con OpenAI**: `https://api.x.ai/v1`
+- **Clave de API**: tu clave de API de xAI.
+
+**Al actualizar:** si usabas **OpenAI** con una URL base personalizada, Mindwtr pasa ese dispositivo a **Compatible con OpenAI** automáticamente. Conserva tu modelo, la URL base y los parámetros adicionales de solicitud. Tu clave de API pasa al nuevo proveedor. También sigue con OpenAI mientras la transcripción de voz use OpenAI. La sincronización comparte el proveedor como «OpenAI». Cada dispositivo conserva su propia elección entre OpenAI oficial y Compatible con OpenAI, y su propia URL base.
 
 ## Modelos lentos y tiempo de espera
 
@@ -105,7 +111,7 @@ El límite se aplica a las respuestas del asistente y de Copilot, no a la transc
 
 Un tiempo de espera mayor da más tiempo al modelo, pero no reduce lo que genera. Algunos modelos consumen tokens de razonamiento antes de producir la respuesta breve que ves.
 
-Con **Proveedor → OpenAI**, abre **Parámetros adicionales de solicitud** en los ajustes del asistente de IA, pega un objeto JSON y guarda los parámetros. Mindwtr incorpora estos campos directamente a las solicitudes del asistente y de Copilot; no los envuelvas en `extra_body`. Mindwtr sigue controlando `model`, `messages` y `response_format`.
+Con **Proveedor → Compatible con OpenAI**, abre **Parámetros adicionales de solicitud** en los ajustes del asistente de IA, pega un objeto JSON y guarda los parámetros. Mindwtr incorpora estos campos directamente a las solicitudes del asistente y de Copilot; no los envuelvas en `extra_body`. Mindwtr sigue controlando `model`, `messages` y `response_format`.
 
 Para **llama.cpp con un modelo Qwen cuya plantilla de chat permita desactivar el razonamiento**, prueba este punto de partida:
 

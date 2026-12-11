@@ -237,7 +237,7 @@ interface AppData {
         };
         ai?: {
             enabled?: boolean;
-            provider?: 'gemini' | 'openai' | 'anthropic';
+            provider?: 'gemini' | 'openai' | 'anthropic' | 'openai-compatible';
             model?: string;
             reasoningEffort?: 'low' | 'medium' | 'high';
             speechToText?: SpeechToTextSettings;
@@ -245,6 +245,8 @@ interface AppData {
     };
 }
 ```
+
+El valor `'openai-compatible'` de `ai.provider` se queda en el dispositivo que lo eligió. Los ajustes sincronizados y las copias de seguridad llevan `'openai'` en su lugar, y cada dispositivo conserva su propia elección entre OpenAI oficial y Compatible con OpenAI.
 
 ---
 

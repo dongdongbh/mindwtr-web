@@ -77,7 +77,7 @@ El paquete principal contiene toda la lógica de negocio compartida:
 | `recurrence.ts`     | Lógica de tareas recurrentes (RFC 5545 parcial) |
 | `sync.ts` + `sync-*.ts` | Núcleo de fusión de sincronización y funciones auxiliares compartidas; consulta la lista de módulos a continuación |
 | `date.ts`           | Funciones para el análisis seguro de fechas     |
-| `ai/`               | Integración con IA (Gemini/OpenAI/Anthropic)    |
+| `ai/`               | Integración con IA (Gemini/OpenAI/Anthropic/compatible con OpenAI)    |
 | `storage.ts`        | Interfaz del adaptador de almacenamiento local  |
 | `sqlite-adapter.ts` | Implementación compartida de almacenamiento SQLite |
 | `webdav.ts`         | Cliente de sincronización WebDAV                |

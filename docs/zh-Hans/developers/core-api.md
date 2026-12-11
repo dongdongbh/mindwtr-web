@@ -237,7 +237,7 @@ interface AppData {
         };
         ai?: {
             enabled?: boolean;
-            provider?: 'gemini' | 'openai' | 'anthropic';
+            provider?: 'gemini' | 'openai' | 'anthropic' | 'openai-compatible';
             model?: string;
             reasoningEffort?: 'low' | 'medium' | 'high';
             speechToText?: SpeechToTextSettings;
@@ -245,6 +245,8 @@ interface AppData {
     };
 }
 ```
+
+`ai.provider` 的值 `'openai-compatible'` 只保留在选择它的设备上。同步的设置和备份改为携带 `'openai'`，每台设备各自保留官方 OpenAI 与 OpenAI 兼容之间的选择。
 
 ---
 

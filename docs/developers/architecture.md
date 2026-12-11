@@ -77,7 +77,7 @@ The core package contains all shared business logic:
 | `recurrence.ts`     | Recurring task logic (RFC 5545 partial)       |
 | `sync.ts` + `sync-*.ts` | Sync merge core plus shared sync helpers; see module list below |
 | `date.ts`           | Safe date parsing utilities                   |
-| `ai/`               | AI integration (Gemini/OpenAI/Anthropic)      |
+| `ai/`               | AI integration (Gemini/OpenAI/Anthropic/OpenAI-compatible)      |
 | `storage.ts`        | Local storage adapter interface               |
 | `sqlite-adapter.ts` | Shared SQLite storage implementation          |
 | `webdav.ts`         | WebDAV sync client                            |

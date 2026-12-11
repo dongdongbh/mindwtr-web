@@ -237,7 +237,7 @@ interface AppData {
         };
         ai?: {
             enabled?: boolean;
-            provider?: 'gemini' | 'openai' | 'anthropic';
+            provider?: 'gemini' | 'openai' | 'anthropic' | 'openai-compatible';
             model?: string;
             reasoningEffort?: 'low' | 'medium' | 'high';
             speechToText?: SpeechToTextSettings;
@@ -245,6 +245,8 @@ interface AppData {
     };
 }
 ```
+
+Der Wert `'openai-compatible'` von `ai.provider` bleibt auf dem Gerät, das ihn gewählt hat. Synchronisierte Einstellungen und Backups tragen stattdessen `'openai'`, und jedes Gerät behält seine eigene Wahl zwischen offiziellem OpenAI und OpenAI-kompatibel.
 
 ---
 

@@ -77,7 +77,7 @@ Le package du cœur contient toute la logique métier partagée :
 | `recurrence.ts`     | Logique des tâches récurrentes (RFC 5545 partiel)       |
 | `sync.ts` + `sync-*.ts` | Cœur de fusion de synchronisation et utilitaires partagés ; voir la liste des modules ci-dessous |
 | `date.ts`           | Utilitaires sûrs d’analyse des dates                   |
-| `ai/`               | Intégration de l’IA (Gemini/OpenAI/Anthropic)      |
+| `ai/`               | Intégration de l’IA (Gemini/OpenAI/Anthropic/compatible OpenAI)      |
 | `storage.ts`        | Interface de l’adaptateur de stockage local               |
 | `sqlite-adapter.ts` | Implémentation partagée du stockage SQLite                 |
 | `webdav.ts`         | Client de synchronisation WebDAV                            |

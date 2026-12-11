@@ -77,7 +77,7 @@ Mindwtr/
 | `recurrence.ts` | 重复任务逻辑（部分支持 RFC 5545） |
 | `sync.ts` + `sync-*.ts` | 同步合并核心及共享同步辅助函数；请参阅下方模块列表 |
 | `date.ts` | 安全的日期解析工具 |
-| `ai/` | AI 集成（Gemini/OpenAI/Anthropic） |
+| `ai/` | AI 集成（Gemini/OpenAI/Anthropic/OpenAI 兼容） |
 | `storage.ts` | 本地存储适配器接口 |
 | `sqlite-adapter.ts` | 共享 SQLite 存储实现 |
 | `webdav.ts` | WebDAV 同步客户端 |

@@ -77,7 +77,7 @@ Das Core-Paket enthält die gesamte gemeinsame Geschäftslogik:
 | `recurrence.ts`     | Logik für wiederkehrende Aufgaben (RFC 5545 teilweise)       |
 | `sync.ts` + `sync-*.ts` | Core für die Synchronisierungszusammenführung plus gemeinsame Synchronisierungshilfen; siehe Modulliste unten |
 | `date.ts`           | Hilfsfunktionen zur sicheren Datumsanalyse                   |
-| `ai/`               | KI-Integration (Gemini/OpenAI/Anthropic)      |
+| `ai/`               | KI-Integration (Gemini/OpenAI/Anthropic/OpenAI-kompatibel)      |
 | `storage.ts`        | Schnittstelle des lokalen Speicheradapters               |
 | `sqlite-adapter.ts` | Gemeinsame SQLite-Speicherimplementierung                 |
 | `webdav.ts`         | WebDAV-Synchronisierungsclient                            |

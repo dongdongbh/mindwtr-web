@@ -95,7 +95,7 @@ Auch das Bun-Hilfsprogramm verlangt ein Token: Es beendet sich sofort, wenn `MIN
 | `POST`   | `/tasks/:id/complete` | Als erledigt markieren               |
 | `POST`   | `/tasks/:id/archive`  | Als archiviert markieren             |
 | `POST`   | `/tasks/:id/restore`  | Vorläufig gelöschte Aufgabe wiederherstellen |
-| `POST` | `/tasks/:id/reopen` | Desktop: gewöhnliche beendete Aufgabe wieder öffnen (nächste Version) |
+| `POST` | `/tasks/:id/reopen` | Desktop: gewöhnliche beendete Aufgabe wieder öffnen (ab 1.4.0) |
 | `GET`    | `/projects`           | Projekte auflisten                   |
 | `POST` | `/projects` | Desktop: Projekt erstellen |
 | `GET` | `/projects/:id` | Desktop: Einzelnes Projekt abrufen |
@@ -103,12 +103,12 @@ Auch das Bun-Hilfsprogramm verlangt ein Token: Es beendet sich sofort, wenn `MIN
 | `DELETE` | `/projects/:id` | Desktop: Projekt vorläufig löschen |
 | `POST` | `/projects/:id/restore` | Desktop: Projekt wiederherstellen |
 | `GET`    | `/areas`              | Bereiche auflisten                   |
-| `POST` | `/areas` | Desktop: Bereich finden, erstellen oder wiederherstellen (nächste Version) |
+| `POST` | `/areas` | Desktop: Bereich finden, erstellen oder wiederherstellen (ab 1.4.0) |
 | `GET` | `/areas/:id` | Desktop: einzelnen Bereich lesen |
 | `PATCH` | `/areas/:id` | Desktop: Bereich bearbeiten |
 | `GET`    | `/v1/areas`           | Kompatibilitätsalias für Bereiche    |
 | `GET` | `/sections` | Abschnitte auflisten, optional `?projectId=`; Desktop unterstützt |
-| `GET` | `/people` | Desktop: verwaltete Personen auflisten (nächste Version) |
+| `GET` | `/people` | Desktop: verwaltete Personen auflisten (ab 1.4.0) |
 | `POST` | `/sections` | Abschnitt erstellen |
 | `GET`    | `/sections/:id`       | Hilfsprogramm: Einzelnen Abschnitt abrufen |
 | `PATCH` | `/sections/:id` | Desktop: Abschnitt umbenennen; Hilfsprogramm: Abschnitt aktualisieren |
@@ -241,7 +241,7 @@ Der Tag umfasst die wirksamen Filter und den gesamten zurückgegebenen Snapshot 
 
 **Referenzlisten (nächste Desktop-Version).** `GET /sections` liefert `{ "sections": [ ... ] }`, optional nach einer exakten `projectId` gefiltert; `GET /people` liefert `{ "people": [ ... ] }`. Beide schließen gelöschte Einträge aus, sofern nicht `deleted=1` angegeben wird, akzeptieren `/v1/`-Aliase und funktionieren bei deaktivierten Schreibzugriffen. Die Felder bleiben erhalten; der Status des übergeordneten Projekts filtert die Einträge nicht.
 
-**Abschnitte über die Desktop-API bearbeiten (nächste Version).** Bei aktivierten Schreibzugriffen akzeptiert `POST /sections` etwa `{"projectId":"p1","title":"Planung"}`, und `PATCH /sections/:id` akzeptiert `{"title":"Recherche"}`. Beide liefern `{"section": ...}`. Beim Namensvergleich innerhalb eines Projekts werden äußere Leerzeichen und Groß-/Kleinschreibung ignoriert. Erneutes Anlegen liefert dieselbe ID mit `existing: true`. Ist der neue Name bereits vergeben, antwortet die API mit `409 section_name_conflict`. Die Aufgaben bleiben zugeordnet. Der authentifizierte Endpunkt `/health` meldet `sectionCreate` und `sectionRename`.
+**Abschnitte über die Desktop-API bearbeiten (ab 1.4.0).** Bei aktivierten Schreibzugriffen akzeptiert `POST /sections` etwa `{"projectId":"p1","title":"Planung"}`, und `PATCH /sections/:id` akzeptiert `{"title":"Recherche"}`. Beide liefern `{"section": ...}`. Beim Namensvergleich innerhalb eines Projekts werden äußere Leerzeichen und Groß-/Kleinschreibung ignoriert. Erneutes Anlegen liefert dieselbe ID mit `existing: true`. Ist der neue Name bereits vergeben, antwortet die API mit `409 section_name_conflict`. Die Aufgaben bleiben zugeordnet. Der authentifizierte Endpunkt `/health` meldet `sectionCreate` und `sectionRename`.
 
 **Aufgaben wieder öffnen (nächste Desktop-Version).** `POST /tasks/:id/reopen` akzeptiert optional den Anfragekörper `{ "status": "next" }`. Der Zielstatus ist standardmäßig `next`; auch `inbox`, `waiting` und `someday` werden unterstützt. Der Endpunkt öffnet eine gewöhnliche Aufgabe mit Status `done` oder `archived` wieder, auch eine abgebrochene Aufgabe, und behält Identität und Inhalt bei. Er entfernt die Abschluss-, Abbruch- und Archivierungsmarkierungen der Aufgabe und setzt ihre Board-Sortierung wie bei einem gewöhnlichen Statuswechsel zurück. Er stellt weder den Papierkorbinhalt noch fehlende oder gelöschte Container wieder her.
 

@@ -428,7 +428,7 @@ ChatGPT custom MCP setup is on the web and depends on your plan and workspace pe
 
 ## Containers (Docker / Podman)
 
-The image `ghcr.io/dongdongbh/mindwtr-mcp:1.1.15` uses the MCP package version, independently of the app version. It supports API/Cloud backends only and contains no native SQLite addon. No data volume is needed; do not mount the desktop database. For the container network, use a reachable self-hosted Cloud endpoint.
+The image `ghcr.io/dongdongbh/mindwtr-mcp:1.1.16` uses the MCP package version, independently of the app version. It supports API/Cloud backends only and contains no native SQLite addon. No data volume is needed; do not mount the desktop database. For the container network, use a reachable self-hosted Cloud endpoint.
 
 Set `MINDWTR_MCP_CLOUD_TOKEN` in the environment that launches your MCP client, then configure the client to launch this command. Replace `docker` with `podman` if preferred:
 
@@ -438,7 +438,7 @@ export MINDWTR_MCP_CLOUD_URL="https://mindwtr.example.com"
 docker run --rm -i --read-only --cap-drop=ALL \
   --security-opt=no-new-privileges \
   -e MINDWTR_MCP_CLOUD_URL -e MINDWTR_MCP_CLOUD_TOKEN \
-  ghcr.io/dongdongbh/mindwtr-mcp:1.1.15
+  ghcr.io/dongdongbh/mindwtr-mcp:1.1.16
 ```
 
 Stdio is the default: keep `-i`, omit `-t`, and publish no port. Reads are enabled by default; append `--write` after the image only to enable changes. Use HTTPS for the Cloud URL. For a trusted internal HTTP endpoint, append `--cloud-allow-insecure-http=true`.
@@ -455,7 +455,7 @@ docker run --rm --read-only --cap-drop=ALL \
   -p 127.0.0.1:8722:8722 \
   -e MINDWTR_MCP_CLOUD_URL -e MINDWTR_MCP_CLOUD_TOKEN \
   -e MINDWTR_MCP_HTTP_TOKEN \
-  ghcr.io/dongdongbh/mindwtr-mcp:1.1.15 \
+  ghcr.io/dongdongbh/mindwtr-mcp:1.1.16 \
   --http --http-host 0.0.0.0 --http-port 8722
 ```
 

@@ -1,6 +1,6 @@
 # Importer depuis Microsoft To Do
 
-> Cet outil d’importation arrivera dans la prochaine version de Mindwtr pour ordinateur après la version 1.3.9.
+> Cet outil d’importation est disponible dans Mindwtr pour ordinateur à partir de la version 1.4.0.
 
 Mindwtr pour ordinateur importe les tâches à partir d’un fichier CSV exporté du dossier **Tâches** dans Outlook classique pour Windows. Les tâches Microsoft To Do stockées dans Exchange Online se synchronisent avec les tâches Outlook. [Synchronisation de Microsoft To Do](https://support.microsoft.com/en-us/todo/syncing-your-microsoft-to-do-account)
 

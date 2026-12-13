@@ -1,6 +1,6 @@
 # 從 Microsoft To Do 匯入
 
-> 這項匯入功能將在 Mindwtr 桌面版 1.3.9 之後的下一個版本推出。
+> 這項匯入功能在 Mindwtr 桌面版 1.4.0 及更新版本中提供。
 
 Mindwtr 桌面版可以匯入從 Windows 傳統版 Outlook 的**工作**資料夾匯出的 CSV 檔案。Microsoft To Do 中儲存在 Exchange Online 的工作會同步到 Outlook 工作。 [Microsoft To Do 同步說明](https://support.microsoft.com/en-us/todo/syncing-your-microsoft-to-do-account)
 

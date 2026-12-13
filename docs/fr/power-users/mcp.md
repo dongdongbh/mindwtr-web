@@ -428,7 +428,7 @@ Dans ChatGPT, les connexions MCP personnalisées se configurent sur le Web selon
 
 ## Conteneurs (Docker / Podman)
 
-L’image `ghcr.io/dongdongbh/mindwtr-mcp:1.1.15` utilise la version du paquet MCP, indépendante de celle de l’application. Elle prend uniquement en charge les backends API/Cloud et ne contient pas de module SQLite natif. Aucun volume de données n’est nécessaire ; ne montez pas la base de données de bureau. Sur le réseau du conteneur, utilisez un point de terminaison Cloud auto-hébergé accessible.
+L’image `ghcr.io/dongdongbh/mindwtr-mcp:1.1.16` utilise la version du paquet MCP, indépendante de celle de l’application. Elle prend uniquement en charge les backends API/Cloud et ne contient pas de module SQLite natif. Aucun volume de données n’est nécessaire ; ne montez pas la base de données de bureau. Sur le réseau du conteneur, utilisez un point de terminaison Cloud auto-hébergé accessible.
 
 Définissez `MINDWTR_MCP_CLOUD_TOKEN` dans l’environnement qui lance votre client MCP, puis configurez le client pour exécuter cette commande. Vous pouvez remplacer `docker` par `podman` :
 
@@ -438,7 +438,7 @@ export MINDWTR_MCP_CLOUD_URL="https://mindwtr.example.com"
 docker run --rm -i --read-only --cap-drop=ALL \
   --security-opt=no-new-privileges \
   -e MINDWTR_MCP_CLOUD_URL -e MINDWTR_MCP_CLOUD_TOKEN \
-  ghcr.io/dongdongbh/mindwtr-mcp:1.1.15
+  ghcr.io/dongdongbh/mindwtr-mcp:1.1.16
 ```
 
 Stdio est le mode par défaut : conservez `-i`, omettez `-t` et ne publiez aucun port. L’accès est en lecture seule ; ajoutez `--write` après l’image uniquement pour autoriser les modifications. Utilisez HTTPS pour l’URL Cloud. Pour un point de terminaison HTTP interne de confiance, ajoutez `--cloud-allow-insecure-http=true`.
@@ -455,7 +455,7 @@ docker run --rm --read-only --cap-drop=ALL \
   -p 127.0.0.1:8722:8722 \
   -e MINDWTR_MCP_CLOUD_URL -e MINDWTR_MCP_CLOUD_TOKEN \
   -e MINDWTR_MCP_HTTP_TOKEN \
-  ghcr.io/dongdongbh/mindwtr-mcp:1.1.15 \
+  ghcr.io/dongdongbh/mindwtr-mcp:1.1.16 \
   --http --http-host 0.0.0.0 --http-port 8722
 ```
 

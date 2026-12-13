@@ -428,7 +428,7 @@ En ChatGPT, los servidores MCP personalizados se configuran en la web y dependen
 
 ## Contenedores (Docker / Podman)
 
-La imagen `ghcr.io/dongdongbh/mindwtr-mcp:1.1.15` usa la versión del paquete MCP, independiente de la versión de la aplicación. Solo admite backends API/Cloud y no incluye el complemento nativo de SQLite. No necesita un volumen de datos; no montes la base de datos de escritorio. En la red del contenedor, usa un punto de acceso Cloud autoalojado accesible.
+La imagen `ghcr.io/dongdongbh/mindwtr-mcp:1.1.16` usa la versión del paquete MCP, independiente de la versión de la aplicación. Solo admite backends API/Cloud y no incluye el complemento nativo de SQLite. No necesita un volumen de datos; no montes la base de datos de escritorio. En la red del contenedor, usa un punto de acceso Cloud autoalojado accesible.
 
 Establece `MINDWTR_MCP_CLOUD_TOKEN` en el entorno que inicia el cliente MCP y configura el cliente para ejecutar este comando. Puedes sustituir `docker` por `podman`:
 
@@ -438,7 +438,7 @@ export MINDWTR_MCP_CLOUD_URL="https://mindwtr.example.com"
 docker run --rm -i --read-only --cap-drop=ALL \
   --security-opt=no-new-privileges \
   -e MINDWTR_MCP_CLOUD_URL -e MINDWTR_MCP_CLOUD_TOKEN \
-  ghcr.io/dongdongbh/mindwtr-mcp:1.1.15
+  ghcr.io/dongdongbh/mindwtr-mcp:1.1.16
 ```
 
 Stdio es el modo predeterminado: conserva `-i`, omite `-t` y no publiques ningún puerto. El acceso es de solo lectura; añade `--write` después de la imagen únicamente para permitir cambios. Usa HTTPS en la URL de Cloud. Para un punto de acceso HTTP interno de confianza, añade `--cloud-allow-insecure-http=true`.
@@ -455,7 +455,7 @@ docker run --rm --read-only --cap-drop=ALL \
   -p 127.0.0.1:8722:8722 \
   -e MINDWTR_MCP_CLOUD_URL -e MINDWTR_MCP_CLOUD_TOKEN \
   -e MINDWTR_MCP_HTTP_TOKEN \
-  ghcr.io/dongdongbh/mindwtr-mcp:1.1.15 \
+  ghcr.io/dongdongbh/mindwtr-mcp:1.1.16 \
   --http --http-host 0.0.0.0 --http-port 8722
 ```
 

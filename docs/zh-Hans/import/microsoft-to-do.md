@@ -1,6 +1,6 @@
 # 从 Microsoft To Do 导入
 
-> 此导入功能将在 Mindwtr 桌面版 1.3.9 之后的下一个版本中推出。
+> 此导入功能在 Mindwtr 桌面版 1.4.0 及更高版本中提供。
 
 Mindwtr 桌面版可以导入从 Windows 经典 Outlook 的**任务**文件夹导出的 CSV 文件。Microsoft To Do 中存储在 Exchange Online 的任务会同步到 Outlook 任务。 [Microsoft To Do 同步说明](https://support.microsoft.com/en-us/todo/syncing-your-microsoft-to-do-account)
 

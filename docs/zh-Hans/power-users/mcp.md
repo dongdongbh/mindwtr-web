@@ -428,7 +428,7 @@ ChatGPT 的自定义 MCP 连接需要在网页端设置，可用性取决于套�
 
 ## 容器（Docker / Podman）
 
-镜像 `ghcr.io/dongdongbh/mindwtr-mcp:1.1.15` 使用 MCP 软件包版本号，与应用版本独立。它仅支持 API/Cloud 后端，不包含 SQLite 原生插件。无需数据卷；不要挂载桌面数据库。在容器网络中，请使用可访问的自托管 Cloud 端点。
+镜像 `ghcr.io/dongdongbh/mindwtr-mcp:1.1.16` 使用 MCP 软件包版本号，与应用版本独立。它仅支持 API/Cloud 后端，不包含 SQLite 原生插件。无需数据卷；不要挂载桌面数据库。在容器网络中，请使用可访问的自托管 Cloud 端点。
 
 在启动 MCP 客户端的环境中设置 `MINDWTR_MCP_CLOUD_TOKEN`，然后配置客户端启动以下命令。也可以将 `docker` 替换为 `podman`：
 
@@ -438,7 +438,7 @@ export MINDWTR_MCP_CLOUD_URL="https://mindwtr.example.com"
 docker run --rm -i --read-only --cap-drop=ALL \
   --security-opt=no-new-privileges \
   -e MINDWTR_MCP_CLOUD_URL -e MINDWTR_MCP_CLOUD_TOKEN \
-  ghcr.io/dongdongbh/mindwtr-mcp:1.1.15
+  ghcr.io/dongdongbh/mindwtr-mcp:1.1.16
 ```
 
 默认使用 stdio：保留 `-i`，不要使用 `-t`，也不要发布端口。默认只读；只有需要启用修改时，才在镜像名后添加 `--write`。Cloud URL 请使用 HTTPS。对于可信的内部 HTTP 端点，添加 `--cloud-allow-insecure-http=true`。
@@ -455,7 +455,7 @@ docker run --rm --read-only --cap-drop=ALL \
   -p 127.0.0.1:8722:8722 \
   -e MINDWTR_MCP_CLOUD_URL -e MINDWTR_MCP_CLOUD_TOKEN \
   -e MINDWTR_MCP_HTTP_TOKEN \
-  ghcr.io/dongdongbh/mindwtr-mcp:1.1.15 \
+  ghcr.io/dongdongbh/mindwtr-mcp:1.1.16 \
   --http --http-host 0.0.0.0 --http-port 8722
 ```
 

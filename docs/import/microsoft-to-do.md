@@ -1,6 +1,6 @@
 # Import from Microsoft To Do
 
-> This importer is coming to Mindwtr Desktop in the next release after 1.3.9.
+> This importer is in Mindwtr Desktop 1.4.0 and later.
 
 Mindwtr Desktop imports tasks from a CSV file exported from the **Tasks** folder in classic Outlook for Windows. Microsoft To Do tasks stored in Exchange Online sync to Outlook Tasks. [Microsoft To Do sync](https://support.microsoft.com/en-us/todo/syncing-your-microsoft-to-do-account)
 

@@ -1,6 +1,6 @@
 # Importar desde Microsoft To Do
 
-> Este importador llegará en la próxima versión de Mindwtr para escritorio después de la 1.3.9.
+> Este importador está disponible en Mindwtr para escritorio 1.4.0 y posteriores.
 
 Mindwtr para escritorio importa tareas desde un archivo CSV exportado de la carpeta **Tareas** de Outlook clásico para Windows. Las tareas de Microsoft To Do almacenadas en Exchange Online se sincronizan con Tareas de Outlook. [Sincronización de Microsoft To Do](https://support.microsoft.com/en-us/todo/syncing-your-microsoft-to-do-account)
 

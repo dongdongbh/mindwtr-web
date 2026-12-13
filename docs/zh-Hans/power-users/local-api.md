@@ -241,7 +241,7 @@ curl -s -X POST 'http://127.0.0.1:3456/v1/tasks' \
 
 **引用列表。** `GET /sections` 返回 `{ "sections": [ ... ] }`，可按精确的 `projectId` 筛选；`GET /people` 返回 `{ "people": [ ... ] }`。两者默认排除已删除记录，传入 `deleted=1` 可包含它们；支持 `/v1/` 别名，在禁用写入时仍可使用。记录保留原有字段，不按父项目状态筛选。
 
-**桌面端分区写入（下一版本）。** 启用写入后，向 `POST /sections` 发送 `{"projectId":"p1","title":"计划"}`，或向 `PATCH /sections/:id` 发送 `{"title":"调研"}`。两者均返回 `{"section": ...}`。同一项目内比较名称时忽略首尾空白及大小写。重复创建会返回相同 ID，并标记 `existing: true`。若另一分区已使用目标名称，则返回 `409 section_name_conflict`，任务归属保持不变。通过已认证的 `/health` 响应查看 `sectionCreate` 和 `sectionRename`。
+**桌面端分区写入（1.4.0 及更高版本）。** 启用写入后，向 `POST /sections` 发送 `{"projectId":"p1","title":"计划"}`，或向 `PATCH /sections/:id` 发送 `{"title":"调研"}`。两者均返回 `{"section": ...}`。同一项目内比较名称时忽略首尾空白及大小写。重复创建会返回相同 ID，并标记 `existing: true`。若另一分区已使用目标名称，则返回 `409 section_name_conflict`，任务归属保持不变。通过已认证的 `/health` 响应查看 `sectionCreate` 和 `sectionRename`。
 
 **重新打开任务。** `POST /tasks/:id/reopen` 接受可选请求体 `{ "status": "next" }`。目标状态默认为 `next`，也支持 `inbox`、`waiting` 和 `someday`。它会重新打开处于 `done` 或 `archived` 状态的普通任务，包括已取消任务，并保留任务的标识和内容。它会清除该任务的完成、取消和归档标记，并像普通状态变更一样重置看板排序。它不会恢复回收站内容，也不会恢复缺失或已删除的容器。
 

@@ -32,11 +32,11 @@ Für den letzten Montag bis Freitag eines Monats wählen Sie **Benutzerdefiniert
 
 ## Nur in bestimmten Monaten
 
-Auf dem Desktop kann eine tägliche, wöchentliche oder monatliche Wiederholung einen Teil des Jahres auslassen. Öffne die Wiederholungseinstellungen, aktiviere **Nur in diesen Monaten** und wähle die Monate. Wähle zum Beispiel **Täglich** mit Januar für eine Aufgabe, die du jeden Tag im Januar erledigst, oder **Wöchentlich** am Samstag mit Juli für eine Sommeraufgabe. Der Monat des Aufgabendatums ist zuerst ausgewählt.
+Auf dem Desktop kann eine tägliche, wöchentliche oder monatliche Wiederholung einen Teil des Jahres auslassen. Öffnen Sie die Wiederholungseinstellungen, aktivieren Sie **Nur in diesen Monaten** und wählen Sie die Monate. Wählen Sie zum Beispiel **Täglich** mit Januar für eine Aufgabe, die Sie jeden Tag im Januar erledigen, oder **Wöchentlich** am Samstag mit Juli für eine Sommeraufgabe. Der Monat des Aufgabendatums ist zuerst ausgewählt.
 
-Mindwtr lässt die anderen Monate aus. Eine tägliche Aufgabe, die auf Januar begrenzt ist und die du am 31. Januar erledigst, kommt am 1. Januar des nächsten Jahres zurück. **Endet** beendet die Serie weiterhin an ihrem Datum oder nach ihrer Anzahl. Eine Wiederholung lässt sich noch nicht auf ungerade oder gerade Jahre begrenzen, etwa jeden Tag im Januar 2027, 2029 und 2031.
+Mindwtr lässt die anderen Monate aus. Eine tägliche Aufgabe, die auf Januar begrenzt ist und die Sie am 31. Januar erledigen, kommt am 1. Januar des nächsten Jahres zurück. **Endet** beendet die Serie weiterhin an ihrem Datum oder nach ihrer Anzahl. Eine Wiederholung lässt sich noch nicht auf ungerade oder gerade Jahre begrenzen, etwa jeden Tag im Januar 2027, 2029 und 2031.
 
-Aktualisiere jedes Gerät, bevor du diese Option nutzt. Mindwtr 1.4.0 und älter behalten die Monate, wenn du die Aufgabe bearbeitest. Erledigt eines dieser Geräte die Aufgabe, wiederholt sich die nächste Aufgabe in jedem Monat, und die Begrenzung ist weg. Die mobilen Apps zeigen die Begrenzung und behalten sie; Monate auf dem Handy auswählen kommt in einem späteren Update.
+Aktualisieren Sie jedes Gerät, bevor Sie diese Option nutzen. Mindwtr 1.4.0 und älter behalten die Monate bei den meisten Bearbeitungen, aber ihr monatlicher Dialog **Benutzerdefiniert** entfernt sie. Erledigt eines dieser Geräte die Aufgabe, wiederholt sich die nächste Aufgabe in jedem Monat. Die mobilen Apps zeigen die Begrenzung und behalten sie; Monate auf dem Handy auswählen kommt in einem späteren Update.
 
 ## Kurze Monate und das Monatsende
 

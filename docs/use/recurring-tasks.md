@@ -38,7 +38,7 @@ On desktop, a daily, weekly, or monthly repeat can skip part of the year. Open t
 
 Mindwtr skips the other months. A daily task limited to January that you complete on January 31 comes back on January 1 of the next year. **Ends** still stops the series on its date or after its count. A repeat cannot be limited to odd or even years yet, such as every day of January in 2027, 2029, and 2031.
 
-Update every device before you use this option. Mindwtr 1.4.0 and older keep the months when you edit the task, but if one of them completes it, the next task repeats in every month and the limit is gone. The mobile apps show the limit and keep it; choosing months on mobile comes in a later update.
+Update every device before you use this option. Mindwtr 1.4.0 and older keep the months on most edits, but their monthly **Custom** dialog drops them, and if one of them completes the task, the next task repeats in every month. The mobile apps show the limit and keep it; choosing months on mobile comes in a later update.
 
 ## Short Months and the End of the Month
 

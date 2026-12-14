@@ -36,7 +36,7 @@ Sur ordinateur, une répétition quotidienne, hebdomadaire ou mensuelle peut sau
 
 Mindwtr saute les autres mois. Une tâche quotidienne limitée à janvier que vous terminez le 31 janvier revient le 1er janvier de l'année suivante. **Se termine** arrête toujours la série à sa date ou après son nombre de fois. Une répétition ne peut pas encore être limitée aux années paires ou impaires, comme chaque jour de janvier en 2027, 2029 et 2031.
 
-Mettez à jour tous vos appareils avant d'utiliser cette option. Mindwtr 1.4.0 et les versions antérieures gardent les mois quand vous modifiez la tâche, mais si l'une d'elles la termine, la tâche suivante se répète tous les mois et la limite disparaît. Les applications mobiles affichent la limite et la conservent ; le choix des mois sur mobile arrivera dans une prochaine mise à jour.
+Mettez à jour tous vos appareils avant d'utiliser cette option. Mindwtr 1.4.0 et les versions antérieures gardent les mois lors de la plupart des modifications, mais leur boîte de dialogue mensuelle **Personnalisée** les supprime, et si l'une d'elles termine la tâche, la tâche suivante se répète tous les mois. Les applications mobiles affichent la limite et la conservent ; le choix des mois sur mobile arrivera dans une prochaine mise à jour.
 
 ## Mois courts et fin de mois
 

@@ -307,6 +307,8 @@ Una actualización de formato interrumpida puede reanudarse, pero una operación
 
 La actualización se detiene si las copias local y sincronizada difieren, no se puede verificar un adjunto o no se puede leer el almacenamiento local principal. Compara tus copias de confianza y resuelve las diferencias antes de reintentar; no borres la biblioteca remota para eludir la comprobación. Puedes reintentar una actualización interrumpida. Los dispositivos nuevos sin una copia local verificada deben esperar a que otro dispositivo termine la actualización antes de desbloquear.
 
+**En 1.4.0, no elijas «Actualizar usando esta biblioteca local» para saltarte una actualización atascada.** Esa opción puede quitar de la ubicación de sincronización adjuntos que solo usa la biblioteca de otro dispositivo. Termina la actualización en el dispositivo que la empezó o en otro dispositivo, o espera a 1.4.1, que termina una actualización interrumpida cuando otro dispositivo ya la completó y conserva esos adjuntos.
+
 Se conservan archivos históricos de recuperación cifrados y un inventario, que requieren espacio adicional. **Conserva la contraseña usada al actualizar:** cambiar la contraseña activa o desactivar el cifrado no modifica estos archivos. Guarda juntos los archivos y el inventario para recuperarlos; no los trates como adjuntos sin uso.
 
 El cifrado de la sincronización no influye en la batería: cifrar o descifrar el documento lleva unos milisegundos por ciclo, y la derivación de clave, deliberadamente lenta, solo se ejecuta cuando defines, cambias o introduces la frase de contraseña.

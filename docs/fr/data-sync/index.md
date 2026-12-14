@@ -758,6 +758,8 @@ Une mise à niveau de format interrompue peut reprendre, mais une ancienne opér
 
 La mise à niveau s’arrête si les copies locale et synchronisée diffèrent, si une pièce jointe ne peut pas être vérifiée ou si le stockage local principal est illisible. Comparez vos copies de confiance et résolvez les différences avant de réessayer ; ne supprimez pas la bibliothèque distante pour contourner la vérification. Une opération interrompue peut être relancée. Les nouveaux appareils sans copie locale vérifiée doivent attendre qu’un autre appareil termine la mise à niveau avant de déverrouiller.
 
+**Dans la 1.4.0, ne choisissez pas « Mettre à niveau avec cette bibliothèque locale » pour contourner une mise à niveau bloquée.** Cette option peut retirer de l’emplacement de synchronisation des pièces jointes que seule la bibliothèque d’un autre appareil utilise. Terminez la mise à niveau sur l’appareil qui l’a commencée ou sur un autre appareil, ou attendez la 1.4.1, qui termine une mise à niveau interrompue dès qu’un autre appareil l’a achevée et conserve ces pièces jointes.
+
 Des archives historiques de récupération chiffrées et un inventaire sont conservés et nécessitent de l’espace supplémentaire. **Conservez la phrase secrète utilisée lors de la mise à niveau :** changer la phrase secrète active ou désactiver le chiffrement ne réécrit pas ces archives. Conservez les archives et l’inventaire ensemble ; ne les traitez pas comme des pièces jointes inutilisées.
 
 Le chiffrement de la synchronisation ne couvre ni le Mindwtr Cloud auto-hébergé, ni iCloud/CloudKit, ni la base de données locale de l'application sur chaque appareil.

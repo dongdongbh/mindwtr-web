@@ -30,6 +30,14 @@ Les tâches hebdomadaires peuvent cibler des jours précis. Les tâches mensuell
 
 Pour répéter une tâche le dernier jour du lundi au vendredi de chaque mois, choisissez **Personnalisée → Dernier → Jour de semaine (lun.–ven.)**. Les week-ends sont exclus, mais les jours fériés ne sont pas pris en compte. Si vous synchronisez plusieurs appareils, mettez-les tous à jour avant d’utiliser ce motif.
 
+## Seulement certains mois
+
+Sur ordinateur, une répétition quotidienne, hebdomadaire ou mensuelle peut sauter une partie de l'année. Ouvrez les réglages de répétition, cochez **Uniquement ces mois-ci** et choisissez les mois. Par exemple, choisissez **Quotidienne** avec janvier pour une tâche à faire chaque jour de janvier, ou **Hebdomadaire** le samedi avec juillet pour une tâche d'été. Le mois de la date de la tâche est sélectionné d'abord.
+
+Mindwtr saute les autres mois. Une tâche quotidienne limitée à janvier que vous terminez le 31 janvier revient le 1er janvier de l'année suivante. **Se termine** arrête toujours la série à sa date ou après son nombre de fois. Une répétition ne peut pas encore être limitée aux années paires ou impaires, comme chaque jour de janvier en 2027, 2029 et 2031.
+
+Mettez à jour tous vos appareils avant d'utiliser cette option. Mindwtr 1.4.0 et les versions antérieures gardent les mois quand vous modifiez la tâche, mais si l'une d'elles la termine, la tâche suivante se répète tous les mois et la limite disparaît. Les applications mobiles affichent la limite et la conservent ; le choix des mois sur mobile arrivera dans une prochaine mise à jour.
+
 ## Mois courts et fin de mois
 
 Les répétitions mensuelles et annuelles mémorisent comme ancre le jour du mois défini à l’origine. Quand un mois est trop court, la date se déplace sur son dernier jour, puis revient à l’ancre dès qu’un mois plus long revient.

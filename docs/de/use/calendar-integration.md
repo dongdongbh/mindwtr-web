@@ -266,7 +266,7 @@ Dieser Link verhält sich wie ein Passwort: Nur Apps mit dem Link können Termin
 - Externe Kalender sind innerhalb von Mindwtr **schreibgeschützt**. Das Erstellen einer Aufgabe aus einem Termin verändert den ursprünglichen Termin nicht.
 - Wiederkehrende ICS-Termine unterstützen `FREQ=DAILY`, `WEEKLY`, `MONTHLY` und `YEARLY`, einschließlich `INTERVAL`, `COUNT`, `UNTIL`, `BYDAY`, `BYMONTH` und `BYMONTHDAY` für Muster, die Mindwtr im sichtbaren Bereich ausweiten kann.
 - Jährliche ganztägige Termine und jährliche Regeln wie `FREQ=YEARLY;COUNT=...` oder `FREQ=YEARLY;BYMONTH=1;BYDAY=3MO` werden im sichtbaren Kalenderfenster ausgeweitet.
-- Im nächsten Release werden `EXDATE`-Ausnahmen und `RECURRENCE-ID`-Überschreibungen unterstützt, auch für verschobene Termine. Zusätzliche Termine über `RDATE` werden nicht ausgeweitet.
+- `EXDATE`-Ausnahmen und `RECURRENCE-ID`-Überschreibungen werden unterstützt, auch für verschobene Termine. Zusätzliche Termine über `RDATE` werden nicht ausgeweitet.
 - Wiederkehrende Termine mit `RRULE:...;COUNT=...` enden nach ihrer ursprünglichen Anzahl. Wenn Ihnen zuvor sehr alte wiederkehrende Termine angezeigt wurden, importieren Sie sie nach der Aktualisierung auf v0.4.9+ erneut.
 
 ## Kalenderverweis im Projekt (nächste Version)

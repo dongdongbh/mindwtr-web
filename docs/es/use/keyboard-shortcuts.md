@@ -17,6 +17,8 @@ Mindwtr para escritorio permite trabajar principalmente con el teclado mediante 
 - En el modo Vim, usa `e` para editar, `x` para alternar el estado terminado y `dd` para eliminar.
 - `yy` copia el título de la tarea seleccionada; `yi` copia el título y la descripción como texto sin formato. Si no hay descripción, `yi` copia solo el título. Estos atajos funcionan en modo Vim, fuera de campos de texto y diálogos.
 - Usa `Ctrl+Z` / `Cmd+Z` para deshacer la última finalización o eliminación en cualquier perfil.
+- Usa `Ctrl+Shift+Z` / `Cmd+Shift+Z` para rehacer lo que acabas de deshacer, en cualquier perfil. En el modo Vim, `u` también deshace y `Ctrl+R` rehace. Si la tarea cambió después de deshacer, rehacer no la toca y te avisa.
+- Usa `Shift+↑` / `Shift+↓` para ampliar la selección y `Ctrl+A` / `Cmd+A` para seleccionar todas las tareas de la lista, en cualquier perfil. `Esc` borra la selección. En el modo Vim, `V` inicia una selección por líneas que `j`, `k`, `gg` y `G` amplían. Con tareas seleccionadas, completar, eliminar y las teclas `s` actúan sobre todas, con deshacer, y `.` lleva a la barra de selección.
 - En cualquier perfil, pulsa `s` y después una letra para establecer el estado de la tarea seleccionada: `si` Bandeja de entrada, `sn` Próxima, `sw` En espera, `ss` Algún día, `sd` Terminada y `sa` Archivada. Una notificación confirma el cambio e incluye un botón para deshacerlo.
 - Usa `Insert` para ir al campo de adición de tareas; en las vistas que no lo tengan, abre Adición rápida.
 - Usa `Ctrl+Shift+L` / `Cmd+Shift+L` para bloquear Mindwtr cuando el bloqueo de la app esté activado (Windows y macOS, desde v1.3.8). También funciona dentro de los campos de texto.

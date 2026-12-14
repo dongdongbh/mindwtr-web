@@ -17,6 +17,8 @@ Mindwtr desktop supports keyboard-first use with Standard (Gmail/Todoist-style),
 - In Vim mode, use `e` to edit, `x` to toggle done, and `dd` to delete.
 - `yy` copies the selected task’s title; `yi` copies its title and description as plain text. With no description, `yi` copies only the title. These shortcuts are available in Vim mode, outside text fields and dialogs.
 - Use `Ctrl+Z` / `Cmd+Z` to undo the last task completion or deletion in any preset.
+- Use `Ctrl+Shift+Z` / `Cmd+Shift+Z` to redo what you just undid, in any preset. In Vim mode, `u` also undoes and `Ctrl+R` redoes. If the task changed after the undo, redo leaves it alone and tells you.
+- Use `Shift+↑` / `Shift+↓` to extend the selection and `Ctrl+A` / `Cmd+A` to select every task in the list, in any preset. `Esc` clears the selection. In Vim mode, `V` starts a line selection that `j`, `k`, `gg`, and `G` extend. With tasks selected, marking done, deleting, and the `s` keys act on all of them, with undo, and `.` moves to the selection toolbar.
 - Use `s` followed by a letter to set the selected task's status in any preset: `si` Inbox, `sn` Next, `sw` Waiting, `ss` Someday, `sd` Done, `sa` Archived. A toast confirms the change with an undo button.
 - Use `Insert` to jump to the add-task input (it opens quick add in views without one).
 - Use `Ctrl+Shift+L` / `Cmd+Shift+L` to lock Mindwtr when the app lock is on (Windows and macOS, from v1.3.8). It works inside text fields too.

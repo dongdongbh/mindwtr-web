@@ -125,7 +125,7 @@ flowchart TD
 - Yes → Turn the capture into a project: name it and type its next action. Add as many further actions as you need
 - No → Continue as a single action
 
-On desktop, this question comes right after **Is this actionable?** in Guided and Quick mode. The form then shows two groups: **Project** (name, notes, area, due date) and **Next action** (the actions you type, and in Quick mode their contexts, tags, dates and other details). The capture does not stay in the project as a copy of itself: its notes, links and attachments go to the project, the actions you type and then its checklist items become the project's next actions, and the capture goes to Trash. **Undo** in the message brings it back unchanged. On mobile, the capture becomes the project's first next action, and further actions land back in the Inbox with the project already attached, so each gets its own clarify pass.
+On desktop, this question comes right after **Is this actionable?** in both Guided and Quick mode. The form then shows two groups: **Project** (name, notes, area, due date) and **Next action** (the actions you type, and in Quick mode their contexts, tags, dates and other details). The capture's notes, links and attachments go to the project. The actions you type, followed by the capture's checklist items, become the project's next actions, and the capture goes to Trash. **Undo** in the message brings it back unchanged. On mobile, the capture becomes the project's first next action, and further actions land back in the Inbox with the project already attached, so each gets its own clarify pass.
 
 **Will it take less than 2 minutes?**
 - Yes → Do it immediately, mark Done

@@ -30,7 +30,7 @@ Mindwtr desktop supports keyboard-first use with Standard (Gmail/Todoist-style),
 - Use `g1`-`g9` (Standard and Vim) or `Alt+1`-`Alt+9` (Emacs) to open your saved searches in sidebar order. The digits alone still switch areas.
 - Use `Ctrl+Shift+N` / `Cmd+Shift+N` in any preset to start a new project.
 - Fold the section or group that holds the selected task. In Vim mode, `za` folds or unfolds it, `zo` and `zc` open and close it, and `zR` and `zM` open and close all of them. In Standard and Emacs modes, `[` and `]` close and open it, and `{` and `}` close and open all of them. Folding works on project sections and on the groups in Focus, Someday, and Next Actions.
-- The task menu (`.`) also has Tags… (`g`), Time Estimate… (`i`), Recurrence… (`n`), Reminders… (`b`), Description… (`o`), Create project from task (`j`), and Completion time… (`l`). The editor items open the task editor at that field. Completion time… sets when an open task was done, or changes a done task's completion time.
+- The task menu (`.`) also has Tags… (`g`), Time Estimate… (`i`), Recurrence… (`y`), Reminders… (`b`), Description… (`h`), Create project from task (`j`), and Completion time… (`l`). The editor items open the task editor at that field. Completion time… sets when an open task was done, or changes a done task's completion time.
 - Use `Ctrl+Alt+S` to run manual sync on desktop.
 - In the right-click / Shift+F10 context menu: ↑/↓ move between items, → opens a submenu panel and ← comes back, Enter activates, and inside a submenu panel Enter saves the value and closes the menu; Esc closes and returns focus to the task.
 

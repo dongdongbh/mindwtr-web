@@ -120,8 +120,10 @@ flowchart TD
 - **Incubate** : Un jour plus une date de revue. Ce jour-là, l’élément rejoint de nouveau cette passe de clarification, marqué **Back to clarify**, pour que vous décidiez à nouveau. Il reste dans Un jour jusque-là ; il ne retourne jamais dans la Boîte de réception.
 
 **Faut-il plus d’une étape ?**
-- Oui → Transformez la capture en projet : nommez-le et définissez sa prochaine action. Ajoutez autant d’actions supplémentaires que nécessaire. Elles reviennent dans la Boîte de réception avec le projet déjà associé, afin que chacune passe par sa propre clarification
+- Oui → Transformez la capture en projet : nommez-le et saisissez sa prochaine action. Ajoutez autant d’actions supplémentaires que nécessaire
 - Non → Continuez comme une action unique
+
+Sur ordinateur, cette question vient juste après **Est-ce actionnable ?** en mode Guidé comme en mode Rapide. Le formulaire affiche alors deux groupes : **Projet** (nom, notes, domaine, échéance) et **Prochaine action** (les actions que vous saisissez et, en mode Rapide, leurs contextes, étiquettes, dates et autres détails). La capture ne reste pas dans le projet comme une copie d’elle-même : ses notes, liens et pièces jointes vont au projet, les actions saisies puis les éléments de sa liste de contrôle deviennent les prochaines actions du projet, et la capture va dans la corbeille. **Annuler** dans le message la rétablit telle quelle. Sur mobile, la capture devient la première prochaine action du projet, et les actions supplémentaires reviennent dans la Boîte de réception avec le projet déjà associé, afin que chacune passe par sa propre clarification.
 
 **Cela prendra-t-il moins de 2 minutes ?**
 - Oui → Faites-le immédiatement et marquez comme Terminé
@@ -149,7 +151,7 @@ Un avis de rappel de sécurité arrive pour votre voiture. Vous capturez **Avis 
 5. Cliquez sur **Ajouter une autre action** et saisissez l’étape suivante : *Amener la voiture pour le rappel*.
 6. Cliquez sur **Créer un projet et ajouter la prochaine action**.
 
-Mindwtr crée le projet, transforme votre capture en sa première prochaine action et renvoie l’étape suivante dans la boîte de réception avec le projet déjà associé, pour que vous la clarifiiez séparément — date de rendez-vous comprise, une fois connue. Le traitement enchaîne ensuite avec l’élément suivant. Si une étape ultérieure est impossible à définir aujourd’hui, laissez-la de côté et capturez-la après l’appel ; le projet garde le résultat visible tant qu’il reste quelque chose à faire.
+Sur ordinateur, Mindwtr crée le projet avec les deux actions dans cet ordre, garde les notes de l’avis de rappel comme notes du projet et place la capture dans la corbeille. Sur mobile, Mindwtr transforme votre capture en sa première prochaine action et renvoie l’étape suivante dans la boîte de réception avec le projet déjà associé, pour que vous la clarifiiez séparément — date de rendez-vous comprise, une fois connue. Le traitement enchaîne ensuite avec l’élément suivant. Si une étape ultérieure est impossible à définir aujourd’hui, laissez-la de côté et capturez-la après l’appel ; le projet garde le résultat visible tant qu’il reste quelque chose à faire.
 
 ---
 

@@ -120,8 +120,10 @@ flowchart TD
 - **Reifen lassen**: Irgendwann plus ein Überprüfungsdatum. An diesem Tag kommt der Eintrag wieder in diesen Klärungsdurchgang, markiert mit **Zurück zur Klärung**, damit Sie neu entscheiden. Er bleibt bis dahin in Irgendwann und wandert nie zurück in den Eingang.
 
 **Mehr als ein Schritt?**
-- Ja → Wandeln Sie die Erfassung in ein Projekt um: Benennen Sie es und legen Sie die nächste Aktion fest. Fügen Sie beliebig viele weitere Aktionen hinzu. Sie landen mit bereits zugewiesenem Projekt wieder im Eingang, sodass jede ihren eigenen Klärungsdurchlauf erhält.
+- Ja → Wandeln Sie die Erfassung in ein Projekt um: Benennen Sie es und geben Sie die nächste Aktion ein. Fügen Sie beliebig viele weitere Aktionen hinzu.
 - Nein → Als einzelne Aktion fortfahren
+
+Auf dem Desktop kommt diese Frage im Modus Geführt und Schnell direkt nach **Ist eine Handlung erforderlich?**. Das Formular zeigt dann zwei Gruppen: **Projekt** (Name, Notizen, Bereich, Fälligkeitsdatum) und **Nächste Aktion** (die eingegebenen Aktionen, im Schnellmodus auch deren Kontexte, Tags, Daten und weitere Angaben). Die Erfassung bleibt nicht als Kopie ihrer selbst im Projekt: Ihre Notizen, Links und Anhänge gehen an das Projekt, die eingegebenen Aktionen und danach ihre Checklistenpunkte werden zu den nächsten Aktionen des Projekts, und die Erfassung wandert in den Papierkorb. **Rückgängig** in der Meldung holt sie unverändert zurück. Auf dem Mobilgerät wird die Erfassung zur ersten nächsten Aktion des Projekts, und weitere Aktionen landen mit bereits zugewiesenem Projekt wieder im Eingang, sodass jede ihren eigenen Klärungsdurchlauf erhält.
 
 **Dauert es weniger als 2 Minuten?**
 - Ja → Sofort erledigen und als erledigt markieren
@@ -149,7 +151,7 @@ Für Ihr Auto trifft ein Rückrufschreiben ein. Sie erfassen **Rückruf für das
 5. Klicken Sie auf **Weitere Aktion hinzufügen** und tragen Sie den Folgeschritt ein: *Auto zum Rückruftermin bringen*.
 6. Klicken Sie auf **Ein Projekt erstellen & Nächste Aktion hinzufügen**.
 
-Mindwtr legt das Projekt an, macht Ihre Erfassung zu dessen erster nächster Aktion und schickt den Folgeschritt mit bereits zugewiesenem Projekt zurück in den Eingang, sodass Sie ihn eigenständig klären — samt Termin, sobald Sie ihn kennen. Anschließend geht die Verarbeitung mit dem nächsten Eingangseintrag weiter. Ist ein späterer Schritt heute noch nicht absehbar, lassen Sie ihn weg und erfassen ihn nach dem Anruf; das Projekt hält das Ergebnis sichtbar, bis nichts mehr zu tun ist.
+Auf dem Desktop legt Mindwtr das Projekt mit beiden Aktionen in dieser Reihenfolge an, übernimmt Notizen aus dem Rückrufschreiben als Projektnotizen und verschiebt die Erfassung in den Papierkorb. Auf dem Mobilgerät macht Mindwtr Ihre Erfassung zur ersten nächsten Aktion und schickt den Folgeschritt mit bereits zugewiesenem Projekt zurück in den Eingang, sodass Sie ihn eigenständig klären — samt Termin, sobald Sie ihn kennen. Anschließend geht die Verarbeitung mit dem nächsten Eingangseintrag weiter. Ist ein späterer Schritt heute noch nicht absehbar, lassen Sie ihn weg und erfassen ihn nach dem Anruf; das Projekt hält das Ergebnis sichtbar, bis nichts mehr zu tun ist.
 
 ---
 

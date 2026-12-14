@@ -227,7 +227,7 @@ mindwtr-mcp --db "/path/to/mindwtr.db"
 ### Arguments principaux
 
 - `--db "/path/to/mindwtr.db"` : chemin de votre base de données SQLite en mode local.
-- `--write` : active les opérations d’écriture (ajout, mise à jour, achèvement, suppression) en mode local ou Cloud. **Sans cette option, le serveur est en lecture seule.**
+- `--write` : active les opérations d’écriture (ajout, mise à jour, achèvement, suppression) en mode local ou Cloud. **Sans cette option, le serveur est en lecture seule.** Vous pouvez aussi définir la variable d’environnement `MINDWTR_MCP_WRITE=true`. Si les deux sont présentes, l’option l’emporte.
 - `--cloud-url "https://mindwtr.example.com"` : utilise un point de terminaison Mindwtr Cloud auto-hébergé à la place d’une base locale.
 - `--cloud-token "<token>"` : jeton porteur du point de terminaison Cloud auto-hébergé.
 - `--cloud-allow-insecure-http=true` : autorise les URL Cloud HTTP privées de confiance lorsque vous utilisez volontairement une connexion sans HTTPS.

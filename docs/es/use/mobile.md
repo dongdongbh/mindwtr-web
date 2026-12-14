@@ -242,7 +242,7 @@ Consulta la [guía de intents de Tasker](https://tasker.joaoapps.com/userguide/e
 
 ### Widget de inicio
 
-En la próxima actualización, toca la flecha del widget de tareas de Android para cambiar la agrupación de la lista actual. En un filtro de Enfoque guardado, solo se agrupan las próximas acciones. Hoy, las revisiones pendientes y las tareas próximas conservan sus propios encabezados. En la captura rápida de la pantalla de inicio de Android, escribe `#` o `@` para buscar etiquetas o contextos guardados, o `!` para elegir un área. Si eliges un contexto directamente, toca el título del widget para abrir la vista de contextos con ese contexto seleccionado.
+Toca la flecha del widget de tareas de Android para cambiar la agrupación de la lista actual. En un filtro de Enfoque guardado, solo se agrupan las próximas acciones. Hoy, las revisiones pendientes y las tareas próximas conservan sus propios encabezados. En la captura rápida de la pantalla de inicio de Android, escribe `#` o `@` para buscar etiquetas o contextos guardados, o `!` para elegir un área. Si eliges un contexto directamente, toca el título del widget para abrir la vista de contextos con ese contexto seleccionado.
 
 Tocar el encabezado de un widget con un filtro de Enfoque guardado abre Enfoque con ese filtro seleccionado y sus controles disponibles. Los widgets con filtros de Contextos guardados abren Contextos del mismo modo.
 
@@ -728,7 +728,7 @@ Abre Proyectos desde **Menú → Proyectos**.
 - Mira el material de referencia del proyecto en una sección de **Referencia** debajo de la lista de tareas; también aparecen las referencias cuyas etiquetas coinciden con las del proyecto
 - Añade tareas nuevas
 - Agrupa tareas con **Secciones** dentro del proyecto. Las secciones son encabezados dentro de un proyecto, no subtareas ni proyectos independientes.
-- A partir de la próxima versión de Android, toca el nombre de una sección para contraerla o expandirla. Toca **+** junto al nombre para añadir una tarea directamente a esa sección, aunque esté vacía.
+- Toca el nombre de una sección para contraerla o expandirla. Toca **+** junto al nombre para añadir una tarea directamente a esa sección, aunque esté vacía.
 - Toca una tarea para asignarle una **Sección** en el editor
 - Edita los ajustes del proyecto (nombre, color y notas)
 - Asigna un **Área de enfoque** (p. ej., Trabajo o Personal)
@@ -770,7 +770,7 @@ Desliza y luego toca un botón. Hecho completa la tarea, también en la bandeja 
 
 Completar una tarea registra la hora actual. Si en realidad terminaste antes, mantén pulsado cualquier control **Terminada** para elegir la hora real: el botón Terminada que aparece al deslizar, la opción Terminada del menú de estado, la pastilla Terminada del editor o la insignia de estado de la vista previa. También puedes tocar la marca de tiempo **Completada** de una tarea terminada o archivada para corregirla después.
 
-A partir de la próxima versión de Android, también podrás mantener pulsado **Marcar como terminada** en la vista previa de la tarea. En el diálogo de finalización, toca la fecha o la hora para cambiarla. Se conserva la duración que ya hayas introducido.
+También podrás mantener pulsado **Marcar como terminada** en la vista previa de la tarea. En el diálogo de finalización, toca la fecha o la hora para cambiarla. Se conserva la duración que ya hayas introducido.
 
 ---
 

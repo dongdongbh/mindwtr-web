@@ -242,7 +242,7 @@ Consultez le [guide des intents de Tasker](https://tasker.joaoapps.com/userguide
 
 ### Widget de l’écran d’accueil
 
-Dans la prochaine mise à jour, la flèche du widget Tâches sur Android permettra de modifier le regroupement de la liste affichée. Dans un filtre Focus enregistré, seules les prochaines actions seront regroupées. Les tâches du jour, les révisions à faire et les tâches à venir garderont leurs propres rubriques. Dans la capture rapide de l’écran d’accueil Android, saisissez `#` ou `@` pour rechercher une étiquette ou un contexte enregistré, ou `!` pour choisir un domaine. Si vous choisissez directement un contexte, touchez le titre du widget pour ouvrir la vue des contextes avec ce contexte sélectionné.
+La flèche du widget Tâches sur Android permet de modifier le regroupement de la liste affichée. Dans un filtre Focus enregistré, seules les prochaines actions seront regroupées. Les tâches du jour, les révisions à faire et les tâches à venir garderont leurs propres rubriques. Dans la capture rapide de l’écran d’accueil Android, saisissez `#` ou `@` pour rechercher une étiquette ou un contexte enregistré, ou `!` pour choisir un domaine. Si vous choisissez directement un contexte, touchez le titre du widget pour ouvrir la vue des contextes avec ce contexte sélectionné.
 
 Toucher l’en-tête d’un widget utilisant un filtre Focus enregistré ouvre Focus avec ce filtre sélectionné et ses commandes disponibles. Les widgets utilisant des filtres Contextes enregistrés ouvrent Contextes de la même manière.
 
@@ -728,7 +728,7 @@ Ouvrez les Projets depuis **Menu → Projets**.
 - Consultez les documents de référence du projet dans une section **Référence** sous la liste des tâches — les références dont les étiquettes correspondent à celles du projet y apparaissent aussi
 - Ajoutez de nouvelles tâches
 - Regroupez les tâches à l’aide de **Sections** dans le projet. Les sections sont des titres à l’intérieur d’un seul projet, pas des sous-tâches ni des projets distincts.
-- À partir de la prochaine version Android, touchez le titre d’une section pour la replier ou la déplier. Touchez **+** à côté du titre pour ajouter une tâche à cette section, même si elle est vide.
+- Touchez le titre d’une section pour la replier ou la déplier. Touchez **+** à côté du titre pour ajouter une tâche à cette section, même si elle est vide.
 - Touchez une tâche pour lui attribuer une **Section** dans l’éditeur de tâche
 - Modifiez les paramètres du projet (nom, couleur, notes)
 - Attribuez un **Domaine de responsabilité** (par ex., Travail, Personnel)
@@ -770,7 +770,7 @@ Balayez, puis touchez un bouton. Terminé achève la tâche, même dans la boît
 
 Terminer une tâche enregistre l’heure actuelle. Si vous l’avez en réalité terminée plus tôt, appuyez longuement sur n’importe quelle commande **Terminé** pour choisir l’heure réelle d’achèvement : le bouton Terminé révélé par le balayage, l’option Terminé dans le menu de statut, la pastille Terminé dans l’éditeur de tâche ou le badge de statut dans l’aperçu de la tâche. Vous pouvez également toucher l’horodatage **Terminée** d’une tâche terminée ou archivée pour le corriger après coup.
 
-À partir de la prochaine version Android, vous pourrez aussi maintenir le bouton **Marquer comme terminée** dans l’aperçu de la tâche. Dans la boîte de dialogue, touchez la date ou l’heure pour la modifier. La durée déjà saisie est conservée.
+Vous pouvez aussi maintenir le bouton **Marquer comme terminée** dans l’aperçu de la tâche. Dans la boîte de dialogue, touchez la date ou l’heure pour la modifier. La durée déjà saisie est conservée.
 
 ---
 

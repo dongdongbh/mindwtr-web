@@ -269,10 +269,10 @@ Dieser Link verhält sich wie ein Passwort: Nur Apps mit dem Link können Termin
 - `EXDATE`-Ausnahmen und `RECURRENCE-ID`-Überschreibungen werden unterstützt, auch für verschobene Termine. Zusätzliche Termine über `RDATE` werden nicht ausgeweitet.
 - Wiederkehrende Termine mit `RRULE:...;COUNT=...` enden nach ihrer ursprünglichen Anzahl. Wenn Ihnen zuvor sehr alte wiederkehrende Termine angezeigt wurden, importieren Sie sie nach der Aktualisierung auf v0.4.9+ erneut.
 
-## Kalenderverweis im Projekt (nächste Version)
+## Kalenderverweis im Projekt
 
 Wählen Sie in einem Projekt **Kalendertermin verknüpfen**, um einen bestehenden ICS-Termin als nächste geplante Verpflichtung festzuhalten. Die Auswahl zeigt Termine der nächsten 90 Tage. Es wird weder eine Aufgabe noch ein weiterer Termin erstellt; der Kalender bleibt zuständig. Sie können den Verweis ersetzen oder entfernen.
 
 Der Verweis folgt der Identität eines verschobenen Termins, auch einer verschobenen Serieninstanz. Ist der Kalender nicht verfügbar, deaktiviert oder außerhalb des geladenen Zeitraums, bleiben klar gekennzeichnete zuletzt bekannte Details erhalten. Fehlende Daten beweisen keine Absage. Der Review zeigt diese Verpflichtung als zuletzt bekannten Kontext, nicht als nächste Aufgabe. Nach dem Termin prüfen Sie das Ergebnis selbst: Das Projekt bleibt offen und es werden keine Aufgaben freigeschaltet.
 
-In der nächsten iPhone-Version können Sie auch einen Termin aus einem aktivierten Apple-Kalender wählen, einschließlich eines einzelnen Serientermins. Aktivieren Sie auf dem zweiten iPhone denselben Kalender. Ist keine eindeutige Zuordnung möglich, zeigt das Projekt den gespeicherten Titel und das Datum.
+Auf dem iPhone können Sie auch einen Termin aus einem aktivierten Apple-Kalender wählen, einschließlich eines einzelnen Serientermins. Aktivieren Sie auf dem zweiten iPhone denselben Kalender. Ist keine eindeutige Zuordnung möglich, zeigt das Projekt den gespeicherten Titel und das Datum.

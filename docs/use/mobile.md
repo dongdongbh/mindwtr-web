@@ -248,7 +248,7 @@ See [Tasker’s intent guide](https://tasker.joaoapps.com/userguide/en/intents.h
 
 ### Home Widget
 
-In the next update, tap the arrow on an Android Tasks widget to change how its current list is grouped. In a saved Focus filter, grouping applies to Next Actions. Today, Review Due and Upcoming keep their own headings. In Android home-screen Quick Capture, type `#` or `@` to search saved tags or contexts, or `!` to choose an Area. After choosing a context directly, tap the widget title to open Contexts with that context selected.
+Tap the arrow on an Android Tasks widget to change how its current list is grouped. In a saved Focus filter, grouping applies to Next Actions. Today, Review Due and Upcoming keep their own headings. In Android home-screen Quick Capture, type `#` or `@` to search saved tags or contexts, or `!` to choose an Area. After choosing a context directly, tap the widget title to open Contexts with that context selected.
 
 Tapping the header of a saved Focus-filter widget opens Focus with that filter selected and its controls available. Saved Contexts-filter widgets open Contexts in the same way.
 
@@ -737,7 +737,7 @@ Open Projects from **Menu → Projects**.
 - See the project's reference material in a **References** section below the task list — references whose tags match the project's tags appear there too
 - Add new tasks
 - Group tasks with **Sections** inside the project. Sections are headings inside one project, not subtasks or separate projects.
-- Coming in the next Android release: tap a section heading to collapse or expand it. Tap **+** beside the heading to add a task directly to that section, even when it is empty.
+- Tap a section heading to collapse or expand it. Tap **+** beside the heading to add a task directly to that section, even when it is empty.
 - Tap a task to assign a **Section** in the task editor
 - Edit project settings (name, color, notes)
 - Assign **Area of Focus** (e.g., Work, Personal)
@@ -785,7 +785,7 @@ Swipe, then tap a button. Done completes the task, even in the Inbox. Focus on a
 
 Completing a task stamps the current time. If you actually finished earlier, long-press one of these **Done** controls to pick the real completion time instead: the swipe-revealed Done button, the Done option in the status menu, the Done chip in the task editor, or the status badge in the task preview. You can also tap the **Completed** timestamp on a done or archived task to correct it afterwards.
 
-In the next Android release, you can also hold **Mark Done** in the task preview. In the completion dialog, tap the date or time to change it. Any duration you have entered stays in place.
+You can also hold **Mark Done** in the task preview. In the completion dialog, tap the date or time to change it. Any duration you have entered stays in place.
 
 ---
 

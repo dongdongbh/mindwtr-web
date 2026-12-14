@@ -39,6 +39,7 @@ Desde v1.3.9, el navegador muestra vistas previas de adjuntos de Cloud en PDF, i
 - Para los enlaces, pega una URL o una ruta de archivo local.
 - En los adjuntos de una tarea, **Adjuntar nota de Obsidian** solo aparece después de habilitar la integración con Obsidian.
 - Pega una imagen, como una captura de pantalla, en la descripción de una tarea. Mindwtr la guarda como adjunto y la muestra en la descripción. En el móvil, la imagen aparece en Adjuntos en lugar de dentro del texto.
+- Pega parte de un correo o de una página web en la descripción de una tarea. Desde v1.4.1, Mindwtr conserva los enlaces, el texto en negrita y cursiva, las listas, los títulos y las citas como Markdown. Las imágenes del texto copiado se guardan como adjuntos y se muestran en su lugar. Las imágenes que se cargan desde la web no se descargan: quedan como enlaces, y los píxeles de seguimiento se omiten. Las notas del proyecto y las notas de la sección conservan el texto y los enlaces, pero no las imágenes. Pulsa **Ctrl+Mayús+V** (**Cmd+Mayús+V** en macOS) para pegar solo texto sin formato.
 
 Desde v1.3.9, la aplicación de escritorio abre normalmente los documentos locales compatibles y las carpetas. Para ejecutables, scripts, accesos directos, paquetes de aplicaciones y tipos desconocidos, abre la carpeta que los contiene. Se rechazan las rutas de red y de dispositivos; si hace falta, copia el archivo localmente y adjúntalo. La comprobación usa el archivo real, no el título mostrado del adjunto.
 

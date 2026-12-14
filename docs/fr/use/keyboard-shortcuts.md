@@ -23,6 +23,12 @@ Mindwtr sur ordinateur permet une utilisation centrée sur le clavier avec les p
 - Utilisez `Insert` pour atteindre le champ d’ajout de tâche ; l’ajout rapide s’ouvre dans les vues qui n’en ont pas.
 - Utilisez `Ctrl+Shift+L` / `Cmd+Shift+L` pour verrouiller Mindwtr lorsque le verrouillage de l’app est activé (Windows et macOS, à partir de v1.3.8). Cela fonctionne aussi dans les champs de texte.
 - Appuyez sur `1` à `9` (hors de tout champ de texte) pour choisir un domaine selon son ordre dans la barre latérale, et sur `0` pour supprimer le filtre de domaine ; le raccourci `Shift+A` suivi du chiffre fonctionne toujours aussi. La touche `a` seule ajoute une tâche dans le contexte actuel.
+- Utilisez `Ctrl+F` / `Cmd+F` dans tous les modes pour placer le curseur dans le champ de filtre de la vue actuelle. Dans Priorités, le panneau de filtres s'ouvre d'abord. `Échap` revient à la liste.
+- Utilisez `gP` (Standard et Vim) ou `Alt+Shift+P` (Emacs) pour ouvrir le projet de la tâche sélectionnée. La tâche y est sélectionnée et mise en évidence.
+- Utilisez `g1`-`g9` (Standard et Vim) ou `Alt+1`-`Alt+9` (Emacs) pour ouvrir vos recherches enregistrées dans l'ordre de la barre latérale. Les chiffres seuls changent toujours de domaine.
+- Utilisez `Ctrl+Shift+N` / `Cmd+Shift+N` dans tous les modes pour commencer un nouveau projet.
+- Repliez la section ou le groupe qui contient la tâche sélectionnée. En mode Vim, `za` la replie ou la déplie, `zo` et `zc` l'ouvrent et la ferment, et `zR` et `zM` ouvrent et ferment toutes les sections. En modes Standard et Emacs, `[` et `]` la ferment et l'ouvrent, et `{` et `}` ferment et ouvrent toutes les sections. Cela fonctionne pour les sections de projet et pour les groupes de Priorités, Un jour et Prochaines actions.
+- Le menu de tâche (`.`) propose aussi Étiquettes… (`g`), Estimation du temps… (`i`), Récurrence… (`n`), Rappels… (`b`), Description… (`o`), Créer un projet à partir de la tâche (`j`) et Heure de fin… (`l`). Les éléments de l'éditeur ouvrent l'éditeur de tâche sur ce champ. Heure de fin… indique quand une tâche ouverte a été faite, ou modifie l'heure de fin d'une tâche terminée.
 - Utilisez `Ctrl+Alt+S` pour lancer une synchronisation manuelle sur ordinateur.
 - Dans le menu contextuel ouvert par clic droit ou `Shift+F10` : ↑/↓ parcourent les éléments, → ouvre un sous-menu et ← revient en arrière, Entrée active l’élément (dans un panneau de sous-menu, Entrée enregistre la valeur et ferme le menu), Échap ferme le menu et rend le focus à la tâche.
 

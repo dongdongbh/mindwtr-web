@@ -23,6 +23,12 @@ Mindwtr unterstützt auf dem Desktop eine tastaturorientierte Bedienung mit den 
 - Mit `Insert` wechseln Sie zum Eingabefeld zum Hinzufügen einer Aufgabe (in Ansichten ohne dieses Feld wird „Schnell hinzufügen“ geöffnet).
 - Mit `Ctrl+Shift+L` / `Cmd+Shift+L` sperren Sie Mindwtr, wenn die App-Sperre eingeschaltet ist (Windows und macOS, ab v1.3.8). Das funktioniert auch in Textfeldern.
 - Drücken Sie `1`–`9` (außerhalb von Textfeldern), um entsprechend der Reihenfolge in der Seitenleiste zu einem Bereich zu wechseln, oder `0`, um den Bereichsfilter zu entfernen; die Tastenfolge `Shift+A` und danach die Zahl funktioniert weiterhin. Ein einfaches `a` fügt im aktuellen Kontext eine Aufgabe hinzu.
+- Mit `Ctrl+F` / `Cmd+F` setzen Sie in jeder Belegung den Cursor in das Filterfeld der aktuellen Ansicht. In Fokus öffnet sich zuerst das Filterfeld. `Esc` führt zurück zur Liste.
+- Mit `gP` (Standard und Vim) oder `Alt+Shift+P` (Emacs) öffnen Sie das Projekt der ausgewählten Aufgabe. Die Aufgabe ist dort ausgewählt und hervorgehoben.
+- Mit `g1`-`g9` (Standard und Vim) oder `Alt+1`-`Alt+9` (Emacs) öffnen Sie Ihre gespeicherten Suchen in der Reihenfolge der Seitenleiste. Die Ziffern allein wechseln weiterhin den Bereich.
+- Mit `Ctrl+Shift+N` / `Cmd+Shift+N` beginnen Sie in jeder Belegung ein neues Projekt.
+- Klappen Sie den Abschnitt oder die Gruppe der ausgewählten Aufgabe ein. Im Vim-Modus klappt `za` sie ein oder aus, `zo` und `zc` öffnen und schließen sie, und `zR` und `zM` öffnen und schließen alle. In den Modi Standard und Emacs schließen und öffnen `[` und `]` sie, und `{` und `}` schließen und öffnen alle. Das gilt für Projektabschnitte und für die Gruppen in Fokus, Irgendwann und Nächste Aktionen.
+- Das Aufgabenmenü (`.`) enthält auch Tags… (`g`), Zeitschätzung… (`i`), Wiederholung… (`n`), Erinnerungen… (`b`), Beschreibung… (`o`), Projekt aus Aufgabe erstellen (`j`) und Erledigungszeit… (`l`). Die Editor-Einträge öffnen den Aufgabeneditor bei diesem Feld. Erledigungszeit… legt fest, wann eine offene Aufgabe erledigt wurde, oder ändert die Erledigungszeit einer erledigten Aufgabe.
 - Mit `Ctrl+Alt+S` führen Sie auf dem Desktop eine manuelle Synchronisierung aus.
 - Im Kontextmenü über Rechtsklick / `Shift+F10`: ↑/↓ wechselt zwischen Einträgen, → öffnet ein Untermenü und ← kehrt zurück, `Enter` aktiviert – in einem Untermenü-Panel speichert `Enter` den Wert und schließt das Menü; `Esc` schließt das Menü und setzt den Fokus zurück auf die Aufgabe.
 

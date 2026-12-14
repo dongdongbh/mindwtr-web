@@ -23,6 +23,12 @@ Mindwtr desktop supports keyboard-first use with Standard (Gmail/Todoist-style),
 - Use `Insert` to jump to the add-task input (it opens quick add in views without one).
 - Use `Ctrl+Shift+L` / `Cmd+Shift+L` to lock Mindwtr when the app lock is on (Windows and macOS, from v1.3.8). It works inside text fields too.
 - Press `1`-`9` (outside any text field) to switch to an Area by sidebar order, and `0` to clear the Area filter; the `Shift+A` chord followed by the number still works too. Plain `a` adds a task in the current context.
+- Use `Ctrl+F` / `Cmd+F` in any preset to put the cursor in the current view's filter box. In Focus it opens the filter panel first. `Esc` goes back to the list.
+- Use `gP` (Standard and Vim) or `Alt+Shift+P` (Emacs) to open the selected task's project. The task is selected and highlighted there.
+- Use `g1`-`g9` (Standard and Vim) or `Alt+1`-`Alt+9` (Emacs) to open your saved searches in sidebar order. The digits alone still switch areas.
+- Use `Ctrl+Shift+N` / `Cmd+Shift+N` in any preset to start a new project.
+- Fold the section or group that holds the selected task. In Vim mode, `za` folds or unfolds it, `zo` and `zc` open and close it, and `zR` and `zM` open and close all of them. In Standard and Emacs modes, `[` and `]` close and open it, and `{` and `}` close and open all of them. Folding works on project sections and on the groups in Focus, Someday, and Next Actions.
+- The task menu (`.`) also has Tags… (`g`), Time Estimate… (`i`), Recurrence… (`n`), Reminders… (`b`), Description… (`o`), Create project from task (`j`), and Completion time… (`l`). The editor items open the task editor at that field. Completion time… sets when an open task was done, or changes a done task's completion time.
 - Use `Ctrl+Alt+S` to run manual sync on desktop.
 - In the right-click / Shift+F10 context menu: ↑/↓ move between items, → opens a submenu panel and ← comes back, Enter activates, and inside a submenu panel Enter saves the value and closes the menu; Esc closes and returns focus to the task.
 

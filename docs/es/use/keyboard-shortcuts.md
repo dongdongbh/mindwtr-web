@@ -23,6 +23,12 @@ Mindwtr para escritorio permite trabajar principalmente con el teclado mediante 
 - Usa `Insert` para ir al campo de adición de tareas; en las vistas que no lo tengan, abre Adición rápida.
 - Usa `Ctrl+Shift+L` / `Cmd+Shift+L` para bloquear Mindwtr cuando el bloqueo de la app esté activado (Windows y macOS, desde v1.3.8). También funciona dentro de los campos de texto.
 - Pulsa `1`-`9` (fuera de cualquier campo de texto) para cambiar a un área según el orden de la barra lateral, o `0` para quitar el filtro de área; la combinación `Shift+A` seguida del número sigue funcionando. Una `a` sin modificadores añade una tarea en el contexto actual.
+- Usa `Ctrl+F` / `Cmd+F` en cualquier esquema para poner el cursor en el cuadro de filtro de la vista actual. En Enfoque abre primero el panel de filtros. `Esc` vuelve a la lista.
+- Usa `gP` (Estándar y Vim) o `Alt+Shift+P` (Emacs) para abrir el proyecto de la tarea seleccionada. Allí la tarea aparece seleccionada y resaltada.
+- Usa `g1`-`g9` (Estándar y Vim) o `Alt+1`-`Alt+9` (Emacs) para abrir tus búsquedas guardadas en el orden de la barra lateral. Los dígitos solos siguen cambiando de área.
+- Usa `Ctrl+Shift+N` / `Cmd+Shift+N` en cualquier esquema para empezar un proyecto nuevo.
+- Contrae la sección o el grupo que contiene la tarea seleccionada. En modo Vim, `za` la contrae o expande, `zo` y `zc` la abren y la cierran, y `zR` y `zM` abren y cierran todas. En los modos Estándar y Emacs, `[` y `]` la cierran y la abren, y `{` y `}` cierran y abren todas. Funciona en las secciones de proyecto y en los grupos de Enfoque, Algún día y Siguientes acciones.
+- El menú de tarea (`.`) también tiene Etiquetas… (`g`), Tiempo estimado… (`i`), Repetición… (`n`), Recordatorios… (`b`), Descripción… (`o`), Crear proyecto desde la tarea (`j`) y Hora de finalización… (`l`). Las opciones del editor abren el editor de la tarea en ese campo. Hora de finalización… indica cuándo se hizo una tarea abierta, o cambia la hora de finalización de una tarea hecha.
 - Usa `Ctrl+Alt+S` para ejecutar una sincronización manual en el escritorio.
 - En el menú contextual de clic derecho / `Shift+F10`: ↑/↓ se desplazan entre elementos, → abre un panel de submenú, ← vuelve, Enter activa (dentro de un panel de submenú, Enter guarda el valor y cierra el menú) y Esc cierra y devuelve el foco a la tarea.
 

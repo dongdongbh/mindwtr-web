@@ -58,6 +58,8 @@ Mindwtr uses blank lines to choose between one task and a batch:
 - If the pasted text contains any blank line, Mindwtr keeps the whole paste as one task and joins its nonblank lines into one title.
 - If the pasted text has no blank lines, each nonblank line becomes a separate task.
 
+From v1.4.1, the **Create N tasks?** question also offers **Create as one task**. It keeps the paste as one task: the first line becomes the title, and quick-add syntax on that line still works. The other lines become the description, with their line breaks. If the text contains `/note:`, the text before it is the title, and everything after it, on every line, becomes the description. Text you already typed counts too, so you can type `Meeting notes /note:` and then paste the notes.
+
 Desktop:
 
 1. Open Quick Add.

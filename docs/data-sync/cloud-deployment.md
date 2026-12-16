@@ -277,13 +277,45 @@ Safe rolling procedure:
 
 ## Token Rotation
 
-Recommended rotation flow:
+Each account has an account key: the sha256 hash of the account's first token. The server stores the account's data file, attachments, calendar feed and capture tokens under this key.
 
-1. Add new token to `MINDWTR_CLOUD_AUTH_TOKENS` alongside old token.
-2. Update clients to new token.
-3. Remove old token after migration window. Removing a token also stops its published calendar feed: the feed URL answers 404 from then on, and the server deletes the feed's stored state on its next restart — subscribers need a new feed URL published with the new token.
+An entry in `MINDWTR_CLOUD_AUTH_TOKENS` is one of:
 
-Because token hash maps namespace/file, changing token changes storage namespace. If you require continuity under a new token, migrate corresponding data file/attachment directory deliberately.
+- `TOKEN`: the token has its own account. Its account key is the sha256 of `TOKEN`. Two plain tokens never share data.
+- `TOKEN@ACCOUNTKEY`: the token opens the account with this account key.
+
+Compute the account key from the account's first token:
+
+```bash
+printf %s "$FIRST_TOKEN" | sha256sum | cut -d' ' -f1
+```
+
+The result has 64 lowercase hex characters. The account key never changes, also after you replace the first token. For a later rotation, copy the account key from the current entry.
+
+### Replace a leaked token
+
+1. Create a new token.
+2. In `MINDWTR_CLOUD_AUTH_TOKENS`, replace `OLD` with `NEW@ACCOUNTKEY`.
+3. Restart the server. The old token now gets `401`.
+4. Set the new token on each client.
+
+No files move. Data, attachments, capture tokens and the published calendar feed keep working.
+
+### One token per client
+
+Give each device and the MCP server its own token for one account:
+
+```dotenv
+MINDWTR_CLOUD_AUTH_TOKENS=PHONE_TOKEN@ACCOUNTKEY,LAPTOP_TOKEN@ACCOUNTKEY,MCP_TOKEN@ACCOUNTKEY
+```
+
+To revoke one client, remove its entry and restart. The removed token gets `401`, and the other clients keep working. All tokens of one account share one rate limit.
+
+### Check before you restart
+
+- A wrong account key, or a new token without `@ACCOUNTKEY`, opens a new empty account. The server cannot tell. After a rotation, check that the clients still see their tasks.
+- When no entry points at an account any more, its calendar feed stops: the feed URL answers `404`, and the server deletes the feed's stored state on its next restart. Subscribers then need a new feed URL.
+- The server refuses to start if one token is listed with two different accounts, if an account key is not 64 lowercase hex characters, or if a side of `@` is empty. The log names the entry number, never the token.
 
 ## Observability
 

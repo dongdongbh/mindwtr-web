@@ -277,13 +277,45 @@ Procedimiento gradual seguro:
 
 ## Rotación de tokens
 
-Flujo de rotación recomendado:
+Cada cuenta tiene una clave de cuenta: el hash sha256 del primer token de la cuenta. El servidor guarda bajo esta clave el archivo de datos, los adjuntos, el feed de calendario y los tokens solo de captura de la cuenta.
 
-1. Añade el token nuevo a `MINDWTR_CLOUD_AUTH_TOKENS` junto al antiguo.
-2. Actualiza los clientes con el token nuevo.
-3. Elimina el token antiguo después del periodo de migración. Eliminar un token también detiene su feed de calendario publicado: la URL del feed responde 404 desde entonces, y el servidor borra el estado guardado del feed en su siguiente reinicio — los suscriptores necesitan una nueva URL de feed publicada con el token nuevo.
+Una entrada de `MINDWTR_CLOUD_AUTH_TOKENS` tiene una de estas formas:
 
-Como el hash del token se asigna al espacio de nombres/archivo, cambiar el token cambia el espacio de nombres de almacenamiento. Si necesitas continuidad con un token nuevo, migra deliberadamente el archivo de datos/directorio de archivos adjuntos correspondiente.
+- `TOKEN`: el token tiene su propia cuenta. Su clave de cuenta es el sha256 de `TOKEN`. Dos tokens simples nunca comparten datos.
+- `TOKEN@ACCOUNTKEY`: el token abre la cuenta con esa clave de cuenta.
+
+Calcula la clave de cuenta a partir del primer token de la cuenta:
+
+```bash
+printf %s "$FIRST_TOKEN" | sha256sum | cut -d' ' -f1
+```
+
+El resultado tiene 64 caracteres hexadecimales en minúscula. La clave de cuenta nunca cambia, tampoco después de reemplazar el primer token. En una rotación posterior, copia la clave de cuenta de la entrada actual.
+
+### Reemplazar un token filtrado
+
+1. Crea un token nuevo.
+2. En `MINDWTR_CLOUD_AUTH_TOKENS`, reemplaza `OLD` por `NEW@ACCOUNTKEY`.
+3. Reinicia el servidor. El token antiguo ahora recibe `401`.
+4. Pon el token nuevo en cada cliente.
+
+No se mueve ningún archivo. Los datos, los adjuntos, los tokens solo de captura y el feed de calendario publicado siguen funcionando.
+
+### Un token por cliente
+
+Da a cada dispositivo y al servidor MCP su propio token para una cuenta:
+
+```dotenv
+MINDWTR_CLOUD_AUTH_TOKENS=PHONE_TOKEN@ACCOUNTKEY,LAPTOP_TOKEN@ACCOUNTKEY,MCP_TOKEN@ACCOUNTKEY
+```
+
+Para revocar un cliente, elimina su entrada y reinicia. El token eliminado recibe `401` y los demás clientes siguen funcionando. Todos los tokens de una cuenta comparten un mismo límite de solicitudes.
+
+### Comprueba antes de reiniciar
+
+- Una clave de cuenta incorrecta, o un token nuevo sin `@ACCOUNTKEY`, abre una cuenta nueva y vacía. El servidor no puede detectarlo. Después de una rotación, comprueba que los clientes siguen viendo sus tareas.
+- Cuando ninguna entrada apunta ya a una cuenta, su feed de calendario se detiene: la URL del feed responde `404` y el servidor borra el estado guardado del feed en su siguiente reinicio. Los suscriptores necesitan entonces una nueva URL de feed.
+- El servidor no arranca si un token aparece con dos cuentas distintas, si una clave de cuenta no tiene 64 caracteres hexadecimales en minúscula o si un lado de `@` está vacío. El registro indica el número de la entrada, nunca el token.
 
 ## Observabilidad
 

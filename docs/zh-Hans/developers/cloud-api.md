@@ -16,6 +16,8 @@ Authorization: Bearer <token>
 
 生产环境请使用 `MINDWTR_CLOUD_AUTH_TOKENS` 或 `MINDWTR_CLOUD_AUTH_TOKENS_FILE`。`MINDWTR_CLOUD_ALLOW_ANY_TOKEN=true` 仅用于受控自动化，并通过 `MINDWTR_CLOUD_ANY_TOKEN_MAX_NAMESPACES` 限制新命名空间数量。
 
+多个令牌可以打开同一个账户。把允许列表中的条目写成 `TOKEN@ACCOUNTKEY`，其中 `ACCOUNTKEY` 是该账户第一个令牌的 sha256。同一账户的所有令牌看到相同的数据，并拥有完整权限。不在列表中的令牌会收到 `401`。轮换和撤销方法见[云端部署](/zh-Hans/data-sync/cloud-deployment)。
+
 ## 健康检查
 
 ```text

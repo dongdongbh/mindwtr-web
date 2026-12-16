@@ -16,6 +16,8 @@ Authorization: Bearer <token>
 
 Use `MINDWTR_CLOUD_AUTH_TOKENS` or `MINDWTR_CLOUD_AUTH_TOKENS_FILE` in production. `MINDWTR_CLOUD_ALLOW_ANY_TOKEN=true` is only for controlled automation and caps new namespaces with `MINDWTR_CLOUD_ANY_TOKEN_MAX_NAMESPACES`.
 
+Several tokens can open one account. Write an allowlist entry as `TOKEN@ACCOUNTKEY`, where `ACCOUNTKEY` is the sha256 of the account's first token. All tokens of one account see the same data and have full access. A token that is not in the allowlist gets `401`. See [Cloud Deployment](/data-sync/cloud-deployment) for rotation and revocation.
+
 ## Health
 
 ```text

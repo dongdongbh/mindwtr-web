@@ -301,6 +301,25 @@ Le résultat compte 64 caractères hexadécimaux en minuscules. La clé de compt
 
 Aucun fichier ne bouge. Les données, les pièces jointes, les jetons de capture seule et le flux de calendrier publié continuent de fonctionner.
 
+### Rotation avec chevauchement
+
+Utilisez cette procédure si vous ne pouvez pas mettre à jour tous les clients en même temps.
+
+1. Indiquez les deux jetons et redémarrez :
+
+   ```dotenv
+   MINDWTR_CLOUD_AUTH_TOKENS=OLD,NEW@ACCOUNTKEY
+   ```
+
+2. Passez chaque client sur NEW.
+3. Indiquez `MINDWTR_CLOUD_AUTH_TOKENS=NEW@ACCOUNTKEY` et redémarrez.
+
+Ici, ACCOUNTKEY est la clé de compte de OLD. Si OLD est un jeton simple, c’est le sha256 de OLD. Pendant le chevauchement, les deux jetons ouvrent le même compte, car la clé de compte propre à OLD est ACCOUNTKEY. Si OLD est déjà écrit sous la forme `OLD@ACCOUNTKEY`, gardez-le ainsi à l’étape 1.
+
+::: warning
+N’écrivez pas NEW comme jeton simple. Un NEW simple ouvre un nouveau compte vide. Quand vous supprimez ensuite OLD et redémarrez, le serveur supprime le flux de calendrier du vrai compte, et les abonnés ont besoin d’une nouvelle URL de flux.
+:::
+
 ### Un jeton par client
 
 Donnez à chaque appareil et au serveur MCP son propre jeton pour un même compte :
@@ -313,9 +332,9 @@ Pour révoquer un client, supprimez son entrée et redémarrez. Le jeton supprim
 
 ### Vérifier avant de redémarrer
 
-- Une clé de compte erronée, ou un nouveau jeton sans `@ACCOUNTKEY`, ouvre un nouveau compte vide. Le serveur ne peut pas le détecter. Après une rotation, vérifiez que les clients voient toujours leurs tâches.
+- Un nouveau jeton sans `@ACCOUNTKEY` ouvre un nouveau compte vide. Le serveur ne peut pas le détecter. Après une rotation, vérifiez que les clients voient toujours leurs tâches.
 - Quand plus aucune entrée ne pointe vers un compte, son flux de calendrier s’arrête : l’URL du flux répond `404`, et le serveur supprime l’état enregistré du flux à son prochain redémarrage. Les abonnés ont alors besoin d’une nouvelle URL de flux.
-- Le serveur refuse de démarrer si un jeton figure avec deux comptes différents, si une clé de compte ne compte pas 64 caractères hexadécimaux en minuscules, ou si un côté de `@` est vide. Le journal indique le numéro de l’entrée, jamais le jeton.
+- Le serveur refuse de démarrer si un jeton figure avec deux comptes différents, si une clé de compte ne compte pas 64 caractères hexadécimaux en minuscules, si un côté de `@` est vide, ou si une entrée avec `@` désigne un compte qui n’existe pas dans le répertoire de données. Un nouveau compte commence par un jeton simple ; les jetons avec `@` s’ajoutent ensuite. Le journal indique le numéro de l’entrée, jamais le jeton.
 
 ## Observabilité
 

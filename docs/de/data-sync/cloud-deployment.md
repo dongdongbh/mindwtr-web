@@ -301,6 +301,25 @@ Das Ergebnis hat 64 hexadezimale Zeichen in Kleinbuchstaben. Der Kontoschlüssel
 
 Es werden keine Dateien verschoben. Daten, Anhänge, Erfassungs-Tokens und der veröffentlichte Kalender-Feed funktionieren weiter.
 
+### Mit Überlappung rotieren
+
+Nutzen Sie diesen Ablauf, wenn Sie nicht alle Clients gleichzeitig umstellen können.
+
+1. Tragen Sie beide Tokens ein und starten Sie neu:
+
+   ```dotenv
+   MINDWTR_CLOUD_AUTH_TOKENS=OLD,NEW@ACCOUNTKEY
+   ```
+
+2. Stellen Sie jeden Client auf NEW um.
+3. Setzen Sie `MINDWTR_CLOUD_AUTH_TOKENS=NEW@ACCOUNTKEY` und starten Sie neu.
+
+ACCOUNTKEY ist hier der Kontoschlüssel von OLD. Ist OLD ein einfaches Token, ist das der sha256-Hash von OLD. Während der Überlappung öffnen beide Tokens dasselbe Konto, weil der eigene Kontoschlüssel von OLD gleich ACCOUNTKEY ist. Steht OLD bereits als `OLD@ACCOUNTKEY` in der Liste, behalten Sie das in Schritt 1 bei.
+
+::: warning
+Schreiben Sie NEW nicht als einfaches Token. Ein einfaches NEW öffnet ein neues, leeres Konto. Wenn Sie danach OLD entfernen und neu starten, löscht der Server den Kalender-Feed des echten Kontos, und Abonnenten brauchen eine neue Feed-URL.
+:::
+
 ### Ein Token pro Client
 
 Geben Sie jedem Gerät und dem MCP-Server ein eigenes Token für ein Konto:
@@ -313,9 +332,9 @@ Um einen Client zu sperren, entfernen Sie seinen Eintrag und starten den Server 
 
 ### Vor dem Neustart prüfen
 
-- Ein falscher Kontoschlüssel oder ein neues Token ohne `@ACCOUNTKEY` öffnet ein neues, leeres Konto. Der Server kann das nicht erkennen. Prüfen Sie nach einer Rotation, ob die Clients ihre Aufgaben noch sehen.
+- Ein neues Token ohne `@ACCOUNTKEY` öffnet ein neues, leeres Konto. Der Server kann das nicht erkennen. Prüfen Sie nach einer Rotation, ob die Clients ihre Aufgaben noch sehen.
 - Wenn kein Eintrag mehr auf ein Konto zeigt, endet sein Kalender-Feed: Die Feed-URL antwortet mit `404`, und der Server löscht den gespeicherten Feed-Zustand beim nächsten Neustart. Abonnenten brauchen dann eine neue Feed-URL.
-- Der Server startet nicht, wenn ein Token mit zwei verschiedenen Konten aufgeführt ist, wenn ein Kontoschlüssel nicht aus 64 hexadezimalen Kleinbuchstaben besteht oder wenn eine Seite von `@` leer ist. Das Log nennt die Nummer des Eintrags, nie das Token.
+- Der Server startet nicht, wenn ein Token mit zwei verschiedenen Konten aufgeführt ist, wenn ein Kontoschlüssel nicht aus 64 hexadezimalen Kleinbuchstaben besteht wenn eine Seite von `@` leer ist oder wenn ein `@`-Eintrag ein Konto nennt, das im Datenverzeichnis nicht existiert. Ein neues Konto beginnt mit einem einfachen Token; `@`-Tokens kommen danach dazu. Das Log nennt die Nummer des Eintrags, nie das Token.
 
 ## Beobachtbarkeit
 

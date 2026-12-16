@@ -301,6 +301,25 @@ El resultado tiene 64 caracteres hexadecimales en minúscula. La clave de cuenta
 
 No se mueve ningún archivo. Los datos, los adjuntos, los tokens solo de captura y el feed de calendario publicado siguen funcionando.
 
+### Rotar con un periodo de solapamiento
+
+Usa este flujo cuando no puedes actualizar todos los clientes a la vez.
+
+1. Pon los dos tokens y reinicia:
+
+   ```dotenv
+   MINDWTR_CLOUD_AUTH_TOKENS=OLD,NEW@ACCOUNTKEY
+   ```
+
+2. Cambia cada cliente a NEW.
+3. Pon `MINDWTR_CLOUD_AUTH_TOKENS=NEW@ACCOUNTKEY` y reinicia.
+
+Aquí ACCOUNTKEY es la clave de cuenta de OLD. Si OLD es un token simple, es el sha256 de OLD. Durante el solapamiento los dos tokens abren la misma cuenta, porque la clave de cuenta propia de OLD es ACCOUNTKEY. Si OLD ya está escrito como `OLD@ACCOUNTKEY`, déjalo así en el paso 1.
+
+::: warning
+No escribas NEW como token simple. Un NEW simple abre una cuenta nueva y vacía. Cuando después eliminas OLD y reinicias, el servidor borra el feed de calendario de la cuenta real, y los suscriptores necesitan una nueva URL de feed.
+:::
+
 ### Un token por cliente
 
 Da a cada dispositivo y al servidor MCP su propio token para una cuenta:
@@ -313,9 +332,9 @@ Para revocar un cliente, elimina su entrada y reinicia. El token eliminado recib
 
 ### Comprueba antes de reiniciar
 
-- Una clave de cuenta incorrecta, o un token nuevo sin `@ACCOUNTKEY`, abre una cuenta nueva y vacía. El servidor no puede detectarlo. Después de una rotación, comprueba que los clientes siguen viendo sus tareas.
+- Un token nuevo sin `@ACCOUNTKEY` abre una cuenta nueva y vacía. El servidor no puede detectarlo. Después de una rotación, comprueba que los clientes siguen viendo sus tareas.
 - Cuando ninguna entrada apunta ya a una cuenta, su feed de calendario se detiene: la URL del feed responde `404` y el servidor borra el estado guardado del feed en su siguiente reinicio. Los suscriptores necesitan entonces una nueva URL de feed.
-- El servidor no arranca si un token aparece con dos cuentas distintas, si una clave de cuenta no tiene 64 caracteres hexadecimales en minúscula o si un lado de `@` está vacío. El registro indica el número de la entrada, nunca el token.
+- El servidor no arranca si un token aparece con dos cuentas distintas, si una clave de cuenta no tiene 64 caracteres hexadecimales en minúscula si un lado de `@` está vacío o si una entrada con `@` nombra una cuenta que no existe en el directorio de datos. Una cuenta nueva empieza con un token simple; después se le añaden tokens con `@`. El registro indica el número de la entrada, nunca el token.
 
 ## Observabilidad
 

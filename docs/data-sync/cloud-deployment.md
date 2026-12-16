@@ -301,6 +301,25 @@ The result has 64 lowercase hex characters. The account key never changes, also 
 
 No files move. Data, attachments, capture tokens and the published calendar feed keep working.
 
+### Rotate with an overlap
+
+Use this flow when you cannot update every client at once.
+
+1. Set both tokens and restart:
+
+   ```dotenv
+   MINDWTR_CLOUD_AUTH_TOKENS=OLD,NEW@ACCOUNTKEY
+   ```
+
+2. Move each client to NEW.
+3. Set `MINDWTR_CLOUD_AUTH_TOKENS=NEW@ACCOUNTKEY` and restart.
+
+Here ACCOUNTKEY is the account key of OLD. If OLD is a plain token, that is the sha256 of OLD. During the overlap both tokens open the same account, because OLD's own account key is ACCOUNTKEY. If OLD is already written as `OLD@ACCOUNTKEY`, keep it that way in step 1.
+
+::: warning
+Do not write NEW as a plain token. A plain NEW opens a new, empty account. When you then remove OLD and restart, the server deletes the real account's calendar feed, and subscribers need a new feed URL.
+:::
+
 ### One token per client
 
 Give each device and the MCP server its own token for one account:
@@ -313,9 +332,9 @@ To revoke one client, remove its entry and restart. The removed token gets `401`
 
 ### Check before you restart
 
-- A wrong account key, or a new token without `@ACCOUNTKEY`, opens a new empty account. The server cannot tell. After a rotation, check that the clients still see their tasks.
+- A new token written without `@ACCOUNTKEY` opens a new empty account. The server cannot tell. After a rotation, check that the clients still see their tasks.
 - When no entry points at an account any more, its calendar feed stops: the feed URL answers `404`, and the server deletes the feed's stored state on its next restart. Subscribers then need a new feed URL.
-- The server refuses to start if one token is listed with two different accounts, if an account key is not 64 lowercase hex characters, or if a side of `@` is empty. The log names the entry number, never the token.
+- The server refuses to start if one token is listed with two different accounts, if an account key is not 64 lowercase hex characters, if a side of `@` is empty, or if an `@` entry names an account that does not exist in the data directory. A brand-new account starts with a plain token; add `@` tokens for it after that. The log names the entry number, never the token.
 
 ## Observability
 

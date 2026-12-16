@@ -58,6 +58,8 @@ Mindwtr entscheidet anhand von Leerzeilen, ob eine Aufgabe oder mehrere Aufgaben
 - Enthält der eingefügte Text mindestens eine Leerzeile, behält Mindwtr den gesamten Text als eine Aufgabe bei und verbindet die nicht leeren Zeilen zu einem Titel.
 - Enthält der Text keine Leerzeilen, wird jede nicht leere Zeile zu einer eigenen Aufgabe.
 
+Ab v1.4.1 bietet die Frage **N Aufgaben erstellen?** auch **Als eine Aufgabe erstellen** an. Damit bleibt der eingefügte Text eine einzige Aufgabe: Die erste Zeile wird zum Titel, und die Schnelleingabe-Syntax in dieser Zeile funktioniert weiterhin. Die übrigen Zeilen werden mit ihren Zeilenumbrüchen zur Beschreibung. Enthält der Text `/note:`, wird der Text davor zum Titel, und alles danach wird über alle Zeilen hinweg zur Beschreibung. Bereits eingegebener Text zählt mit, Sie können also `Besprechungsnotizen /note:` eingeben und dann die Notizen einfügen.
+
 Desktop:
 
 1. Öffnen Sie die Schnelleingabe.

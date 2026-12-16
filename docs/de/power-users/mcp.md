@@ -227,7 +227,7 @@ mindwtr-mcp --db "/path/to/mindwtr.db"
 ### Wichtige Argumente
 
 - `--db "/path/to/mindwtr.db"`: Pfad zu Ihrer SQLite-Datenbank für den lokalen Modus.
-- `--write`: Aktiviert Schreibvorgänge (hinzufügen, aktualisieren, erledigen, löschen) im lokalen oder Cloud-Modus. **Ohne dieses Flag ist der Server schreibgeschützt.**
+- `--write`: Aktiviert Schreibvorgänge (hinzufügen, aktualisieren, erledigen, löschen) im lokalen oder Cloud-Modus. **Ohne dieses Flag ist der Server schreibgeschützt.** Alternativ setzen Sie die Umgebungsvariable `MINDWTR_MCP_WRITE=true`. Sind beide gesetzt, gilt das Flag.
 - `--cloud-url "https://mindwtr.example.com"`: Verwendet statt einer lokalen Datenbank einen selbst gehosteten Mindwtr-Cloud-Endpunkt.
 - `--cloud-token "<token>"`: Bearer-Token für den selbst gehosteten Cloud-Endpunkt.
 - `--cloud-allow-insecure-http=true`: Erlaubt vertrauenswürdige private HTTP-Cloud-URLs, wenn Sie bewusst ohne HTTPS arbeiten.

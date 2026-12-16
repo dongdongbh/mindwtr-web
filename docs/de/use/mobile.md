@@ -233,7 +233,7 @@ Weitere Angaben zu den Feldern finden Sie in [Taskers Intent-Anleitung](https://
 
 ### Startbildschirm-Widget
 
-Ab dem nächsten Update lässt sich die Gruppierung der aktuellen Liste über den Pfeil im Android-Aufgabenwidget ändern. In einem gespeicherten Fokusfilter werden nur die nächsten Aktionen gruppiert. Heute, fällige Durchsichten und anstehende Aufgaben behalten ihre eigenen Überschriften. In der Schnellerfassung auf dem Android-Startbildschirm suchst du mit `#` oder `@` nach gespeicherten Tags oder Kontexten. Mit `!` wählst du einen Bereich. Wenn du einen Kontext direkt auswählst, öffnet ein Tipp auf den Widget-Titel die Kontextansicht mit diesem Kontext.
+Über den Pfeil im Android-Aufgabenwidget lässt sich die Gruppierung der aktuellen Liste ändern. In einem gespeicherten Fokusfilter werden nur die nächsten Aktionen gruppiert. Heute, fällige Durchsichten und anstehende Aufgaben behalten ihre eigenen Überschriften. In der Schnellerfassung auf dem Android-Startbildschirm suchst du mit `#` oder `@` nach gespeicherten Tags oder Kontexten. Mit `!` wählst du einen Bereich. Wenn du einen Kontext direkt auswählst, öffnet ein Tipp auf den Widget-Titel die Kontextansicht mit diesem Kontext.
 
 Ein Tippen auf die Überschrift eines Widgets mit gespeichertem Fokus-Filter öffnet Fokus mit dem ausgewählten Filter und seinen Bedienelementen. Widgets mit gespeicherten Kontextfiltern öffnen entsprechend die Kontextansicht.
 
@@ -681,7 +681,7 @@ Unter **Menü → Projekte**.
 - Referenzmaterial des Projekts in einem **Referenz**-Abschnitt unter der Aufgabenliste sehen — auch Referenzen, deren Tags mit den Projekt-Tags übereinstimmen
 - Neue Aufgaben hinzufügen
 - Mit **Abschnitten** gruppieren (Überschriften, keine Unteraufgaben/Projekte)
-- Ab der nächsten Android-Version: Tippe auf eine Abschnittsüberschrift, um die Aufgaben ein- oder auszuklappen. Mit **+** neben der Überschrift fügst du dem Abschnitt direkt eine Aufgabe hinzu, auch wenn er noch leer ist.
+- Tippe auf eine Abschnittsüberschrift, um die Aufgaben ein- oder auszuklappen. Mit **+** neben der Überschrift fügst du dem Abschnitt direkt eine Aufgabe hinzu, auch wenn er noch leer ist.
 - Aufgabe antippen, um **Abschnitt** zuzuweisen
 - Name, Farbe, Notizen bearbeiten
 - **Fokusbereich** zuweisen
@@ -721,7 +721,7 @@ Wischen Sie und tippen Sie dann auf eine Schaltfläche. Erledigt schließt die A
 
 Beim Abschluss wird die aktuelle Zeit gespeichert. Wenn Sie früher fertig waren, drücken Sie eine **Erledigt**-Steuerung lange, um die tatsächliche Zeit zu wählen (Wischschaltfläche, Statusmenü, Editor-Chip oder Vorschauplakette). Der Zeitstempel **Abgeschlossen** lässt sich später ebenfalls korrigieren.
 
-Ab der nächsten Android-Version können Sie auch die Schaltfläche **Als erledigt markieren** in der Aufgabenvorschau gedrückt halten. Tippen Sie im Abschlussdialog auf das Datum oder die Uhrzeit, um es zu ändern. Die eingegebene Dauer bleibt erhalten.
+Sie können auch die Schaltfläche **Als erledigt markieren** in der Aufgabenvorschau gedrückt halten. Tippen Sie im Abschlussdialog auf das Datum oder die Uhrzeit, um es zu ändern. Die eingegebene Dauer bleibt erhalten.
 
 ---
 
@@ -785,7 +785,7 @@ Die Option öffnet **Einstellungen → Benachrichtigungen → Ton und Vibration 
 - **Startzeitwarnungen**
 - **Erinnerungen an wiederkehrende Aufgaben**
 
-**Erinnerungen für reine Datumswerte (nächste Version):** Unter Einstellungen → Benachrichtigungen können Sie getrennte lokale Uhrzeiten für Start- und Fälligkeitsdaten ohne Uhrzeit wählen. Beide sind standardmäßig Aus und gelten nur auf diesem Gerät. Ein Fälligkeitsdatum Donnerstag kann etwa um 09:00 Uhr erinnern und bleibt trotzdem ganztägig. Ausdrückliche Aufgabenzeiten haben Vorrang; Benachrichtigungsschalter und Senden/Überspringen beziehungsweise Nur Start/Nur Fälligkeit gelten weiterhin. Der Editor zeigt die Standardzeit und bietet Überspringen. Vorab- und bereits konfigurierte Wiederholungserinnerungen verwenden dieselbe Zeit. Ändern oder Ausschalten ersetzt ausstehende Erinnerungen, ohne vergangene nachzuholen. Aufgabendaten, Verfügbarkeit, Überfälligkeit und Überprüfungserinnerungen bleiben unverändert. Nach einer Reise gilt bei der Neuplanung die lokale Gerätezeit. In einer Sommerzeitlücke verschiebt sich die Uhrzeit um die Lücke nach vorn; bei einer doppelten Stunde gilt das erste Vorkommen. Die folgenden Anforderungen an ausdrückliche Zeiten gelten weiterhin, solange diese Optionen Aus sind.
+**Erinnerungen für reine Datumswerte:** Unter Einstellungen → Benachrichtigungen können Sie getrennte lokale Uhrzeiten für Start- und Fälligkeitsdaten ohne Uhrzeit wählen. Beide sind standardmäßig Aus und gelten nur auf diesem Gerät. Ein Fälligkeitsdatum Donnerstag kann etwa um 09:00 Uhr erinnern und bleibt trotzdem ganztägig. Ausdrückliche Aufgabenzeiten haben Vorrang; Benachrichtigungsschalter und Senden/Überspringen beziehungsweise Nur Start/Nur Fälligkeit gelten weiterhin. Der Editor zeigt die Standardzeit und bietet Überspringen. Vorab- und bereits konfigurierte Wiederholungserinnerungen verwenden dieselbe Zeit. Ändern oder Ausschalten ersetzt ausstehende Erinnerungen, ohne vergangene nachzuholen. Aufgabendaten, Verfügbarkeit, Überfälligkeit und Überprüfungserinnerungen bleiben unverändert. Nach einer Reise gilt bei der Neuplanung die lokale Gerätezeit. In einer Sommerzeitlücke verschiebt sich die Uhrzeit um die Lücke nach vorn; bei einer doppelten Stunde gilt das erste Vorkommen. Die folgenden Anforderungen an ausdrückliche Zeiten gelten weiterhin, solange diese Optionen Aus sind.
 
 **Vor Beginn** ergänzt eine optionale Erinnerung 5, 15 oder 30 Minuten oder 1 Stunde vor einer ausdrücklichen Startzeit. Sie ist standardmäßig aus. Legen Sie eine Startzeit fest und wählen Sie den Vorlauf bei den Erinnerungen im Aufgabeneditor. Bei Start um 15:00 Uhr und 30 Minuten Vorlauf erfolgt die Erinnerung um 14:30 Uhr; Startzeit und Verfügbarkeit der Aufgabe bleiben unverändert. Eine geänderte Startzeit verschiebt die Erinnerung. Ohne Uhrzeit entfällt sie, der Vorlauf bleibt gespeichert. Reine Datumswerte lösen keine Erinnerung aus; vergangene Vorabzeitpunkte werden nicht nachgeholt. Senden/Überspringen, Starterinnerungen und die Benachrichtigungsberechtigung gelten weiterhin. Im Browser/PWA muss die App weiterhin laufen; bei geschlossenem Browser werden keine Erinnerungen zugestellt. Ältere Versionen planen diese Erinnerung nicht.
 

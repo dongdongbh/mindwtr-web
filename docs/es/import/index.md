@@ -58,6 +58,8 @@ Mindwtr usa las líneas vacías para decidir si crea una sola tarea o un lote:
 - Si el texto pegado contiene alguna línea vacía, Mindwtr conserva todo como una sola tarea y une las líneas no vacías en un único título.
 - Si no contiene líneas vacías, cada línea no vacía se convierte en una tarea independiente.
 
+Desde la v1.4.1, la pregunta **¿Crear N tareas?** también ofrece **Crear como una sola tarea**. Así el texto pegado queda en una sola tarea: la primera línea es el título, y la sintaxis de adición rápida de esa línea sigue funcionando. Las demás líneas pasan a la descripción con sus saltos de línea. Si el texto contiene `/note:`, el texto anterior es el título y todo lo que sigue, en todas las líneas, pasa a la descripción. También cuenta el texto que ya escribiste, así que puedes escribir `Notas de la reunión /note:` y luego pegar las notas.
+
 Escritorio:
 
 1. Abre Adición rápida.

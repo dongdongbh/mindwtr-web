@@ -122,8 +122,10 @@ flowchart TD
 - **Incubate**: Someday plus a review date. On that day the item joins this clarify pass again, marked **Back to clarify**, so you decide once more. It stays in Someday until you do; it never moves back to the Inbox.
 
 **More than one step?**
-- Yes → Turn the capture into a project: name it and define its next action. Add as many further actions as you need. They land back in the Inbox with the project already attached, so each gets its own clarify pass
+- Yes → Turn the capture into a project: name it and type its next action. Add as many further actions as you need
 - No → Continue as a single action
+
+On desktop, this question comes right after **Is this actionable?** in both Guided and Quick mode. The form then shows two groups: **Project** (name, notes, area, due date) and **Next action** (the actions you type, and in Quick mode their contexts, tags, dates and other details). The capture's notes, links and attachments go to the project. The actions you type, followed by the capture's checklist items, become the project's next actions, and the capture goes to Trash. **Undo** in the message brings it back unchanged. On mobile, the capture becomes the project's first next action, and further actions land back in the Inbox with the project already attached, so each gets its own clarify pass.
 
 **Will it take less than 2 minutes?**
 - Yes → Do it immediately, mark Done
@@ -151,7 +153,7 @@ A safety recall notice arrives for your car. You capture **Car safety recall not
 5. Click **+ Add another action** and type the follow-up step: *Take the car in for the recall*.
 6. Click **Create project & add next action**.
 
-Mindwtr creates the project, turns your capture into its first next action, and sends the follow-up step back to the Inbox with the project already attached, so you clarify it on its own — including the appointment date once you have it. Processing then continues with the next inbox item. If a later step is unknowable today, leave it out and capture it after the call; the project keeps the outcome visible until nothing is left to do.
+On desktop, Mindwtr creates the project with both actions in that order, keeps any notes from the recall notice as the project notes, and moves the capture to Trash. On mobile, Mindwtr turns your capture into the first next action and sends the follow-up step back to the Inbox with the project already attached, so you clarify it on its own — including the appointment date once you have it. Processing then continues with the next inbox item. If a later step is unknowable today, leave it out and capture it after the call; the project keeps the outcome visible until nothing is left to do.
 
 ---
 

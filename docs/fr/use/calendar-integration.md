@@ -275,4 +275,4 @@ Dans un projet, choisissez **Lier un événement du calendrier** pour désigner 
 
 Le lien suit l’identité de la réunion lorsqu’elle est déplacée, y compris une occurrence récurrente reprogrammée. Si le calendrier est indisponible, désactivé ou hors de la période chargée, le projet conserve des détails explicitement indiqués comme les derniers connus. Des données absentes ne prouvent pas une annulation. La revue présente cet engagement comme contexte connu, sans le qualifier de prochaine action. Après l’événement, examinez vous-même le résultat : le projet reste ouvert et aucune tâche n’est débloquée.
 
-Dans la prochaine version pour iPhone, vous pourrez aussi choisir un événement d’un calendrier Apple activé, y compris une seule occurrence d’une série. Sur un autre iPhone, activez le même calendrier. Si la correspondance est incertaine, le projet affiche le titre et la date enregistrés.
+Sur iPhone, vous pouvez aussi choisir un événement d’un calendrier Apple activé, y compris une seule occurrence d’une série. Sur un autre iPhone, activez le même calendrier. Si la correspondance est incertaine, le projet affiche le titre et la date enregistrés.

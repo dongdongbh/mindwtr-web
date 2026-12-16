@@ -120,8 +120,10 @@ flowchart TD
 - **Incubar**: Algún día/Tal vez más una fecha de revisión. Ese día el elemento vuelve a esta pasada de aclaración, marcado como **Volver a aclarar**, para que decidas de nuevo. Se queda en Algún día/Tal vez hasta entonces; nunca vuelve a la Bandeja de entrada.
 
 **¿Requiere más de un paso?**
-- Sí → Convierte la captura en un proyecto: ponle un nombre y define su próxima acción. Añade tantas acciones posteriores como necesites. Volverán a la Bandeja de entrada con el proyecto ya asociado, de modo que cada una tenga su propia fase de aclaración
+- Sí → Convierte la captura en un proyecto: ponle un nombre y escribe su próxima acción. Añade tantas acciones posteriores como necesites
 - No → Continuar como una única acción
+
+En el escritorio, esta pregunta llega justo después de **¿Es accionable?** en los modos Guiado y Rápido. El formulario muestra entonces dos grupos: **Proyecto** (nombre, notas, área, fecha de vencimiento) y **Próxima acción** (las acciones que escribes y, en el modo Rápido, sus contextos, etiquetas, fechas y demás detalles). Las notas, los enlaces y los adjuntos de la captura pasan al proyecto. Las acciones que escribes y después los elementos de su lista de verificación se convierten en las próximas acciones del proyecto, y la captura va a la papelera. **Deshacer** en el mensaje la recupera sin cambios. En el móvil, la captura se convierte en la primera próxima acción del proyecto, y las acciones posteriores vuelven a la Bandeja de entrada con el proyecto ya asociado, de modo que cada una tenga su propia fase de aclaración.
 
 **¿Tardará menos de 2 minutos?**
 - Sí → Hazlo inmediatamente y marca como Hecha
@@ -149,7 +151,7 @@ Llega un aviso de revisión de seguridad para tu coche. Capturas **Aviso de revi
 5. Pulsa **Añadir otra acción** y escribe el paso siguiente: *Llevar el coche a la revisión*.
 6. Pulsa **Crear proyecto y añadir una siguiente acción**.
 
-Mindwtr crea el proyecto, convierte tu captura en su primera siguiente acción y devuelve el paso posterior a la Bandeja de entrada con el proyecto ya asignado, para que lo aclares por separado — incluida la fecha de la cita cuando la tengas. El procesamiento continúa con el siguiente elemento. Si un paso posterior aún no se puede concretar hoy, déjalo fuera y captúralo después de la llamada; el proyecto mantiene visible el resultado hasta que no quede nada por hacer.
+En el escritorio, Mindwtr crea el proyecto con las dos acciones en ese orden, conserva las notas del aviso de llamada a revisión como notas del proyecto y mueve la captura a la papelera. En el móvil, Mindwtr convierte tu captura en la primera siguiente acción y devuelve el paso posterior a la Bandeja de entrada con el proyecto ya asignado, para que lo aclares por separado — incluida la fecha de la cita cuando la tengas. El procesamiento continúa con el siguiente elemento. Si un paso posterior aún no se puede concretar hoy, déjalo fuera y captúralo después de la llamada; el proyecto mantiene visible el resultado hasta que no quede nada por hacer.
 
 ---
 

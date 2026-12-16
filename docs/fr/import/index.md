@@ -58,6 +58,8 @@ Mindwtr utilise les lignes vides pour choisir entre une seule tâche et une cré
 - Si le texte collé contient au moins une ligne vide, Mindwtr conserve tout le contenu dans une seule tâche et réunit les lignes non vides dans un même titre.
 - S’il ne contient aucune ligne vide, chaque ligne non vide devient une tâche distincte.
 
+À partir de la v1.4.1, la question **Créer N tâches ?** propose aussi **Créer une seule tâche**. Le texte collé reste alors une seule tâche : la première ligne devient le titre, et la syntaxe d’ajout rapide de cette ligne fonctionne toujours. Les autres lignes deviennent la description, avec leurs retours à la ligne. Si le texte contient `/note:`, le texte qui précède devient le titre, et tout ce qui suit, sur toutes les lignes, devient la description. Le texte déjà saisi compte aussi : vous pouvez taper `Notes de réunion /note:`, puis coller les notes.
+
 Sur ordinateur :
 
 1. Ouvrez Ajout rapide.

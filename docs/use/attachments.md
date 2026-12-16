@@ -39,6 +39,7 @@ From v1.3.9, opening a cloud attachment in the browser previews PDF, raster imag
 - For links, paste a URL or local file path.
 - In task attachments, **Attach Obsidian Note** appears only after you enable the Obsidian integration.
 - Paste an image, such as a screenshot, into a task description. Mindwtr saves it as an attachment and shows it in the description. On mobile, the image appears under Attachments instead of inside the text.
+- Paste part of an email or web page into a task description. From v1.4.1, Mindwtr keeps its links, bold and italic text, lists, headings and quotes as Markdown. Pictures inside the copied text are saved as attachments and shown in place. Pictures that load from the web are not downloaded: they stay as links, and tracking pixels are left out. Project notes and section notes keep the pictures too, as attachments of the project. In Inbox processing, pictures pasted into the notes become attachments of the item. Press **Ctrl+Shift+V** (**Cmd+Shift+V** on macOS) to paste plain text only.
 
 From v1.3.9, desktop opens supported local documents and folders normally. Executable files, scripts, shortcuts, application bundles and unknown file types open their containing folder instead of launching. Network and device paths are refused; copy the file locally and attach it if needed. These checks use the actual file, not the attachment’s displayed title.
 

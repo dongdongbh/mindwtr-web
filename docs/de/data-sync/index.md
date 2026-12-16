@@ -759,6 +759,8 @@ Eine unterbrochene Formataktualisierung kann fortgesetzt werden. Ältere unterbr
 
 Die Aktualisierung stoppt, wenn lokale und synchronisierte Kopien voneinander abweichen, ein Anhang nicht geprüft werden kann oder der maßgebliche lokale Speicher nicht lesbar ist. Vergleichen Sie Ihre vertrauenswürdigen Kopien und klären Sie Unterschiede vor einem erneuten Versuch; löschen Sie nicht die entfernte Bibliothek, um die Prüfung zu umgehen. Unterbrochene Vorgänge lassen sich erneut versuchen. Neue Geräte ohne geprüfte lokale Kopie müssen warten, bis ein anderes Gerät die Aktualisierung abgeschlossen hat.
 
+**Wählen Sie in 1.4.0 nicht „Mit dieser lokalen Bibliothek aktualisieren“, um eine hängende Aktualisierung zu umgehen.** Diese Option kann Anhänge aus dem Synchronisierungsort entfernen, die nur die Bibliothek eines anderen Geräts verwendet. Schließen Sie die Aktualisierung auf dem Gerät ab, das sie begonnen hat, oder auf einem anderen Gerät, oder warten Sie auf 1.4.1. Diese Version schließt eine unterbrochene Aktualisierung ab, sobald ein anderes Gerät sie beendet hat, und behält diese Anhänge.
+
 Verschlüsselte historische Wiederherstellungsarchive und ein Inventar bleiben erhalten und benötigen zusätzlichen Speicherplatz. **Bewahren Sie die bei der Aktualisierung verwendete Passphrase auf:** spätere Passphrase-Änderungen oder das Abschalten der Verschlüsselung schreiben diese Archive nicht um. Bewahren Sie Archive und Inventar zusammen auf; sie sind keine gewöhnlichen ungenutzten Anhänge.
 
 Nicht abgedeckt von der Sync-Verschlüsselung sind die selbst gehostete Mindwtr Cloud, iCloud/CloudKit und die lokale Datenbank der App auf dem jeweiligen Gerät.

@@ -312,9 +312,11 @@ Use checklists as templates:
 - **Description** sits right under the title as one **Add notes...** line that grows as you type. Single-value fields (Status, Destination, Section, the dates, Repeat, Priority, Energy, Estimate, Person) show their label and value on one line; click a row, or press `Enter` or `Space` on it, to change the value in a small menu or picker. The in-row editor scrolls with the list, so there is one scrollbar.
 - Open a date field's calendar to pick quick suggestions beside the month grid: **Today**, **Tomorrow**, **+2 days**, **+3 days**, **Next week**, **Next month**, and **No date**.
 - The **title** field understands the quick-add tokens too. Type `@`, `#`, `+`, `!`, `%` or `/` to open suggestions, then press `Enter` or `Tab`: the choice goes into its field (context, tag, project, area, person, date, status) and the token leaves the title. Text you type without accepting a suggestion stays in the title as written, so a title like `Review 100% target` is safe.
-- In **Settings → GTD → Task Editor Layout**, choose **In-row** to edit where the task row was, or **Pop-up** to open a centered editor without shifting the list.
+- In **Settings → GTD → Task Editor Layout**, choose **In the list** to edit where the task row was (or beside the list on a wide window), or **Pop-up** to open a centered editor without shifting the list.
 
 The **Pop-up** editor gives **Details** more room on the left and puts task properties on the right in wide windows. In narrow windows, the title, Details and properties stack vertically. Properties keep your configured sections and expand/collapse behavior, while **Save** and **Cancel** stay visible. The in-row editor and Calendar task dialog keep their existing layouts.
+
+On a wide window, **In the list** opens the editor in a pane beside the list instead of in the row. The pane has a toolbar at the top, with **Save** on the left and **Close** on the right, and saving keeps the pane open. The list and the pane scroll separately. Drag the pane's left edge to change its width, or focus the edge and use the arrow keys; Mindwtr remembers the width on this computer. Press `Esc` in the pane to close it; in the list, `Esc` first clears a task selection. While it is open, `j` and `k` still move through the list, and `e` opens the selected task in the pane. If sync, the [MCP server](/power-users/mcp) or the [Local API](/power-users/local-api) changes the task while the pane is open, fields you have not touched show the new value. A field you are editing that also changed elsewhere gets a mark and a note with the new value: choose **Use new value** or **Keep mine**. **Save** stays off until you choose. Board, Calendar and Timeline keep their own editors, and a narrow window keeps the editor in the row. If the task is marked done or deleted elsewhere while you have unsaved changes, Mindwtr asks whether to save them, discard them or keep editing. If the window becomes too narrow, a pane with unsaved changes floats over the list until you save or discard them.
 
 ---
 
@@ -728,7 +730,7 @@ Morning and evening digests have their own switches. They work even when **Task 
 - **Inbox Processing**: Keep guided inbox processing for teaching GTD, or switch the default to **Quick** mode for a compact one-screen flow
   - Choose whether to show the 2-minute shortcut, ask for project early, include contexts/tags, allow scheduling, and offer reference during processing
 - **Task Editor Layout**: Choose which fields are shown by default, move fields between sections, and reorder them
-  - Choose the editor opening style: **In-row** replaces the task row while editing; **Pop-up** keeps the list in place
+  - Choose the editor opening style: **In the list** replaces the task row while editing, or opens a pane beside the list on a wide window; **Pop-up** keeps the list in place
   - You can move fields like **Due Date** into **Scheduling** and choose which sections expand by default
 - **Manage**: Maintain your reusable metadata from one place
   - Edit **Areas**, **People**, **Contexts**, and **Tags** without hunting through individual tasks

@@ -227,7 +227,7 @@ mindwtr-mcp --db "/path/to/mindwtr.db"
 ### 主要引數
 
 - `--db "/path/to/mindwtr.db"`：本機模式的 SQLite 資料庫路徑。
-- `--write`：在本機或 Cloud 模式中啟用寫入操作（新增、更新、完成、刪除）。**若沒有此 flag，伺服器為唯讀。**
+- `--write`：在本機或 Cloud 模式中啟用寫入操作（新增、更新、完成、刪除）。**若沒有此 flag，伺服器為唯讀。**也可以設定環境變數 `MINDWTR_MCP_WRITE=true`。兩者同時設定時，以此 flag 為準。
 - `--cloud-url "https://mindwtr.example.com"`：使用自行託管的 Mindwtr Cloud 端點，而非本機資料庫。
 - `--cloud-token "<token>"`：自行託管 Cloud 端點的 bearer token。
 - `--cloud-allow-insecure-http=true`：刻意不使用 HTTPS 時，允許可信賴的私人 HTTP Cloud URL。

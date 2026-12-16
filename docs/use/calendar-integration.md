@@ -275,4 +275,4 @@ In a project, choose **Link calendar event** to identify one existing ICS event 
 
 The link follows a meeting’s identity when it moves, including a rescheduled recurring instance. If its calendar is unavailable, disabled, or outside the loaded range, the project keeps explicitly labelled last-known details. Missing data is not proof of cancellation. Review shows the named commitment as last-known context, rather than claiming it is a task Next Action. When the event ends, review its outcome yourself: the project stays open and no tasks are unlocked.
 
-In the next iPhone release, you can also choose an event from an enabled Apple calendar, including one occurrence of a repeating event. On another iPhone, enable the same calendar to resolve the link. If Mindwtr cannot identify exactly one match, the project shows the saved title and date.
+On iPhone, you can also choose an event from an enabled Apple calendar, including one occurrence of a repeating event. On another iPhone, enable the same calendar to resolve the link. If Mindwtr cannot identify exactly one match, the project shows the saved title and date.

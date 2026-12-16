@@ -30,6 +30,14 @@ Für wöchentliche Aufgaben lassen sich bestimmte Wochentage auswählen. Monatli
 
 Für den letzten Montag bis Freitag eines Monats wählen Sie **Benutzerdefiniert → Letzter → Wochentag (Mo–Fr)**. Wochenenden werden übersprungen, Feiertage jedoch nicht berücksichtigt. Wenn Sie Geräte synchronisieren, aktualisieren Sie zuerst alle Geräte.
 
+## Nur in bestimmten Monaten
+
+Auf dem Desktop kann eine tägliche, wöchentliche oder monatliche Wiederholung einen Teil des Jahres auslassen. Öffnen Sie die Wiederholungseinstellungen, aktivieren Sie **Nur in diesen Monaten** und wählen Sie die Monate. Wählen Sie zum Beispiel **Täglich** mit Januar für eine Aufgabe, die Sie jeden Tag im Januar erledigen, oder **Wöchentlich** am Samstag mit Juli für eine Sommeraufgabe. Der Monat des Aufgabendatums ist zuerst ausgewählt.
+
+Mindwtr lässt die anderen Monate aus. Eine tägliche Aufgabe, die auf Januar begrenzt ist und die Sie am 31. Januar erledigen, kommt am 1. Januar des nächsten Jahres zurück. **Endet** beendet die Serie weiterhin an ihrem Datum oder nach ihrer Anzahl. Eine Wiederholung lässt sich noch nicht auf ungerade oder gerade Jahre begrenzen, etwa jeden Tag im Januar 2027, 2029 und 2031.
+
+Aktualisieren Sie jedes Gerät, bevor Sie diese Option nutzen. Mindwtr 1.4.0 und älter behalten die Monate bei den meisten Bearbeitungen, aber ihr monatlicher Dialog **Benutzerdefiniert** entfernt sie. Erledigt eines dieser Geräte die Aufgabe, wiederholt sich die nächste Aufgabe in jedem Monat. Die mobilen Apps zeigen die Begrenzung und behalten sie; Monate auf dem Handy auswählen kommt in einem späteren Update.
+
 ## Kurze Monate und das Monatsende
 
 Monatliche und jährliche Wiederholungen merken sich den ursprünglich gewählten Tag des Monats als Anker. Ist ein Monat zu kurz, rückt das Datum auf dessen letzten Tag und kehrt zum Anker zurück, sobald wieder ein längerer Monat kommt.

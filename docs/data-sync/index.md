@@ -762,6 +762,8 @@ An interrupted format upgrade can resume, but an older interrupted encryption-en
 
 The upgrade stops if the local and synced copies differ, an attachment cannot be verified, or canonical local storage cannot be read. Compare your trusted copies and resolve the difference before retrying; do not delete the remote library to bypass the check. Interrupted upgrades can be retried. Fresh devices without a verified local copy must wait for another device to complete the upgrade before unlocking.
 
+**In 1.4.0, do not choose Upgrade using this local library to get past a stuck upgrade.** That option can remove attachments from the sync location that only another device's library uses. Finish the upgrade on the device that started it or on another device, or wait for 1.4.1, which finishes an interrupted upgrade once another device has completed it and keeps those attachments.
+
 The upgrade retains encrypted historical recovery archives and a recovery inventory, which need additional storage. **Keep the passphrase used for the upgrade:** changing the active passphrase or turning encryption off does not rewrite these archives. Keep the archive files and inventory together for recovery; do not treat them as ordinary unused attachments.
 
 Sync encryption does not cover self-hosted Mindwtr Cloud, iCloud/CloudKit, or the app's own local database on each device.

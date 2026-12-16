@@ -32,6 +32,14 @@ Le attività settimanali possono scegliere giorni precisi della settimana. Le at
 
 Per l’ultimo giorno dal lunedì al venerdì di ogni mese, scegli **Personalizzata → ultimo → Giorno feriale (lun–ven)**. Così salti i fine settimana, ma non le festività. Se sincronizzi più dispositivi, aggiornali tutti prima di usare questo schema.
 
+## Solo in certi mesi
+
+Sul computer, una ripetizione giornaliera, settimanale o mensile può saltare una parte dell’anno. Apri le impostazioni della ripetizione, spunta **Solo in questi mesi** e scegli i mesi. Per esempio, scegli **Giornaliera** con gennaio per un’attività che fai ogni giorno di gennaio, oppure **Settimanale** il sabato con luglio per un lavoretto estivo. Il mese della data dell’attività è già selezionato.
+
+Mindwtr salta gli altri mesi. Un’attività giornaliera limitata a gennaio che completi il 31 gennaio torna il 1° gennaio dell’anno dopo. **Termina** continua a fermare la serie alla sua data o dopo il suo numero di occorrenze. Una ripetizione non si può ancora limitare agli anni pari o dispari, come ogni giorno di gennaio nel 2027, 2029 e 2031.
+
+Aggiorna tutti i dispositivi prima di usare questa opzione. Mindwtr 1.4.0 e precedenti conservano i mesi nella maggior parte delle modifiche, ma la loro finestra **Personalizzata** mensile li perde, e se uno di questi completa l’attività, quella successiva si ripete in tutti i mesi. Le app per dispositivi mobili mostrano il limite e lo conservano; la scelta dei mesi sui dispositivi mobili arriverà in un aggiornamento successivo.
+
 ## Mesi corti e fine del mese
 
 Le ripetizioni mensili e annuali ricordano come riferimento il giorno del mese che hai impostato all’inizio. Quando un mese è troppo corto, la data passa all’ultimo giorno di quel mese, poi torna al giorno di riferimento appena arriva un mese più lungo.

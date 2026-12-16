@@ -58,6 +58,8 @@ Mindwtr usa le righe vuote per decidere tra un’attività sola e un gruppo:
 - Se il testo incollato contiene almeno una riga vuota, Mindwtr tiene tutto come un’unica attività e unisce le righe non vuote in un solo titolo.
 - Se il testo incollato non ha righe vuote, ogni riga non vuota diventa un’attività separata.
 
+Dalla v1.4.1, la domanda **Creare N attività?** offre anche **Crea come un'unica attività**. Tiene il testo incollato come un’attività sola: la prima riga diventa il titolo, e la sintassi della cattura rapida su quella riga funziona ancora. Le altre righe diventano la descrizione, con i loro a capo. Se il testo contiene `/note:`, quello che sta prima è il titolo, e tutto quello che viene dopo, su ogni riga, diventa la descrizione. Conta anche il testo che hai già scritto, quindi puoi scrivere `Meeting notes /note:` e poi incollare gli appunti.
+
 Computer:
 
 1. Apri la cattura rapida.

@@ -248,7 +248,7 @@ I campi di Send Intent sono spiegati nella [guida agli intent di Tasker](https:/
 
 ### Widget nella schermata Home
 
-Nel prossimo aggiornamento, tocca la freccia su un widget Tasks di Android per cambiare il raggruppamento della lista attuale. In un filtro salvato di Adesso il raggruppamento vale per Prossimi passi. Oggi, Revisione in scadenza e In arrivo mantengono le loro intestazioni. Nella cattura rapida dalla schermata Home di Android, scrivi `#` o `@` per cercare tag o contesti salvati, oppure `!` per scegliere un ambito. Dopo aver scelto direttamente un contesto, tocca il titolo del widget per aprire Contesti con quel contesto selezionato.
+Tocca la freccia su un widget Tasks di Android per cambiare il raggruppamento della lista attuale. In un filtro salvato di Adesso il raggruppamento vale per Prossimi passi. Oggi, Revisione in scadenza e In arrivo mantengono le loro intestazioni. Nella cattura rapida dalla schermata Home di Android, scrivi `#` o `@` per cercare tag o contesti salvati, oppure `!` per scegliere un ambito. Dopo aver scelto direttamente un contesto, tocca il titolo del widget per aprire Contesti con quel contesto selezionato.
 
 Toccare l’intestazione di un widget con un filtro salvato di Adesso apre Adesso con quel filtro selezionato e i suoi comandi disponibili. I widget con un filtro salvato di Contesti aprono Contesti allo stesso modo.
 
@@ -737,7 +737,7 @@ Apri Progetti da **Menù → Progetti**.
 - Vedi il materiale di riferimento del progetto in una sezione **Riferimenti** sotto la lista delle attività; compaiono lì anche i riferimenti i cui tag corrispondono a quelli del progetto
 - Aggiungi nuove attività
 - Raggruppa le attività in **sezioni** dentro il progetto. Le sezioni sono intestazioni dentro un progetto, non sottoattività né progetti separati.
-- In arrivo nella prossima versione per Android: tocca l’intestazione di una sezione per comprimerla o espanderla. Tocca **+** accanto all’intestazione per aggiungere un’attività direttamente a quella sezione, anche quando è vuota.
+- Tocca l’intestazione di una sezione per comprimerla o espanderla. Tocca **+** accanto all’intestazione per aggiungere un’attività direttamente a quella sezione, anche quando è vuota.
 - Tocca un’attività per assegnarle una **sezione** nell’editor
 - Modifica le impostazioni del progetto (nome, colore, note)
 - Assegna un **ambito di responsabilità** (per esempio Lavoro, Personale)
@@ -785,7 +785,7 @@ Scorri, poi tocca un pulsante. Fatto completa l’attività, anche nella Inbox. 
 
 Completare un’attività registra l’ora attuale. Se in realtà hai finito prima, tieni premuto uno di questi comandi di completamento per scegliere l’ora vera: il pulsante Fatto mostrato dallo scorrimento, l’opzione Completata nel menu degli stati, l’etichetta Completata nell’editor dell’attività o il simbolo dello stato nell’anteprima dell’attività. Puoi anche toccare in seguito la data di **Completata** su un’attività completata o archiviata per correggerla.
 
-Nella prossima versione per Android potrai anche tenere premuto **Segna come completata** nell’anteprima dell’attività. Nella finestra del completamento, tocca la data o l’ora per cambiarla. La durata che hai inserito resta com’è.
+Puoi anche tenere premuto **Segna come completata** nell’anteprima dell’attività. Nella finestra del completamento, tocca la data o l’ora per cambiarla. La durata che hai inserito resta com’è.
 
 ---
 

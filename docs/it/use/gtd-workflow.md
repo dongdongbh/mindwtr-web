@@ -122,8 +122,10 @@ flowchart TD
 - **Riproponi**: Prima o poi più una data di revisione. Quel giorno l’elemento rientra in questo passaggio di elaborazione, segnato **Da chiarire di nuovo**, così decidi un’altra volta. Resta in Prima o poi finché non decidi; non torna mai nella Inbox.
 
 **Più di un passaggio?**
-- Sì → Trasforma la cattura in un progetto: dagli un nome e definisci il suo prossimo passo. Aggiungi tutte le altre azioni che ti servono. Tornano nella Inbox con il progetto già collegato, così ognuna viene elaborata a sua volta
+- Sì → Trasforma la cattura in un progetto: dagli un nome e scrivi il suo prossimo passo. Aggiungi tutte le altre azioni che ti servono
 - No → Continua come singola azione
+
+Sul computer questa domanda arriva subito dopo **È un’azione concreta?**, sia in modalità Guidata sia Rapida. Il modulo mostra poi due gruppi: **Progetto** (nome, note, ambito, scadenza) e **Prossimo passo** (le azioni che scrivi e, in modalità Rapida, i loro contesti, tag, date e altri dettagli). Note, link e allegati della cattura vanno al progetto. Le azioni che scrivi, seguite dalle voci della checklist della cattura, diventano i prossimi passi del progetto, e la cattura va nel Cestino. **Annulla** nel messaggio la riporta com’era. Sui dispositivi mobili la cattura diventa il primo prossimo passo del progetto, e le altre azioni tornano nella Inbox con il progetto già collegato, così ognuna viene elaborata a sua volta.
 
 **Richiede meno di 2 minuti?**
 - Sì → Fallo subito e segnalo come completato
@@ -151,7 +153,7 @@ Ti arriva un avviso di richiamo per la sicurezza della tua auto. Catturi **Avvis
 5. Fai clic su **+ Aggiungi un’altra azione** e scrivi il passo successivo: *Portare l’auto per il richiamo*.
 6. Fai clic su **Crea progetto e aggiungi prossimo passo**.
 
-Mindwtr crea il progetto, trasforma la tua cattura nel suo primo prossimo passo e rimanda il passo successivo nella Inbox con il progetto già collegato, così lo elabori a parte, compresa la data dell’appuntamento quando la conosci. Poi l’elaborazione prosegue con l’elemento successivo della Inbox. Se oggi non puoi sapere quale sarà un passo successivo, lascialo fuori e catturalo dopo la telefonata; il progetto tiene visibile il risultato finché non resta più nulla da fare.
+Sul computer, Mindwtr crea il progetto con le due azioni in quell’ordine, tiene le eventuali note dell’avviso di richiamo come note del progetto e sposta la cattura nel Cestino. Sui dispositivi mobili, Mindwtr trasforma la tua cattura nel primo prossimo passo e rimanda il passo successivo nella Inbox con il progetto già collegato, così lo elabori a parte, compresa la data dell’appuntamento quando la conosci. Poi l’elaborazione prosegue con l’elemento successivo della Inbox. Se oggi non puoi sapere quale sarà un passo successivo, lascialo fuori e catturalo dopo la telefonata; il progetto tiene visibile il risultato finché non resta più nulla da fare.
 
 ---
 

@@ -762,6 +762,8 @@ Un aggiornamento del formato interrotto può riprendere, ma un’attivazione del
 
 L’aggiornamento si ferma se la copia locale e quella sincronizzata sono diverse, se un allegato non si può verificare o se l’archivio locale principale non si può leggere. Confronta le copie di cui ti fidi e risolvi la differenza prima di riprovare; non eliminare la libreria remota per aggirare il controllo. Gli aggiornamenti interrotti si possono riprovare. I dispositivi nuovi senza una copia locale verificata devono aspettare che un altro dispositivo completi l’aggiornamento prima di sbloccarsi.
 
+**Nella 1.4.0, non scegliere Aggiorna usando questa libreria locale per superare un aggiornamento bloccato.** Quell’opzione può rimuovere dalla posizione di sincronizzazione allegati che usa solo la libreria di un altro dispositivo. Completa l’aggiornamento sul dispositivo che l’ha avviato o su un altro dispositivo, oppure aspetta la 1.4.1, che completa un aggiornamento interrotto quando un altro dispositivo l’ha già portato a termine e conserva quegli allegati.
+
 L’aggiornamento conserva archivi storici di recupero crittografati e un inventario di recupero, che occupano spazio in più. **Conserva la passphrase usata per l’aggiornamento:** cambiare la passphrase attiva o disattivare la crittografia non riscrive questi archivi. Tieni insieme i file d’archivio e l’inventario per il recupero; non trattarli come normali allegati inutilizzati.
 
 La crittografia della sincronizzazione non copre Mindwtr Cloud self-hosted, iCloud/CloudKit e il database locale dell’app su ogni dispositivo.

@@ -430,6 +430,8 @@ ChatGPT custom MCP setup is on the web and depends on your plan and workspace pe
 
 The image `ghcr.io/dongdongbh/mindwtr-mcp:1.1.16` uses the MCP package version, independently of the app version. It supports API/Cloud backends only and contains no native SQLite addon. No data volume is needed; do not mount the desktop database. For the container network, use a reachable self-hosted Cloud endpoint.
 
+MCP releases after 1.1.16 also move the `latest` tag to the newest stable image. Pin the version tag, as in the examples here, when you need a fixed version.
+
 Set `MINDWTR_MCP_CLOUD_TOKEN` in the environment that launches your MCP client, then configure the client to launch this command. Replace `docker` with `podman` if preferred:
 
 ```bash
@@ -464,6 +466,14 @@ Connect to `http://127.0.0.1:8722/mcp` with `Authorization: Bearer <MINDWTR_MCP_
 ### ToolHive on Kubernetes
 
 With an existing [ToolHive operator](https://github.com/stacklok/toolhive/blob/main/cmd/thv-operator/README.md), adapt the [Mindwtr MCPServer example](https://github.com/dongdongbh/Mindwtr/blob/main/docker/mcp/toolhive.yaml). It uses `transport: stdio`, `env` entries with `name`/`value`, and `secrets` entries with `name`/`key`/`targetEnvName`. Supply your Cloud token through a Kubernetes Secret. Mindwtr needs no separate operator or Helm chart.
+
+### Logs and troubleshooting
+
+These logs need an MCP release newer than 1.1.16. The server writes its logs to stderr, never to stdout, because stdout carries the MCP protocol. In a container, read them with `docker logs <container>` or `kubectl logs <pod>`. At startup the server writes one line with its version, backend, transport and whether writes are on. For Cloud and the Local API it shows only the URL origin (scheme, host and port), never the token.
+
+Add `--debug` after the image name, or set `MINDWTR_MCP_DEBUG=1`, to also log each Cloud or Local API request (method, path, HTTP status or error type, duration) and each tool call (tool name, `ok` or the error code, duration). The logs never contain tokens, task text or tool arguments.
+
+If the tools return no tasks but your apps show data, look for the warning `The Cloud server returned no data for this token`. Each token opens one account, and the server keeps each account's data apart. Use a token for the same account your apps sync with.
 
 ---
 

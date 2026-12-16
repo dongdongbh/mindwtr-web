@@ -430,6 +430,8 @@ ChatGPT 的自訂 MCP 連線需要在網頁版設定，能否使用取決於方�
 
 映像檔 `ghcr.io/dongdongbh/mindwtr-mcp:1.1.16` 使用 MCP 套件版本號，與應用程式版本獨立。它僅支援 API/Cloud 後端，不包含 SQLite 原生附加元件。不需要資料卷；請勿掛載桌面版資料庫。在容器網路中，請使用可存取的自行託管 Cloud 端點。
 
+1.1.16 之後的 MCP 版本也會把 `latest` 標籤更新為最新的穩定映像檔。需要固定版本時，請像這裡的範例一樣使用版本標籤。
+
 在啟動 MCP 用戶端的環境中設定 `MINDWTR_MCP_CLOUD_TOKEN`，再設定用戶端啟動以下命令。也可以將 `docker` 換成 `podman`：
 
 ```bash
@@ -464,6 +466,14 @@ docker run --rm --read-only --cap-drop=ALL \
 ### Kubernetes 上的 ToolHive
 
 已有 [ToolHive operator](https://github.com/stacklok/toolhive/blob/main/cmd/thv-operator/README.md) 時，可調整 [Mindwtr MCPServer 範例](https://github.com/dongdongbh/Mindwtr/blob/main/docker/mcp/toolhive.yaml)。範例使用 `transport: stdio`、含 `name`/`value` 的 `env` 項目，以及含 `name`/`key`/`targetEnvName` 的 `secrets` 項目。透過 Kubernetes Secret 提供 Cloud 權杖。Mindwtr 不需要額外的 operator 或 Helm chart。
+
+### 記錄與疑難排解
+
+這些記錄需要 1.1.16 之後的 MCP 版本。伺服器把記錄寫入 stderr，從不寫入 stdout，因為 stdout 用於傳輸 MCP 協定。在容器中，可用 `docker logs <container>` 或 `kubectl logs <pod>` 查看。伺服器啟動時會寫一行記錄，包含版本、後端、傳輸方式以及是否啟用寫入。對於 Cloud 和 Local API，它只顯示 URL 的來源（協定、主機和連接埠），從不顯示權杖。
+
+在映像檔名稱之後加上 `--debug`，或設定 `MINDWTR_MCP_DEBUG=1`，即可同時記錄每個 Cloud 或 Local API 請求（方法、路徑、HTTP 狀態或錯誤類型、耗時）以及每次工具呼叫（工具名稱、`ok` 或錯誤代碼、耗時）。記錄從不包含權杖、任務文字或工具參數。
+
+如果工具沒有傳回任何任務，而你的應用程式中卻有資料，請尋找警告 `The Cloud server returned no data for this token`。每個權杖開啟一個帳戶，伺服器會把各個帳戶的資料分開保存。請使用與應用程式同步時相同帳戶的權杖。
 
 ---
 

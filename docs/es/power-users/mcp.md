@@ -430,6 +430,8 @@ En ChatGPT, los servidores MCP personalizados se configuran en la web y dependen
 
 La imagen `ghcr.io/dongdongbh/mindwtr-mcp:1.1.16` usa la versión del paquete MCP, independiente de la versión de la aplicación. Solo admite backends API/Cloud y no incluye el complemento nativo de SQLite. No necesita un volumen de datos; no montes la base de datos de escritorio. En la red del contenedor, usa un punto de acceso Cloud autoalojado accesible.
 
+Las versiones de MCP posteriores a la 1.1.16 también mueven la etiqueta `latest` a la imagen estable más reciente. Usa la etiqueta de versión, como en estos ejemplos, cuando necesites una versión fija.
+
 Establece `MINDWTR_MCP_CLOUD_TOKEN` en el entorno que inicia el cliente MCP y configura el cliente para ejecutar este comando. Puedes sustituir `docker` por `podman`:
 
 ```bash
@@ -464,6 +466,14 @@ Conecta a `http://127.0.0.1:8722/mcp` con `Authorization: Bearer <MINDWTR_MCP_HT
 ### ToolHive en Kubernetes
 
 Con un [operador ToolHive](https://github.com/stacklok/toolhive/blob/main/cmd/thv-operator/README.md) existente, adapta el [ejemplo MCPServer de Mindwtr](https://github.com/dongdongbh/Mindwtr/blob/main/docker/mcp/toolhive.yaml). Usa `transport: stdio`, entradas `env` con `name`/`value` y entradas `secrets` con `name`/`key`/`targetEnvName`. Proporciona el token de Cloud mediante un Secret de Kubernetes. Mindwtr no necesita otro operador ni un chart de Helm.
+
+### Registros y solución de problemas
+
+Estos registros requieren una versión de MCP posterior a la 1.1.16. El servidor escribe sus registros en stderr, nunca en stdout, porque stdout transporta el protocolo MCP. En un contenedor, léelos con `docker logs <container>` o `kubectl logs <pod>`. Al iniciarse, el servidor escribe una línea con su versión, el backend, el transporte y si la escritura está activada. Para Cloud y la API local muestra solo el origen de la URL (esquema, host y puerto), nunca el token.
+
+Añade `--debug` después del nombre de la imagen, o define `MINDWTR_MCP_DEBUG=1`, para registrar también cada solicitud a Cloud o a la API local (método, ruta, estado HTTP o tipo de error, duración) y cada llamada a una herramienta (nombre de la herramienta, `ok` o el código de error, duración). Los registros nunca contienen tokens, texto de tareas ni argumentos de herramientas.
+
+Si las herramientas no devuelven tareas pero tus aplicaciones muestran datos, busca el aviso `The Cloud server returned no data for this token`. Cada token abre una cuenta, y el servidor mantiene separados los datos de cada cuenta. Usa un token de la misma cuenta con la que sincronizan tus aplicaciones.
 
 ---
 

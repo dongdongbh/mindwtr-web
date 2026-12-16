@@ -430,6 +430,8 @@ Dans ChatGPT, les connexions MCP personnalisées se configurent sur le Web selon
 
 L’image `ghcr.io/dongdongbh/mindwtr-mcp:1.1.16` utilise la version du paquet MCP, indépendante de celle de l’application. Elle prend uniquement en charge les backends API/Cloud et ne contient pas de module SQLite natif. Aucun volume de données n’est nécessaire ; ne montez pas la base de données de bureau. Sur le réseau du conteneur, utilisez un point de terminaison Cloud auto-hébergé accessible.
 
+Les versions MCP postérieures à 1.1.16 déplacent aussi l’étiquette `latest` vers l’image stable la plus récente. Utilisez l’étiquette de version, comme dans ces exemples, si vous avez besoin d’une version fixe.
+
 Définissez `MINDWTR_MCP_CLOUD_TOKEN` dans l’environnement qui lance votre client MCP, puis configurez le client pour exécuter cette commande. Vous pouvez remplacer `docker` par `podman` :
 
 ```bash
@@ -464,6 +466,14 @@ Connectez-vous à `http://127.0.0.1:8722/mcp` avec `Authorization: Bearer <MINDW
 ### ToolHive sur Kubernetes
 
 Avec un [opérateur ToolHive](https://github.com/stacklok/toolhive/blob/main/cmd/thv-operator/README.md) existant, adaptez l’[exemple MCPServer Mindwtr](https://github.com/dongdongbh/Mindwtr/blob/main/docker/mcp/toolhive.yaml). Il utilise `transport: stdio`, des entrées `env` avec `name`/`value` et des entrées `secrets` avec `name`/`key`/`targetEnvName`. Fournissez le jeton Cloud via un Secret Kubernetes. Mindwtr ne nécessite aucun opérateur ni chart Helm supplémentaire.
+
+### Journaux et dépannage
+
+Ces journaux nécessitent une version MCP postérieure à 1.1.16. Le serveur écrit ses journaux sur stderr, jamais sur stdout, car stdout transporte le protocole MCP. Dans un conteneur, lisez-les avec `docker logs <container>` ou `kubectl logs <pod>`. Au démarrage, le serveur écrit une ligne avec sa version, le backend, le transport et l’état de l’écriture (activée ou non). Pour Cloud et l’API locale, il n’affiche que l’origine de l’URL (schéma, hôte et port), jamais le jeton.
+
+Ajoutez `--debug` après le nom de l’image, ou définissez `MINDWTR_MCP_DEBUG=1`, pour journaliser aussi chaque requête vers Cloud ou l’API locale (méthode, chemin, statut HTTP ou type d’erreur, durée) et chaque appel d’outil (nom de l’outil, `ok` ou le code d’erreur, durée). Les journaux ne contiennent jamais de jetons, de texte de tâche ni d’arguments d’outil.
+
+Si les outils ne renvoient aucune tâche alors que vos applications affichent des données, cherchez l’avertissement `The Cloud server returned no data for this token`. Chaque jeton ouvre un compte, et le serveur garde les données de chaque compte séparées. Utilisez un jeton du même compte que celui avec lequel vos applications se synchronisent.
 
 ---
 

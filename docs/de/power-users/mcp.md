@@ -430,6 +430,8 @@ Die Einrichtung eigener MCP-Verbindungen in ChatGPT erfolgt im Web und hängt vo
 
 Das Image `ghcr.io/dongdongbh/mindwtr-mcp:1.1.16` verwendet die MCP-Paketversion, unabhängig von der App-Version. Es unterstützt nur API-/Cloud-Backends und enthält kein natives SQLite-Addon. Ein Datenvolume ist nicht nötig; hängen Sie die Desktop-Datenbank nicht ein. Verwenden Sie im Container-Netzwerk einen erreichbaren, selbst gehosteten Cloud-Endpunkt.
 
+MCP-Versionen nach 1.1.16 setzen zusätzlich das Tag `latest` auf das neueste stabile Image. Verwenden Sie das Versions-Tag wie in den Beispielen hier, wenn Sie eine feste Version brauchen.
+
 Setzen Sie `MINDWTR_MCP_CLOUD_TOKEN` in der Umgebung, die Ihren MCP-Client startet, und konfigurieren Sie den Client für diesen Befehl. Sie können `docker` durch `podman` ersetzen:
 
 ```bash
@@ -464,6 +466,14 @@ Verbinden Sie sich mit `http://127.0.0.1:8722/mcp` und `Authorization: Bearer <M
 ### ToolHive auf Kubernetes
 
 Mit einem vorhandenen [ToolHive-Operator](https://github.com/stacklok/toolhive/blob/main/cmd/thv-operator/README.md) passen Sie das [Mindwtr-MCPServer-Beispiel](https://github.com/dongdongbh/Mindwtr/blob/main/docker/mcp/toolhive.yaml) an. Es verwendet `transport: stdio`, `env`-Einträge mit `name`/`value` und `secrets`-Einträge mit `name`/`key`/`targetEnvName`. Hinterlegen Sie das Cloud-Token in einem Kubernetes Secret. Mindwtr benötigt keinen zusätzlichen Operator oder Helm-Chart.
+
+### Logs und Fehlersuche
+
+Diese Logs gibt es ab der MCP-Version nach 1.1.16. Der Server schreibt seine Logs nach stderr, nie nach stdout, denn stdout überträgt das MCP-Protokoll. Im Container lesen Sie sie mit `docker logs <container>` oder `kubectl logs <pod>`. Beim Start schreibt der Server eine Zeile mit Version, Backend, Transport und der Angabe, ob Schreibzugriffe aktiv sind. Für Cloud und die Local API zeigt er nur den Ursprung der URL (Schema, Host und Port), nie das Token.
+
+Fügen Sie `--debug` nach dem Image-Namen hinzu oder setzen Sie `MINDWTR_MCP_DEBUG=1`, um zusätzlich jede Anfrage an Cloud oder die Local API (Methode, Pfad, HTTP-Status oder Fehlerart, Dauer) und jeden Tool-Aufruf (Tool-Name, `ok` oder der Fehlercode, Dauer) zu protokollieren. Die Logs enthalten nie Tokens, Aufgabentext oder Tool-Argumente.
+
+Wenn die Tools keine Aufgaben liefern, Ihre Apps aber Daten zeigen, suchen Sie nach der Warnung `The Cloud server returned no data for this token`. Jedes Token öffnet ein Konto, und der Server hält die Daten der Konten getrennt. Verwenden Sie ein Token für dasselbe Konto, mit dem Ihre Apps synchronisieren.
 
 ---
 

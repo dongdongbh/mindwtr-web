@@ -51,6 +51,22 @@ export const localSearchOptions = {
         }
       }
     },
+    it: {
+      translations: {
+        button: { buttonText: "Cerca", buttonAriaLabel: "Cerca" },
+        modal: {
+          displayDetails: "Mostra l’elenco dettagliato",
+          resetButtonTitle: "Azzera la ricerca",
+          backButtonTitle: "Indietro",
+          noResultsText: "Nessun risultato per",
+          footer: {
+            selectText: "seleziona",
+            navigateText: "scorri",
+            closeText: "chiudi"
+          }
+        }
+      }
+    },
     "zh-Hans": {
       translations: {
         button: { buttonText: "搜索", buttonAriaLabel: "搜索" },

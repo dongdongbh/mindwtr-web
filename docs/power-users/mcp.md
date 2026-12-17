@@ -349,7 +349,7 @@ gemini mcp add mindwtr \
 
 ### 5. Gemini app (custom apps)
 
-The Gemini web and mobile apps can connect to a remote MCP server by URL ("custom apps" at gemini.google.com). This works with `mindwtr-mcp` running in [HTTP mode](#remote-access-http): host it somewhere Google's servers can reach (a public HTTPS URL behind a reverse proxy; Gemini connects from Google's side, so `localhost` won't work), then add that URL as a custom app together with your bearer token.
+The Gemini web and mobile apps can connect to a remote MCP server by URL ("custom apps" at gemini.google.com). This works with `mindwtr-mcp` running in [HTTP mode](#remote-access-http): host it somewhere Google's servers can reach (a public HTTPS URL behind a reverse proxy; Gemini connects from Google's side, so `localhost` won't work), then add that URL as a custom app together with your bearer token. Google currently offers Gemini custom apps only to users in the United States (age 18+, English); see [Google's help page](https://support.google.com/gemini/answer/17209137).
 
 ### 6. Google Antigravity
 

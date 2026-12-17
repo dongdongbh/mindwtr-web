@@ -16,7 +16,7 @@ Sur Android, la navigation s’adapte à l’espace disponible dans la fenêtre 
 
 ## Modes d’interaction
 
-- **Touchez** une tâche pour l’ouvrir. **Réglages → Mise en page de l’éditeur de tâche → Ouvrir les tâches dans** décide de l’onglet atteint par ce geste.
+- **Touchez** une tâche pour l’ouvrir. Elle s’ouvre sur un seul écran où vous pouvez la lire et la modifier.
 - **Balayez** pour effectuer des actions rapides (voir la section Actions de balayage ci-dessous).
 - La **feuille de partage** ajoute des éléments directement à votre Boîte de réception.
 
@@ -575,26 +575,20 @@ Passez vos tâches en revue et mettez leur statut à jour.
 
 ---
 
-## Éditeur de tâche (Tâche et Vue)
+## Écran de tâche
 
-L’éditeur de tâche possède deux modes :
+Une tâche s’ouvre sur un seul écran qui l’affiche et permet de la modifier sur place. Il n’y a plus d’onglets Aperçu et Modification séparés.
 
-- **Tâche** : modifier les champs, listes de contrôle, dates, étiquettes et contextes
-- **Vue** : résumé de la tâche avec liste de contrôle interactive
+- Le haut de l’écran affiche le titre, les notes, **Statut** avec **Marquer terminé**, chaque champ qui a une valeur et la liste de contrôle.
+- Les champs vides sont repliés sous **Plus de champs**, qui indique combien il en contient. Touchez-le pour les afficher ou les masquer. Le téléphone retient ce choix. Une tâche ouverte depuis la boîte de réception ou depuis la revue s’ouvre toujours avec **Plus de champs** déplié.
+- Appuyez longuement sur la ligne du projet, ou sur une pastille de contexte ou d’étiquette sélectionnée, pour ouvrir ce projet, ce contexte ou cette étiquette.
+- Touchez **+ Ajouter un élément** sous la liste de contrôle et tapez pour ajouter un élément. Le clavier reste ouvert pour le suivant. Touchez le crayon à côté de **Liste de contrôle** pour renommer, réordonner ou supprimer des éléments.
+- **Enregistrer** apparaît dès que vous modifiez quelque chose. **Fermer** sur une tâche modifiée demande s’il faut enregistrer ou abandonner vos modifications.
+- Une tâche en lecture seule s’ouvre dans une vue en lecture seule.
 
-Balayez vers la gauche ou la droite pour basculer entre **Tâche** et **Vue**.
+Touchez **Marquer terminé** pour enregistrer vos modifications et terminer la tâche, y compris les modifications en attente de la liste de contrôle. L’écran se ferme après un enregistrement réussi ; en cas d’échec, il conserve le brouillon pour réessayer. Cette action n’est pas disponible pour les références ni pour les tâches terminées ou en lecture seule.
 
-**Réglages → GTD → Éditeur de tâche → Ouvrir les tâches en** définit le mode initial sur cet appareil :
-
-- **Automatique** (par défaut) : Modification dans la boîte de réception, Aperçu dans les autres listes.
-- **Aperçu** : lire la tâche avant de la modifier.
-- **Modification** : accéder directement aux champs. Le clavier reste fermé jusqu’à ce que vous touchiez un champ.
-
-Le comportement est identique sur Android et iOS. Une action explicite de modification ouvre toujours l’éditeur ; les tâches en lecture seule restent en Aperçu. Changer d’onglet pour une tâche ne modifie pas cette préférence.
-
-Dans Aperçu, touchez **Marquer terminé** dans la carte d’état pour enregistrer vos modifications et terminer la tâche, y compris les modifications en attente de la liste de contrôle. L’éditeur se ferme après un enregistrement réussi ; en cas d’échec, il conserve le brouillon pour réessayer. Cette action n’est pas disponible pour les références ni pour les tâches terminées ou en lecture seule.
-
-L’éditeur s’ouvre sous une forme minimale. Touchez **Plus d’options** pour afficher les champs avancés ; tout champ qui contient déjà une valeur reste visible.
+L’écran de tâche s’ouvre sous une forme minimale. Les champs sans valeur attendent sous **Plus de champs**.
 
 Touchez l’étoile **Focus** dans l’éditeur mobile pour ajouter ou retirer une tâche du Focus du jour. Le changement prend effet avec **Enregistrer** ; quitter l’éditeur sans enregistrer l’annule. Si la tâche a une date de début future, l’étoile la réserve pour ce jour sans prendre de place dans le Focus d’aujourd’hui. Une date d’échéance seule ne la reporte pas.
 
@@ -768,9 +762,9 @@ Gérez rapidement les tâches avec des gestes de balayage :
 
 Balayez, puis touchez un bouton. Terminé achève la tâche, même dans la boîte de réception. Priorités du jour fait passer une tâche de la boîte de réception en Prochaines actions et l’ajoute au Focus en une seule étape, ou la laisse inchangée si le Focus est plein. Une tâche terminée affiche **Restaurer dans la boîte de réception** à la place de Terminé et Priorités du jour. Les lecteurs d’écran proposent les mêmes actions dans le menu d’actions de la ligne.
 
-Terminer une tâche enregistre l’heure actuelle. Si vous l’avez en réalité terminée plus tôt, appuyez longuement sur n’importe quelle commande **Terminé** pour choisir l’heure réelle d’achèvement : le bouton Terminé révélé par le balayage, l’option Terminé dans le menu de statut, la pastille Terminé dans l’éditeur de tâche ou le badge de statut dans l’aperçu de la tâche. Vous pouvez également toucher l’horodatage **Terminée** d’une tâche terminée ou archivée pour le corriger après coup.
+Terminer une tâche enregistre l’heure actuelle. Si vous l’avez en réalité terminée plus tôt, appuyez longuement sur n’importe quelle commande **Terminé** pour choisir l’heure réelle d’achèvement : le bouton Terminé révélé par le balayage, l’option Terminé dans le menu de statut ou **Marquer terminé** sur l’écran de tâche. Vous pouvez également toucher l’horodatage **Terminée** d’une tâche terminée ou archivée pour le corriger après coup.
 
-Vous pouvez aussi maintenir le bouton **Marquer comme terminée** dans l’aperçu de la tâche. Dans la boîte de dialogue, touchez la date ou l’heure pour la modifier. La durée déjà saisie est conservée.
+Dans la boîte de dialogue, touchez la date ou l’heure pour la modifier. La durée déjà saisie est conservée.
 
 ---
 
@@ -937,12 +931,11 @@ Personnalisez le fonctionnement de Mindwtr pour votre flux de travail GTD :
 - Les mêmes paramètres partagés peuvent masquer ou afficher le raccourci des 2 minutes, l’invite demandant d’abord le projet, la section des contextes et étiquettes, la section de planification et l’option de référence
 
 **Mise en page de l’éditeur de tâche :**
-- **Ouvrir les tâches dans** décide de l’onglet qu’ouvre un appui normal sur une tâche : **Automatique** (Modifier depuis la Boîte de réception, Aperçu ailleurs), **Aperçu** ou **Modifier**. Une tâche en lecture seule s’ouvre toujours en Aperçu, et une action de modification explicite ouvre toujours Modifier. Ce choix reste sur cet appareil et n’est pas synchronisé
 - Touchez un champ pour basculer sa visibilité. Les champs masqués restent affichés lorsqu’ils ont une valeur, sauf **Statut**, qui reste masqué. Masquer Statut masque aussi son bouton sur les lignes de tâches.
 - Appuyez longuement sur la poignée de déplacement pour réorganiser les champs
 - Déplacez les champs entre des sections telles que **Éléments de base**, **Planification**, **Organisation** et **Détails**
 - Choisissez les sections réductibles ouvertes par défaut
-- Les champs masqués peuvent être révélés avec le bouton **Plus** de l’éditeur
+- Les champs masqués peuvent être révélés avec **Plus de champs** sur l’écran de tâche
 
 **Gérer :**
 - Utilisez **Paramètres → Gérer** pour modifier les **Domaines**, **Personnes**, **Contextes** et **Étiquettes** enregistrés

@@ -16,7 +16,7 @@ En Android, la navegación se adapta al espacio disponible en la ventana: las ve
 
 ## Patrones de interacción
 
-- **Toca** para abrir una tarea. **Ajustes → Diseño del editor de tareas → Abrir tareas en** decide en qué pestaña cae el toque.
+- **Toca** para abrir una tarea. Se abre en una sola pantalla donde puedes leerla y editarla.
 - **Desliza** para realizar acciones rápidas (consulta la sección Gestos de deslizamiento más abajo).
 - La **hoja para compartir** añade elementos directamente a tu Bandeja de entrada.
 
@@ -575,26 +575,20 @@ Revisa tus tareas y actualiza su estado.
 
 ---
 
-## Editor de tareas (tarea y vista)
+## Pantalla de tarea
 
-El editor de tareas tiene dos modos:
+Una tarea se abre en una sola pantalla que la muestra y te deja editarla en el mismo sitio. Ya no hay pestañas separadas de Vista previa y Editar.
 
-- **Tarea**: edita campos, listas de comprobación, fechas, etiquetas y contextos
-- **Vista**: resumen de la tarea con una lista que se puede tocar
+- Arriba ves el título, las notas, **Estado** con **Marcar como completada**, cada campo que tiene valor y la lista de verificación.
+- Los campos vacíos quedan plegados en **Más campos**, que indica cuántos contiene. Tócalo para abrirlos o cerrarlos. El teléfono recuerda tu elección. Una tarea abierta desde la bandeja de entrada o desde la revisión siempre empieza con **Más campos** abierto.
+- Mantén pulsada la fila del proyecto, o una ficha de contexto o etiqueta seleccionada, para abrir ese proyecto, contexto o etiqueta.
+- Toca **+ Añadir elemento** bajo la lista de verificación y escribe para añadir un elemento. El teclado sigue abierto para el siguiente. Toca el lápiz junto a **Lista de verificación** para renombrar, reordenar o eliminar elementos.
+- **Guardar** aparece cuando cambias algo. **Cerrar** en una tarea con cambios pregunta si quieres guardarlos o descartarlos.
+- Una tarea de solo lectura se abre en una vista solo de lectura.
 
-Desliza a izquierda o derecha para cambiar entre **Tarea** y **Vista**.
+Toca **Marcar como completada** para guardar los cambios actuales y completar la tarea, incluidos los cambios pendientes en la lista de verificación. La pantalla se cierra cuando se ha guardado correctamente; si falla, conserva el borrador para que puedas reintentarlo. La acción no está disponible para material de referencia ni para tareas terminadas o de solo lectura.
 
-**Ajustes → GTD → Editor de tareas → Abrir tareas en** permite elegir el modo inicial en este dispositivo:
-
-- **Automático** (predeterminado): Editar en la bandeja de entrada y Vista previa en las demás listas.
-- **Vista previa**: leer primero la tarea.
-- **Editar**: acceder directamente a los campos. El teclado permanece cerrado hasta tocar un campo.
-
-Android e iOS funcionan igual. Las acciones explícitas de edición siguen abriendo Editar; las tareas de solo lectura permanecen en Vista previa. Cambiar de pestaña en una tarea no modifica esta preferencia.
-
-En Vista previa, toca **Marcar como completada** en la tarjeta de estado para guardar los cambios actuales y completar la tarea, incluidos los cambios pendientes en la lista de comprobación. El editor se cierra cuando se ha guardado correctamente; si falla, conserva el borrador para que puedas reintentarlo. La acción no está disponible para material de referencia ni para tareas terminadas o de solo lectura.
-
-El editor empieza mostrando lo mínimo. Toca **Más opciones** para revelar campos avanzados; cualquier campo que ya tenga contenido permanece visible.
+La pantalla de tarea empieza mostrando lo mínimo. Los campos sin valor esperan en **Más campos**.
 
 Toca la estrella de **Foco** en el editor móvil para incluir o quitar una tarea del Foco de hoy. El cambio se aplica al tocar **Guardar**; si sales sin guardar, se descarta. Si la tarea tiene una fecha de inicio futura, la estrella la reserva para ese día sin ocupar una plaza de Foco hoy. Una fecha de vencimiento por sí sola no la aplaza.
 
@@ -768,9 +762,9 @@ Gestiona tareas rápidamente mediante gestos:
 
 Desliza y luego toca un botón. Hecho completa la tarea, también en la bandeja de entrada. Enfoque en una tarea de la bandeja de entrada la pasa a Siguiente y la marca en un solo paso, o la deja igual si Foco está lleno. Una tarea terminada muestra **Restaurar a la bandeja de entrada** en lugar de Hecho y Enfoque. Los lectores de pantalla ofrecen las mismas acciones en el menú de acciones de la fila.
 
-Completar una tarea registra la hora actual. Si en realidad terminaste antes, mantén pulsado cualquier control **Terminada** para elegir la hora real: el botón Terminada que aparece al deslizar, la opción Terminada del menú de estado, la pastilla Terminada del editor o la insignia de estado de la vista previa. También puedes tocar la marca de tiempo **Completada** de una tarea terminada o archivada para corregirla después.
+Completar una tarea registra la hora actual. Si en realidad terminaste antes, mantén pulsado cualquier control **Terminada** para elegir la hora real: el botón Terminada que aparece al deslizar, la opción Terminada del menú de estado o **Marcar como completada** en la pantalla de tarea. También puedes tocar la marca de tiempo **Completada** de una tarea terminada o archivada para corregirla después.
 
-También podrás mantener pulsado **Marcar como terminada** en la vista previa de la tarea. En el diálogo de finalización, toca la fecha o la hora para cambiarla. Se conserva la duración que ya hayas introducido.
+En el diálogo de finalización, toca la fecha o la hora para cambiarla. Se conserva la duración que ya hayas introducido.
 
 ---
 
@@ -937,12 +931,11 @@ Personaliza cómo funciona Mindwtr en tu flujo GTD:
 - Los mismos ajustes compartidos pueden ocultar o mostrar el atajo de 2 minutos, la pregunta inicial por el proyecto, la sección de contextos/etiquetas, la sección de programación y la opción de referencia
 
 **Diseño del editor de tareas:**
-- **Abrir tareas en** decide qué pestaña abre un toque normal sobre una tarea: **Automático** (Editar desde la Bandeja de entrada, Vista previa en el resto), **Vista previa** o **Editar**. Una tarea de solo lectura siempre se abre en Vista previa, y una acción de edición explícita siempre abre Editar. La elección se queda en este dispositivo y no se sincroniza
 - Toca un campo para alternar su visibilidad. Los campos ocultos siguen apareciendo cuando tienen valores, excepto **Estado**, que permanece oculto. Ocultar Estado también oculta su botón en las filas de tareas.
 - Mantén pulsada el asa de arrastre para reordenar campos
 - Mueve campos entre secciones como **Básico**, **Programación**, **Organización** y **Detalles**
 - Elige qué secciones plegables se abren de forma predeterminada
-- Los campos ocultos se pueden revelar con el botón **Más** del editor
+- Los campos ocultos se pueden revelar con **Más campos** en la pantalla de tarea
 
 **Gestionar:**
 - Usa **Ajustes → Gestionar** para editar **Áreas**, **Personas**, **Contextos** y **Etiquetas** guardados

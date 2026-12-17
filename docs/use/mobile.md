@@ -16,7 +16,7 @@ Android navigation adapts to the available app window: roomy windows use a side 
 
 ## Interaction Patterns
 
-- **Tap** to open a task. **Settings → Task editor layout → Open tasks in** decides which tab the tap lands on.
+- **Tap** to open a task. It opens on one screen where you can read and edit it.
 - **Swipe** for quick actions (see Swipe Actions section below).
 - **Share sheet** adds items directly to your Inbox.
 
@@ -584,26 +584,20 @@ Review your tasks and update their status.
 
 ---
 
-## Task Editor (Task + View)
+## Task Screen
 
-The task editor has two modes:
+A task opens on one screen that shows it and lets you edit it in place. There are no separate Preview and Edit tabs.
 
-- **Task**: edit fields, checklists, dates, tags, contexts
-- **View**: task summary with tappable checklist
+- The top of the screen shows the title, notes, **Status** with **Mark Done**, every field that has a value, and the checklist.
+- Empty fields are folded under **More fields**, which shows how many fields it holds. Tap it to open or close them. Your phone remembers the choice. A task opened from the Inbox or from Review always starts with **More fields** open.
+- Long-press the project row, or a selected context or tag chip, to open that project, context or tag.
+- Tap **+ Add Item** under the checklist and type to add an item. The keyboard stays open for the next item. Tap the pencil next to **Checklist** to rename, reorder or delete items.
+- **Save** appears after you change something. **Close** on a changed task asks whether to save or discard your changes.
+- A read-only task opens in a view-only layout.
 
-Swipe left/right to switch between **Task** and **View**.
+Tap **Mark Done** to save your current edits and complete the task. This includes pending checklist changes. The screen closes after saving succeeds; if saving fails, it keeps the draft so you can retry. The action is unavailable for Reference, finished, or read-only tasks.
 
-**Settings → GTD → Task editor → Open tasks in** controls the opening mode on this device:
-
-- **Automatic** (default): Inbox tasks open in Edit; other lists open in Preview.
-- **Preview**: read the task first.
-- **Edit**: go straight to the fields. The keyboard stays closed until you tap a field.
-
-This works the same on Android and iOS. Explicit Edit actions still open Edit, and read-only tasks stay in Preview. Switching tabs for one task does not change this preference.
-
-In Preview, tap **Mark Done** in the status card to save your current edits and complete the task. This includes pending checklist changes. The editor closes after saving succeeds; if saving fails, it keeps the draft so you can retry. The action is unavailable for Reference, finished, or read-only tasks.
-
-The editor starts minimal. Single-value fields (Status, Destination, Section, dates, Repeat, Priority, Energy, Estimate, and Person) appear on compact one-line rows that open a small menu or bottom sheet when tapped. Tap **More options** to reveal advanced fields; any field with existing content stays visible.
+The task screen starts minimal. Single-value fields (Status, Destination, Section, dates, Repeat, Priority, Energy, Estimate, and Person) appear on compact one-line rows that open a small menu or bottom sheet when tapped. Fields without a value wait under **More fields**.
 
 Tap the **Focus** star in the mobile editor to choose whether a task belongs in Today's Focus. The change takes effect when you tap **Save**; leaving the editor without saving discards it. If the task has a future start date, saving the star queues it for that day without using one of today's Focus slots. A due date alone does not defer it.
 
@@ -783,9 +777,9 @@ Quickly manage tasks with swipe gestures:
 
 Swipe, then tap a button. Done completes the task, even in the Inbox. Focus on an Inbox task moves it to Next and stars it in one step, or leaves it untouched when Focus is full. A completed task shows **Restore to Inbox** instead of Done and Focus. Screen readers offer the same actions in the row's actions menu.
 
-Completing a task stamps the current time. If you actually finished earlier, long-press one of these **Done** controls to pick the real completion time instead: the swipe-revealed Done button, the Done option in the status menu, the Done chip in the task editor, or the status badge in the task preview. You can also tap the **Completed** timestamp on a done or archived task to correct it afterwards.
+Completing a task stamps the current time. If you actually finished earlier, long-press one of these **Done** controls to pick the real completion time instead: the swipe-revealed Done button, the Done option in the status menu, or **Mark Done** on the task screen. You can also tap the **Completed** timestamp on a done or archived task to correct it afterwards.
 
-You can also hold **Mark Done** in the task preview. In the completion dialog, tap the date or time to change it. Any duration you have entered stays in place.
+In the completion dialog, tap the date or time to change it. Any duration you have entered stays in place.
 
 ---
 
@@ -959,12 +953,11 @@ Customize how Mindwtr works for your GTD workflow:
 - The same shared settings can hide or show the 2-minute shortcut, project-first prompt, contexts/tags section, scheduling section, and reference option
 
 **Task Editor Layout:**
-- **Open tasks in** decides which tab a normal task tap opens: **Automatic** (Edit from the Inbox, Preview everywhere else), **Preview**, or **Edit**. A read-only task always opens in Preview, and an explicit edit action always opens Edit. The choice stays on this device and is not synced.
 - Tap a field to toggle visibility. Hidden fields still show when they have values, except **Status**, which stays hidden. Hiding Status also hides its button on task rows.
 - Long-press the drag handle to reorder fields
 - Move fields between sections like **Basic**, **Scheduling**, **Organization**, and **Details**
 - Choose which collapsible sections open by default
-- Hidden fields can be revealed with the **More** button in the editor
+- Hidden fields can be revealed with **More fields** on the task screen
 
 **Manage:**
 - Use **Settings → Manage** to edit saved **Areas**, **People**, **Contexts**, and **Tags**

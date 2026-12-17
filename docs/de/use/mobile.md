@@ -16,7 +16,7 @@ Unter Android passt sich die Navigation dem verfügbaren App-Fenster an: Geräum
 
 ## Interaktionsmuster
 
-- **Tippen**, um eine Aufgabe zu öffnen. **Einstellungen → Layout des Aufgabeneditors → Aufgaben öffnen in** legt fest, auf welchem Tab das Tippen landet
+- **Tippen**, um eine Aufgabe zu öffnen. Sie öffnet sich auf einem Bildschirm, auf dem Sie sie lesen und bearbeiten.
 - **Wischen** für Schnellaktionen (siehe unten)
 - Über das **Teilen-Menü** Einträge direkt zum Eingang hinzufügen
 
@@ -544,26 +544,20 @@ Aufgaben prüfen und Status aktualisieren:
 
 ---
 
-## Aufgabeneditor (Aufgabe + Ansicht)
+## Aufgabenbildschirm
 
-Zwei Modi:
+Eine Aufgabe öffnet sich auf einem Bildschirm, der sie zeigt und direkt bearbeiten lässt. Es gibt keine getrennten Tabs für Vorschau und Bearbeiten mehr.
 
-- **Aufgabe**: Felder, Checklisten, Daten, Tags und Kontexte bearbeiten
-- **Ansicht**: Aufgabenübersicht mit antippbarer Checkliste
+- Oben stehen Titel, Notizen, **Status** mit **Als Erledigt markieren**, jedes Feld mit einem Wert und die Checkliste.
+- Leere Felder liegen unter **Weitere Felder**; die Zahl zeigt, wie viele es sind. Tippen Sie darauf, um sie ein- oder auszuklappen. Ihr Telefon merkt sich die Wahl. Eine Aufgabe aus dem Eingang oder aus der Durchsicht öffnet immer mit ausgeklappten **Weiteren Feldern**.
+- Drücken Sie lange auf die Projektzeile oder einen ausgewählten Kontext- oder Tag-Chip, um dieses Projekt, diesen Kontext oder diesen Tag zu öffnen.
+- Tippen Sie unter der Checkliste auf **+ Element hinzufügen** und schreiben Sie den Eintrag. Die Tastatur bleibt für den nächsten Eintrag offen. Mit dem Stift neben **Checkliste** benennen Sie Einträge um, sortieren oder löschen sie.
+- **Speichern** erscheint, sobald Sie etwas ändern. **Schließen** fragt bei einer geänderten Aufgabe, ob Sie speichern oder verwerfen möchten.
+- Eine schreibgeschützte Aufgabe öffnet sich in einer reinen Leseansicht.
 
-Wischen Sie links/rechts zum Wechsel.
+Tippen Sie auf **Als Erledigt markieren**, um die aktuellen Änderungen zu speichern und die Aufgabe abzuschließen. Noch offene Checklistenänderungen werden mitgespeichert. Der Bildschirm schließt erst nach erfolgreichem Speichern; bei einem Fehler bleibt der Entwurf für einen erneuten Versuch erhalten. Für Referenzmaterial, abgeschlossene und schreibgeschützte Aufgaben ist die Aktion nicht verfügbar.
 
-Unter **Einstellungen → GTD → Aufgabeneditor → Aufgaben öffnen in** wählen Sie den Startmodus für dieses Gerät:
-
-- **Automatisch** (Standard): im Eingang Bearbeiten, in anderen Listen Vorschau.
-- **Vorschau**: zuerst die Aufgabe lesen.
-- **Bearbeiten**: direkt die Felder anzeigen. Die Tastatur öffnet sich erst beim Antippen eines Feldes.
-
-Android und iOS verhalten sich gleich. Ausdrückliche Bearbeiten-Aktionen öffnen weiterhin den Editor; schreibgeschützte Aufgaben bleiben in der Vorschau. Ein Tabwechsel bei einer Aufgabe ändert diese Einstellung nicht.
-
-Tippen Sie in der Vorschau in der Statuskarte auf **Als Erledigt markieren**, um die aktuellen Änderungen zu speichern und die Aufgabe abzuschließen. Noch offene Checklistenänderungen werden mitgespeichert. Der Editor schließt erst nach erfolgreichem Speichern; bei einem Fehler bleibt der Entwurf für einen erneuten Versuch erhalten. Für Referenzmaterial, abgeschlossene und schreibgeschützte Aufgaben ist die Aktion nicht verfügbar.
-
-Der Editor beginnt minimalistisch; **Weitere Optionen** zeigt erweiterte Felder. Felder mit Inhalt bleiben sichtbar.
+Der Aufgabenbildschirm beginnt minimalistisch; Felder ohne Wert liegen unter **Weitere Felder**.
 
 Mit dem **Fokus**-Stern im mobilen Editor wählen Sie, ob eine Aufgabe zum Fokus des Tages gehört. Erst **Speichern** übernimmt die Änderung; wenn Sie den Editor ohne Speichern verlassen, wird sie verworfen. Bei einem künftigen Startdatum merkt Mindwtr die Markierung für diesen Tag vor, ohne heute einen Fokusplatz zu belegen. Ein Fälligkeitsdatum allein verschiebt die Aufgabe nicht.
 
@@ -719,9 +713,9 @@ Stellen Sie den **Ablaufmodus** des Projekts auf **Pro Abschnitt**. Öffnen Sie 
 
 Wischen Sie und tippen Sie dann auf eine Schaltfläche. Erledigt schließt die Aufgabe ab, auch im Eingang. Fokus verschiebt eine Eingangsaufgabe in einem Schritt zu Nächste Aktionen und markiert sie, oder lässt sie unverändert, wenn der Fokus voll ist. Eine erledigte Aufgabe zeigt **In den Eingang wiederherstellen** statt Erledigt und Fokus. Screenreader bieten dieselben Aktionen im Aktionsmenü der Zeile an.
 
-Beim Abschluss wird die aktuelle Zeit gespeichert. Wenn Sie früher fertig waren, drücken Sie eine **Erledigt**-Steuerung lange, um die tatsächliche Zeit zu wählen (Wischschaltfläche, Statusmenü, Editor-Chip oder Vorschauplakette). Der Zeitstempel **Abgeschlossen** lässt sich später ebenfalls korrigieren.
+Beim Abschluss wird die aktuelle Zeit gespeichert. Wenn Sie früher fertig waren, drücken Sie eine **Erledigt**-Steuerung lange, um die tatsächliche Zeit zu wählen (Wischschaltfläche, Statusmenü oder **Als Erledigt markieren** auf dem Aufgabenbildschirm). Der Zeitstempel **Abgeschlossen** lässt sich später ebenfalls korrigieren.
 
-Sie können auch die Schaltfläche **Als erledigt markieren** in der Aufgabenvorschau gedrückt halten. Tippen Sie im Abschlussdialog auf das Datum oder die Uhrzeit, um es zu ändern. Die eingegebene Dauer bleibt erhalten.
+Tippen Sie im Abschlussdialog auf das Datum oder die Uhrzeit, um es zu ändern. Die eingegebene Dauer bleibt erhalten.
 
 ---
 
@@ -875,12 +869,11 @@ Morgenübersicht und Abenddurchsicht haben eigene Schalter. Sie funktionieren au
 - Gemeinsame Einstellungen steuern 2-Minuten-Abkürzung, frühe Projektfrage, Kontexte/Tags, Planung und Referenz
 
 **Layout des Aufgabeneditors:**
-- **Aufgaben öffnen in** legt fest, welchen Tab ein normales Tippen auf eine Aufgabe öffnet: **Automatisch** (Bearbeiten aus dem Eingang, sonst Vorschau), **Vorschau** oder **Bearbeiten**. Eine schreibgeschützte Aufgabe öffnet immer die Vorschau, eine ausdrückliche Bearbeiten-Aktion immer die Bearbeitung. Die Wahl bleibt auf diesem Gerät und wird nicht synchronisiert
 - Felder ein-/ausblenden. Mit Wert bleiben ausgeblendete Felder sichtbar, außer **Status**, der ausgeblendet bleibt. Diese Einstellung blendet auch die Statusschaltfläche in Aufgabenzeilen aus.
 - Griff lange drücken zum Sortieren
 - Zwischen **Grundlagen**, **Planung**, **Organisation**, **Details** verschieben
 - standardmäßig geöffnete Abschnitte wählen
-- ausgeblendete Felder über **Mehr**
+- ausgeblendete Felder über **Weitere Felder** auf dem Aufgabenbildschirm
 
 **Verwalten:**
 - Unter **Einstellungen → Verwalten** **Bereiche**, **Personen**, **Kontexte**, **Tags** bearbeiten

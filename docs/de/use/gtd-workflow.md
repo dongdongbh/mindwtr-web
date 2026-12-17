@@ -363,6 +363,8 @@ Zeitschätzung und Energie sind Fokusfilter und Gruppierungsoptionen, keine Stan
 
 **Nächste Aktionen gruppieren nach** gruppiert nur den Abschnitt „Nächste Aktionen“, nicht „Heutiger Fokus“, „Heute“, „Durchsicht fällig“ oder „Anstehend“.
 
+**Wichtigkeit und Dringlichkeit** (verfügbar, solange Prioritäten aktiv sind) fasst „Heute“ und „Nächste Aktionen“ in einem Abschnitt „Nächste Aktionen“ über „Durchsicht fällig“ zusammen, aufgeteilt in vier Gruppen: **Wichtig und dringend**, **Wichtig, nicht dringend**, **Dringend, nicht wichtig** und **Alles andere**. Eine Aufgabe ist wichtig, wenn ihre Priorität Hoch oder Dringend ist. Sie ist dringend, wenn ihre Priorität Dringend ist oder wenn sie unter „Heute“ erscheinen würde, zum Beispiel heute fällig, überfällig oder ab heute startend. In einem breiten Desktop-Fenster bilden die Gruppen ein 2×2-Raster, jede Gruppe scrollt für sich, und eine leere Gruppe zeigt einen blassen Hinweis. In einem schmalen Fenster und auf Smartphones stehen die Gruppen untereinander, und leere Gruppen werden ausgeblendet. „Heutiger Fokus“ bleibt oben, „Durchsicht fällig“ und „Anstehend“ bleiben darunter, und Filter, Sortierung und gespeicherte Filter funktionieren wie gewohnt. Widgets zeigen einen gespeicherten Filter mit dieser Gruppierung als einfache Liste.
+
 ### Kontextfilter
 
 1. Öffnen Sie **Fokus** oder die Ansicht **Kontexte**.

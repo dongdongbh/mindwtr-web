@@ -359,6 +359,8 @@ L’estimation du temps et l’énergie sont des filtres et des options de regro
 
 **Regrouper les prochaines actions par** ne regroupe que les Prochaines actions, pas le Focus du jour, Aujourd’hui, À revoir ou À venir.
 
+**Importance et urgence** (proposé tant que **Priorité des tâches** est activé) réunit Aujourd’hui et Prochaines actions dans une seule section Prochaines actions, au-dessus de À revoir, en quatre groupes : **Important et urgent**, **Important, pas urgent**, **Urgent, pas important** et **Tout le reste**. Une tâche est importante quand sa priorité est Haute ou Urgente. Elle est urgente quand sa priorité est Urgente ou quand elle apparaîtrait dans Aujourd’hui, par exemple due aujourd’hui, en retard ou commençant aujourd’hui. Dans une fenêtre de bureau large, les groupes forment une grille 2×2, chaque groupe défile seul et un groupe vide affiche une indication discrète. Dans une fenêtre étroite et sur téléphone, les groupes s’empilent et les groupes vides sont masqués. Le Focus du jour reste en haut, À revoir et À venir restent en dessous, et les filtres, le tri et les filtres enregistrés fonctionnent comme d’habitude. Les widgets affichent un filtre enregistré avec ce regroupement sous forme de liste simple.
+
 ### Filtrer par contexte
 
 1. Accédez à la vue **Focus** ou **Contextes**

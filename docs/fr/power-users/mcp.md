@@ -125,7 +125,7 @@ Commande recommandée sans installation pour les clients MCP :
 }
 ```
 
-Le paquet est en lecture seule par défaut. Ajoutez `--write` uniquement lorsque vous souhaitez explicitement qu’un client d’IA ajoute, mette à jour, termine ou supprime des données Mindwtr.
+Le paquet est en lecture seule par défaut. Ajoutez `--write` uniquement lorsque vous souhaitez explicitement qu’un client d’IA ajoute, mette à jour, termine ou supprime des données Mindwtr. À partir de MCP 1.1.17, `MINDWTR_MCP_WRITE=true` active aussi les écritures. Si les deux sont définis, l’option `--write` l’emporte : `--write=false` garde donc le serveur en lecture seule.
 
 ### Écritures sûres des tâches (v1.3.8)
 
@@ -169,7 +169,7 @@ Configurez votre client MCP pour transmettre le jeton via son environnement, plu
 
 Utilisez le port affiché dans les Réglages. `MINDWTR_MCP_API_URL` peut remplacer `--api-url`. Les URL doivent utiliser littéralement `127.0.0.1` (l’API locale de bureau n’écoute que là), sans identifiants, chemin, paramètres de requête ni fragment ; les redirections sont refusées. Ne combinez pas les options API et Cloud/`--db`. Les variables d’environnement existantes indiquant le chemin de la base de données sont ignorées en mode API.
 
-Les écritures restent désactivées tant qu’elles ne sont pas explicitement activées avec `--write`. Si l’application est fermée ou le jeton invalide, l’utilitaire renvoie une erreur. Une écriture ayant dépassé le délai d’attente peut avoir atteint l’application : vérifiez la tâche avant de réessayer, car l’utilitaire ne relance pas automatiquement les écritures.
+Les écritures restent désactivées tant qu’elles ne sont pas explicitement activées avec `--write` (ou, à partir de MCP 1.1.17, avec `MINDWTR_MCP_WRITE=true`). Si l’application est fermée ou le jeton invalide, l’utilitaire renvoie une erreur. Une écriture ayant dépassé le délai d’attente peut avoir atteint l’application : vérifiez la tâche avant de réessayer, car l’utilitaire ne relance pas automatiquement les écritures.
 
 | Fonctionnalité MCP | Prise en charge par l’API locale de l’application de bureau |
 | --- | --- |
@@ -211,7 +211,7 @@ Vous pouvez aussi utiliser des variables d’environnement dans la configuration
 }
 ```
 
-Le mode Cloud lit l’instantané `/v1/data` actuel depuis votre serveur Cloud auto-hébergé et expose des outils de lecture pour les tâches, projets, sections, domaines et personnes. Avec `--write`, les écritures de tâches, projets, sections et domaines passent par les [points de terminaison REST](/fr/developers/cloud-api) propres à chaque ressource du serveur Cloud (`POST /v1/tasks`, `PATCH /v1/tasks/:id`, etc.) : chaque modification bénéficie ainsi de la même validation et du même suivi des révisions que celles effectuées depuis vos applications. Sans `--write`, les outils d’écriture renvoient `read_only`. La modification des personnes et la restauration des tâches supprimées ne sont pas encore disponibles en mode Cloud. Utilisez le système local de base de données pour ces opérations.
+Le mode Cloud lit l’instantané `/v1/data` actuel depuis votre serveur Cloud auto-hébergé et expose des outils de lecture pour les tâches, projets, sections, domaines et personnes. Avec `--write`, les écritures de tâches, projets, sections et domaines passent par les [points de terminaison REST](/fr/developers/cloud-api) propres à chaque ressource du serveur Cloud (`POST /v1/tasks`, `PATCH /v1/tasks/:id`, etc.) : chaque modification bénéficie ainsi de la même validation et du même suivi des révisions que celles effectuées depuis vos applications. Sans `--write`, les outils d’écriture renvoient `read_only`. La modification des personnes et la restauration des tâches supprimées ne sont pas encore disponibles en mode Cloud. Utilisez le système local de base de données pour ces opérations. À partir de MCP 1.1.17, le mode Cloud ne liste plus ces outils.
 
 La modification des liens joints via MCP en mode Cloud nécessite Mindwtr Cloud 1.2.8 ou une version ultérieure. L’outil utilise des écritures conditionnelles pour conserver les fichiers joints modifiés par un autre client et effectue jusqu’à trois tentatives en cas de modifications simultanées. Si votre serveur ne fournit pas de `ETag` pour l’élément, mettez-le à jour avant de modifier les liens ; l’outil refuse la modification sans écrire. La modification des autres champs et la création de tâches ou de projets conservent leur comportement précédent.
 
@@ -231,6 +231,7 @@ mindwtr-mcp --db "/path/to/mindwtr.db"
 - `--cloud-url "https://mindwtr.example.com"` : utilise un point de terminaison Mindwtr Cloud auto-hébergé à la place d’une base locale.
 - `--cloud-token "<token>"` : jeton porteur du point de terminaison Cloud auto-hébergé.
 - `--cloud-allow-insecure-http=true` : autorise les URL Cloud HTTP privées de confiance lorsque vous utilisez volontairement une connexion sans HTTPS.
+- `--debug` : à partir de MCP 1.1.17, journalise dans stderr chaque requête vers Cloud ou la Local API et chaque appel d’outil. `MINDWTR_MCP_DEBUG=1` fait de même ; si les deux sont définis, l’option l’emporte. Ces lignes ne contiennent jamais de jetons, de texte de tâche ni d’arguments d’outil.
 
 ### 1. Claude Desktop
 
@@ -522,7 +523,7 @@ Les noms d’outils utilisent désormais la notation avec trait de soulignement,
 ## Outils disponibles
 
 Une fois connecté, l’agent d’IA a accès aux outils suivants. Par défaut, le serveur est en **lecture seule** ; transmettez `--write` pour activer les outils d’écriture.
-Seul `--write` permet l’accès en écriture (aucun autre alias).
+L’accès en écriture nécessite `--write` ou, à partir de MCP 1.1.17, `MINDWTR_MCP_WRITE=true`. Il n’existe aucun autre alias. À partir de MCP 1.1.17, `--readonly=false` n’active pas les écritures.
 
 | Outil                   | Opération                     | Exige `--write` |
 | ----------------------- | ----------------------------- | --------------- |
@@ -570,7 +571,7 @@ Seul `--write` permet l’accès en écriture (aucun autre alias).
 
 ### Outils d’écriture (exigent `--write`)
 
-Les outils d’écriture fonctionnent avec la base locale comme avec un système Cloud auto-hébergé, à deux exceptions près en mode Cloud : les outils d’écriture des personnes et `mindwtr_restore_task` renvoient une erreur explicite, car l’API Cloud ne possède pas encore de points de terminaison pour ces opérations.
+Les outils d’écriture fonctionnent avec la base locale comme avec un système Cloud auto-hébergé, à deux exceptions près en mode Cloud : les outils d’écriture des personnes et `mindwtr_restore_task` renvoient une erreur explicite, car l’API Cloud ne possède pas encore de points de terminaison pour ces opérations. À partir de MCP 1.1.17, le mode Cloud ne liste plus ces outils.
 
 mindwtr-mcp permet de conserver ou de renommer un lien existant vers un partage réseau lors de la mise à jour d’une tâche ou d’un projet. Gardez son URI strictement identique et réutilisez son identifiant de pièce jointe, ou omettez l’identifiant pour retrouver le lien par son URI. Le lien doit encore être actif sur le même élément. MCP continuera de refuser les nouveaux liens vers des partages réseau, les changements d’URI réseau et la restauration de liens réseau supprimés.
 

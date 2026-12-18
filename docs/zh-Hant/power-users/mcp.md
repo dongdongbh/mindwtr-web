@@ -125,7 +125,7 @@ npm install -g --allow-scripts=better-sqlite3 mindwtr-mcp
 }
 ```
 
-此 package 預設為唯讀。只有明確希望 AI 用戶端新增、更新、完成或刪除 Mindwtr 資料時，才加入 `--write`。
+此 package 預設為唯讀。只有明確希望 AI 用戶端新增、更新、完成或刪除 Mindwtr 資料時，才加入 `--write`。自 MCP 1.1.17 起，`MINDWTR_MCP_WRITE=true` 也會啟用寫入。兩者同時設定時以 `--write` flag 為準，因此 `--write=false` 會讓伺服器維持唯讀。
 
 ### 安全任務寫入（v1.3.8）
 
@@ -169,7 +169,7 @@ npm install -g --omit=optional mindwtr-mcp
 
 使用設定中顯示的連接埠。`MINDWTR_MCP_API_URL` 可取代 `--api-url`。URL 必須使用字面位址 `127.0.0.1`（桌面版本機 API 只在這個位址監聽），不得包含憑證、路徑、查詢參數或片段；重新導向會被拒絕。不要混用 API 與 Cloud/`--db` 選項。在 API 模式下，既有的資料庫路徑環境變數會被忽略。
 
-除非明確使用 `--write` 啟用，否則寫入始終停用。如果應用程式已關閉或權杖無效，輔助工具會傳回錯誤。逾時的寫入可能已到達應用程式：重試前請檢查任務，因為輔助工具不會自動重試寫入。
+除非明確使用 `--write`（或自 MCP 1.1.17 起使用 `MINDWTR_MCP_WRITE=true`）啟用，否則寫入始終停用。如果應用程式已關閉或權杖無效，輔助工具會傳回錯誤。逾時的寫入可能已到達應用程式：重試前請檢查任務，因為輔助工具不會自動重試寫入。
 
 | MCP 功能 | 桌面版 Local API 支援情況 |
 | --- | --- |
@@ -211,7 +211,7 @@ npx -y mindwtr-mcp
 }
 ```
 
-Cloud 模式會從自行託管的 Cloud 伺服器讀取目前的 `/v1/data` 快照，並提供任務、專案、分區、領域及人員的讀取工具。使用 `--write` 時，任務、專案、分區及領域的寫入會經過 Cloud 伺服器各項資源的 [REST 端點](/zh-Hant/developers/cloud-api)（`POST /v1/tasks`、`PATCH /v1/tasks/:id` 等），因此每項編輯都會獲得與應用程式編輯相同的驗證及修訂追蹤。若沒有 `--write`，寫入工具會回傳 `read_only`。Cloud 模式目前無法編輯人員或還原已刪除的任務；這些操作請使用本機資料庫後端。
+Cloud 模式會從自行託管的 Cloud 伺服器讀取目前的 `/v1/data` 快照，並提供任務、專案、分區、領域及人員的讀取工具。使用 `--write` 時，任務、專案、分區及領域的寫入會經過 Cloud 伺服器各項資源的 [REST 端點](/zh-Hant/developers/cloud-api)（`POST /v1/tasks`、`PATCH /v1/tasks/:id` 等），因此每項編輯都會獲得與應用程式編輯相同的驗證及修訂追蹤。若沒有 `--write`，寫入工具會回傳 `read_only`。Cloud 模式目前無法編輯人員或還原已刪除的任務；這些操作請使用本機資料庫後端。自 MCP 1.1.17 起，Cloud 模式不再列出這些工具。
 
 透過 Cloud 模式的 MCP 更新連結附件需要 Mindwtr Cloud 1.2.8 或更新版本。輔助程式會使用條件寫入，保留其他用戶端修改過的檔案附件，並在發生並行修改時最多嘗試三次。如果伺服器沒有提供記錄的 `ETag`，請先升級伺服器再更新連結；輔助程式會拒絕更新，不執行寫入。僅修改其他欄位以及建立任務或專案的行為保持不變。
 
@@ -231,6 +231,7 @@ mindwtr-mcp --db "/path/to/mindwtr.db"
 - `--cloud-url "https://mindwtr.example.com"`：使用自行託管的 Mindwtr Cloud 端點，而非本機資料庫。
 - `--cloud-token "<token>"`：自行託管 Cloud 端點的 bearer token。
 - `--cloud-allow-insecure-http=true`：刻意不使用 HTTPS 時，允許可信賴的私人 HTTP Cloud URL。
+- `--debug`：自 MCP 1.1.17 起，將每個 Cloud 或 Local API 請求及每次工具呼叫記錄到 stderr。`MINDWTR_MCP_DEBUG=1` 效果相同；兩者同時設定時以 flag 為準。這些日誌行絕不包含權杖、任務文字或工具參數。
 
 ### 1. Claude Desktop
 
@@ -522,7 +523,7 @@ node apps/mcp-server/dist/cli.js --db "/path/to/mindwtr.db"
 ## 可用工具
 
 連線後，AI agent 可使用下列工具。伺服器預設為**唯讀**；必須傳入 `--write`，才能啟用任何寫入工具。
-寫入權限只支援 `--write`（沒有其他別名）。
+寫入權限需要 `--write`，或自 MCP 1.1.17 起使用 `MINDWTR_MCP_WRITE=true`。沒有其他別名。自 MCP 1.1.17 起，`--readonly=false` 不會啟用寫入。
 
 | 工具                     | 操作               | 需要 `--write` |
 | ------------------------ | ------------------ | -------------- |
@@ -570,7 +571,7 @@ node apps/mcp-server/dist/cli.js --db "/path/to/mindwtr.db"
 
 ### 寫入工具（需要 `--write`）
 
-寫入工具可用於本機資料庫及自行託管的 Cloud 後端，但 Cloud 模式有兩項例外：人員寫入工具及 `mindwtr_restore_task` 會傳回明確錯誤，因為 Cloud API 目前尚無相應端點。
+寫入工具可用於本機資料庫及自行託管的 Cloud 後端，但 Cloud 模式有兩項例外：人員寫入工具及 `mindwtr_restore_task` 會傳回明確錯誤，因為 Cloud API 目前尚無相應端點。自 MCP 1.1.17 起，Cloud 模式不再列出這些工具。
 
 mindwtr-mcp 允許在更新任務或專案時保留既有的網路共用連結，或修改其標題。URI 必須保持完全一致；可以重用附件 ID，也可以省略 ID，透過 URI 比對。該連結必須仍存在於同一個任務或專案中且未被刪除。MCP 仍會拒絕新增網路共用連結、變更網路共用 URI，以及還原已刪除的網路共用連結。
 

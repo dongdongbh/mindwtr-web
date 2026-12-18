@@ -125,7 +125,7 @@ Recommended install-free command for MCP clients:
 }
 ```
 
-The package is read-only by default. Add `--write` only when you explicitly want an AI client to add, update, complete, or delete Mindwtr data.
+The package is read-only by default. Add `--write` only when you explicitly want an AI client to add, update, complete, or delete Mindwtr data. From MCP 1.1.17, `MINDWTR_MCP_WRITE=true` also enables writes. When both are set, the `--write` flag wins, so `--write=false` keeps the server read-only.
 
 ### Safe task writes (v1.3.8)
 
@@ -169,7 +169,7 @@ Configure your MCP client to pass the token through its environment, rather than
 
 Use the port shown in Settings. `MINDWTR_MCP_API_URL` can replace `--api-url`. URLs must use literal `127.0.0.1` (the desktop Local API listens only there), with no credentials, path, query or fragment; redirects are refused. Do not combine API and Cloud/`--db` options. Existing database-path environment variables are ignored in API mode.
 
-Writes remain disabled unless explicitly enabled with `--write`. If the app is closed or the token is invalid, the helper returns an error. A timed-out write may have reached the app: inspect the task before retrying, as the helper does not retry writes automatically.
+Writes remain disabled unless explicitly enabled with `--write` (or, from MCP 1.1.17, `MINDWTR_MCP_WRITE=true`). If the app is closed or the token is invalid, the helper returns an error. A timed-out write may have reached the app: inspect the task before retrying, as the helper does not retry writes automatically.
 
 | MCP capability | Desktop Local API support |
 | --- | --- |
@@ -211,7 +211,7 @@ Or use environment variables in an MCP client configuration:
 }
 ```
 
-Cloud mode reads the current `/v1/data` snapshot from your self-hosted Cloud server and exposes read tools for tasks, projects, sections, areas, and people. With `--write`, task, project, section, and area writes go through the Cloud server's per-resource [REST endpoints](../developers/cloud-api.md) (`POST /v1/tasks`, `PATCH /v1/tasks/:id`, and so on), so every edit gets the same validation and revision tracking as edits from your apps. Without `--write`, write tools return `read_only`. Person edits and restoring deleted tasks are not available in Cloud mode yet. Use the local database backend for those.
+Cloud mode reads the current `/v1/data` snapshot from your self-hosted Cloud server and exposes read tools for tasks, projects, sections, areas, and people. With `--write`, task, project, section, and area writes go through the Cloud server's per-resource [REST endpoints](../developers/cloud-api.md) (`POST /v1/tasks`, `PATCH /v1/tasks/:id`, and so on), so every edit gets the same validation and revision tracking as edits from your apps. Without `--write`, write tools return `read_only`. Person edits and restoring deleted tasks are not available in Cloud mode yet. Use the local database backend for those. From MCP 1.1.17, Cloud mode does not list these tools.
 
 Updating link attachments through Cloud-backed MCP requires Mindwtr Cloud 1.2.8 or later. The helper uses conditional writes to preserve file attachments changed by another client and retries concurrent changes up to three attempts. If your server does not provide an entity `ETag`, upgrade it before updating links; the helper refuses the update without writing. Scalar-only edits and creating tasks or projects retain their existing behavior.
 
@@ -231,6 +231,7 @@ mindwtr-mcp --db "/path/to/mindwtr.db"
 - `--cloud-url "https://mindwtr.example.com"`: Use a self-hosted Mindwtr Cloud endpoint instead of a local database.
 - `--cloud-token "<token>"`: Bearer token for the self-hosted Cloud endpoint.
 - `--cloud-allow-insecure-http=true`: Allow trusted private HTTP Cloud URLs when you intentionally run without HTTPS.
+- `--debug`: From MCP 1.1.17, log each Cloud or Local API request and each tool call to stderr. `MINDWTR_MCP_DEBUG=1` does the same; the flag wins when both are set. These lines never contain tokens, task text, or tool arguments.
 
 ### 1. Claude Desktop
 
@@ -522,7 +523,7 @@ Tool names now use underscore notation, such as `mindwtr_list_tasks`; older dot-
 ## Available Tools
 
 When connected, the AI agent has access to these tools. By default the server is **read-only**; pass `--write` to enable any write tool.
-Only `--write` is supported for write access (no alternate aliases).
+Write access needs `--write` or, from MCP 1.1.17, `MINDWTR_MCP_WRITE=true`. There are no other aliases. From MCP 1.1.17, `--readonly=false` does not enable writes.
 
 | Tool                    | Operation            | Requires `--write` |
 | ----------------------- | -------------------- | ------------------ |
@@ -570,7 +571,7 @@ Only `--write` is supported for write access (no alternate aliases).
 
 ### Write Tools (Requires `--write`)
 
-Write tools work against both the local database and a self-hosted Cloud backend, with two Cloud-mode exceptions: person write tools and `mindwtr_restore_task` return a clear error in Cloud mode because the Cloud API has no endpoints for them yet.
+Write tools work against both the local database and a self-hosted Cloud backend, with two Cloud-mode exceptions: person write tools and `mindwtr_restore_task` return a clear error in Cloud mode because the Cloud API has no endpoints for them yet. From MCP 1.1.17, Cloud mode does not list these tools.
 
 mindwtr-mcp allows an existing network-share link to be kept or renamed when updating a task or project. Keep its URI exactly unchanged and reuse its attachment ID, or omit the ID to match by URI. The link must still be live on that same item. MCP continues to reject new network-share links, changed network-share URIs, and restoration of deleted network-share links.
 

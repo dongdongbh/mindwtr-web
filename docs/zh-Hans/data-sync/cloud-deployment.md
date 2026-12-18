@@ -115,7 +115,7 @@ REST 引用字段必须指向仍然有效的记录。例如，创建或修补项
 - 服务器前面的反向代理有自己的请求体限制，它必须不小于 `MINDWTR_CLOUD_MAX_DATA_BODY_BYTES`：nginx `client_max_body_size`（默认 1 MB）、Caddy `request_body` `max_size`、Traefik buffering `maxRequestBodyBytes`。nginx 请在 server 块中加入 `client_max_body_size 50m;`。
 - 容器的内存限制（compose 文件中的 `mem_limit: 512m`）要留出空间，用于解析最大的同步文档。
 - 除非只能通过反向代理访问服务器，否则请保持 `MINDWTR_CLOUD_TRUST_PROXY_HEADERS=false`。如果启用，请将 `MINDWTR_CLOUD_TRUSTED_PROXY_IPS` 设置为允许提供转发客户端 IP 的代理地址。请列出服务器前面的每一个代理。如果有两个代理，例如 nginx 前面还有 CDN，请把两者的地址都列出。服务器从右往左读取 `X-Forwarded-For`，并跳过已列出的代理。如果漏掉某个代理地址，服务器会把该代理当作客户端，它后面的所有客户端会共用同一个登录失败限制。
-- 如果从 `MINDWTR_CLOUD_TOKEN` 轮换到 `MINDWTR_CLOUD_AUTH_TOKENS`，请记住令牌变更也会改变命名空间键。
+- 如果从 `MINDWTR_CLOUD_TOKEN` 轮换到 `MINDWTR_CLOUD_AUTH_TOKENS`，请记住新的普通令牌也会改变命名空间键。从 Mindwtr Cloud 1.4.1 起，`NEW_TOKEN@ACCOUNTKEY` 条目会保留同一个账户。参见下文的令牌轮换。
 - 公共部署应避免使用 `MINDWTR_CLOUD_ALLOW_ANY_TOKEN=true`。虽然它受 `MINDWTR_CLOUD_ANY_TOKEN_MAX_NAMESPACES` 限制，但固定令牌允许列表仍是生产环境模式。
 
 ## Docker 操作手册
@@ -273,7 +273,7 @@ DELETE /v1/attachments/orphans
    - 经认证的 `GET /v1/projects`、`GET /v1/areas` 和 `GET /v1/sections`
    - 小型和大型附件的上传/下载
 4. 部署到生产环境。
-5. 监控日志中的 `rate limit`、`invalid payload` 和 `permission denied` 错误。
+5. 监控日志中 `status` 为 429（速率限制）或 400（请求被拒绝）的 `request completed` 行，以及 `request failed` 行，例如 `failureCode` 为 `permission_denied`。
 
 ## 令牌轮换
 
@@ -342,10 +342,10 @@ MINDWTR_CLOUD_AUTH_TOKENS=PHONE_TOKEN@ACCOUNTKEY,LAPTOP_TOKEN@ACCOUNTKEY,MCP_TOK
 
 最低日志告警：
 
-- 重复出现 `Unauthorized`
-- 频繁出现 `Rate limit exceeded`
-- `Cloud data directory is not writable`
-- `Invalid remote sync payload`
+- 重复出现 `status` 为 401 的 `request completed` 行（登录失败）
+- 频繁出现 `status` 为 429 的 `request completed` 行（速率限制）
+- `cloud data directory is not writable`
+- `Stored cloud data failed validation`
 
 添加主机/容器指标：
 

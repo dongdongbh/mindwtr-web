@@ -125,7 +125,7 @@ Empfohlener installationsfreier Befehl für MCP-Clients:
 }
 ```
 
-Das Paket ist standardmäßig schreibgeschützt. Fügen Sie `--write` nur hinzu, wenn ein KI-Client ausdrücklich Mindwtr-Daten hinzufügen, aktualisieren, erledigen oder löschen können soll.
+Das Paket ist standardmäßig schreibgeschützt. Fügen Sie `--write` nur hinzu, wenn ein KI-Client ausdrücklich Mindwtr-Daten hinzufügen, aktualisieren, erledigen oder löschen können soll. Ab MCP 1.1.17 aktiviert auch `MINDWTR_MCP_WRITE=true` Schreibzugriffe. Sind beide gesetzt, gilt das Flag `--write`, sodass `--write=false` den Server schreibgeschützt hält.
 
 ### Sichere Schreibzugriffe auf Aufgaben (v1.3.8)
 
@@ -169,7 +169,7 @@ Konfigurieren Sie Ihren MCP-Client so, dass er das Token über seine Umgebung ü
 
 Verwenden Sie den in den Einstellungen angezeigten Port. `MINDWTR_MCP_API_URL` kann `--api-url` ersetzen. URLs müssen die wörtliche Adresse `127.0.0.1` verwenden (die lokale Desktop-API lauscht nur dort) und dürfen keine Zugangsdaten, Pfade, Abfragen oder Fragmente enthalten; Weiterleitungen werden abgelehnt. Kombinieren Sie API-Optionen nicht mit Cloud-/`--db`-Optionen. Vorhandene Umgebungsvariablen für Datenbankpfade werden im API-Modus ignoriert.
 
-Schreibzugriffe bleiben deaktiviert, solange sie nicht ausdrücklich mit `--write` aktiviert werden. Wenn die App geschlossen oder das Token ungültig ist, gibt das Hilfsprogramm einen Fehler zurück. Ein Schreibzugriff mit Zeitüberschreitung kann die App bereits erreicht haben: Prüfen Sie die Aufgabe vor einem erneuten Versuch, da das Hilfsprogramm Schreibzugriffe nicht automatisch wiederholt.
+Schreibzugriffe bleiben deaktiviert, solange sie nicht ausdrücklich mit `--write` (oder ab MCP 1.1.17 mit `MINDWTR_MCP_WRITE=true`) aktiviert werden. Wenn die App geschlossen oder das Token ungültig ist, gibt das Hilfsprogramm einen Fehler zurück. Ein Schreibzugriff mit Zeitüberschreitung kann die App bereits erreicht haben: Prüfen Sie die Aufgabe vor einem erneuten Versuch, da das Hilfsprogramm Schreibzugriffe nicht automatisch wiederholt.
 
 | MCP-Funktion | Unterstützung durch die Local API der Desktop-App |
 | --- | --- |
@@ -211,7 +211,7 @@ Alternativ verwenden Sie Umgebungsvariablen in der Konfiguration eines MCP-Clien
 }
 ```
 
-Der Cloud-Modus liest den aktuellen Schnappschuss von `/v1/data` aus Ihrem selbst gehosteten Cloud-Server und stellt Lesewerkzeuge für Aufgaben, Projekte, Abschnitte, Bereiche und Personen bereit. Mit `--write` laufen Schreibvorgänge für Aufgaben, Projekte, Abschnitte und Bereiche über die ressourcenspezifischen [REST-Endpunkte](../developers/cloud-api.md) des Cloud-Servers (`POST /v1/tasks`, `PATCH /v1/tasks/:id` usw.). Dadurch erhält jede Änderung dieselbe Validierung und Revisionsverfolgung wie Änderungen aus Ihren Apps. Ohne `--write` geben Schreibwerkzeuge `read_only` zurück. Personenänderungen und die Wiederherstellung gelöschter Aufgaben sind im Cloud-Modus noch nicht verfügbar. Verwenden Sie dafür das lokale Datenbankbackend.
+Der Cloud-Modus liest den aktuellen Schnappschuss von `/v1/data` aus Ihrem selbst gehosteten Cloud-Server und stellt Lesewerkzeuge für Aufgaben, Projekte, Abschnitte, Bereiche und Personen bereit. Mit `--write` laufen Schreibvorgänge für Aufgaben, Projekte, Abschnitte und Bereiche über die ressourcenspezifischen [REST-Endpunkte](../developers/cloud-api.md) des Cloud-Servers (`POST /v1/tasks`, `PATCH /v1/tasks/:id` usw.). Dadurch erhält jede Änderung dieselbe Validierung und Revisionsverfolgung wie Änderungen aus Ihren Apps. Ohne `--write` geben Schreibwerkzeuge `read_only` zurück. Personenänderungen und die Wiederherstellung gelöschter Aufgaben sind im Cloud-Modus noch nicht verfügbar. Verwenden Sie dafür das lokale Datenbankbackend. Ab MCP 1.1.17 listet der Cloud-Modus diese Werkzeuge nicht mehr auf.
 
 Das Aktualisieren von Link-Anhängen über MCP im Cloud-Modus erfordert Mindwtr Cloud 1.2.8 oder neuer. Der Helfer verwendet bedingte Schreibzugriffe, um Datei-Anhänge zu erhalten, die ein anderer Client geändert hat, und versucht die Aktualisierung bei gleichzeitigen Änderungen bis zu dreimal. Liefert dein Server keinen `ETag` für den Datensatz, aktualisiere ihn zuerst; der Helfer lehnt die Änderung ab, ohne zu schreiben. Änderungen einzelner anderer Felder und das Erstellen von Aufgaben oder Projekten funktionieren wie bisher.
 
@@ -231,6 +231,7 @@ mindwtr-mcp --db "/path/to/mindwtr.db"
 - `--cloud-url "https://mindwtr.example.com"`: Verwendet statt einer lokalen Datenbank einen selbst gehosteten Mindwtr-Cloud-Endpunkt.
 - `--cloud-token "<token>"`: Bearer-Token für den selbst gehosteten Cloud-Endpunkt.
 - `--cloud-allow-insecure-http=true`: Erlaubt vertrauenswürdige private HTTP-Cloud-URLs, wenn Sie bewusst ohne HTTPS arbeiten.
+- `--debug`: Ab MCP 1.1.17 wird jede Cloud- oder Local-API-Anfrage und jeder Werkzeugaufruf nach stderr protokolliert. `MINDWTR_MCP_DEBUG=1` bewirkt dasselbe; sind beide gesetzt, gilt das Flag. Diese Zeilen enthalten nie Tokens, Aufgabentext oder Werkzeugargumente.
 
 ### 1. Claude Desktop
 
@@ -522,7 +523,7 @@ Werkzeugnamen verwenden jetzt Unterstriche, etwa `mindwtr_list_tasks`. Ältere N
 ## Verfügbare Werkzeuge
 
 Nach dem Verbinden kann der KI-Agent auf diese Werkzeuge zugreifen. Standardmäßig ist der Server **schreibgeschützt**; übergeben Sie `--write`, um Schreibwerkzeuge zu aktivieren.
-Für den Schreibzugriff wird ausschließlich `--write` unterstützt (keine alternativen Aliase).
+Für den Schreibzugriff ist `--write` oder ab MCP 1.1.17 `MINDWTR_MCP_WRITE=true` nötig. Es gibt keine weiteren Aliase. Ab MCP 1.1.17 aktiviert `--readonly=false` keine Schreibzugriffe.
 
 | Werkzeug                 | Vorgang                  | Erfordert `--write` |
 | ------------------------ | ------------------------ | ------------------- |
@@ -570,7 +571,7 @@ Für den Schreibzugriff wird ausschließlich `--write` unterstützt (keine alter
 
 ### Schreibwerkzeuge (erfordern `--write`)
 
-Schreibwerkzeuge funktionieren sowohl mit der lokalen Datenbank als auch einem selbst gehosteten Cloud-Backend, mit zwei Ausnahmen im Cloud-Modus: Werkzeuge zum Schreiben von Personen und `mindwtr_restore_task` geben dort einen eindeutigen Fehler zurück, weil die Cloud-API noch keine Endpunkte dafür besitzt.
+Schreibwerkzeuge funktionieren sowohl mit der lokalen Datenbank als auch einem selbst gehosteten Cloud-Backend, mit zwei Ausnahmen im Cloud-Modus: Werkzeuge zum Schreiben von Personen und `mindwtr_restore_task` geben dort einen eindeutigen Fehler zurück, weil die Cloud-API noch keine Endpunkte dafür besitzt. Ab MCP 1.1.17 listet der Cloud-Modus diese Werkzeuge nicht mehr auf.
 
 mindwtr-mcp erlaubt es, einen vorhandenen Link zu einer Netzwerkfreigabe beim Aktualisieren einer Aufgabe oder eines Projekts beizubehalten oder umzubenennen. Lassen Sie die URI exakt unverändert und verwenden Sie dieselbe Anhang-ID, oder lassen Sie die ID weg, um den Link anhand der URI zuzuordnen. Der Link muss auf demselben Element noch aktiv sein. MCP lehnt neue Links zu Netzwerkfreigaben, geänderte Netzwerkfreigabe-URIs und das Wiederherstellen gelöschter Links zu Netzwerkfreigaben weiterhin ab.
 

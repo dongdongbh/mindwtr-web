@@ -73,8 +73,8 @@ Una API REST para scripts, atajos y pequeñas herramientas que deban leer y escr
 
 | Pregunta | Respuesta |
 | --- | --- |
-| Qué puede leer | Todos los datos de tareas y, en modo de solo lectura, proyectos y áreas. |
-| Qué puede cambiar | Crear, actualizar, completar, archivar, eliminar de forma reversible y restaurar tareas. Proyectos y áreas son de solo lectura. |
+| Qué puede leer | Todos los datos de tareas, además de proyectos, áreas, secciones y personas. |
+| Qué puede cambiar | Crear, actualizar, completar, archivar, eliminar de forma reversible y restaurar tareas. Crear, actualizar, eliminar de forma reversible y restaurar proyectos. Crear y actualizar áreas. Crear y renombrar secciones. |
 | Dónde se ejecuta | Dentro de la aplicación de escritorio, vinculada a `127.0.0.1` y con un token al portador obligatorio. |
 | Qué sale del dispositivo | Nada. Las solicitudes permanecen en localhost. |
 

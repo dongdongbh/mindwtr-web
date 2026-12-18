@@ -115,7 +115,7 @@ REST 參考欄位必須指向使用中記錄。例如，建立或修補專案時
 - 伺服器前方的反向 Proxy 有自己的要求本文限制，它必須不小於 `MINDWTR_CLOUD_MAX_DATA_BODY_BYTES`：nginx `client_max_body_size`（預設 1 MB）、Caddy `request_body` `max_size`、Traefik buffering `maxRequestBodyBytes`。nginx 請在 server 區塊中加入 `client_max_body_size 50m;`。
 - 容器的記憶體限制（compose 檔案中的 `mem_limit: 512m`）要保留空間，用於解析最大的同步文件。
 - 除非伺服器只能透過反向 Proxy 存取，否則請保持 `MINDWTR_CLOUD_TRUST_PROXY_HEADERS=false`。若啟用，請將 `MINDWTR_CLOUD_TRUSTED_PROXY_IPS` 設為允許提供轉送用戶端 IP 的 Proxy 位址。請列出伺服器前方的每一個 Proxy。如果有兩個 Proxy，例如 nginx 前方還有 CDN，請把兩者的位址都列出。伺服器從右往左讀取 `X-Forwarded-For`，並略過已列出的 Proxy。如果漏掉某個 Proxy 位址，伺服器會把該 Proxy 當作用戶端，它後方的所有用戶端會共用同一個登入失敗限制。
-- 若從 `MINDWTR_CLOUD_TOKEN` 輪替至 `MINDWTR_CLOUD_AUTH_TOKENS`，請記得變更 token 也會變更命名空間鍵。
+- 若從 `MINDWTR_CLOUD_TOKEN` 輪替至 `MINDWTR_CLOUD_AUTH_TOKENS`，請記得新的一般 token 也會變更命名空間鍵。自 Mindwtr Cloud 1.4.1 起，`NEW_TOKEN@ACCOUNTKEY` 項目會保留同一個帳戶。請參閱下方的 Token 輪替。
 - 公開部署請避免設定 `MINDWTR_CLOUD_ALLOW_ANY_TOKEN=true`。雖然它受 `MINDWTR_CLOUD_ANY_TOKEN_MAX_NAMESPACES` 限制，但正式環境模型仍應使用固定 token 允許清單。
 
 ## Docker 操作手冊
@@ -273,7 +273,7 @@ DELETE /v1/attachments/orphans
    - 經驗證的 `GET /v1/projects`、`GET /v1/areas` 與 `GET /v1/sections`
    - 小型及大型附件上傳／下載
 4. 部署至正式環境。
-5. 監控日誌中的 `rate limit`、`invalid payload` 與 `permission denied` 錯誤。
+5. 監控日誌中 `status` 為 429（速率限制）或 400（請求遭拒）的 `request completed` 行，以及 `request failed` 行，例如 `failureCode` 為 `permission_denied`。
 
 ## Token 輪替
 
@@ -342,10 +342,10 @@ MINDWTR_CLOUD_AUTH_TOKENS=PHONE_TOKEN@ACCOUNTKEY,LAPTOP_TOKEN@ACCOUNTKEY,MCP_TOK
 
 最低日誌警示：
 
-- 重複出現 `Unauthorized`
-- 經常出現 `Rate limit exceeded`
-- `Cloud data directory is not writable`
-- `Invalid remote sync payload`
+- 重複出現 `status` 為 401 的 `request completed` 行（登入失敗）
+- 經常出現 `status` 為 429 的 `request completed` 行（速率限制）
+- `cloud data directory is not writable`
+- `Stored cloud data failed validation`
 
 加入主機／容器指標：
 

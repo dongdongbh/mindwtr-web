@@ -73,8 +73,8 @@ Une API REST pour les scripts, raccourcis et petits outils qui doivent lire et �
 
 | Question | Réponse |
 | --- | --- |
-| Données lisibles | Toutes les données de tâches, plus un accès en lecture seule aux projets et domaines. |
-| Modifications possibles | Créer, mettre à jour, terminer, archiver, supprimer de manière réversible et restaurer des tâches. Projets et domaines restent en lecture seule. |
+| Données lisibles | Toutes les données de tâches, plus les projets, domaines, sections et personnes. |
+| Modifications possibles | Créer, mettre à jour, terminer, archiver, supprimer de manière réversible et restaurer des tâches. Créer, mettre à jour, supprimer de manière réversible et restaurer des projets. Créer et mettre à jour des domaines. Créer et renommer des sections. |
 | Exécution | Dans l’application pour ordinateur, liée à `127.0.0.1`, avec un jeton bearer obligatoire pour chaque requête. |
 | Données quittant l’appareil | Aucune. Les requêtes restent sur localhost. |
 

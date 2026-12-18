@@ -73,8 +73,8 @@ Eine REST-API für Skripte, Kurzbefehle und kleine Werkzeuge, die Ihre Aufgaben 
 
 | Frage | Antwort |
 | --- | --- |
-| Was sie lesen kann | Alle Aufgabendaten sowie schreibgeschützten Zugriff auf Projekte und Bereiche. |
-| Was sie ändern kann | Aufgaben erstellen, aktualisieren, erledigen, archivieren, vorläufig löschen und wiederherstellen. Projekte und Bereiche bleiben schreibgeschützt. |
+| Was sie lesen kann | Alle Aufgabendaten sowie Projekte, Bereiche, Abschnitte und Personen. |
+| Was sie ändern kann | Aufgaben erstellen, aktualisieren, erledigen, archivieren, vorläufig löschen und wiederherstellen. Projekte erstellen, aktualisieren, vorläufig löschen und wiederherstellen. Bereiche erstellen und aktualisieren. Abschnitte erstellen und umbenennen. |
 | Wo sie ausgeführt wird | Innerhalb der Desktop-App, gebunden an `127.0.0.1` und bei jeder Anfrage durch ein Bearer-Token geschützt. |
 | Was Ihr Gerät verlässt | Nichts. Anfragen bleiben auf localhost. |
 

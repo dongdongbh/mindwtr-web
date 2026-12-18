@@ -8,11 +8,11 @@ Inbox, Progetti, Contesti, In attesa, Prima o poi e Revisione sono parti fondame
 
 ## Le note sono al servizio del lavoro
 
-Puoi allegare note e file ad attività e progetti, così il contesto che ti serve sta accanto al lavoro. Mindwtr si ferma qui. Non è un archivio di conoscenze e non cerca di diventarlo. Quando il tuo materiale di riferimento ha bisogno di una vera casa, tienilo in uno strumento fatto per quello. L’[integrazione con Obsidian](/it/power-users/obsidian) esiste proprio per questo: le note restano nel tuo vault e Mindwtr ne legge le attività.
+Puoi allegare note e file alle attività e ai progetti, in modo che il contesto di cui hai bisogno sia sempre a portata di mano mentre lavori. Mindwtr si ferma qui. Non è una base di conoscenza e non cerca di diventarlo. Quando il tuo materiale di riferimento ha bisogno di una vera e propria sede, conservalo in uno strumento creato appositamente per questo. L’[integrazione con Obsidian](/it/power-users/obsidian) esiste proprio per questo: le note restano nel tuo vault e Mindwtr ne legge le attività.
 
 ## Personale, non di gruppo
 
-Mindwtr contiene gli impegni di una sola persona: i tuoi. Non ci sono spazi di lavoro condivisi, assegnazione di attività ai colleghi, discussioni nei commenti o flussi di attività. In attesa tiene traccia di ciò che altre persone ti devono: è un registro personale, non un canale di collaborazione.
+Mindwtr contiene gli impegni di una sola persona: i tuoi. Non ci sono spazi di lavoro condivisi, assegnazione di attività ai colleghi, discussioni nei commenti o flussi di attività. In attesa tiene traccia di ciò che altre persone ti devono ancora dare o fare: è un registro personale, non un canale di collaborazione.
 
 ## Semplice di base, potente quando serve, indulgente quando la vita si complica
 

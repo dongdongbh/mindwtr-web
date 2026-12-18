@@ -1,6 +1,6 @@
 # Primi passi
 
-Ti diamo il benvenuto in Mindwtr! Questa guida ti aiuta a iniziare in pochi minuti.
+Ti diamo il benvenuto in Mindwtr! Questa guida ti aiuterà a iniziare subito.
 
 ## Installazione
 
@@ -40,9 +40,9 @@ Se vuoi usare Mindwtr da un browser, puoi avviare con Docker l’app web (PWA) e
 
 ## Primo avvio
 
-Dopo una nuova installazione la prima scelta è **Inizia a usare Mindwtr**. Crea un progetto guidato **Primi passi** nella tua lingua e lo apre subito. In alternativa puoi importare attività esistenti, collegare la sincronizzazione o saltare l’introduzione. Sincronizzazione e importazione sono facoltative: non servono per catturare un’attività.
+In caso di nuova installazione, la prima opzione è **Inizia a usare Mindwtr**: crea un progetto **Primi passi** nella tua lingua e lo apre subito. Puoi anche importare attività esistenti, attivare la sincronizzazione o saltare l’introduzione. Sincronizzazione e importazione sono facoltative: non servono per catturare un’attività.
 
-Su dispositivi mobili e computer il progetto Primi passi contiene azioni per catturare direttamente nella **Inbox**, aprire la Inbox per elaborarla e aprire **Adesso**. Brevi suggerimenti spiegano progetti, scelte di oggi e date proprio dove li usi. Chiudi un suggerimento per ridurlo: il suo comando **Aiuto** resta disponibile, con un link alla sezione giusta della guida. I suggerimenti chiusi vengono ricordati su quel dispositivo e non si sincronizzano con le attività.
+Su dispositivi mobili e computer il progetto Primi passi contiene azioni per catturare direttamente nella **Inbox**, aprire la Inbox per elaborarla e aprire **Adesso**. Brevi suggerimenti contestuali spiegano progetti, scelte di oggi e date proprio dove li usi. Chiudendo un suggerimento, questo si riduce: il pulsante **Aiuto** resta comunque disponibile, con un link alla sezione pertinente della guida. I suggerimenti chiusi vengono memorizzati su quel dispositivo e non si sincronizzano con le attività.
 
 Nei successivi avvii Mindwtr apre **Adesso** come impostazione predefinita. Cattura le tue nuove idee al volo nella **Inbox** ogni volta che vuoi.
 

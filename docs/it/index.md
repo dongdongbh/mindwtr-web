@@ -3,7 +3,7 @@ description: Documentazione ufficiale di Mindwtr, un’app GTD e di gestione del
 layout: home
 hero:
   name: Documentazione di Mindwtr
-  text: Una documentazione consultabile per un sistema GTD sereno
+  text: Documentazione consultabile per un sistema GTD sereno
   tagline: Installa Mindwtr, impara il metodo e tieni i tuoi dati sotto il tuo controllo.
   image:
     src: /assets/brand/icon.png

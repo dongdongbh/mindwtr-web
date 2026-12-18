@@ -726,6 +726,7 @@ Morning and evening digests have their own switches. They work even when **Task 
 - **Focus task limit**: Choose how many tasks can be marked for Today's Focus
 - **Features**: Optional signals you can enable when needed:
   - **Priorities**: Show a priority flag on tasks
+  - **Eisenhower matrix**: Show priorities as the four Eisenhower quadrants and add the matrix grouping to Focus (shown while Priorities is on). See [Eisenhower Matrix](/use/eisenhower-matrix).
   - **Time Estimates**: Add a duration field for time blocking. The task editor lists the standard durations plus a **Custom** choice, where you type your own, such as `2h30`. There is no setting for which durations are listed.
 - **Inbox Processing**: Keep guided inbox processing for teaching GTD, or switch the default to **Quick** mode for a compact one-screen flow
   - Choose whether to show the 2-minute shortcut, ask for project early, include contexts/tags, allow scheduling, and offer reference during processing

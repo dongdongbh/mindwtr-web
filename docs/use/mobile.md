@@ -942,6 +942,7 @@ Customize how Mindwtr works for your GTD workflow:
 
 **Features (Optional):**
 - **Priorities**: Show a priority flag on tasks
+- **Eisenhower matrix**: Show priorities as the four Eisenhower quadrants and add the matrix grouping to Focus (shown while Priorities is on). See [Eisenhower Matrix](/use/eisenhower-matrix).
 - **Time Estimates**: Add a duration field for time blocking. The task editor lists the standard durations plus a **Custom** choice, where you type your own, such as `2h30`. There is no setting for which durations are listed.
 
 **Auto-Archive:**

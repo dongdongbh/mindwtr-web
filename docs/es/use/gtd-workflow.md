@@ -359,7 +359,7 @@ La estimación de tiempo y la energía son filtros y opciones de agrupación de 
 
 **Agrupar próximas acciones por** solo agrupa Próximas acciones; no Foco de hoy, Hoy, Revisión pendiente ni Próximas.
 
-**Importancia y urgencia** (disponible mientras Prioridades está activado) reúne Hoy y Próximas acciones en una sola sección Próximas acciones, encima de Revisión pendiente, dividida en cuatro grupos: **Importante y urgente**, **Importante, no urgente**, **Urgente, no importante** y **Todo lo demás**. Una tarea es importante cuando su prioridad es Alta o Urgente. Es urgente cuando su prioridad es Urgente o cuando aparecería en Hoy, por ejemplo si vence hoy, está vencida o empieza hoy. En una ventana de escritorio ancha los grupos forman una cuadrícula de 2×2, cada grupo se desplaza por su cuenta y un grupo vacío muestra una indicación tenue. En una ventana estrecha y en teléfonos los grupos se apilan y los vacíos se ocultan. Foco de hoy queda arriba, Revisión pendiente y Próximas quedan debajo, y los filtros, el orden y los filtros guardados funcionan como siempre. Los widgets muestran un filtro guardado con esta agrupación como una lista simple.
+**Matriz de Eisenhower** (disponible mientras el interruptor Matriz de Eisenhower está activado en Ajustes → GTD → Funciones) reúne Hoy y Próximas acciones en una sola sección Próximas acciones, encima de Revisión pendiente, dividida en cuatro cuadrantes según la prioridad: Urgente es **Importante y urgente**, Alta es **Importante, no urgente**, Media es **Urgente, no importante** y Baja es **Ninguna**. Consulta [Matriz de Eisenhower](/es/use/eisenhower-matrix) para ver todas las reglas.
 
 ### Filtrar por contexto
 

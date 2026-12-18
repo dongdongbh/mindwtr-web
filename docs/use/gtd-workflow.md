@@ -363,7 +363,7 @@ Time estimate and energy are Focus filters and grouping options, not default sor
 
 **Group next actions by** groups only the Next Actions section. It does not regroup Today's Focus, Today, Review Due, or Upcoming.
 
-**Importance and urgency** (offered while Priorities is on) puts Today and Next Actions together in one Next Actions section above Review Due, split into four groups: **Important and urgent**, **Important, not urgent**, **Urgent, not important**, and **Everything else**. A task is important when its priority is High or Urgent. It is urgent when its priority is Urgent or when it would show in Today, for example due today, overdue, or starting today. On a wide desktop window the groups form a 2×2 grid, each group scrolls on its own, and an empty group shows a faint hint. In a narrow window and on phones the groups stack and empty ones are hidden. Today's Focus stays on top, Review Due and Upcoming stay below, and filters, Sort, and saved filters work as usual. Widgets show a saved filter with this grouping as a plain list.
+**Eisenhower matrix** (offered while the Eisenhower matrix switch is on in Settings → GTD → Features) puts Today and Next Actions together in one Next Actions section above Review Due, split into four quadrants by priority: Urgent is **Important and urgent**, High is **Important, not urgent**, Medium is **Urgent, not important**, and Low is **Neither**. See [Eisenhower Matrix](/use/eisenhower-matrix) for the full rules.
 
 ### Context Filtering
 

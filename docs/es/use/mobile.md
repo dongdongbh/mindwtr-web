@@ -920,6 +920,7 @@ Personaliza cómo funciona Mindwtr en tu flujo GTD:
 
 **Funciones (opcionales):**
 - **Prioridades**: muestra una bandera de prioridad en las tareas
+- **Matriz de Eisenhower**: muestra las prioridades como los cuatro cuadrantes de Eisenhower y añade la agrupación de la matriz a Enfoque (visible mientras Prioridades está activado). Consulta [Matriz de Eisenhower](/es/use/eisenhower-matrix).
 - **Estimaciones de tiempo**: añade un campo de duración para organizar bloques de tiempo. El editor de tareas muestra las duraciones estándar más la opción **Personalizada**, donde escribes la tuya, por ejemplo `2h30`. No hay ningún ajuste para elegir qué duraciones aparecen.
 
 **Archivado automático:**

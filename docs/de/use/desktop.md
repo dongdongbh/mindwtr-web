@@ -698,6 +698,7 @@ Morgenübersicht und Abenddurchsicht haben eigene Schalter. Sie funktionieren au
 - **Fokusaufgabenlimit** festlegen
 - **Funktionen**: optionale Signale:
   - **Prioritäten**
+  - **Eisenhower-Matrix**: Zeigt Prioritäten als die vier Eisenhower-Quadranten und fügt „Fokus“ die Matrix-Gruppierung hinzu (sichtbar, solange Prioritäten eingeschaltet ist). Siehe [Eisenhower-Matrix](/de/use/eisenhower-matrix).
   - **Zeitschätzungen**: Der Aufgabeneditor listet die Standarddauern sowie eine Auswahl **Benutzerdefiniert**, in der Sie eine eigene Dauer eingeben, zum Beispiel `2h30`. Es gibt keine Einstellung dafür, welche Dauern aufgeführt werden.
 - **Eingangsverarbeitung**: Geführten Lernablauf behalten oder standardmäßig **Schnell** für einen kompakten Bildschirm verwenden
   - 2-Minuten-Regel, frühe Projektfrage, Kontexte/Tags, Planung und Referenzangebot konfigurieren

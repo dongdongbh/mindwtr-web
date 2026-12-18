@@ -1,10 +1,10 @@
 # Che cos’è Mindwtr
 
-Mindwtr gestisce gli impegni e le azioni della tua vita personale con il metodo Getting Things Done di David Allen. Questa pagina descrive che cosa sta al centro del prodotto, così puoi valutare se si adatta al tuo modo di lavorare.
+Mindwtr gestisce gli impegni e le attività della tua vita personale, utilizzando il metodo “Getting Things Done” di David Allen. Questa pagina descrive gli elementi fondamentali del prodotto, in modo che tu possa valutare se si adatta al tuo modo di lavorare.
 
-## Nato per GTD
+## GTD nativo
 
-Inbox, Progetti, Contesti, In attesa, Prima o poi e Revisione sono parti fondamentali di Mindwtr. Sono la struttura dell’app, non etichette appiccicate a una normale lista di cose da fare. Quando catturi qualcosa, lo elabori e lo metti al suo posto, stai seguendo direttamente il ciclo GTD. La [panoramica di GTD](/it/use/gtd-overview) spiega il metodo e [il flusso di lavoro GTD](/it/use/gtd-workflow) mostra a quale schermata corrisponde ogni passo.
+Inbox, Progetti, Contesti, In attesa, Prima o poi e Revisione sono parti fondamentali di Mindwtr. Sono la struttura dell’app, non etichette attaccate a caso a una normale lista di cose da fare. Quando catturi qualcosa, lo elabori e lo metti al suo posto, stai seguendo direttamente il ciclo GTD. La [panoramica di GTD](/it/use/gtd-overview) spiega il metodo e [il flusso di lavoro GTD](/it/use/gtd-workflow) mostra a quale schermata corrisponde ogni passo.
 
 ## Le note sono al servizio del lavoro
 
@@ -20,7 +20,7 @@ Il ciclo quotidiano è catturare, elaborare, rivedere, e tutto ciò che serve è
 
 > Don't show me a cockpit when I just want to ride a bike. (Non mostrarmi una cabina di pilotaggio quando voglio solo andare in bicicletta.)
 
-Indulgente quando la vita si complica: il sistema continua a funzionare anche quando tu non ci sei. Torni dopo due settimane e trovi un prossimo passo gestibile, non un senso di colpa. Una Inbox enorme diventa una sessione di elaborazione che puoi portare a termine, non una condanna. Adesso ti aiuta a scegliere di meno, non ti chiede mai di fare tutto. Un’attività ferma da tempo è un invito a riconsiderarla, non un fallimento. Una revisione settimanale si può mettere in pausa e riprendere. Se ti senti sommerso, ignora i campi avanzati: l’app funziona lo stesso. Non ci sono serie di giorni consecutivi né punteggi di produttività.
+Indulgente quando la vita si complica: il sistema continua a funzionare anche quando tu non ci sei. Torni dopo due settimane e trovi un prossimo passo gestibile, non un senso di colpa. Una Inbox enorme diventa una sessione di elaborazione che puoi portare a termine, non una condanna. “Adesso” ti aiuta a scegliere di meno, non ti chiede mai di fare tutto. Un’attività ferma da tempo è un invito a riconsiderarla, non un fallimento. Una revisione settimanale si può mettere in pausa e riprendere. Se ti senti sommerso, ignora i campi avanzati: l’app funziona lo stesso. Non ci sono serie di giorni consecutivi né punteggi di produttività.
 
 ## Automatico è meglio di manuale
 

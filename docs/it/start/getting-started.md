@@ -44,7 +44,7 @@ Dopo una nuova installazione la prima scelta è **Inizia a usare Mindwtr**. Crea
 
 Su dispositivi mobili e computer il progetto Primi passi contiene azioni per catturare direttamente nella **Inbox**, aprire la Inbox per elaborarla e aprire **Adesso**. Brevi suggerimenti spiegano progetti, scelte di oggi e date proprio dove li usi. Chiudi un suggerimento per ridurlo: il suo comando **Aiuto** resta disponibile, con un link alla sezione giusta della guida. I suggerimenti chiusi vengono ricordati su quel dispositivo e non si sincronizzano con le attività.
 
-Agli avvii successivi Mindwtr apre **Adesso**. Cattura le cose nuove nella **Inbox** ogni volta che vuoi mettere da parte un’idea al volo.
+Nei successivi avvii Mindwtr apre **Adesso** come impostazione predefinita. Cattura le tue nuove idee al volo nella **Inbox** ogni volta che vuoi.
 
 ### Il flusso di lavoro di base
 
@@ -69,7 +69,7 @@ Mindwtr capisce il linguaggio naturale nella cattura rapida. Scrivi direttamente
 
 | Sintassi           | Esempio                    | Risultato             |
 | ------------------ | -------------------------- | --------------------- |
-| `@context`         | `Buy milk @errands`        | Aggiunge il contesto @errands; `@person/todd` ne aggiunge uno annidato |
+| `@context` | `Prendi il latte @errands` | Aggiunge il contesto @errands; `@person/todd` ne aggiunge uno annidato |
 | `#tag`             | `Research topic #creative` | Aggiunge il tag #creative |
 | `+Project`         | `Call vendor +HomeReno`    | Assegna al progetto   |
 | `+Multi Word`      | `+New Project Name`        | Assegna a «New Project Name» |

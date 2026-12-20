@@ -119,7 +119,7 @@ Desde v1.3.8, una tarea Siguiente que espera detrás de un paso anterior en un p
 - Consulta los proyectos con/sin próximas acciones
 - Añade próximas acciones donde falten. El campo Añadir tarea acepta la [sintaxis de adición rápida](/es/use/desktop#sintaxis-de-adicion-rapida) completa (`@context`, `#tag`, `%person`, `/waiting`, `/due:` …), y **Guardar y editar** crea la tarea y la abre en el editor sin salir de la revisión
 - Completa un proyecto sin salir de la revisión. En el móvil, expande su tarjeta y elige **Completar**. Si quedan tareas pendientes, la confirmación explica que también se completarán.
-- Abre un proyecto desde su tarjeta para editar el propio proyecto. Si vuelves a abrir la revisión después, continúa en el mismo paso
+- Abre un proyecto desde su tarjeta para editar el propio proyecto. En el escritorio y en la app web, la página del proyecto muestra entonces **Volver a la revisión semanal**, que reabre la revisión en el mismo paso. Si vuelves a abrir la revisión más tarde, también continúa en el mismo paso
 
 Desde v1.3.8, la revisión del proyecto muestra primero los pasos actuales y reúne las tareas Siguiente bloqueadas en un grupo **Más adelante en la secuencia**, contraído por defecto. Ábrelo para consultar o editar el plan en su orden. El resumen describe los pasos actuales: un primer paso En espera muestra En espera; un inicio futuro puede mostrar Programado. La página principal de Revisión ofrece la misma opción, mientras que la vista **Pendientes de revisar** mantiene visibles las tareas cuya fecha explícita de revisión ya llegó. Abrir el grupo no cambia estados, orden, fechas ni pertenencia al proyecto.
 

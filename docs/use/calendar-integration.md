@@ -24,7 +24,7 @@ Mindwtr supports calendar integration in two directions: reading external calend
 - **Day view**: time grid with scheduled tasks, deadlines, and external events.
 - **Week view**: planning grid for scanning a multi-day planning window, showing seven days by default on desktop and five on mobile.
 - **Month view**: overview with markers for deadlines, scheduled tasks, and events.
-- **Schedule view**: rolling 60-day list for upcoming deadlines, scheduled tasks, and external events.
+- **Schedule view**: rolling list of upcoming deadlines, scheduled tasks, and external events. **Show more days** at the end of the list loads the next block of days.
 
 Week view can show anywhere from two to seven days. Step the count with the control that appears in the header on desktop, or by swiping up and down on the timeline on mobile. Fewer days gives each remaining column more width, which helps when titles are long or you are dropping tasks onto specific times. On desktop, shorter views form a continuous rolling range: Previous and Next advance by the visible day count, so every day remains reachable. Mobile keeps the full week available and scrolls the narrower window across it. The count is a per-device layout choice and is not synced.
 

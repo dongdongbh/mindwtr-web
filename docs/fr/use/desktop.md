@@ -204,9 +204,9 @@ Vue d’ensemble des tâches datées. Chaque tâche ayant des dates est représe
 Le filtre **Statut** permet de sélectionner plusieurs statuts. Au départ, il inclut Boîte de réception, Prochaine action, En attente et Un jour. **Terminé** inclut aussi les tâches terminées archivées, mais exclut les tâches annulées ; leurs projets terminés ou archivés restent visibles pour conserver le contexte.
 
 - Les tâches qui n’ont qu’une échéance s’affichent sous forme de losange ce jour-là, avec le titre à côté. Les tâches qui n’ont qu’une date de début affichent un petit repère rond
-- Les tâches sans dates n’apparaissent pas ici. Activez **Show unscheduled** dans la barre d’outils pour lister aussi les projets actifs sans dates ; cliquez sur le nom d’un projet pour l’ouvrir et définir ses dates
+- Les tâches sans dates n’apparaissent pas ici. Activez **Afficher les projets non planifiés** dans la barre d’outils pour lister aussi les projets actifs sans dates ; cliquez sur le nom d’un projet pour l’ouvrir et définir ses dates
 - Un projet ayant une date de début ou une échéance reçoit sa propre barre pleine, plus épaisse que les barres de tâches, au-dessus de ses tâches, même avant que ces tâches aient leurs propres dates ; si une seule des deux est définie, la barre va jusqu’au début le plus tôt ou à l’échéance la plus tardive de ces tâches ; un projet qui n’a qu’une échéance et aucune tâche datée s’affiche sous forme de losange
-- Cliquez sur la flèche devant le nom d’un projet pour replier ses tâches en une seule barre. **Tout réduire** et **Expand all** dans la barre d’outils replient ou ouvrent tous les projets. Chaque appareil retient les projets repliés et **Show unscheduled**
+- Cliquez sur la flèche devant le nom d’un projet pour replier ses tâches en une seule barre. **Tout réduire** et **Tout développer** dans la barre d’outils replient ou ouvrent tous les projets. Chaque appareil retient les projets repliés et **Afficher les projets non planifiés**
 - Une ligne verticale marque aujourd’hui ; la vue s’ouvre centrée dessus, se recentre quand vous changez de zoom, et le bouton **Aujourd’hui** y ramène
 - Trois niveaux de zoom — jour, semaine et mois — arbitrent entre détail et période
 

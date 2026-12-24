@@ -1,8 +1,8 @@
 # Revisione giornaliera
 
-La revisione giornaliera è il riassetto leggero che ti tiene aggiornato tra una revisione settimanale e l’altra. Su computer si trova nella vista Revisione, su dispositivo mobile come schermata della revisione giornaliera.
+La revisione giornaliera è una procedura di riorganizzazione snella che ti permette di restare in pari tra una revisione settimanale e l’altra. Su computer si trova nella vista Revisione, su dispositivo mobile come schermata della revisione giornaliera.
 
-Lo scopo non è l’ordine. Pochi minuti qui chiudono la distanza tra ciò che dicono le tue liste e ciò che è vero in questo momento, così puoi fidarti delle liste per il resto della giornata invece di tenere in testa le questioni in sospeso.
+Il punto non è l’ordine. Bastano pochi minuti per colmare il divario tra ciò che riportano le tue liste e la realtà del momento, così potrai fare affidamento sulle liste per il resto della giornata, invece di tenere a mente le questioni in sospeso.
 
 ## Il flusso
 

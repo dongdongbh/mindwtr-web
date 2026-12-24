@@ -18,7 +18,7 @@ Non devi interrompere quello che stai facendo per creare un ambito.
 4. Se non esiste ancora, scegli **Crea**.
 5. Il nuovo ambito viene selezionato per l’attività.
 
-Su computer la stessa creazione mentre scrivi è disponibile in tutte le scelte dell’ambito. Su dispositivo mobile, la scelta dell’ambito nella cattura rapida e nella modifica dell’attività ti fa cercare prima, poi creare l’ambito se non c’è una corrispondenza esatta.
+Su computer, lo stesso meccanismo di creazione durante la digitazione è presente nei selettori dell’ambito. Su dispositivo mobile, il selettore dell’ambito nella cattura rapida e nella modifica dell’attività ti permette di fare prima una ricerca e, se non trovi una corrispondenza esatta, di creare l’ambito.
 
 ### Creare o modificare gli ambiti nelle Impostazioni
 
@@ -57,7 +57,7 @@ Le impostazioni di un progetto offrono un **Colore** facoltativo. Lascia selezio
 
 ## Persone
 
-Le persone sono nomi riutilizzabili da assegnare alle attività delegate, agli elementi In attesa e alle ricerche per persona. Possono contenere anche note e link di riferimento, come un indirizzo email, una pagina di contatto o un link a Obsidian.
+Le persone sono nomi riutilizzabili a cui assegnare le attività delegate, da usare anche per gli elementi In attesa e per le ricerche incentrate su una persona. Possono inoltre contenere note e link di riferimento, come un indirizzo email, una pagina di contatto o un link a Obsidian.
 
 Usa le persone quando vuoi rispondere alla domanda: «Di chi è questa cosa, chi sto aspettando, o con chi devo parlarne?»
 

@@ -1,6 +1,6 @@
 # Matrice di Eisenhower
 
-La matrice di Eisenhower ordina il lavoro con due domande: è importante? È urgente? Mindwtr può leggere la priorità di un’attività come una delle quattro risposte. È un modo facoltativo di guardare i tuoi prossimi passi.
+La matrice di Eisenhower classifica il lavoro in base a due domande: è importante? È urgente? Mindwtr può interpretare la priorità di un’attività come una delle quattro risposte possibili. Si tratta di un modo facoltativo di considerare i tuoi prossimi passi.
 
 La matrice è **disattivata** per impostazione predefinita.
 

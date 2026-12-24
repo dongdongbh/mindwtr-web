@@ -520,7 +520,7 @@ bun desktop:web
 bun desktop:web:build
 ```
 
-Utilise localStorage pour le stockage des données et inclut une prise en charge hors ligne via un service worker.
+Utilise `localStorage` pour le stockage des données, déplace la bibliothèque vers `IndexedDB` lorsqu'un enregistrement dépasse le quota de `localStorage` et inclut une prise en charge hors ligne via un service worker.
 
 ---
 

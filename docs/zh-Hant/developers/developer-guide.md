@@ -519,7 +519,7 @@ bun desktop:web
 bun desktop:web:build
 ```
 
-使用 localStorage 儲存資料，並透過 service worker 支援離線使用。
+使用 `localStorage` 儲存資料，在儲存操作超出 `localStorage` 配額時將資料庫移至 `IndexedDB`，並透過 service worker 支援離線使用。
 
 ---
 

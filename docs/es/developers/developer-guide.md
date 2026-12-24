@@ -520,7 +520,7 @@ bun desktop:web
 bun desktop:web:build
 ```
 
-Utiliza localStorage para almacenar los datos e incluye compatibilidad sin conexión mediante un service worker.
+Utiliza `localStorage` para almacenar los datos, mueve la biblioteca a `IndexedDB` cuando un guardado supera la cuota de `localStorage` e incluye compatibilidad sin conexión mediante un service worker.
 
 ---
 

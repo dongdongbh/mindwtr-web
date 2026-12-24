@@ -1,6 +1,6 @@
 # Application web (PWA)
 
-L’application Mindwtr pour ordinateur peut fonctionner dans un navigateur au moyen de la compilation Vite. Dans un navigateur, hors Tauri, elle utilise `localStorage` pour la persistance et enregistre un service worker pour le fonctionnement hors ligne et la PWA.
+L’application Mindwtr pour ordinateur peut fonctionner dans un navigateur au moyen de la compilation Vite. Lorsqu’elle fonctionne dans un navigateur (hors Tauri), elle stocke les données dans le navigateur (`localStorage`) et enregistre un service worker pour le fonctionnement hors ligne et la PWA.
 
 ---
 
@@ -59,7 +59,7 @@ Pour héberger sous un sous-chemin comme `/mindwtr/`, adaptez l’enregistrement
 
 ## Limites
 
-- Les versions navigateur stockent les données dans `localStorage` ; effacer les données du site efface donc celles de Mindwtr.
+- Les versions navigateur stockent les données dans `localStorage`. La première fois qu’un enregistrement atteint la limite du navigateur pour `localStorage`, Mindwtr déplace la bibliothèque vers `IndexedDB`, qui peut en contenir davantage. Effacer les données du site efface les données de Mindwtr aux deux endroits.
 - Certaines fonctions réservées à l’ordinateur peuvent manquer, notamment les pièces jointes qui nécessitent un accès natif aux fichiers.
 - Aucun accès natif à la zone de notification ni aux raccourcis globaux.
 

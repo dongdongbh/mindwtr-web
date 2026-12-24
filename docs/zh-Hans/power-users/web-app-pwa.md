@@ -1,6 +1,6 @@
 # Web 应用（PWA）
 
-Mindwtr 桌面应用可以通过 Vite 构建以浏览器应用方式运行。在浏览器（非 Tauri）中运行时，它使用 `localStorage` 持久保存数据，并注册 service worker 以支持离线使用和 PWA。
+Mindwtr 桌面应用可以通过 Vite 构建以浏览器应用方式运行。在浏览器（非 Tauri）中运行时，它将数据存储在浏览器（`localStorage`）中，并注册 service worker 以支持离线使用和 PWA。
 
 ---
 
@@ -59,7 +59,7 @@ bun desktop:web:build
 
 ## 限制
 
-- 浏览器构建把数据存储在 `localStorage` 中（清除站点数据也会清除 Mindwtr 数据）
+- 浏览器构建把数据存储在 `localStorage` 中。当保存操作首次达到浏览器的 `localStorage` 限额时，Mindwtr 会把资料库移至容量更大的 `IndexedDB`。清除站点数据会清除这两处的 Mindwtr 数据。
 - 某些仅限桌面端的功能在浏览器中可能不可用，例如需要原生文件访问的文件附件
 - 不支持原生系统托盘或全局快捷键
 

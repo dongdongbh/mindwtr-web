@@ -524,7 +524,7 @@ bun desktop:web
 bun desktop:web:build
 ```
 
-Verwendet localStorage zur Datenspeicherung und bietet Offline-Unterstützung über einen Service Worker.
+Verwendet `localStorage` zur Datenspeicherung, verschiebt die Bibliothek nach `IndexedDB`, wenn ein Speichervorgang das `localStorage`-Kontingent überschreitet, und bietet Offline-Unterstützung über einen Service Worker.
 
 ---
 

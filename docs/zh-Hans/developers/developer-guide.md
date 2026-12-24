@@ -520,7 +520,7 @@ bun desktop:web
 bun desktop:web:build
 ```
 
-使用 localStorage 存储数据，并通过 service worker 支持离线使用。
+使用 `localStorage` 存储数据，在保存操作超出 `localStorage` 配额时将资料库移至 `IndexedDB`，并通过 service worker 支持离线使用。
 
 ---
 

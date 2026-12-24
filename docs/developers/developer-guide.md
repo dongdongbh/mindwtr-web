@@ -520,7 +520,7 @@ bun desktop:web
 bun desktop:web:build
 ```
 
-Uses localStorage for data storage and includes offline support via service worker.
+Uses `localStorage` for data storage, moves the library to `IndexedDB` when a save exceeds the `localStorage` quota, and includes offline support via service worker.
 
 ---
 

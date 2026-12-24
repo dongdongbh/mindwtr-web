@@ -12,7 +12,7 @@
 | **Debian/Ubuntu** | Añade el repositorio APT (recomendado) o descarga el archivo `.deb` desde [Releases](https://github.com/dongdongbh/Mindwtr/releases) |
 | **Fedora/RHEL** | Añade el repositorio DNF (recomendado) o descarga el archivo `.rpm` desde [Releases](https://github.com/dongdongbh/Mindwtr/releases) |
 | **Flatpak** | Instálalo desde [Flathub](https://flathub.org/apps/tech.dongdongbh.mindwtr) |
-| **AppImage** | Descarga el archivo `.AppImage`, ejecuta `chmod +x` y ábrelo |
+| **AppImage** | Descarga el archivo `.AppImage` para `x86_64` o `arm64`, ejecuta `chmod +x` y ábrelo |
 | **Windows** | Microsoft Store, Winget, Chocolatey, Scoop, ZIP portátil o instalador de [Releases](https://github.com/dongdongbh/Mindwtr/releases) |
 | **macOS** | [Mac App Store](https://apps.apple.com/app/mindwtr/id6758597144), beta de TestFlight, Homebrew o archivo `.dmg` de [Releases](https://github.com/dongdongbh/Mindwtr/releases) |
 

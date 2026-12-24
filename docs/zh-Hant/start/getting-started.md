@@ -12,7 +12,7 @@
 | **Debian/Ubuntu** | 加入 APT 儲存庫（建議），或從 [Releases](https://github.com/dongdongbh/Mindwtr/releases) 下載 `.deb` |
 | **Fedora/RHEL** | 加入 DNF 儲存庫（建議），或從 [Releases](https://github.com/dongdongbh/Mindwtr/releases) 下載 `.rpm` |
 | **Flatpak** | 從 [Flathub](https://flathub.org/apps/tech.dongdongbh.mindwtr) 安裝 |
-| **AppImage** | 下載 `.AppImage`、執行 `chmod +x`，再啟動 |
+| **AppImage** | 下載適用於 `x86_64` 或 `arm64` 的 `.AppImage`、執行 `chmod +x`，再啟動 |
 | **Windows** | Microsoft Store、Winget、Chocolatey、Scoop、可攜式 ZIP，或 [Releases](https://github.com/dongdongbh/Mindwtr/releases) 提供的安裝程式 |
 | **macOS** | [Mac App Store](https://apps.apple.com/app/mindwtr/id6758597144)、TestFlight 測試版、Homebrew，或 [Releases](https://github.com/dongdongbh/Mindwtr/releases) 提供的 `.dmg` |
 

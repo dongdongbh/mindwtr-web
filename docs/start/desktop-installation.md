@@ -8,6 +8,8 @@ For release-candidate and beta builds, see [Join the Beta Channels](/start/beta-
 
 ## Linux
 
+From version 1.4.1, the AppImage, the `.deb` and `.rpm` files, and the APT and DNF repositories are available for two processor types: 64-bit Intel and AMD (`x86_64`, also called `amd64`) and 64-bit ARM (`arm64`, also called `aarch64`). The ARM files have `arm64` in their names. The Snap and the official AUR packages are for `x86_64` only.
+
 ### Arch Linux (AUR, Prebuilt)
 
 [![AUR mindwtr-bin Version](https://img.shields.io/aur/version/mindwtr-bin?logo=arch-linux&logoColor=white&color=1793d1&label=mindwtr-bin)](https://aur.archlinux.org/packages/mindwtr-bin)
@@ -48,7 +50,7 @@ sudo apt update
 sudo apt install mindwtr
 ```
 
-Manual install: download the `.deb` from [GitHub Releases](https://github.com/dongdongbh/Mindwtr/releases) and run `sudo dpkg -i mindwtr_*.deb`.
+Manual install: download the `.deb` for your processor (`amd64` or `arm64`) from [GitHub Releases](https://github.com/dongdongbh/Mindwtr/releases) and run `sudo dpkg -i mindwtr_*.deb`.
 
 ### Fedora / RHEL / openSUSE
 
@@ -70,7 +72,7 @@ EOF
 sudo dnf install mindwtr
 ```
 
-Manual install: download the `.rpm` from [GitHub Releases](https://github.com/dongdongbh/Mindwtr/releases) and run `sudo rpm -i mindwtr-*.rpm`.
+Manual install: download the `.rpm` for your processor (`x86_64` or `arm64`) from [GitHub Releases](https://github.com/dongdongbh/Mindwtr/releases) and run `sudo rpm -i mindwtr-*.rpm`.
 
 ### Flatpak (Flathub)
 
@@ -126,7 +128,7 @@ See the flake README for NixOS configuration and updates. Report packaging or bu
 
 [AppImage catalog listing](https://appimage.github.io/Mindwtr/)
 
-Works on most Linux distributions:
+Works on most Linux distributions. Choose the file for your processor (`x86_64` or `arm64`):
 
 ```bash
 # Download the versioned AppImage from:
@@ -326,7 +328,7 @@ Update checks are channel-aware: Mindwtr detects how it was installed, compares 
 - **Microsoft Store, Winget, Chocolatey, Homebrew, AUR**: the update reminder only appears once your channel has the new version; update with your package manager as usual (for example `winget upgrade dongdongbh.Mindwtr`, `choco upgrade mindwtr`, `brew upgrade --cask mindwtr`).
 - **Scoop**: Mindwtr makes no automatic update checks at all, since any bucket can carry the manifest and Scoop owns updates (`scoop update mindwtr`). The manual check in Settings → About still works.
 - **Flatpak, Snap, and the app stores' auto-update**: updates arrive automatically, so Mindwtr stays quiet.
-- **Direct download, portable, AppImage, .deb/.rpm**: check in Settings → About → Check for Updates, then select **Download**. On Windows and Linux, Mindwtr downloads the file, checks it against the `SHA256SUMS` list of the release, and saves it in your Downloads folder. Install it over your existing installation. If the file does not match, Mindwtr saves nothing and tells you. If the check cannot run, Mindwtr says so, and a second press downloads the file in your browser without the check. On macOS, the button opens the Homebrew page. You can also download every version from [Releases](https://github.com/dongdongbh/Mindwtr/releases).
+- **Direct download, portable, AppImage, .deb/.rpm**: check in Settings → About → Check for Updates, then select **Download**. On Windows and Linux, Mindwtr downloads the file for your processor, checks it against the `SHA256SUMS` list of the release, and saves it in your Downloads folder. Install it over your existing installation. If the file does not match, Mindwtr saves nothing and tells you. If the check cannot run, Mindwtr says so, and a second press downloads the file in your browser without the check. On macOS, the button opens the Homebrew page. You can also download every version from [Releases](https://github.com/dongdongbh/Mindwtr/releases).
 
 Your data is preserved between updates.
 

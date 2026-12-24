@@ -35,7 +35,7 @@ Settings is the one place to manage Areas on desktop, iOS and Android. On mobile
 
 ### Filter by Area
 
-The area switcher narrows Mindwtr to the areas you want to look at. On desktop it sits at the bottom of the sidebar; on mobile it is the control at the top left of the screen header.
+The area switcher narrows Mindwtr to the areas you want to look at. On desktop it sits at the top of the sidebar, under **Add Task**; on mobile it is the control at the top left of the screen header.
 
 Clicking an area cycles it through three states:
 

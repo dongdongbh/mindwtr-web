@@ -203,9 +203,10 @@ Die Zeitleiste ist standardmäßig deaktiviert: Aktivieren Sie sie unter **Einst
 
 Im Filter **Status** können Sie mehrere Status auswählen. Anfangs sind Eingang, Nächstes, Abwarten und Irgendwann ausgewählt. **Erledigt** umfasst auch archivierte erledigte Aufgaben, aber keine abgebrochenen Aufgaben; ihre erledigten oder archivierten Projekte bleiben als Kontext sichtbar.
 
-- Aufgaben mit nur einem Startdatum oder nur einem Fälligkeitsdatum zeigen eine kleine Markierung an diesem Tag
-- Aufgaben ohne Datum erscheinen hier nicht
-- Ein Projekt mit Startdatum oder Fälligkeitsdatum erhält einen eigenen durchgezogenen Balken, dicker als die Aufgabenbalken, über seinen Aufgaben, auch bevor diese Aufgaben eigene Daten haben; ist nur eines von beiden gesetzt, reicht der Balken bis zum frühesten Start- oder spätesten Fälligkeitsdatum dieser Aufgaben
+- Aufgaben mit nur einem Fälligkeitsdatum erscheinen an diesem Tag als Raute mit dem Titel daneben. Aufgaben mit nur einem Startdatum zeigen eine kleine runde Markierung
+- Aufgaben ohne Datum erscheinen hier nicht. Aktivieren Sie in der Werkzeugleiste **Show unscheduled**, um auch aktive Projekte ohne Datum aufzuführen; klicken Sie auf den Namen eines Projekts, um es zu öffnen und seine Daten festzulegen
+- Ein Projekt mit Startdatum oder Fälligkeitsdatum erhält einen eigenen durchgezogenen Balken, dicker als die Aufgabenbalken, über seinen Aufgaben, auch bevor diese Aufgaben eigene Daten haben; ist nur eines von beiden gesetzt, reicht der Balken bis zum frühesten Start- oder spätesten Fälligkeitsdatum dieser Aufgaben; ein Projekt mit nur einem Fälligkeitsdatum und ohne datierte Aufgaben erscheint als Raute
+- Klicken Sie auf den Pfeil vor einem Projektnamen, um dessen Aufgaben zu einem Balken einzuklappen. **Alle einklappen** und **Expand all** in der Werkzeugleiste klappen alle Projekte ein oder auf. Jedes Gerät merkt sich die eingeklappten Projekte und **Show unscheduled**
 - Eine senkrechte Linie markiert heute; die Ansicht öffnet darauf zentriert, zentriert beim Wechsel des Zooms erneut, und die Schaltfläche **Heute** springt dorthin zurück
 - Drei Zoomstufen – Tag, Woche und Monat – wechseln zwischen Detailgrad und Zeitraum
 

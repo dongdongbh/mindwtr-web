@@ -35,7 +35,7 @@ Les Paramètres sont le seul endroit où gérer les domaines sur ordinateur, iOS
 
 ### Filtrer par domaine
 
-Le filtre de domaine restreint Mindwtr aux domaines que vous voulez consulter. Sur l’ordinateur, il se trouve en bas de la barre latérale ; sur mobile, c’est le contrôle en haut à gauche de l’en-tête.
+Le filtre de domaine restreint Mindwtr aux domaines que vous voulez consulter. Sur l’ordinateur, il se trouve en haut de la barre latérale, sous **Ajouter une tâche** ; sur mobile, c’est le contrôle en haut à gauche de l’en-tête.
 
 Un clic sur un domaine le fait passer par trois états :
 

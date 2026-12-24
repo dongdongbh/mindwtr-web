@@ -203,9 +203,10 @@ Vista general del trabajo con fechas. Cada tarea con fechas se dibuja como una b
 
 El filtro **Estado** permite seleccionar varios estados. Inicialmente incluye Bandeja, Siguiente, En espera y Algún día/Tal vez. **Hecho** también incluye tareas completadas archivadas, pero excluye las canceladas; el contexto de sus proyectos completados o archivados sigue visible.
 
-- Las tareas que solo tienen fecha de inicio, o solo fecha de vencimiento, muestran una pequeña marca en ese día
-- Las tareas sin fechas no aparecen aquí
-- Un proyecto con fecha de inicio o de vencimiento recibe su propia barra sólida, más gruesa que las barras de tareas, encima de sus tareas, incluso antes de que esas tareas tengan fechas propias; si solo se define una de las dos, la barra llega hasta el inicio más temprano o el vencimiento más tardío de esas tareas
+- Las tareas que solo tienen fecha de vencimiento se muestran como un rombo en ese día, con el título al lado. Las tareas que solo tienen fecha de inicio muestran una pequeña marca redonda
+- Las tareas sin fechas no aparecen aquí. Activa **Mostrar sin programar** en la barra de herramientas para listar también los proyectos activos sin fechas; haz clic en el nombre de un proyecto para abrirlo y definir sus fechas
+- Un proyecto con fecha de inicio o de vencimiento recibe su propia barra sólida, más gruesa que las barras de tareas, encima de sus tareas, incluso antes de que esas tareas tengan fechas propias; si solo se define una de las dos, la barra llega hasta el inicio más temprano o el vencimiento más tardío de esas tareas; un proyecto que solo tiene fecha de vencimiento y ninguna tarea con fecha se muestra como un rombo
+- Haz clic en la flecha situada antes del nombre de un proyecto para plegar sus tareas en una sola barra. **Contraer todo** y **Expandir todo** en la barra de herramientas pliegan o abren todos los proyectos. Cada dispositivo recuerda los proyectos plegados y **Mostrar sin programar**
 - Una línea vertical marca hoy; la vista se abre centrada en ese punto, vuelve a centrarse al cambiar el zoom, y el botón **Hoy** vuelve a él
 - Tres niveles de zoom —día, semana y mes— cambian detalle por alcance
 

@@ -213,9 +213,10 @@ Overview of dated work across time. Each task with dates is drawn as a horizonta
 
 Use the **Status** filter to select several statuses. It starts with Inbox, Next, Waiting, and Someday. **Completed** also includes archived completed tasks, but excludes cancelled work; their completed or archived project context stays visible.
 
-- Tasks with only a start date, or only a due date, show a small marker on that day
-- Tasks without dates don't appear here
-- A project with a start date or a due date gets its own solid bar, thicker than the task bars, above its tasks, even before any of those tasks have dates of their own; when only one of the two is set, the bar reaches to the earliest start or latest due date among those tasks
+- Tasks with only a due date show as a diamond on that day, with the title beside it. Tasks with only a start date show a small round marker
+- Tasks without dates don't appear here. Turn on **Show unscheduled** in the toolbar to also list active projects without dates; click a project's name to open it and set its dates
+- A project with a start date or a due date gets its own solid bar, thicker than the task bars, above its tasks, even before any of those tasks have dates of their own; when only one of the two is set, the bar reaches to the earliest start or latest due date among those tasks; a project with only a due date and no dated tasks shows as a diamond
+- Click the arrow before a project name to fold its tasks into one bar. **Collapse all** and **Expand all** in the toolbar fold or open every project. Each device remembers the folded projects and **Show unscheduled**
 - A vertical line marks today; the view opens centered on it, re-centers when you change the zoom, and the **Today** button jumps back to it
 - Three zoom levels — day, week, and month — trade detail for range
 

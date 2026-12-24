@@ -130,7 +130,7 @@ Di solito Mindwtr risolve da solo i conflitti tra elementi. Se un’attività ch
 
 Che cosa fare:
 1. Apri **Impostazioni → Sincronizzazione** e controlla nello stato o nella cronologia dell’ultima sincronizzazione se ci sono conflitti.
-2. Se l’attività ricomparsa non ti serve ancora, eliminala di nuovo dopo che tutti i dispositivi hanno finito di sincronizzare.
+2. Se l’attività ricomparsa continua a non servirti, eliminala di nuovo dopo che tutti i dispositivi hanno finito di sincronizzare.
 3. Se i due dispositivi non sono ancora d’accordo, sincronizza a mano un dispositivo alla volta, poi tieni la versione che vuoi ed elimina o ripristina ancora una volta.
 4. Se devi recuperare dati più vecchi, usa **Impostazioni → Dati** o **Impostazioni → Sincronizzazione → Snapshot di ripristino** prima di fare altre modifiche. Su iPhone e iPad con la v1.4.0 o successive, gli snapshot di ripristino sono in **Impostazioni → Dati → Backup**.
 
@@ -170,7 +170,7 @@ Configurazione consigliata:
 Importante:
 - Sincronizza sia `data.json` **sia** `attachments/`. Gli allegati fanno parte dei dati sincronizzati.
 - Non spostare solo `data.json` senza `attachments/`, altrimenti metadati e file degli allegati possono disallinearsi.
-- Se «Ottimizza spazio» di iCloud scarica i file dal dispositivo, lascia che File li riscarichi prima di avviare una sincronizzazione manuale.
+- Se «Ottimizza spazio» di iCloud toglie i file dal dispositivo, lascia che File li scarichi di nuovo prima di avviare una sincronizzazione manuale.
 
 #### Segnalibri di file su iOS per Google Drive, OneDrive e altri provider di File
 
@@ -350,7 +350,7 @@ Dopo ogni sincronizzazione Mindwtr salva nelle impostazioni alcune statistiche:
 
 - **Conflitti**: il numero totale dei conflitti e un piccolo campione degli ID in conflitto
 - **Sfasamento degli orologi**: lo sfasamento massimo osservato tra le date e ore dei dispositivi
-- **Correzioni delle date**: quando `updatedAt < createdAt`, le date e ore vengono corrette durante l’unione
+- **Correzioni timestamp**: quando `updatedAt < createdAt`, le date e ore vengono corrette durante l’unione
 
 Puoi vedere questi dettagli in **Impostazioni → Sincronizzazione** (su computer e dispositivi mobili). Valori di sfasamento alti di solito indicano che gli orologi dei dispositivi non sono allineati.
 Su dispositivo mobile le voci della cronologia di sincronizzazione sono compresse per impostazione predefinita; tocca per espanderle.

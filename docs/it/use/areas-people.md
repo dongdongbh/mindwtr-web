@@ -27,7 +27,7 @@ Usa le Impostazioni quando vuoi gestire direttamente gli ambiti salvati.
 1. Apri **Impostazioni**.
 2. Apri **Gestisci**.
 3. Espandi **Ambiti**.
-4. Aggiungi un nuovo ambito, rinominane uno, cambiane o toglierne il colore, riordina o ordina l’elenco, oppure elimina un ambito che non usi più. Rinominare un ambito con il nome di un altro ambito unisce i due.
+4. Aggiungi un nuovo ambito, rinominane uno, cambiane o togline il colore, riordina o ordina l’elenco, oppure elimina un ambito che non usi più. Rinominare un ambito con il nome di un altro ambito unisce i due.
 
 Eliminare un ambito conserva le sue attività e i suoi progetti. Mindwtr li lascia senza assegnazione invece di eliminare il lavoro.
 

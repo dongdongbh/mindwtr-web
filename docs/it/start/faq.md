@@ -67,7 +67,7 @@ Se Mindwtr ti è utile, le possibilità di sostegno sono elencate nella [pagina 
 
 ### Come posso dare un parere sull’interfaccia senza mostrare le mie attività?
 
-Su computer o dispositivo mobile apri **Impostazioni → Dati → Apri la sandbox** per lavorare con attività e progetti fittizi. Puoi modificare gli esempi per schermate o registrazioni, poi **Ripristina** o **Esci** per tornare al tuo spazio di lavoro. I dettagli, comprese le impostazioni temporanee delle versioni più recenti, sono in [Registrare con dati di esempio](/it/data-sync/diagnostics-logs#record-with-sample-data). Controlla l’immagine prima di condividerla: la sandbox non nasconde le notifiche del sistema operativo né le altre app.
+Su computer o dispositivo mobile apri **Impostazioni → Dati → Apri la sandbox** per lavorare con attività e progetti fittizi. Puoi modificare gli esempi per schermate o registrazioni, poi usa **Ripristina** per riportarli com’erano o **Esci** per tornare al tuo spazio di lavoro. I dettagli, comprese le impostazioni temporanee delle versioni più recenti, sono in [Registrare con dati di esempio](/it/data-sync/diagnostics-logs#record-with-sample-data). Controlla l’immagine prima di condividerla: la sandbox non nasconde le notifiche del sistema operativo né le altre app.
 
 ### Posso aprire più finestre?
 

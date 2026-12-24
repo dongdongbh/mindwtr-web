@@ -43,7 +43,7 @@ Le importazioni precedenti sono state verificate il 9 agosto 2026 sul codice del
 1. Conserva l’esportazione originale e fai un nuovo [backup di Mindwtr](/it/data-sync/backup-restore) prima di importare.
 2. Controlla i conteggi e gli avvisi dell’anteprima. Annulla se i totali di progetti o attività non ti tornano.
 3. Dopo l’importazione, confronta con l’origine un progetto e qualche attività rappresentativa. Controlla titoli, progetto o stato, date, tag o contesti, note, checklist e ricorrenze.
-4. Se la conversione è sbagliata, tocca **Undo import** nel messaggio del risultato, oppure ripristina in seguito lo snapshot da **Impostazioni → Sincronizzazione → Snapshot di ripristino** (su iPhone e iPad con la v1.4.0 o successive, **Impostazioni → Dati → Backup → Snapshot di ripristino**), sistema l’esportazione di origine e riprova. Con alcune importazioni, importare due volte la stessa esportazione può duplicare le attività.
+4. Se la conversione è sbagliata, tocca **Annulla** nel messaggio del risultato, oppure ripristina in seguito lo snapshot da **Impostazioni → Sincronizzazione → Snapshot di ripristino** (su iPhone e iPad con la v1.4.0 o successive, **Impostazioni → Dati → Backup → Snapshot di ripristino**), sistema l’esportazione di origine e riprova. Con alcune importazioni, importare due volte la stessa esportazione può duplicare le attività.
 
 ## Altri modi per trasferire
 

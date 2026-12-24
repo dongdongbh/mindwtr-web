@@ -85,6 +85,8 @@ In einem größeren Fenster sehen Sie mehr auf einmal:
 
 Mit einer Hardware-Tastatur bewegen Sie sich mit den Tasten Nach oben und Nach unten durch die Liste, öffnen die Aufgabe mit der Eingabetaste und schließen sie mit Escape.
 
+Diese Layouts wurden auf Simulatoren und Emulatoren geprüft. Tests auf einem echten iPhone Duo, iPad, Galaxy Z Fold und Android-Tablet fehlen noch. Wenn auf Ihrem Gerät etwas falsch aussieht, [eröffnen Sie bitte ein Issue](https://github.com/dongdongbh/Mindwtr/issues/new/choose).
+
 ## Referenz
 
 Referenzeinträge können Kontexte behalten. Sie können diese anzeigen oder bearbeiten, ohne den Eintrag wieder in eine Aufgabe umzuwandeln.

@@ -85,6 +85,8 @@ Dans une fenêtre plus grande, vous voyez davantage d’éléments à la fois :
 
 Avec un clavier physique, les touches Haut et Bas parcourent la liste, Entrée ouvre la tâche et Échap la ferme.
 
+Ces dispositions ont été vérifiées sur des simulateurs et des émulateurs. Il manque encore des tests sur un iPhone Duo, un iPad, un Galaxy Z Fold et une tablette Android réels. Si quelque chose s’affiche mal sur votre appareil, [ouvrez un ticket](https://github.com/dongdongbh/Mindwtr/issues/new/choose).
+
 ## Référence
 
 Les éléments de Référence peuvent conserver des contextes. Vous pouvez les consulter ou les modifier sans reconvertir l’élément en tâche.

@@ -91,6 +91,8 @@ On a larger window you see more at once:
 
 With a hardware keyboard, the Up and Down keys move through the list, Return opens the task, and Escape closes it.
 
+These layouts were checked on simulators and emulators. Tests on a real iPhone Duo, iPad, Galaxy Z Fold and Android tablet are still missing. If something looks wrong on yours, please [open an issue](https://github.com/dongdongbh/Mindwtr/issues/new/choose).
+
 ## Reference
 
 Reference items can keep contexts. View or edit those contexts without changing the item back into a task.

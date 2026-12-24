@@ -85,6 +85,8 @@ Mindwtr 行動版在 iPhone 與 Android 上提供完整的 GTD 引導流程：�
 
 外接實體鍵盤時，上、下方向鍵可在清單中移動，Return 鍵開啟任務，Escape 鍵關閉任務。
 
+這些版面配置已在模擬器上檢查過。仍缺少實體 iPhone Duo、iPad、Galaxy Z Fold 與 Android 平板上的測試。若在你的裝置上顯示不正常，請[提出 issue](https://github.com/dongdongbh/Mindwtr/issues/new/choose)。
+
 ## 參考資料
 
 參考資料可以保留情境。你可以檢視或編輯這些情境，無需先將項目改回任務。

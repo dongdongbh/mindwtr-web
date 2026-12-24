@@ -85,6 +85,8 @@ En una ventana más grande ves más contenido a la vez:
 
 Con un teclado físico, las teclas Arriba y Abajo recorren la lista, Intro abre la tarea y Escape la cierra.
 
+Estos diseños se comprobaron en simuladores y emuladores. Aún faltan pruebas en un iPhone Duo, un iPad, un Galaxy Z Fold y una tableta Android reales. Si algo se ve mal en tu dispositivo, por favor, [abre una incidencia](https://github.com/dongdongbh/Mindwtr/issues/new/choose).
+
 ## Referencia
 
 Los elementos de Referencia pueden conservar contextos. Puedes verlos o editarlos sin convertir el elemento de nuevo en una tarea.

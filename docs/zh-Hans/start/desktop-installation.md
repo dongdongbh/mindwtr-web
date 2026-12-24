@@ -326,7 +326,7 @@ v1.3.2 之前，Windows 和 macOS 把这些文件都直接放在 `mindwtr` 目�
 - **Microsoft Store、Winget、Chocolatey、Homebrew、AUR**：只有当你的渠道已有新版本时才会显示更新提醒；请像往常一样使用包管理器更新（例如 `winget upgrade dongdongbh.Mindwtr`、`choco upgrade mindwtr`、`brew upgrade --cask mindwtr`）。
 - **Scoop**：Mindwtr 完全不会自动检查更新，因为任何 bucket 都可以提供清单，且更新由 Scoop 管理（`scoop update mindwtr`）。“设置 → 关于”中的手动检查仍然有效。
 - **Flatpak、Snap 和应用商店的自动更新**：更新会自动送达，因此 Mindwtr 不会显示提醒。
-- **直接下载、便携版、AppImage、.deb/.rpm**：在“设置 → 关于 → 检查更新”中检查，然后从 [Releases](https://github.com/dongdongbh/Mindwtr/releases) 下载新版本，并覆盖现有安装进行安装。
+- **直接下载、便携版、AppImage、.deb/.rpm**：在“设置 → 关于 → 检查更新”中检查，然后选择**下载**。在 Windows 和 Linux 上，Mindwtr 会下载文件，对照该发布版本的 `SHA256SUMS` 列表进行校验，并将其保存到你的“下载”文件夹中。请将其覆盖现有安装进行安装。如果文件不匹配，Mindwtr 不会保存任何内容，并会告知你。如果校验无法运行，Mindwtr 会说明情况，再次点击会在你的浏览器中下载文件，不进行校验。在 macOS 上，该按钮会打开 Homebrew 页面。你也可以从 [Releases](https://github.com/dongdongbh/Mindwtr/releases) 下载各个版本。
 
 更新不会影响你的数据。
 

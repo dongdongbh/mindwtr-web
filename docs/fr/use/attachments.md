@@ -38,7 +38,7 @@ Synchronisez puis ouvrez la pièce jointe sur un autre appareil à jour. Les dé
 - Ou faites glisser des fichiers depuis votre gestionnaire de fichiers sur un éditeur de tâche ouvert pour les joindre.
 - Pour un lien, collez une URL ou le chemin d’un fichier local.
 - Dans les pièces jointes d’une tâche, **Joindre une note Obsidian** n’apparaît qu’après l’activation de l’intégration Obsidian.
-- Collez une image, par exemple une capture d’écran, dans la description d’une tâche. Mindwtr l’enregistre comme pièce jointe et l’affiche dans la description. Sur mobile, l’image apparaît dans les pièces jointes plutôt que dans le texte.
+- Collez une image, par exemple une capture d’écran, dans la description d’une tâche. Mindwtr l’enregistre comme pièce jointe et l’affiche dans la description.
 - Collez une partie d’un e-mail ou d’une page web dans la description d’une tâche. À partir de v1.4.1, Mindwtr conserve les liens, le texte en gras et en italique, les listes, les titres et les citations en Markdown. Les images du texte copié sont enregistrées comme pièces jointes et affichées à leur place. Les images chargées depuis le web ne sont pas téléchargées : elles restent des liens, et les pixels de suivi sont omis. Les notes de projet et les notes de la section gardent aussi les images, comme pièces jointes du projet. Pendant le traitement de la boîte de réception, les images collées dans les notes deviennent des pièces jointes de l’élément. Appuyez sur **Ctrl+Maj+V** (**Cmd+Maj+V** sur macOS) pour coller uniquement du texte brut.
 
 À partir de v1.3.9, l’application de bureau ouvre normalement les documents locaux pris en charge et les dossiers. Pour les exécutables, scripts, raccourcis, paquets d’applications et types inconnus, elle ouvre leur dossier au lieu de les lancer. Les chemins réseau et de périphérique sont refusés ; copiez le fichier localement et joignez-le si nécessaire. La vérification porte sur le fichier réel, pas sur le titre affiché de la pièce jointe.
@@ -47,6 +47,7 @@ Synchronisez puis ouvrez la pièce jointe sur un autre appareil à jour. Les dé
 
 - Ouvrez une tâche.
 - Utilisez **Ajouter une pièce jointe** pour choisir un fichier ou ajouter un lien.
+- Collez une image, ou une partie d’un e-mail ou d’une page web, dans la description d’une tâche. Une image collée est enregistrée comme pièce jointe et affichée dans la description. Le texte collé conserve ses liens, le texte en gras et en italique, les listes, les titres et les citations en Markdown. Les images provenant du web deviennent des liens et ne sont pas téléchargées. Une image intégrée au texte copié est omise.
 - Les notes audio sont ajoutées automatiquement lorsque vous effectuez une capture vocale et que **Enregistrer les pièces jointes audio** est activé.
 
 **Ajouter un lien** permet de coller plusieurs liens à la fois sur ordinateur et mobile, à raison d’un lien par ligne. Collez des URL sur mobile ; l’ordinateur accepte aussi les chemins de fichiers locaux. Les lignes vides sont ignorées et les liens gardent leur ordre. Si une ligne est invalide, aucun lien n’est ajouté ; un message d’erreur indique cette ligne et le texte collé reste disponible pour la corriger. Dans un brouillon de tâche, utilisez **Enregistrer** ou **Annuler** comme d’habitude. Un chemin de fichier seul peut toujours contenir des espaces sur ordinateur.

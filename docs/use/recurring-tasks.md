@@ -34,11 +34,11 @@ For the last Monday–Friday date of each month, choose **Custom → Last → We
 
 ## Only in Certain Months
 
-On desktop, a daily, weekly, or monthly repeat can skip part of the year. Open the repeat settings, check **Only in these months**, and pick the months. For example, choose **Daily** with January for a task you do every day in January, or **Weekly** on Saturday with July for a summer chore. The month of the task's date is selected first.
+A daily, weekly, or monthly repeat can skip part of the year. On desktop, open the repeat settings and check **Only in these months**. On iPhone, iPad, and Android, open the repeat settings of the task, choose **Daily**, **Weekly**, or **Monthly**, and turn on **Only in these months**. Then pick the months. For example, choose **Daily** with January for a task you do every day in January, or **Weekly** on Saturday with July for a summer chore. The month of the task's date is selected first. At least one month must stay chosen. To repeat in every month again, turn the option off.
 
 Mindwtr skips the other months. A daily task limited to January that you complete on January 31 comes back on January 1 of the next year. **Ends** still stops the series on its date or after its count. A repeat cannot be limited to odd or even years yet, such as every day of January in 2027, 2029, and 2031.
 
-Update every device before you use this option. Mindwtr 1.4.0 and older keep the months on most edits, but their monthly **Custom** dialog drops them, and if one of them completes the task, the next task repeats in every month. The mobile apps show the limit and keep it; choosing months on mobile comes in a later update.
+Update every device before you use this option. Mindwtr 1.4.0 and older keep the months on most edits, but their monthly **Custom** dialog drops them, and if one of them completes the task, the next task repeats in every month.
 
 ## Short Months and the End of the Month
 

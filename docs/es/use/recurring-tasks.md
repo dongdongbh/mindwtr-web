@@ -32,11 +32,11 @@ Para repetir una tarea el último día de lunes a viernes de cada mes, elige **P
 
 ## Solo en ciertos meses
 
-En el escritorio, una repetición diaria, semanal o mensual puede saltarse parte del año. Abre los ajustes de repetición, marca **Solo en estos meses** y elige los meses. Por ejemplo, elige **Diaria** con enero para una tarea que haces cada día de enero, o **Semanal** el sábado con julio para una tarea de verano. El mes de la fecha de la tarea aparece seleccionado primero.
+Una repetición diaria, semanal o mensual puede saltarse parte del año. En el escritorio, abre los ajustes de repetición y marca **Solo en estos meses**. En iPhone, iPad y Android, abre los ajustes de repetición de la tarea, elige **Diaria**, **Semanal** o **Mensual** y activa **Solo en estos meses**. Después elige los meses. Por ejemplo, elige **Diaria** con enero para una tarea que haces cada día de enero, o **Semanal** el sábado con julio para una tarea de verano. El mes de la fecha de la tarea aparece seleccionado primero. Al menos un mes debe permanecer seleccionado. Para volver a repetir todos los meses, desactiva la opción.
 
 Mindwtr se salta los demás meses. Una tarea diaria limitada a enero que completas el 31 de enero vuelve el 1 de enero del año siguiente. **Termina** sigue deteniendo la serie en su fecha o tras su número de veces. Todavía no se puede limitar una repetición a años pares o impares, como cada día de enero de 2027, 2029 y 2031.
 
-Actualiza todos los dispositivos antes de usar esta opción. Mindwtr 1.4.0 y versiones anteriores conservan los meses en la mayoría de las ediciones, pero su diálogo mensual **Personalizada** los quita, y si una de ellas completa la tarea, la siguiente tarea se repite todos los meses. Las apps móviles muestran el límite y lo conservan; elegir meses en el móvil llegará en una actualización posterior.
+Actualiza todos los dispositivos antes de usar esta opción. Mindwtr 1.4.0 y versiones anteriores conservan los meses en la mayoría de las ediciones, pero su diálogo mensual **Personalizada** los quita, y si una de ellas completa la tarea, la siguiente tarea se repite todos los meses.
 
 ## Meses cortos y el fin de mes
 

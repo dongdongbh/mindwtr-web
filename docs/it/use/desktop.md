@@ -488,7 +488,7 @@ Mindwtr invia notifiche sul computer per aiutarti a restare in carreggiata:
 
 ### Tipi di notifiche
 
-- **Promemoria delle scadenze**: avvisi quando le attività scadono
+- **Promemoria scadenza**: avvisi quando le attività scadono
 - **Avvisi dell’ora di inizio**: ti ricordano quando è ora di cominciare
 - **Promemoria delle attività ricorrenti**: notifiche per gli elementi ricorrenti
 
@@ -698,7 +698,7 @@ Con ogni combinazione, `s` seguito da una lettera imposta direttamente lo stato 
 Apri le Impostazioni dalla barra laterale.
 
 ### Generali
-- **Aspetto**: Sistema, Chiaro, Scuro, E-Ink, Nord, Catppuccin Macchiato, Dracula, Gruvbox Light, Gruvbox Dark, Seppia o OLED / Midnight. Scegli **Sistema (chiaro / OLED scuro)** per avere la normale tavolozza chiara in modalità chiara e OLED in modalità scura. **OLED / Midnight** resta nero in entrambe le modalità.
+- **Aspetto**: Sistema, Chiaro, Scuro, E-Ink, Nord, Catppuccin Macchiato, Dracula, Gruvbox Light, Gruvbox Dark, Seppia o OLED / Mezzanotte. Scegli **Sistema (chiaro / OLED scuro)** per avere la normale tavolozza chiara in modalità chiara e OLED in modalità scura. **OLED / Mezzanotte** resta nero in entrambe le modalità.
 - **Carattere**: scegli un qualsiasi carattere installato su questo computer, oppure tieni quello predefinito dell’app. Fai clic sul campo per scorrere l’elenco o inizia a scrivere per restringerlo. L’elenco viene dal sistema operativo, e un carattere scelto e poi disinstallato torna a quello predefinito.
 - **Densità**: righe delle liste Comode, Compatte o Condensate
 - **Lingua**: 24 lingue: inglese, cinese (semplificato), cinese (tradizionale), hindi, spagnolo, arabo, francese, portoghese (Brasile), russo, tedesco, giapponese, persiano, vietnamita, turco, coreano, italiano, polacco, olandese, ceco, svedese, danese, ungherese, ucraino e indonesiano
@@ -742,10 +742,10 @@ I riepiloghi del mattino e della sera hanno interruttori propri. Funzionano anch
 
 **Backend di sincronizzazione:**
 - **Sincronizzazione cloud**: Dropbox nelle versioni compatibili, più iCloud su macOS dove disponibile
-- **Sincronizzazione con cartella / file**: sincronizzazione tramite un file JSON o una cartella condivisi (Google Drive, Syncthing, OneDrive, ecc.)
+- **Sincronizzazione cartella / file**: sincronizzazione tramite un file JSON o una cartella condivisi (Google Drive, Syncthing, OneDrive, ecc.)
 - **Avanzate / server personalizzato**: WebDAV o Mindwtr Cloud self-hosted
 
-**Opzioni di sincronizzazione delle impostazioni:**
+**Opzioni di sincronizzazione impostazioni:**
 - Scegli quali preferenze sincronizzare tra i dispositivi (tema, lingua e formato della data, impostazioni GTD predefinite, URL dei calendari esterni, impostazioni dell’IA, filtri salvati)
 - Chiavi API, URL personalizzati degli endpoint IA (compreso quello del riconoscimento vocale), parametri aggiuntivi delle richieste e percorsi dei modelli locali non vengono mai sincronizzati; inserisci un endpoint personalizzato una volta su ogni dispositivo
 

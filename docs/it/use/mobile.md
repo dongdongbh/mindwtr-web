@@ -512,15 +512,15 @@ Tocca **Elabora Inbox** per avviare la procedura di elaborazione:
    - Sì → Fallo subito e segnalo come completato
    - No → Continua
 
-3. **Chi deve farlo?**
+3. **Chi dovrebbe farlo?**
    - La farò io → Sposta in Prossimi passi
    - Delega → Sposta in In attesa
 
-4. **Dove lo farai?** (facoltativo)
+4. **Dove la farai?** (facoltativo)
    - Scegli i contesti (@home, @work, ecc.)
    - Aggiungi contesti personalizzati
 
-5. **Assegnare un progetto?** (facoltativo)
+5. **Assegnare a un progetto?** (facoltativo)
    - Scegli un progetto o salta
    - Oppure scegli **Sì, trasformalo in progetto** quando la cattura contiene più azioni: dai un nome al progetto e definisci il suo prossimo passo. Le altre azioni che scrivi tornano nella Inbox con il progetto già collegato, pronte per essere elaborate a loro volta
 
@@ -849,7 +849,7 @@ Mindwtr invia notifiche per aiutarti a restare in carreggiata.
 
 ### Tipi di notifiche
 
-- **Promemoria delle scadenze**: avvisi quando le attività scadono
+- **Promemoria scadenza**: avvisi quando le attività scadono
 - **Avvisi dell’ora di inizio**: ti ricordano quando è ora di cominciare
 - **Promemoria delle attività ricorrenti**: notifiche per gli elementi ricorrenti
 
@@ -914,7 +914,7 @@ Dalla v1.3.4, Android scarta i promemoria singoli che arrivano con più di 24 or
 
 ### Generali
 
-- **Aspetto**: Sistema, Chiaro, Scuro, Material 3 (chiaro), Material 3 (scuro), E-Ink, Nord, Catppuccin Macchiato, Dracula, Gruvbox Light, Gruvbox Dark, Seppia o OLED / Midnight. Scegli **Sistema (chiaro / OLED scuro)** per avere la normale tavolozza chiara in modalità chiara e OLED in modalità scura. **OLED / Midnight** resta nero in entrambe le modalità.
+- **Aspetto**: Sistema, Chiaro, Scuro, Material 3 (chiaro), Material 3 (scuro), E-Ink, Nord, Catppuccin Macchiato, Dracula, Gruvbox Light, Gruvbox Dark, Seppia o OLED / Mezzanotte. Scegli **Sistema (chiaro / OLED scuro)** per avere la normale tavolozza chiara in modalità chiara e OLED in modalità scura. **OLED / Mezzanotte** resta nero in entrambe le modalità.
 - **Lingua**: 24 lingue: inglese, cinese (semplificato), cinese (tradizionale), hindi, spagnolo, arabo, francese, portoghese (Brasile), russo, tedesco, giapponese, persiano, vietnamita, turco, coreano, italiano, polacco, olandese, ceco, svedese, danese, ungherese, ucraino e indonesiano
 - **Formato data**: su iOS, **Sistema** usa le preferenze di data breve gregoriana supportate dal dispositivo. Dopo aver cambiato la preferenza del dispositivo, torna in Mindwtr per aggiornare le date delle attività e l’anteprima nelle Impostazioni. Un formato esplicito ha la precedenza su Sistema; gli schemi non supportati usano il formato di riserva della lingua.
 - **Blocco app**: chiede il blocco del dispositivo (impronta, volto o codice) quando apri Mindwtr o ci torni. Protegge ciò che l’app mostra, non il database sul telefono. Con il blocco app attivo, **Richiedi lo sblocco** stabilisce quanto tempo Mindwtr può restare in background prima di chiederlo di nuovo: **Subito** (predefinito), **Dopo 1 minuto**, **Dopo 5 minuti** o **Dopo 15 minuti**. Aprire Mindwtr dopo che è stato chiuso lo chiede sempre. Questa impostazione resta su questo telefono. Non si sincronizza, e ripristinare un backup non la cambia.
@@ -971,7 +971,7 @@ La configurazione della sincronizzazione è in [Dati e sincronizzazione](/it/dat
 
 **Backend di sincronizzazione:**
 - **Sincronizzazione cloud**: Dropbox nelle versioni compatibili, più iCloud su iOS dove disponibile
-- **Sincronizzazione con cartella / file**: sincronizzazione tramite un file JSON o una cartella condivisi (Google Drive, Syncthing, OneDrive, ecc.)
+- **Sincronizzazione cartella / file**: sincronizzazione tramite un file JSON o una cartella condivisi (Google Drive, Syncthing, OneDrive, ecc.)
 - **Avanzate / server personalizzato**: WebDAV o Mindwtr Cloud self-hosted
 
 **Altre opzioni:**
@@ -982,7 +982,7 @@ La configurazione della sincronizzazione è in [Dati e sincronizzazione](/it/dat
 - **Esporta CSV di Mindwtr**: salva un’esportazione delle attività adatta ai fogli di calcolo, che si può reimportare senza duplicare le attività esistenti
 - **Esporta TaskNotes**: salva in un file ZIP un file Markdown per ogni attività, per il plugin TaskNotes di Obsidian
 - **Importazione da Promemoria di Apple**: scegli una lista di Promemoria e importa nella Inbox i promemoria non completati. I promemoria importati restano in Promemoria di Apple, a meno che tu non attivi **Elimina i promemoria importati**; quelli già importati, completati o senza titolo vengono saltati. Un interruttore **Importa automaticamente** avvia l’importazione ogni volta che Mindwtr si apre.
-- **Opzioni di sincronizzazione delle impostazioni**: scegli quali preferenze sincronizzare tra i dispositivi (tema, lingua e formato della data, impostazioni GTD predefinite, URL dei calendari esterni, impostazioni dell’IA e filtri salvati). Chiavi API, URL personalizzati degli endpoint IA (compreso quello del riconoscimento vocale), parametri aggiuntivi delle richieste e percorsi dei modelli locali non vengono mai sincronizzati. Inserisci un endpoint personalizzato una volta su ogni dispositivo.
+- **Opzioni di sincronizzazione impostazioni**: scegli quali preferenze sincronizzare tra i dispositivi (tema, lingua e formato della data, impostazioni GTD predefinite, URL dei calendari esterni, impostazioni dell’IA e filtri salvati). Chiavi API, URL personalizzati degli endpoint IA (compreso quello del riconoscimento vocale), parametri aggiuntivi delle richieste e percorsi dei modelli locali non vengono mai sincronizzati. Inserisci un endpoint personalizzato una volta su ogni dispositivo.
 
 **Opzioni GTD:**
 - **Limite delle scelte di oggi**: scegli quante attività si possono segnare tra le scelte di oggi.

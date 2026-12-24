@@ -19,7 +19,7 @@ Poiché viene riscritto, la sua dimensione può anche *diminuire* da un’esecuz
 
 - **Scadenza delle tracce di eliminazione**: le registrazioni delle eliminazioni vengono tolte dopo il periodo di conservazione (90 giorni per impostazione predefinita).
 - **Svuotamento del Cestino**: l’eliminazione definitiva (di un singolo elemento o di tutto il Cestino) toglie subito i dati e lascia solo una traccia di eliminazione fino alla fine del periodo di conservazione.
-- **Pulizia degli allegati**: i metadati degli allegati orfani e i trasferimenti in sospeso ormai vecchi vengono tolti con un numero limitato di tentativi (in Impostazioni → Dati c’è anche una pulizia manuale).
+- **Pulizia allegati**: i metadati degli allegati orfani e i trasferimenti in sospeso ormai vecchi vengono tolti con un numero limitato di tentativi (in Impostazioni → Dati c’è anche una pulizia manuale).
 - **Conservazione dell’archivio facoltativa**: Impostazioni → Dati → Conservazione dell’archivio è impostata per impostazione predefinita su **Mai**. Un numero intero positivo di giorni, confermato, elimina definitivamente dopo quel periodo le attività e i progetti archiviati idonei. Attivarla o accorciarla richiede una conferma; gli archivi più vecchi che ricevono una data ora hanno un periodo completo, e i progetti attivi, i contenuti più recenti e le modifiche contemporanee impediscono una pulizia anticipata. Questa impostazione e i segni di eliminazione si sincronizzano, ma i backup e la cronologia del provider sono un’altra cosa.
 
 ## Perché un solo file invece di un archivio separato

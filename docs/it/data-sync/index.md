@@ -318,7 +318,7 @@ Le opzioni disponibili comprendono:
 - **Aspetto** (tema)
 - **Lingua e formato della data**
 - **Preferenze GTD** (orario di pianificazione predefinito, limite delle scelte di oggi, layout dell’editor delle attività)
-- **URL dei calendari esterni** (abbonamenti ICS)
+- **URL calendari esterni** (abbonamenti ICS)
 - **Impostazioni dell’IA** (modelli e provider)
 - **Filtri salvati** (filtri predefiniti di Adesso)
 
@@ -349,7 +349,7 @@ La conservazione dell’archivio (disponibile dalla v1.3.4, spenta per impostazi
 Dopo ogni sincronizzazione Mindwtr salva nelle impostazioni alcune statistiche:
 
 - **Conflitti**: il numero totale dei conflitti e un piccolo campione degli ID in conflitto
-- **Sfasamento degli orologi**: lo sfasamento massimo osservato tra le date e ore dei dispositivi
+- **Sfasamento orologio**: lo sfasamento massimo osservato tra le date e ore dei dispositivi
 - **Correzioni timestamp**: quando `updatedAt < createdAt`, le date e ore vengono corrette durante l’unione
 
 Puoi vedere questi dettagli in **Impostazioni → Sincronizzazione** (su computer e dispositivi mobili). Valori di sfasamento alti di solito indicano che gli orologi dei dispositivi non sono allineati.

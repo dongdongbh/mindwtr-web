@@ -240,7 +240,7 @@ Sì, entrambi:
 
 - La **data di inizio** rimanda un’attività: un inizio futuro la tiene fuori da Adesso e da Prossimi passi, e l’attività ricompare con il suo stato quando arriva la data. Adesso mostra in anteprima, nella sezione di sola lettura **In arrivo**, le attività rimandate che compariranno nei prossimi 7 giorni, con la data in cui ciascuna comparirà; per vedere quelle più lontane usa **Progetti** o **Cerca**.
 - La **data di revisione** funziona da scadenzario: quando arriva, Mindwtr ti ripropone l’attività perché tu la riconsideri. Non cambia nulla finché non decidi.
-- L’**anticipo dell’inizio** lega l’inizio alla scadenza (per esempio, l’attività diventa visibile due giorni prima della scadenza).
+- L’**anticipo inizio** lega l’inizio alla scadenza (per esempio, l’attività diventa visibile due giorni prima della scadenza).
 
 Vedi [Date e stato](/it/use/gtd-workflow#dates-vs-status).
 
@@ -364,7 +364,7 @@ Mindwtr offre combinazioni di tasti predefinite in stile Vim ed Emacs. Premi `?`
 
 ### Come cambio il tema?
 
-Vai in Impostazioni → Aspetto. Scegli Sistema, Chiaro, Scuro, E-Ink, Nord, Catppuccin Macchiato, Dracula, Gruvbox Light, Gruvbox Dark, Seppia o OLED / Midnight. Scegli **Sistema (chiaro / OLED scuro)** per avere la normale tavolozza chiara in modalità chiara e OLED in modalità scura. **OLED / Midnight** resta nero in entrambe le modalità.
+Vai in Impostazioni → Aspetto. Scegli Sistema, Chiaro, Scuro, E-Ink, Nord, Catppuccin Macchiato, Dracula, Gruvbox Light, Gruvbox Dark, Seppia o OLED / Mezzanotte. Scegli **Sistema (chiaro / OLED scuro)** per avere la normale tavolozza chiara in modalità chiara e OLED in modalità scura. **OLED / Mezzanotte** resta nero in entrambe le modalità.
 
 ### Come sincronizzo con il telefono?
 

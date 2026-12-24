@@ -290,6 +290,8 @@ El proyecto incluye un flujo de trabajo de GitHub Actions que compila y publica 
 - `ghcr.io/dongdongbh/mindwtr-app:latest`
 - `ghcr.io/dongdongbh/mindwtr-cloud:latest`
 
+Ambas imágenes se compilan para `linux/amd64` y `linux/arm64`. Cada versión recibe también una etiqueta con su número de versión. Desde la versión 1.4.1, la imagen de Cloud `ghcr.io/dongdongbh/mindwtr-cloud:1.4.1` contiene solo el servidor. Ocupa unos 190 MB en disco en lugar de 1,8 GB, y la descarga es de unos 61 MB en lugar de 386 MB. También se detiene limpiamente en menos de un segundo cuando Docker la para. Tu archivo Compose, el puerto y la carpeta de datos siguen siendo los mismos.
+
 Las compilaciones preliminares están disponibles con la etiqueta flotante `beta`, que siempre apunta a la versión más reciente (candidata o estable), o se pueden fijar por versión, por ejemplo, `ghcr.io/dongdongbh/mindwtr-app:1.2.0-rc.1`. `latest` siempre permanece en la versión estable. Consulta [Únete a los canales beta](/es/start/beta-channels) para conocer las demás plataformas.
 
 El archivo `docker/compose.yaml` está configurado para usar estas imágenes de forma predeterminada, lo que facilita obtener la versión más reciente sin compilarla localmente.

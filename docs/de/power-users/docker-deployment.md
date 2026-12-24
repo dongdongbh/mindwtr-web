@@ -290,6 +290,8 @@ Das Projekt enthält einen GitHub-Actions-Workflow, der Images automatisch baut 
 - `ghcr.io/dongdongbh/mindwtr-app:latest`
 - `ghcr.io/dongdongbh/mindwtr-cloud:latest`
 
+Beide Images werden für `linux/amd64` und `linux/arm64` gebaut. Jedes Release erhält außerdem einen Tag mit seiner Versionsnummer. Ab Version 1.4.1 enthält das Cloud-Image `ghcr.io/dongdongbh/mindwtr-cloud:1.4.1` nur noch den Server. Es belegt auf der Festplatte etwa 190 MB statt 1,8 GB, und der Download umfasst etwa 61 MB statt 386 MB. Außerdem beendet es sich sauber in weniger als einer Sekunde, wenn Docker es stoppt. Ihre Compose-Datei, der Port und der Datenordner bleiben unverändert.
+
 Vorabversionen sind unter dem beweglichen Tag `beta` verfügbar, der immer auf die neueste Veröffentlichung (Release Candidate oder stabile Version) verweist, oder über eine feste Version, z. B. `ghcr.io/dongdongbh/mindwtr-app:1.2.0-rc.1`. `latest` bleibt stets bei der stabilen Version. Weitere Plattformen finden Sie unter [An den Beta-Kanälen teilnehmen](/de/start/beta-channels).
 
 Die Datei `docker/compose.yaml` ist standardmäßig für diese Images konfiguriert, sodass Sie die neueste Version einfach abrufen können, ohne lokal zu bauen.

@@ -290,6 +290,8 @@ docker build -f docker/cloud/Dockerfile -t mindwtr-cloud .
 - `ghcr.io/dongdongbh/mindwtr-app:latest`
 - `ghcr.io/dongdongbh/mindwtr-cloud:latest`
 
+這兩個映像皆針對 `linux/amd64` 與 `linux/arm64` 組建。每個發布版本也會加上對應版本號碼的標籤。從 1.4.1 版起，Cloud 映像 `ghcr.io/dongdongbh/mindwtr-cloud:1.4.1` 僅包含伺服器本身。它在磁碟上約佔 190 MB，而非 1.8 GB；下載大小約為 61 MB，而非 386 MB。當 Docker 停止它時，它也能在不到一秒內乾淨停止。你的 Compose 檔案、連接埠與資料資料夾皆維持不變。
+
 預發行組建可使用浮動的 `beta` tag；它永遠指向最新發行版本（release candidate 或 stable）。也可使用特定版本，例如 `ghcr.io/dongdongbh/mindwtr-app:1.2.0-rc.1`。`latest` 永遠維持在 stable。其他平台請參閱[加入測試版管道](/zh-Hant/start/beta-channels)。
 
 `docker/compose.yaml` 檔案預設已設定使用這些 image，因此無須在本機組建，也能輕鬆拉取最新版本。

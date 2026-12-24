@@ -16,7 +16,7 @@ Rejoignez le programme de test ouvert Google Play, puis effectuez les mises à j
 - [Rejoindre depuis Android](https://play.google.com/store/apps/details?id=tech.dongdongbh.mindwtr)
 - [Rejoindre depuis le web](https://play.google.com/apps/testing/tech.dongdongbh.mindwtr)
 
-Pour quitter ensuite la bêta, revenez au même lien et choisissez **Quitter le programme**. Si vous la quittez pendant la bêta 1.4.0, la version candidate reste sur votre téléphone jusqu’à la sortie de la version stable 1.4.0.
+Pour quitter ensuite la bêta, revenez au même lien et choisissez **Quitter le programme**. La version de test reste sur votre téléphone jusqu’à la sortie d’une version stable plus récente.
 
 ## iOS, iPadOS et macOS — TestFlight
 
@@ -26,7 +26,7 @@ Installez TestFlight, puis rejoignez la bêta de Mindwtr :
 
 Pour quitter TestFlight sur Mac, retirez Mindwtr de TestFlight et réinstallez la version stable depuis le Mac App Store.
 
-Sur iPhone et iPad, la bêta 1.4.0 est la nouvelle app native, et ce passage est sans retour. Restez sur TestFlight jusqu’à l’arrivée de 1.4.0 sur l’App Store. N’installez pas la version de l’App Store par-dessus la version TestFlight.
+Sur iPhone et iPad, les versions 1.4.0 et ultérieures sont l’app native, et le passage depuis 1.3.x est sans retour. N’installez jamais une version plus ancienne par-dessus une version plus récente. Avant de passer de TestFlight à l’App Store, vérifiez que la version de l’App Store n’est pas plus ancienne que votre version TestFlight.
 
 ## Windows — bêta Microsoft Store
 

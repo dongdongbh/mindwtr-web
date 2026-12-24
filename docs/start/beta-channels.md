@@ -16,7 +16,7 @@ Join the Google Play open testing track, then update through the Play Store as n
 - [Join on Android](https://play.google.com/store/apps/details?id=tech.dongdongbh.mindwtr)
 - [Join on the web](https://play.google.com/apps/testing/tech.dongdongbh.mindwtr)
 
-To leave the beta later, return to the same testing link and choose **Leave the test**. If you leave during the 1.4.0 beta, the release candidate stays on your phone until 1.4.0 stable ships.
+To leave the beta later, return to the same testing link and choose **Leave the test**. The test version stays on your phone until a newer stable version ships.
 
 ## iOS, iPadOS, and macOS - TestFlight
 
@@ -26,7 +26,7 @@ Install TestFlight, then join the Mindwtr beta:
 
 To leave TestFlight on a Mac, remove Mindwtr from TestFlight and reinstall the stable version from the Mac App Store.
 
-On iPhone and iPad, the 1.4.0 beta is the new native app, and the move is one way. Stay on TestFlight until 1.4.0 reaches the App Store. Do not install the App Store version over the TestFlight build.
+On iPhone and iPad, version 1.4.0 and later is the native app, and the change from 1.3.x is one way. Never install an older version over a newer one. Before you move from TestFlight to the App Store, check that the App Store version is not older than your TestFlight build.
 
 ## Windows - Microsoft Store Beta
 

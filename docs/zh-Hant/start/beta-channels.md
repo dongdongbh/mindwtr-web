@@ -16,7 +16,7 @@ Mindwtr 會在正式穩定版發行前，先發布 beta 與候選發行版組建
 - [在 Android 上加入](https://play.google.com/store/apps/details?id=tech.dongdongbh.mindwtr)
 - [透過網頁加入](https://play.google.com/apps/testing/tech.dongdongbh.mindwtr)
 
-日後若要退出測試版，請返回同一個測試連結並選擇**退出測試**。若在 1.4.0 測試期間退出，候選版本會保留在手機上，直到 1.4.0 穩定版發布。
+日後若要退出測試版，請返回同一個測試連結並選擇**退出測試**。測試版本會保留在手機上，直到有更新的穩定版發布。
 
 ## iOS、iPadOS 與 macOS - TestFlight
 
@@ -26,7 +26,7 @@ Mindwtr 會在正式穩定版發行前，先發布 beta 與候選發行版組建
 
 若要在 Mac 上退出 TestFlight，請從 TestFlight 移除 Mindwtr，再從 Mac App Store 重新安裝穩定版。
 
-在 iPhone 與 iPad 上，1.4.0 測試版是全新的原生 App，轉移無法回復。請繼續使用 TestFlight，直到 1.4.0 在 App Store 上架。請勿在 TestFlight 版本上安裝 App Store 版本。
+在 iPhone 與 iPad 上，1.4.0 及更新版本是原生 App，從 1.3.x 轉移無法回復。切勿在較新的版本上安裝較舊的版本。從 TestFlight 切換到 App Store 之前，請確認 App Store 版本不低於你的 TestFlight 版本。
 
 ## Windows - Microsoft Store 測試版
 

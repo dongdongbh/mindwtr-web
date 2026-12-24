@@ -471,6 +471,7 @@ La même procédure s’applique. Évitez d’effectuer des modifications simult
 ## Liste de contrôle de dépannage
 
 - **Vérifiez que `data.json` existe** dans votre dossier de synchronisation et qu’il est mis à jour.
+- **Lisez le message de configuration.** Lorsque vous configurez WebDAV, le Cloud auto-hébergé, Dropbox ou la synchronisation de fichiers et que l’emplacement ne contient pas encore de données, Mindwtr indique « Aucune donnée Mindwtr n’a été trouvée à cet emplacement de synchronisation ». C’est normal sur votre premier appareil. Sur un deuxième appareil, vérifiez que l’adresse, le dossier ou le compte est le même que sur le premier. Le message n’arrête pas la configuration.
 - **Attendez que Syncthing termine complètement la synchronisation** avant d’ouvrir Mindwtr sur le deuxième appareil.
 - **Utilisez « Synchroniser » manuellement** dans les Réglages si vous souhaitez un envoi/une récupération immédiat.
 - **Recherchez les dossiers de pièces jointes en double** (`attachments (1)`, etc.) et fusionnez-les.

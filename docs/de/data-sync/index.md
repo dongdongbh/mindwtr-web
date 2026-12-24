@@ -470,6 +470,7 @@ Das gleiche Verfahren gilt. Gleichzeitige Bearbeitung auf mehreren Geräten verm
 ## Fehlerbehebungscheckliste
 
 - **Prüfen, ob `data.json` existiert** und im Synchronisierungsordner aktualisiert wird.
+- **Meldung bei der Einrichtung lesen.** Wenn Sie WebDAV, selbst gehostete Cloud, Dropbox oder Dateisynchronisierung einrichten und der Speicherort noch keine Daten enthält, meldet Mindwtr „An diesem Sync-Speicherort wurden keine Mindwtr-Daten gefunden“. Auf Ihrem ersten Gerät ist das normal. Prüfen Sie auf einem zweiten Gerät, ob Adresse, Ordner oder Konto dieselben sind wie auf dem ersten. Die Meldung hält die Einrichtung nicht auf.
 - **Syncthing vollständig synchronisieren lassen**, bevor Mindwtr auf dem zweiten Gerät geöffnet wird.
 - Für einen sofortigen Abruf oder Upload unter „Einstellungen“ manuell **Synchronisieren** verwenden.
 - Nach **doppelten Anhangsordnern** (`attachments (1)` usw.) suchen und sie zusammenführen.

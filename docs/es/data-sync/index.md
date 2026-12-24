@@ -481,6 +481,7 @@ Se aplica el mismo flujo de trabajo. Evita editar simultáneamente en varios dis
 ## Lista de comprobación para solucionar problemas
 
 - **Confirma que `data.json` existe** en tu carpeta de sincronización y se está actualizando.
+- **Lee el mensaje de configuración.** Cuando configuras WebDAV, Cloud autohospedado, Dropbox o Sincronización de archivos y la ubicación aún no tiene datos, Mindwtr dice «No se encontraron datos de Mindwtr en esta ubicación de sincronización». Esto es normal en tu primer dispositivo. En un segundo dispositivo, comprueba que la dirección, la carpeta o la cuenta sean las mismas que en el primero. El mensaje no detiene la configuración.
 - **Espera a que Syncthing termine de sincronizar** antes de abrir Mindwtr en el segundo dispositivo.
 - **Usa «Sincronizar» manualmente** en Ajustes si quieres enviar y obtener cambios de inmediato.
 - **Busca carpetas de archivos adjuntos duplicadas** (`attachments (1)`, etc.) y combínalas.

@@ -49,6 +49,7 @@ export default {
       attachments: "Archivos adjuntos",
       reusableLists: "Listas reutilizables",
       pomodoroFocus: "Foco Pomodoro",
+      eisenhowerMatrix: "Matriz de Eisenhower",
       markdownLinks: "Enlaces Markdown"
     },
     dataSync: {

@@ -38,6 +38,7 @@ export const SIDEBAR_SECTIONS = [
       ["attachments", "/use/attachments"],
       ["reusableLists", "/use/reusable-lists"],
       ["pomodoroFocus", "/use/pomodoro-focus"],
+      ["eisenhowerMatrix", "/use/eisenhower-matrix"],
       ["markdownLinks", "/use/markdown-links"]
     ]
   },

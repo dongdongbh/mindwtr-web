@@ -359,6 +359,8 @@ La estimación de tiempo y la energía son filtros y opciones de agrupación de 
 
 **Agrupar próximas acciones por** solo agrupa Próximas acciones; no Foco de hoy, Hoy, Revisión pendiente ni Próximas.
 
+**Matriz de Eisenhower** (disponible mientras el interruptor Matriz de Eisenhower está activado en Ajustes → GTD → Funciones) reúne Hoy y Próximas acciones en una sola sección Próximas acciones, encima de Revisión pendiente, dividida en cuatro cuadrantes según la prioridad: Urgente es **Importante y urgente**, Alta es **Importante, no urgente**, Media es **Urgente, no importante** y Baja es **Ninguna**. Consulta [Matriz de Eisenhower](/es/use/eisenhower-matrix) para ver todas las reglas.
+
 ### Filtrar por contexto
 
 1. Ve a la vista **Enfoque** o **Contextos**

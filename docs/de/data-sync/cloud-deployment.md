@@ -277,13 +277,64 @@ Sicheres schrittweises Verfahren:
 
 ## Token-Rotation
 
-Empfohlener Ablauf:
+Jedes Konto hat einen Kontoschlüssel: den sha256-Hash des ersten Tokens des Kontos. Der Server speichert die Datendatei, die Anhänge, den Kalender-Feed und die Erfassungs-Tokens des Kontos unter diesem Schlüssel.
 
-1. Neues Token neben dem alten zu `MINDWTR_CLOUD_AUTH_TOKENS` hinzufügen.
-2. Clients auf das neue Token umstellen.
-3. Altes Token nach dem Migrationsfenster entfernen. Mit dem Token endet auch sein veröffentlichter Kalender-Feed: Die Feed-URL antwortet ab dann mit 404, und der Server löscht den gespeicherten Feed-Zustand beim nächsten Neustart — Abonnenten brauchen eine neue Feed-URL, die mit dem neuen Token veröffentlicht wird.
+Ein Eintrag in `MINDWTR_CLOUD_AUTH_TOKENS` hat eine dieser Formen:
 
-Da der Token-Hash den Namensraum/die Datei bestimmt, ändert ein Tokenwechsel den Speichernamensraum. Wenn Sie Kontinuität mit einem neuen Token benötigen, migrieren Sie die entsprechende Datendatei und das Anhangsverzeichnis bewusst.
+- `TOKEN`: Das Token hat ein eigenes Konto. Sein Kontoschlüssel ist der sha256-Hash von `TOKEN`. Zwei einfache Tokens teilen nie Daten.
+- `TOKEN@ACCOUNTKEY`: Das Token öffnet das Konto mit diesem Kontoschlüssel.
+
+Berechnen Sie den Kontoschlüssel aus dem ersten Token des Kontos:
+
+```bash
+printf %s "$FIRST_TOKEN" | sha256sum | cut -d' ' -f1
+```
+
+Das Ergebnis hat 64 hexadezimale Zeichen in Kleinbuchstaben. Der Kontoschlüssel ändert sich nie, auch nicht, wenn Sie das erste Token ersetzen. Kopieren Sie den Kontoschlüssel bei einer späteren Rotation aus dem aktuellen Eintrag.
+
+### Ein geleaktes Token ersetzen
+
+1. Erstellen Sie ein neues Token.
+2. Ersetzen Sie in `MINDWTR_CLOUD_AUTH_TOKENS` den Eintrag `OLD` durch `NEW@ACCOUNTKEY`.
+3. Starten Sie den Server neu. Das alte Token erhält jetzt `401`.
+4. Tragen Sie das neue Token in jedem Client ein.
+
+Es werden keine Dateien verschoben. Daten, Anhänge, Erfassungs-Tokens und der veröffentlichte Kalender-Feed funktionieren weiter.
+
+### Mit Überlappung rotieren
+
+Nutzen Sie diesen Ablauf, wenn Sie nicht alle Clients gleichzeitig umstellen können.
+
+1. Tragen Sie beide Tokens ein und starten Sie neu:
+
+   ```dotenv
+   MINDWTR_CLOUD_AUTH_TOKENS=OLD,NEW@ACCOUNTKEY
+   ```
+
+2. Stellen Sie jeden Client auf NEW um.
+3. Setzen Sie `MINDWTR_CLOUD_AUTH_TOKENS=NEW@ACCOUNTKEY` und starten Sie neu.
+
+ACCOUNTKEY ist hier der Kontoschlüssel von OLD. Ist OLD ein einfaches Token, ist das der sha256-Hash von OLD. Während der Überlappung öffnen beide Tokens dasselbe Konto, weil der eigene Kontoschlüssel von OLD gleich ACCOUNTKEY ist. Steht OLD bereits als `OLD@ACCOUNTKEY` in der Liste, behalten Sie das in Schritt 1 bei.
+
+::: warning
+Schreiben Sie NEW nicht als einfaches Token. Ein einfaches NEW öffnet ein neues, leeres Konto. Wenn Sie danach OLD entfernen und neu starten, löscht der Server den Kalender-Feed des echten Kontos, und Abonnenten brauchen eine neue Feed-URL.
+:::
+
+### Ein Token pro Client
+
+Geben Sie jedem Gerät und dem MCP-Server ein eigenes Token für ein Konto:
+
+```dotenv
+MINDWTR_CLOUD_AUTH_TOKENS=PHONE_TOKEN@ACCOUNTKEY,LAPTOP_TOKEN@ACCOUNTKEY,MCP_TOKEN@ACCOUNTKEY
+```
+
+Um einen Client zu sperren, entfernen Sie seinen Eintrag und starten den Server neu. Das entfernte Token erhält `401`, die anderen Clients funktionieren weiter. Alle Tokens eines Kontos teilen sich ein Ratenlimit.
+
+### Vor dem Neustart prüfen
+
+- Ein neues Token ohne `@ACCOUNTKEY` öffnet ein neues, leeres Konto. Der Server kann das nicht erkennen. Prüfen Sie nach einer Rotation, ob die Clients ihre Aufgaben noch sehen.
+- Wenn kein Eintrag mehr auf ein Konto zeigt, endet sein Kalender-Feed: Die Feed-URL antwortet mit `404`, und der Server löscht den gespeicherten Feed-Zustand beim nächsten Neustart. Abonnenten brauchen dann eine neue Feed-URL.
+- Der Server startet nicht, wenn ein Token mit zwei verschiedenen Konten aufgeführt ist, wenn ein Kontoschlüssel nicht aus 64 hexadezimalen Kleinbuchstaben besteht wenn eine Seite von `@` leer ist oder wenn ein `@`-Eintrag ein Konto nennt, das im Datenverzeichnis nicht existiert. Ein neues Konto beginnt mit einem einfachen Token; `@`-Tokens kommen danach dazu. Das Log nennt die Nummer des Eintrags, nie das Token.
 
 ## Beobachtbarkeit
 

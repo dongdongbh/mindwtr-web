@@ -49,6 +49,7 @@ export default {
       attachments: "附件",
       reusableLists: "可重复使用的清单",
       pomodoroFocus: "番茄专注",
+      eisenhowerMatrix: "艾森豪威尔矩阵",
       markdownLinks: "Markdown 链接"
     },
     dataSync: {

@@ -349,7 +349,7 @@ gemini mcp add mindwtr \
 
 ### 5. Gemini 应用（自定义应用）
 
-Gemini 网页版和移动版应用可以通过 URL 连接远程 MCP 服务器（即 gemini.google.com 上的"自定义应用"）。这需要 `mindwtr-mcp` 运行在 [HTTP 模式](#远程访问-http)：把服务器托管在 Google 服务器能访问到的地方（反向代理之后的公网 HTTPS URL；Gemini 从 Google 一侧发起连接，因此 `localhost` 行不通），然后把该 URL 连同你的 Bearer 令牌一起添加为自定义应用。
+Gemini 网页版和移动版应用可以通过 URL 连接远程 MCP 服务器（即 gemini.google.com 上的"自定义应用"）。这需要 `mindwtr-mcp` 运行在 [HTTP 模式](#远程访问-http)：把服务器托管在 Google 服务器能访问到的地方（反向代理之后的公网 HTTPS URL；Gemini 从 Google 一侧发起连接，因此 `localhost` 行不通），然后把该 URL 连同你的 Bearer 令牌一起添加为自定义应用。 Google 目前仅向美国用户（年满 18 岁、使用英语）提供 Gemini 自定义应用，详见 [Google 帮助页面](https://support.google.com/gemini/answer/17209137)。
 
 ### 6. Google Antigravity
 
@@ -430,6 +430,8 @@ ChatGPT 的自定义 MCP 连接需要在网页端设置，可用性取决于套�
 
 镜像 `ghcr.io/dongdongbh/mindwtr-mcp:1.1.16` 使用 MCP 软件包版本号，与应用版本独立。它仅支持 API/Cloud 后端，不包含 SQLite 原生插件。无需数据卷；不要挂载桌面数据库。在容器网络中，请使用可访问的自托管 Cloud 端点。
 
+1.1.16 之后的 MCP 版本还会把 `latest` 标签更新为最新的稳定镜像。需要固定版本时，请像这里的示例一样使用版本标签。
+
 在启动 MCP 客户端的环境中设置 `MINDWTR_MCP_CLOUD_TOKEN`，然后配置客户端启动以下命令。也可以将 `docker` 替换为 `podman`：
 
 ```bash
@@ -464,6 +466,14 @@ docker run --rm --read-only --cap-drop=ALL \
 ### Kubernetes 上的 ToolHive
 
 已有 [ToolHive operator](https://github.com/stacklok/toolhive/blob/main/cmd/thv-operator/README.md) 时，可调整 [Mindwtr MCPServer 示例](https://github.com/dongdongbh/Mindwtr/blob/main/docker/mcp/toolhive.yaml)。示例使用 `transport: stdio`、包含 `name`/`value` 的 `env` 条目，以及包含 `name`/`key`/`targetEnvName` 的 `secrets` 条目。通过 Kubernetes Secret 提供 Cloud 令牌。Mindwtr 无需额外的 operator 或 Helm chart。
+
+### 日志与故障排查
+
+这些日志需要 1.1.16 之后的 MCP 版本。服务器把日志写入 stderr，从不写入 stdout，因为 stdout 用于传输 MCP 协议。在容器中，可用 `docker logs <container>` 或 `kubectl logs <pod>` 查看。服务器启动时会写一行日志，包含版本、后端、传输方式以及是否启用写入。对于 Cloud 和 Local API，它只显示 URL 的源（协议、主机和端口），从不显示令牌。
+
+在镜像名之后添加 `--debug`，或设置 `MINDWTR_MCP_DEBUG=1`，即可同时记录每个 Cloud 或 Local API 请求（方法、路径、HTTP 状态或错误类型、耗时）以及每次工具调用（工具名、`ok` 或错误代码、耗时）。日志从不包含令牌、任务文本或工具参数。
+
+如果工具没有返回任何任务，而你的应用中却有数据，请查找警告 `The Cloud server returned no data for this token`。每个令牌打开一个账户，服务器会把各个账户的数据分开保存。请使用与应用同步时相同账户的令牌。
 
 ---
 

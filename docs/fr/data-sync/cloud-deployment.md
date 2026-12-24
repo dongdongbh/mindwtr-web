@@ -277,13 +277,64 @@ Procédure de déploiement progressif sûre :
 
 ## Rotation des jetons
 
-Procédure de rotation recommandée :
+Chaque compte a une clé de compte : le hachage sha256 du premier jeton du compte. Le serveur range sous cette clé le fichier de données, les pièces jointes, le flux de calendrier et les jetons de capture seule du compte.
 
-1. Ajoutez le nouveau jeton à `MINDWTR_CLOUD_AUTH_TOKENS` aux côtés de l’ancien.
-2. Mettez à jour les clients avec le nouveau jeton.
-3. Supprimez l’ancien jeton après la période de migration. Supprimer un jeton arrête aussi son flux de calendrier publié : l’URL du flux répond 404 dès lors, et le serveur supprime l’état enregistré du flux à son prochain redémarrage — les abonnés ont besoin d’une nouvelle URL de flux publiée avec le nouveau jeton.
+Une entrée de `MINDWTR_CLOUD_AUTH_TOKENS` prend l’une de ces formes :
 
-Comme le hachage du jeton détermine l’espace de noms/le fichier, modifier le jeton change l’espace de noms de stockage. Si vous devez assurer la continuité avec un nouveau jeton, migrez délibérément le fichier de données/répertoire de pièces jointes correspondant.
+- `TOKEN` : le jeton a son propre compte. Sa clé de compte est le sha256 de `TOKEN`. Deux jetons simples ne partagent jamais de données.
+- `TOKEN@ACCOUNTKEY` : le jeton ouvre le compte qui a cette clé de compte.
+
+Calculez la clé de compte à partir du premier jeton du compte :
+
+```bash
+printf %s "$FIRST_TOKEN" | sha256sum | cut -d' ' -f1
+```
+
+Le résultat compte 64 caractères hexadécimaux en minuscules. La clé de compte ne change jamais, même après le remplacement du premier jeton. Lors d’une rotation suivante, copiez la clé de compte depuis l’entrée actuelle.
+
+### Remplacer un jeton divulgué
+
+1. Créez un nouveau jeton.
+2. Dans `MINDWTR_CLOUD_AUTH_TOKENS`, remplacez `OLD` par `NEW@ACCOUNTKEY`.
+3. Redémarrez le serveur. L’ancien jeton reçoit maintenant `401`.
+4. Saisissez le nouveau jeton dans chaque client.
+
+Aucun fichier ne bouge. Les données, les pièces jointes, les jetons de capture seule et le flux de calendrier publié continuent de fonctionner.
+
+### Rotation avec chevauchement
+
+Utilisez cette procédure si vous ne pouvez pas mettre à jour tous les clients en même temps.
+
+1. Indiquez les deux jetons et redémarrez :
+
+   ```dotenv
+   MINDWTR_CLOUD_AUTH_TOKENS=OLD,NEW@ACCOUNTKEY
+   ```
+
+2. Passez chaque client sur NEW.
+3. Indiquez `MINDWTR_CLOUD_AUTH_TOKENS=NEW@ACCOUNTKEY` et redémarrez.
+
+Ici, ACCOUNTKEY est la clé de compte de OLD. Si OLD est un jeton simple, c’est le sha256 de OLD. Pendant le chevauchement, les deux jetons ouvrent le même compte, car la clé de compte propre à OLD est ACCOUNTKEY. Si OLD est déjà écrit sous la forme `OLD@ACCOUNTKEY`, gardez-le ainsi à l’étape 1.
+
+::: warning
+N’écrivez pas NEW comme jeton simple. Un NEW simple ouvre un nouveau compte vide. Quand vous supprimez ensuite OLD et redémarrez, le serveur supprime le flux de calendrier du vrai compte, et les abonnés ont besoin d’une nouvelle URL de flux.
+:::
+
+### Un jeton par client
+
+Donnez à chaque appareil et au serveur MCP son propre jeton pour un même compte :
+
+```dotenv
+MINDWTR_CLOUD_AUTH_TOKENS=PHONE_TOKEN@ACCOUNTKEY,LAPTOP_TOKEN@ACCOUNTKEY,MCP_TOKEN@ACCOUNTKEY
+```
+
+Pour révoquer un client, supprimez son entrée et redémarrez. Le jeton supprimé reçoit `401`, et les autres clients continuent de fonctionner. Tous les jetons d’un compte partagent une même limite de débit.
+
+### Vérifier avant de redémarrer
+
+- Un nouveau jeton sans `@ACCOUNTKEY` ouvre un nouveau compte vide. Le serveur ne peut pas le détecter. Après une rotation, vérifiez que les clients voient toujours leurs tâches.
+- Quand plus aucune entrée ne pointe vers un compte, son flux de calendrier s’arrête : l’URL du flux répond `404`, et le serveur supprime l’état enregistré du flux à son prochain redémarrage. Les abonnés ont alors besoin d’une nouvelle URL de flux.
+- Le serveur refuse de démarrer si un jeton figure avec deux comptes différents, si une clé de compte ne compte pas 64 caractères hexadécimaux en minuscules, si un côté de `@` est vide, ou si une entrée avec `@` désigne un compte qui n’existe pas dans le répertoire de données. Un nouveau compte commence par un jeton simple ; les jetons avec `@` s’ajoutent ensuite. Le journal indique le numéro de l’entrée, jamais le jeton.
 
 ## Observabilité
 

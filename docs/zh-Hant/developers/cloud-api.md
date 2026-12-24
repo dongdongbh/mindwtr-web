@@ -16,6 +16,8 @@ Authorization: Bearer <token>
 
 正式環境請使用 `MINDWTR_CLOUD_AUTH_TOKENS` 或 `MINDWTR_CLOUD_AUTH_TOKENS_FILE`。`MINDWTR_CLOUD_ALLOW_ANY_TOKEN=true` 僅適用於受控的自動化流程，並透過 `MINDWTR_CLOUD_ANY_TOKEN_MAX_NAMESPACES` 限制新命名空間數量。
 
+多個 token 可以開啟同一個帳戶。把允許清單中的項目寫成 `TOKEN@ACCOUNTKEY`，其中 `ACCOUNTKEY` 是該帳戶第一個 token 的 sha256。同一帳戶的所有 token 看到相同的資料，並擁有完整權限。不在清單中的 token 會收到 `401`。輪替與撤銷方式請見[雲端部署](/zh-Hant/data-sync/cloud-deployment)。
+
 ## 健康狀態
 
 ```text

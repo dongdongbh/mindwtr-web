@@ -277,13 +277,64 @@ Safe rolling procedure:
 
 ## Token Rotation
 
-Recommended rotation flow:
+Each account has an account key: the sha256 hash of the account's first token. The server stores the account's data file, attachments, calendar feed and capture tokens under this key.
 
-1. Add new token to `MINDWTR_CLOUD_AUTH_TOKENS` alongside old token.
-2. Update clients to new token.
-3. Remove old token after migration window. Removing a token also stops its published calendar feed: the feed URL answers 404 from then on, and the server deletes the feed's stored state on its next restart — subscribers need a new feed URL published with the new token.
+An entry in `MINDWTR_CLOUD_AUTH_TOKENS` is one of:
 
-Because token hash maps namespace/file, changing token changes storage namespace. If you require continuity under a new token, migrate corresponding data file/attachment directory deliberately.
+- `TOKEN`: the token has its own account. Its account key is the sha256 of `TOKEN`. Two plain tokens never share data.
+- `TOKEN@ACCOUNTKEY`: the token opens the account with this account key.
+
+Compute the account key from the account's first token:
+
+```bash
+printf %s "$FIRST_TOKEN" | sha256sum | cut -d' ' -f1
+```
+
+The result has 64 lowercase hex characters. The account key never changes, also after you replace the first token. For a later rotation, copy the account key from the current entry.
+
+### Replace a leaked token
+
+1. Create a new token.
+2. In `MINDWTR_CLOUD_AUTH_TOKENS`, replace `OLD` with `NEW@ACCOUNTKEY`.
+3. Restart the server. The old token now gets `401`.
+4. Set the new token on each client.
+
+No files move. Data, attachments, capture tokens and the published calendar feed keep working.
+
+### Rotate with an overlap
+
+Use this flow when you cannot update every client at once.
+
+1. Set both tokens and restart:
+
+   ```dotenv
+   MINDWTR_CLOUD_AUTH_TOKENS=OLD,NEW@ACCOUNTKEY
+   ```
+
+2. Move each client to NEW.
+3. Set `MINDWTR_CLOUD_AUTH_TOKENS=NEW@ACCOUNTKEY` and restart.
+
+Here ACCOUNTKEY is the account key of OLD. If OLD is a plain token, that is the sha256 of OLD. During the overlap both tokens open the same account, because OLD's own account key is ACCOUNTKEY. If OLD is already written as `OLD@ACCOUNTKEY`, keep it that way in step 1.
+
+::: warning
+Do not write NEW as a plain token. A plain NEW opens a new, empty account. When you then remove OLD and restart, the server deletes the real account's calendar feed, and subscribers need a new feed URL.
+:::
+
+### One token per client
+
+Give each device and the MCP server its own token for one account:
+
+```dotenv
+MINDWTR_CLOUD_AUTH_TOKENS=PHONE_TOKEN@ACCOUNTKEY,LAPTOP_TOKEN@ACCOUNTKEY,MCP_TOKEN@ACCOUNTKEY
+```
+
+To revoke one client, remove its entry and restart. The removed token gets `401`, and the other clients keep working. All tokens of one account share one rate limit.
+
+### Check before you restart
+
+- A new token written without `@ACCOUNTKEY` opens a new empty account. The server cannot tell. After a rotation, check that the clients still see their tasks.
+- When no entry points at an account any more, its calendar feed stops: the feed URL answers `404`, and the server deletes the feed's stored state on its next restart. Subscribers then need a new feed URL.
+- The server refuses to start if one token is listed with two different accounts, if an account key is not 64 lowercase hex characters, if a side of `@` is empty, or if an `@` entry names an account that does not exist in the data directory. A brand-new account starts with a plain token; add `@` tokens for it after that. The log names the entry number, never the token.
 
 ## Observability
 

@@ -359,6 +359,8 @@ L’estimation du temps et l’énergie sont des filtres et des options de regro
 
 **Regrouper les prochaines actions par** ne regroupe que les Prochaines actions, pas le Focus du jour, Aujourd’hui, À revoir ou À venir.
 
+**Matrice d’Eisenhower** (proposé tant que l’interrupteur Matrice d’Eisenhower est activé dans Paramètres → GTD → Fonctionnalités) réunit Aujourd’hui et Prochaines actions dans une seule section Prochaines actions, au-dessus de À revoir, en quatre quadrants selon la priorité : Urgente correspond à **Important et urgent**, Haute à **Important, pas urgent**, Moyenne à **Urgent, pas important** et Basse à **Ni l’un ni l’autre**. Consultez [Matrice d’Eisenhower](/fr/use/eisenhower-matrix) pour toutes les règles.
+
 ### Filtrer par contexte
 
 1. Accédez à la vue **Focus** ou **Contextes**

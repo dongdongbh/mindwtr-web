@@ -363,6 +363,8 @@ Zeitschätzung und Energie sind Fokusfilter und Gruppierungsoptionen, keine Stan
 
 **Nächste Aktionen gruppieren nach** gruppiert nur den Abschnitt „Nächste Aktionen“, nicht „Heutiger Fokus“, „Heute“, „Durchsicht fällig“ oder „Anstehend“.
 
+**Eisenhower-Matrix** (verfügbar, solange der Schalter Eisenhower-Matrix unter Einstellungen → GTD → Funktionen eingeschaltet ist) fasst „Heute“ und „Nächste Aktionen“ in einem Abschnitt „Nächste Aktionen“ über „Durchsicht fällig“ zusammen, aufgeteilt nach Priorität in vier Quadranten: Dringend ist **Wichtig und dringend**, Hoch ist **Wichtig, nicht dringend**, Mittel ist **Dringend, nicht wichtig** und Niedrig ist **Weder noch**. Die vollständigen Regeln finden Sie unter [Eisenhower-Matrix](/de/use/eisenhower-matrix).
+
 ### Kontextfilter
 
 1. Öffnen Sie **Fokus** oder die Ansicht **Kontexte**.

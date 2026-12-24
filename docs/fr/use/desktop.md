@@ -703,6 +703,7 @@ Les résumés du matin et du soir ont leurs propres interrupteurs. Ils fonctionn
 - **Limite de tâches Focus** : choisissez combien de tâches peuvent être marquées pour le Focus du jour
 - **Fonctionnalités** : signaux facultatifs que vous pouvez activer au besoin :
   - **Priorités** : afficher un indicateur de priorité sur les tâches
+  - **Matrice d’Eisenhower** : afficher les priorités comme les quatre quadrants d’Eisenhower et ajouter le regroupement par matrice à Focus (visible tant que Priorités est activé). Consultez [Matrice d’Eisenhower](/fr/use/eisenhower-matrix).
   - **Estimations de temps** : ajouter un champ de durée pour la planification par blocs de temps. L’éditeur de tâche affiche les durées standard ainsi qu’un choix **Personnalisé**, où vous saisissez la vôtre, par exemple `2h30`. Aucun réglage ne permet de choisir les durées affichées.
 - **Traitement de la Boîte de réception** : conservez le traitement guidé de la Boîte de réception pour apprendre la méthode GTD, ou choisissez par défaut le mode **Rapide** pour un flux compact sur un seul écran
   - Choisissez d’afficher ou non le raccourci des 2 minutes, de demander le projet au début, d’inclure les contextes et les étiquettes, d’autoriser la planification et de proposer une référence pendant le traitement

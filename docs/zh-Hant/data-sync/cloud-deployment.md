@@ -277,13 +277,64 @@ DELETE /v1/attachments/orphans
 
 ## Token 輪替
 
-建議輪替流程：
+每個帳戶都有一個帳戶金鑰，也就是該帳戶第一個 token 的 sha256 雜湊。伺服器以這個金鑰儲存該帳戶的資料檔案、附件、日曆訂閱源和只能收集的 token。
 
-1. 將新 token 與舊 token 一同加入 `MINDWTR_CLOUD_AUTH_TOKENS`。
-2. 將用戶端更新為新 token。
-3. 遷移期間結束後移除舊 token。移除 token 也會停止它發布的日曆訂閱源：訂閱源 URL 從此回應 404，伺服器會在下次重啟時刪除該訂閱源的儲存狀態——訂閱者需要以新 token 重新發布的訂閱源 URL。
+`MINDWTR_CLOUD_AUTH_TOKENS` 中的每一項是下列形式之一：
 
-由於 token 雜湊會對應命名空間／檔案，變更 token 也會變更儲存命名空間。如果新 token 必須延續資料，請刻意遷移相應的資料檔案／附件目錄。
+- `TOKEN`：該 token 有自己的帳戶。它的帳戶金鑰是 `TOKEN` 的 sha256。兩個一般 token 從不共用資料。
+- `TOKEN@ACCOUNTKEY`：該 token 開啟具有這個帳戶金鑰的帳戶。
+
+用帳戶的第一個 token 計算帳戶金鑰：
+
+```bash
+printf %s "$FIRST_TOKEN" | sha256sum | cut -d' ' -f1
+```
+
+結果是 64 個小寫十六進位字元。帳戶金鑰永遠不變，替換第一個 token 後也不變。之後再輪替時，從目前的項目複製帳戶金鑰。
+
+### 替換外洩的 token
+
+1. 建立一個新 token。
+2. 在 `MINDWTR_CLOUD_AUTH_TOKENS` 中把 `OLD` 換成 `NEW@ACCOUNTKEY`。
+3. 重啟伺服器。舊 token 現在會收到 `401`。
+4. 在每個用戶端填入新 token。
+
+不需要移動任何檔案。資料、附件、只能收集的 token 和已發布的日曆訂閱源都會繼續運作。
+
+### 帶重疊期的輪替
+
+如果無法同時更新所有用戶端，請使用這個流程。
+
+1. 同時寫入兩個 token 並重啟：
+
+   ```dotenv
+   MINDWTR_CLOUD_AUTH_TOKENS=OLD,NEW@ACCOUNTKEY
+   ```
+
+2. 把每個用戶端改為使用 NEW。
+3. 設定 `MINDWTR_CLOUD_AUTH_TOKENS=NEW@ACCOUNTKEY` 並重啟。
+
+這裡的 ACCOUNTKEY 是 OLD 的帳戶金鑰。如果 OLD 是一般 token，它就是 OLD 的 sha256。重疊期間兩個 token 開啟同一個帳戶，因為 OLD 自己的帳戶金鑰就是 ACCOUNTKEY。如果 OLD 已經寫成 `OLD@ACCOUNTKEY`，第 1 步中保持不變。
+
+::: warning
+不要把 NEW 寫成一般 token。一般的 NEW 會開啟一個新的空帳戶。之後移除 OLD 並重啟時，伺服器會刪除真實帳戶的日曆訂閱源，訂閱者需要新的訂閱源 URL。
+:::
+
+### 每個用戶端一個 token
+
+為每台裝置和 MCP 伺服器分別指定同一帳戶的 token：
+
+```dotenv
+MINDWTR_CLOUD_AUTH_TOKENS=PHONE_TOKEN@ACCOUNTKEY,LAPTOP_TOKEN@ACCOUNTKEY,MCP_TOKEN@ACCOUNTKEY
+```
+
+要撤銷某個用戶端，刪除它的項目並重啟。被刪除的 token 會收到 `401`，其他用戶端繼續運作。同一帳戶的所有 token 共用一個速率限制。
+
+### 重啟前檢查
+
+- 新 token 沒有寫 `@ACCOUNTKEY` 時，會開啟一個新的空帳戶。伺服器無法察覺。輪替後請確認用戶端仍能看到自己的任務。
+- 當不再有項目指向某個帳戶時，它的日曆訂閱源會停止：訂閱源 URL 回應 `404`，伺服器會在下次重啟時刪除該訂閱源的儲存狀態。訂閱者之後需要新的訂閱源 URL。
+- 如果同一 token 對應兩個不同帳戶、帳戶金鑰不是 64 個小寫十六進位字元，`@` 某一側為空，或帶 `@` 的項目指向資料目錄中不存在的帳戶，伺服器會拒絕啟動。新帳戶先用一般 token 建立，之後再加入帶 `@` 的 token。日誌只寫項目序號，從不寫 token。
 
 ## 可觀測性
 

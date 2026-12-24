@@ -8,15 +8,15 @@ The Mindwtr mobile app provides the complete guided GTD workflow on iPhone and A
 
 ## Overview
 
-The mobile app uses bottom tabs for core flows and a Menu page for additional views.
+On a phone, the mobile app uses bottom tabs for core flows and a Menu page for additional views.
 
-Android navigation adapts to the available app window: roomy windows use a side rail, while narrow or short windows keep compact navigation. Task editors and Quick Capture fit within a usable pane when Android reports a separating or obstructing hinge. There is no foldable mode to enable. Foldable emulator checks cover these layouts; physical Galaxy Z Fold and Z Flip confirmation is still pending.
+On an iPad, an iPhone Duo, an Android tablet or an unfolded foldable, the navigation moves to the side and the open task shows beside the list. See [Large screens](#large-screens). There is no tablet or foldable mode to enable.
 
 ---
 
 ## Interaction Patterns
 
-- **Tap** to open a task. It opens on one screen where you can read and edit it.
+- **Tap** to open a task. It opens on one screen where you can read and edit it. On a large screen it opens beside the list.
 - **Swipe** for quick actions (see Swipe Actions section below).
 - **Share sheet** adds items directly to your Inbox.
 
@@ -72,6 +72,24 @@ In Done, sort by **Completion date** to show the newest completions first. Group
 Open **Trash** and tap **Select** to manage several deleted tasks and projects. Tap **Select All** or choose items, then restore or permanently delete them in one step. Permanent deletion always asks for confirmation. Items left in Trash are removed for good after 90 days.
 
 ---
+
+## Large Screens {#large-screens}
+
+The size of the app window decides the layout, not the device. A small window beside another app uses the phone layout. An iPhone other than the iPhone Duo always uses the phone layout.
+
+On a larger window you see more at once:
+
+- **Navigation:** A bar with icons at the side replaces the bottom tabs. On a very wide window, such as a large tablet in landscape, a sidebar with labels replaces the icons. It also lists the screens of the **Menu** tab. The button at the top of the sidebar hides it, and the same button above the icons shows it again. The device remembers your choice.
+- **iPhone Duo:** Folded, or unfolded in landscape, it shows the icons at the side. Unfolded and held upright, it keeps the bottom tabs, and the task still opens beside the list.
+- **Android with a mouse or touchpad, or in desktop mode:** The icons sit at the top of the icon bar. On a touch tablet they sit at the bottom, near your thumb.
+- **List and task:** In list screens such as Inbox, Focus and Projects, the list stays on the screen and the open task shows beside it. The list marks that task. If the window is too narrow, or the text size is large, the task covers the list, as on a phone.
+- **Changes are saved first:** When you tap another task, use an action in the list, or go to another screen, Mindwtr first saves the open task. If it cannot save, the task stays open and shows the error. **Save** keeps the task open beside the list. **Close** closes it, and asks first if you have unsaved changes.
+- **Calendar, Board and Settings:** They use the full width. A task that you open shows beside them if there is room. In the month view of the Calendar, the day panel still opens under the month. The Board shows its columns side by side. In this layout, cards have no swipe actions.
+- **Process Inbox and the reviews:** They stay in one column in the middle, and the navigation stays visible.
+- **Fold, unfold or rotate:** The open task, the text you typed and your place in the list stay. If the window becomes narrow, the open task stays in front. Close it to see the list.
+- **Half open:** The navigation, dialogs and messages stay off the fold. When you hold the device half open like a book, the list is on one half and the task on the other.
+
+With a hardware keyboard, the Up and Down keys move through the list, Return opens the task, and Escape closes it.
 
 ## Reference
 

@@ -8,15 +8,15 @@ L’application mobile Mindwtr offre l’ensemble du flux GTD guidé sur iPhone 
 
 ## Vue d’ensemble
 
-L’application mobile utilise des onglets inférieurs pour les principaux flux et une page Menu pour les vues supplémentaires.
+Sur un téléphone, l’application mobile utilise des onglets inférieurs pour les principaux flux et une page Menu pour les vues supplémentaires.
 
-Sur Android, la navigation s’adapte à l’espace disponible dans la fenêtre : les fenêtres spacieuses utilisent une barre latérale, tandis que les fenêtres étroites ou peu hautes conservent une navigation compacte. L’éditeur de tâches et la capture rapide restent dans une zone utilisable lorsqu’Android signale une charnière qui sépare ou masque une partie de l’écran. Aucun mode pour appareil pliable n’est à activer. Ces dispositions ont été contrôlées sur émulateur ; la confirmation sur des Galaxy Z Fold et Z Flip physiques reste à faire.
+Sur un iPad, un iPhone Duo, une tablette Android ou un appareil pliable déplié, la navigation passe sur le côté et la tâche ouverte s’affiche à côté de la liste. Voir [Grands écrans](#large-screens). Aucun mode pour tablette ou appareil pliable n’est à activer.
 
 ---
 
 ## Modes d’interaction
 
-- **Touchez** une tâche pour l’ouvrir. Elle s’ouvre sur un seul écran où vous pouvez la lire et la modifier.
+- **Touchez** une tâche pour l’ouvrir. Elle s’ouvre sur un seul écran où vous pouvez la lire et la modifier. Sur un grand écran, elle s’ouvre à côté de la liste.
 - **Balayez** pour effectuer des actions rapides (voir la section Actions de balayage ci-dessous).
 - La **feuille de partage** ajoute des éléments directement à votre Boîte de réception.
 
@@ -66,6 +66,24 @@ Dans **Terminé**, triez par **Date d’achèvement** pour afficher d’abord le
 Ouvrez la **Corbeille** et touchez **Sélectionner** pour gérer plusieurs tâches et projets supprimés. Touchez **Tout sélectionner** ou choisissez des éléments, puis restaurez-les ou supprimez-les définitivement en une seule étape. Toute suppression définitive demande toujours une confirmation. Les éléments laissés dans la Corbeille sont supprimés définitivement au bout de 90 jours.
 
 ---
+
+## Grands écrans {#large-screens}
+
+La taille de la fenêtre de l’application détermine la disposition, pas l’appareil. Une petite fenêtre à côté d’une autre application utilise la disposition pour téléphone. Un iPhone autre que l’iPhone Duo utilise toujours la disposition pour téléphone.
+
+Dans une fenêtre plus grande, vous voyez davantage d’éléments à la fois :
+
+- **Navigation :** Une barre d’icônes sur le côté remplace les onglets inférieurs. Dans une fenêtre très large, par exemple sur une grande tablette en mode paysage, une barre latérale avec libellés remplace les icônes. Elle répertorie aussi les écrans de l’onglet **Menu**. Le bouton en haut de la barre latérale la masque, et ce même bouton au-dessus des icônes la réaffiche. L’appareil retient votre choix.
+- **iPhone Duo :** Plié, ou déplié en mode paysage, il affiche les icônes sur le côté. Déplié et tenu verticalement, il garde les onglets inférieurs, et la tâche s’ouvre quand même à côté de la liste.
+- **Android avec souris ou pavé tactile, ou en mode bureau :** Les icônes se placent en haut de la barre d’icônes. Sur une tablette tactile, elles se placent en bas, près du pouce.
+- **Liste et tâche :** Dans les écrans de liste comme Boîte de réception, Focus et Projets, la liste reste à l’écran et la tâche ouverte s’affiche à côté. La liste met cette tâche en évidence. Si la fenêtre est trop étroite ou si la taille du texte est grande, la tâche recouvre la liste, comme sur un téléphone.
+- **Les modifications sont enregistrées d’abord :** Lorsque vous touchez une autre tâche, utilisez une action dans la liste ou changez d’écran, Mindwtr enregistre d’abord la tâche ouverte. S’il ne peut pas l’enregistrer, la tâche reste ouverte et affiche l’erreur. **Enregistrer** garde la tâche ouverte à côté de la liste. **Fermer** la ferme, et demande confirmation si vous avez des modifications non enregistrées.
+- **Calendrier, Tableau et Paramètres :** Ils occupent toute la largeur. Une tâche que vous ouvrez s’affiche à côté s’il y a de la place. Dans la vue Mois du Calendrier, le panneau du jour s’ouvre toujours sous le mois. Le Tableau affiche ses colonnes côte à côte. Dans cette disposition, les cartes n’ont pas d’actions de balayage.
+- **Traiter la Boîte de réception et les revues :** Ils restent sur une seule colonne au centre, et la navigation reste visible.
+- **Plier, déplier ou faire pivoter :** La tâche ouverte, le texte saisi et votre position dans la liste sont conservés. Si la fenêtre devient étroite, la tâche ouverte reste au premier plan. Fermez-la pour voir la liste.
+- **À demi ouvert :** La navigation, les boîtes de dialogue et les messages restent à l’écart de la pliure. Lorsque vous tenez l’appareil à demi ouvert comme un livre, la liste s’affiche sur une moitié et la tâche sur l’autre.
+
+Avec un clavier physique, les touches Haut et Bas parcourent la liste, Entrée ouvre la tâche et Échap la ferme.
 
 ## Référence
 

@@ -8,15 +8,15 @@ La aplicación móvil Mindwtr ofrece el flujo de trabajo GTD guiado completo en 
 
 ## Descripción general
 
-La aplicación móvil usa pestañas inferiores para los flujos principales y una página Menú para las vistas adicionales.
+En un teléfono, la aplicación móvil usa pestañas inferiores para los flujos principales y una página Menú para las vistas adicionales.
 
-En Android, la navegación se adapta al espacio disponible en la ventana: las ventanas amplias usan una barra lateral, mientras que las estrechas o de poca altura mantienen la navegación compacta. El editor de tareas y la captura rápida se ajustan a una zona utilizable cuando Android informa de una bisagra que separa u obstruye la pantalla. No hay que activar ningún modo para dispositivos plegables. Estos diseños se han comprobado en emuladores; aún falta confirmarlos en dispositivos Galaxy Z Fold y Z Flip físicos.
+En un iPad, un iPhone Duo, una tableta Android o un dispositivo plegable desplegado, la navegación pasa a un lado y la tarea abierta se muestra junto a la lista. Consulta [Pantallas grandes](#large-screens). No hay que activar ningún modo para tabletas ni dispositivos plegables.
 
 ---
 
 ## Patrones de interacción
 
-- **Toca** para abrir una tarea. Se abre en una sola pantalla donde puedes leerla y editarla.
+- **Toca** para abrir una tarea. Se abre en una sola pantalla donde puedes leerla y editarla. En una pantalla grande se abre junto a la lista.
 - **Desliza** para realizar acciones rápidas (consulta la sección Gestos de deslizamiento más abajo).
 - La **hoja para compartir** añade elementos directamente a tu Bandeja de entrada.
 
@@ -66,6 +66,24 @@ En **Terminadas**, ordena por **Fecha de finalización** para mostrar primero la
 Abre **Papelera** y toca **Seleccionar** para gestionar varias tareas y proyectos eliminados. Toca **Seleccionar todo** o elige elementos y después restáuralos o elimínalos permanentemente en un solo paso. La eliminación permanente siempre pide confirmación. Los elementos que quedan en la Papelera se eliminan definitivamente a los 90 días.
 
 ---
+
+## Pantallas grandes {#large-screens}
+
+El tamaño de la ventana de la aplicación decide el diseño, no el dispositivo. Una ventana pequeña junto a otra aplicación usa el diseño de teléfono. Un iPhone distinto del iPhone Duo usa siempre el diseño de teléfono.
+
+En una ventana más grande ves más contenido a la vez:
+
+- **Navegación:** Una barra lateral con iconos sustituye a las pestañas inferiores. En una ventana muy ancha, como una tableta grande en horizontal, una barra lateral con nombres sustituye a los iconos. También incluye las pantallas de la pestaña **Menú**. El botón situado en la parte superior de la barra lateral la oculta, y ese mismo botón encima de los iconos la vuelve a mostrar. El dispositivo recuerda tu elección.
+- **iPhone Duo:** Plegado, o desplegado en horizontal, muestra los iconos a un lado. Desplegado y sujeto en vertical, mantiene las pestañas inferiores, y la tarea sigue abriéndose junto a la lista.
+- **Android con ratón o panel táctil, o en modo de escritorio:** Los iconos se sitúan en la parte superior de la barra de iconos. En una tableta táctil se sitúan abajo, cerca del pulgar.
+- **Lista y tarea:** En pantallas de lista como Bandeja de entrada, Foco y Proyectos, la lista permanece en pantalla y la tarea abierta se muestra a su lado. La lista resalta esa tarea. Si la ventana es demasiado estrecha o el tamaño del texto es grande, la tarea cubre la lista, como en un teléfono.
+- **Los cambios se guardan primero:** Cuando tocas otra tarea, usas una acción en la lista o cambias de pantalla, Mindwtr guarda primero la tarea abierta. Si no puede guardarla, la tarea sigue abierta y muestra el error. **Guardar** mantiene la tarea abierta junto a la lista. **Cerrar** la cierra, y pregunta antes si tienes cambios sin guardar.
+- **Calendario, Tablero y Ajustes:** Usan todo el ancho. Si abres una tarea y hay espacio, se muestra a su lado. En la vista mensual del Calendario, el panel del día sigue abriéndose debajo del mes. El Tablero muestra sus columnas una al lado de otra. En este diseño, las tarjetas no tienen acciones al deslizar.
+- **Procesar Bandeja de entrada y las revisiones:** Permanecen en una sola columna en el centro, y la navegación sigue visible.
+- **Plegar, desplegar o girar:** La tarea abierta, el texto que has escrito y tu posición en la lista se conservan. Si la ventana se vuelve estrecha, la tarea abierta queda delante. Ciérrala para ver la lista.
+- **Medio abierto:** La navegación, los diálogos y los mensajes quedan fuera del pliegue. Cuando sujetas el dispositivo medio abierto como un libro, la lista queda en una mitad y la tarea en la otra.
+
+Con un teclado físico, las teclas Arriba y Abajo recorren la lista, Intro abre la tarea y Escape la cierra.
 
 ## Referencia
 

@@ -8,15 +8,15 @@ Die mobile Mindwtr-App bietet auf iPhone und Android den vollständigen geführt
 
 ## Überblick
 
-Die App verwendet untere Tabs für zentrale Abläufe und eine Menüseite für weitere Ansichten.
+Auf einem Telefon verwendet die mobile App untere Tabs für zentrale Abläufe und eine Menüseite für weitere Ansichten.
 
-Unter Android passt sich die Navigation dem verfügbaren App-Fenster an: Geräumige Fenster verwenden eine seitliche Navigationsleiste, schmale oder niedrige Fenster behalten die kompakte Navigation. Aufgabenbearbeitung und Schnellerfassung bleiben in einem nutzbaren Bereich, wenn Android ein trennendes oder verdeckendes Scharnier meldet. Ein eigener Modus für faltbare Geräte muss nicht aktiviert werden. Diese Layouts wurden im Emulator geprüft; die Bestätigung auf physischen Galaxy Z Fold und Z Flip steht noch aus.
+Auf einem iPad, einem iPhone Duo, einem Android-Tablet oder einem aufgeklappten faltbaren Gerät rückt die Navigation an die Seite und die geöffnete Aufgabe erscheint neben der Liste. Siehe [Große Bildschirme](#large-screens). Es gibt keinen Modus für Tablets oder faltbare Geräte, den Sie aktivieren müssen.
 
 ---
 
 ## Interaktionsmuster
 
-- **Tippen**, um eine Aufgabe zu öffnen. Sie öffnet sich auf einem Bildschirm, auf dem Sie sie lesen und bearbeiten.
+- **Tippen**, um eine Aufgabe zu öffnen. Sie öffnet sich auf einem Bildschirm, auf dem Sie sie lesen und bearbeiten. Auf einem großen Bildschirm öffnet sie sich neben der Liste.
 - **Wischen** für Schnellaktionen (siehe unten)
 - Über das **Teilen-Menü** Einträge direkt zum Eingang hinzufügen
 
@@ -66,6 +66,24 @@ Unter **Erledigt** zeigt die Sortierung nach **Abschlussdatum** die neuesten Abs
 Öffnen Sie **Papierkorb** und tippen Sie auf **Auswählen**, um mehrere gelöschte Aufgaben und Projekte gemeinsam wiederherzustellen oder endgültig zu löschen. Endgültiges Löschen verlangt immer eine Bestätigung. Einträge, die im Papierkorb bleiben, werden nach 90 Tagen endgültig entfernt.
 
 ---
+
+## Große Bildschirme {#large-screens}
+
+Die Größe des App-Fensters bestimmt das Layout, nicht das Gerät. Ein kleines Fenster neben einer anderen App verwendet das Telefon-Layout. Ein iPhone außer dem iPhone Duo verwendet immer das Telefon-Layout.
+
+In einem größeren Fenster sehen Sie mehr auf einmal:
+
+- **Navigation:** Eine Leiste mit Symbolen an der Seite ersetzt die unteren Tabs. In einem sehr breiten Fenster, etwa auf einem großen Tablet im Querformat, ersetzt eine Seitenleiste mit Beschriftungen die Symbole. Sie führt auch die Ansichten des Tabs **Menü** auf. Die Schaltfläche oben in der Seitenleiste blendet sie aus, und dieselbe Schaltfläche über den Symbolen blendet sie wieder ein. Das Gerät merkt sich Ihre Wahl.
+- **iPhone Duo:** Zugeklappt oder im Querformat aufgeklappt zeigt es die Symbole an der Seite. Aufgeklappt und hochkant gehalten behält es die unteren Tabs, und die Aufgabe öffnet sich trotzdem neben der Liste.
+- **Android mit Maus oder Touchpad oder im Desktop-Modus:** Die Symbole sitzen oben in der Symbolleiste. Auf einem Touch-Tablet sitzen sie unten in Daumennähe.
+- **Liste und Aufgabe:** In Listenansichten wie Eingang, Fokus und Projekte bleibt die Liste auf dem Bildschirm und die geöffnete Aufgabe erscheint daneben. Die Liste hebt diese Aufgabe hervor. Ist das Fenster zu schmal oder die Schrift groß, verdeckt die Aufgabe die Liste wie auf einem Telefon.
+- **Änderungen werden zuerst gespeichert:** Wenn Sie auf eine andere Aufgabe tippen, eine Aktion in der Liste ausführen oder zu einer anderen Ansicht wechseln, speichert Mindwtr zuerst die geöffnete Aufgabe. Kann nicht gespeichert werden, bleibt die Aufgabe offen und zeigt den Fehler an. **Speichern** lässt die Aufgabe neben der Liste geöffnet. **Schließen** schließt sie und fragt zuvor nach, wenn Sie ungespeicherte Änderungen haben.
+- **Kalender, Board und Einstellungen:** Sie nutzen die volle Breite. Eine geöffnete Aufgabe erscheint daneben, wenn genug Platz vorhanden ist. In der Monatsansicht des Kalenders öffnet sich der Tagesbereich weiterhin unter dem Monat. Das Board zeigt seine Spalten nebeneinander. In diesem Layout haben Karten keine Wischaktionen.
+- **Eingang verarbeiten und die Durchsichten:** Sie bleiben in einer Spalte in der Mitte, und die Navigation bleibt sichtbar.
+- **Zuklappen, aufklappen oder drehen:** Die geöffnete Aufgabe, der eingegebene Text und Ihre Position in der Liste bleiben erhalten. Wird das Fenster schmal, bleibt die geöffnete Aufgabe vorn. Schließen Sie sie, um die Liste zu sehen.
+- **Halb geöffnet:** Navigation, Dialoge und Meldungen halten Abstand zum Falz. Wenn Sie das Gerät halb geöffnet wie ein Buch halten, liegt die Liste auf der einen Hälfte und die Aufgabe auf der anderen.
+
+Mit einer Hardware-Tastatur bewegen Sie sich mit den Tasten Nach oben und Nach unten durch die Liste, öffnen die Aufgabe mit der Eingabetaste und schließen sie mit Escape.
 
 ## Referenz
 

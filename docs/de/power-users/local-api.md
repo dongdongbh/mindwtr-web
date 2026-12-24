@@ -300,6 +300,8 @@ Mit `PATCH /tasks/:id` und `status` kannst du eine aktive Aufgabe zwischen `inbo
 
 PATCH kann abgeschlossene oder archivierte Aufgaben nicht erneut öffnen (`409`); öffne sie zuerst in der App erneut. Stelle eine gelöschte Aufgabe vor dem Einordnen mit `/restore` wieder her. Endgültig entfernte Aufgaben können nicht eingeordnet werden.
 
+Wenn Sie `relativeStartOffset` setzen oder `dueDate` bei einer Aufgabe mit einem solchen Abstand ändern, berechnet die API den Start aus dem Fälligkeitsdatum. Kann sie dieses Fälligkeitsdatum nicht lesen, zum Beispiel `2026-12-25 09:00` oder `soon`, liefert sie `409` mit einem `error`-Text und ohne `code`. Die Aufgabe bleibt unverändert. Legen Sie den Start in der App fest oder senden Sie ein Fälligkeitsdatum wie `2026-12-25` oder `2026-12-25T09:00`. Ein Abstand in Minuten oder Stunden erfordert ein Fälligkeitsdatum mit Uhrzeit; bei einem reinen Datum entfernt die API den Abstand.
+
 Das Verschieben einer Aufgabe in `inbox`, `next`, `waiting` oder `someday` innerhalb eines archivierten Projekts liefert `409`. Reaktiviere zuerst das Projekt mit `PATCH /projects/:id` und `{"status":"active"}`, oder verschiebe die Aufgabe im selben Aufgaben-PATCH aus diesem Projekt.
 
 **Eine Eingang-Aufgabe zu den nächsten Aktionen verschieben:**

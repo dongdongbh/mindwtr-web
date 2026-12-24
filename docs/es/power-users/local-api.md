@@ -300,6 +300,8 @@ Usa `PATCH /tasks/:id` con `status` para mover una tarea activa entre `inbox`, `
 
 PATCH no puede reabrir una tarea completada o archivada (`409`); vuelve a abrirla primero en la aplicación. Restaura una tarea eliminada con `/restore` antes de clasificarla. Las tareas purgadas no se pueden clasificar.
 
+Establecer `relativeStartOffset`, o cambiar `dueDate` en una tarea que ya tiene ese desplazamiento, hace que la API calcule el inicio a partir de la fecha de vencimiento. Si no puede leer esa fecha de vencimiento, por ejemplo `2026-12-25 09:00` o `soon`, devuelve `409` con un texto `error` y sin `code`. La tarea permanece sin cambios. Establece el inicio en la aplicación o envía una fecha de vencimiento como `2026-12-25` o `2026-12-25T09:00`. Un desplazamiento en minutos u horas necesita una fecha de vencimiento con hora; si solo hay fecha, la API borra el desplazamiento.
+
 Mover una tarea a `inbox`, `next`, `waiting` o `someday` dentro de un proyecto archivado devuelve `409`. Reactiva primero el proyecto con `PATCH /projects/:id` y `{"status":"active"}`, o mueve la tarea fuera de ese proyecto en el mismo PATCH de la tarea.
 
 **Mover una tarea de la bandeja de entrada a próximas acciones:**

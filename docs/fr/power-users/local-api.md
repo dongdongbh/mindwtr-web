@@ -300,6 +300,8 @@ Utilisez `PATCH /tasks/:id` avec `status` pour déplacer une tâche active entre
 
 PATCH ne peut pas rouvrir une tâche terminée ou archivée (`409`) ; rouvrez-la d’abord dans l’application. Restaurez une tâche supprimée avec `/restore` avant de la classer. Les tâches purgées ne peuvent pas être classées.
 
+Définir `relativeStartOffset`, ou modifier `dueDate` sur une tâche qui possède un tel décalage, amène l’API à calculer le début à partir de la date d’échéance. Si elle ne peut pas lire cette date d’échéance, par exemple `2026-12-25 09:00` ou `soon`, elle renvoie `409` avec un texte `error` et sans `code`. La tâche reste inchangée. Définissez le début dans l’application, ou envoyez une date d’échéance telle que `2026-12-25` ou `2026-12-25T09:00`. Un décalage en minutes ou en heures nécessite une date d’échéance avec une heure ; avec une date seule, l’API efface le décalage.
+
 Déplacer une tâche vers `inbox`, `next`, `waiting` ou `someday` dans un projet archivé renvoie `409`. Réactivez d’abord le projet avec `PATCH /projects/:id` et `{"status":"active"}`, ou déplacez la tâche hors de ce projet dans le même PATCH de tâche.
 
 **Déplacer une tâche de la boîte de réception vers les prochaines actions:**

@@ -300,6 +300,8 @@ Use `PATCH /tasks/:id` with `status` to move an active task between `inbox`, `ne
 
 PATCH cannot reopen a done or archived task (`409`); reopen it in the app first. Restore a soft-deleted task with `/restore` before triaging it. Purged tasks cannot be triaged.
 
+Setting `relativeStartOffset`, or changing `dueDate` on a task that has one, makes the API compute the start from the due date. If it cannot read that due date, for example `2026-12-25 09:00` or `soon`, it returns `409` with an `error` text and no `code`. The task stays unchanged. Set the start in the app, or send a due date such as `2026-12-25` or `2026-12-25T09:00`. An offset in minutes or hours needs a due date with a time; with a date only, the API clears the offset.
+
 Moving a task to `inbox`, `next`, `waiting`, or `someday` inside an archived project returns `409`. First reactivate the project with `PATCH /projects/:id` and `{"status":"active"}`, or move the task out of that project in the same task PATCH.
 
 **Move an Inbox task to Next Actions:**

@@ -117,7 +117,7 @@ The Bun helper requires a token too: it exits immediately unless `MINDWTR_API_TO
 
 **Desktop recurring completion.** The desktop API recognizes `daily`, `weekly`, `monthly`, and `yearly` base rules, with `strict` (fixed schedule) or `fluid` (after completion) strategy. Completing an active task with one of these rules returns `409` / `recurrence_requires_app` for a non-null `relativeStartOffset`, nonempty `byDay` or `byMonthDay`, or a nonempty `rrule` string, including `FREQ=DAILY`. Count exhaustion does not bypass these restrictions.
 
-A strict task with `startTime` and no `dueDate` also requires the app when its next start needs missed-occurrence catch-up or cannot be safely computed. A date-only next start on the current local day is allowed; a timed next start must be later than completion. Refusal leaves the task and successors unchanged; complete that occurrence in the app.
+The API also returns `409` / `recurrence_requires_app` when it cannot compute the next dates safely: a repeat count or anchor day that is not a whole number, a date it cannot read, or a local time that a daylight saving change skips or repeats. An overdue task with a start date completes and catches up as in the app. Refusal leaves the task and successors unchanged; complete that occurrence in the app.
 
 An accepted completion creates no successor when count or until ends the series. Completing an already-done task is a no-op; completing an archived task is a correction without a successor. Archiving never creates a successor. Unrecognized stored recurrence rules do not generate a successor.
 

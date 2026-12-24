@@ -65,7 +65,7 @@ Beide nativen Mobil-Apps laden ein generiertes JavaScript-Bundle (`core-host.js`
 
 ### Nativer iOS-Build oder Vorbereitung des Whisper-Vendors schlägt fehl
 
-- Native iOS-Builds erfordern macOS mit installiertem Xcode; die CI führt keine nativen iOS-Builds aus.
+- Native iOS-Builds erfordern macOS mit installiertem Xcode. Die CI kompiliert die iOS-App auf gehosteten macOS-Runnern, wenn sich iOS-Code oder der gemeinsame Core ändert.
 - Führen Sie zuerst `bun install` im Stammverzeichnis des Repositorys aus und anschließend `python3 apps/mobile/modules/whisper-engine/scripts/prepare_vendor.py node_modules/whisper.rn`, bevor Sie `bash apps/ios-native/scripts/validate.sh` starten oder `apps/ios-native/MindwtrNative.xcodeproj` öffnen.
 - `prepare_vendor.py` lädt nichts aus dem Netzwerk herunter und lehnt geänderte vorhandene Vendor-Dateien ab. Daher muss `node_modules/whisper.rn` mit den gesperrten Abhängigkeiten übereinstimmen.
 

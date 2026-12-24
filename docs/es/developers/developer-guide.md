@@ -49,7 +49,7 @@ cd apps/android-native/android
 
 ### Todas las plataformas
 
-- [Bun](https://bun.sh/) — Gestor de paquetes y entorno de ejecución. Usa la versión fijada en `.bun-version` (actualmente 1.4.4) o posterior
+- [Bun](https://bun.sh/) — Gestor de paquetes y entorno de ejecución. Usa la versión fijada en `.bun-version` (actualmente 1.4.5) o posterior
 - [Node.js](https://nodejs.org/) — Entorno de ejecución de JavaScript (para algunas herramientas). Versión 20 o posterior; `apps/mcp-server` se publica en npm y declara ese mínimo
 - [Git](https://git-scm.com/) — Control de versiones
 
@@ -155,9 +155,9 @@ El [árbol `mindwtr-web/docs`](https://github.com/dongdongbh/mindwtr-web/tree/ma
 | `bun desktop:web:build`        | Compilar la aplicación web (PWA)                         |
 | `bun run test`                 | Ejecutar las pruebas unitarias del espacio de trabajo    |
 | `bun run test:native-bundle`   | Ejecutar las pruebas compartidas del paquete del núcleo para hosts móviles nativos |
-| `bun run typecheck`            | Comprobar los tipos de todos los espacios de trabajo y contratos del host nativo |
+| `bun run typecheck`            | Comprobar los tipos de core, contratos del host nativo, cloud, desktop y MCP |
 | `bun run typecheck:native-host`| Comprobar los tipos en TypeScript del host móvil nativo (`tsconfig.host.json`) |
-| `bun run lint:all`             | Ejecutar el linter en los paquetes core, cloud, desktop, mobile y MCP |
+| `bun run lint:all`             | Ejecutar el linter en los paquetes core, cloud, desktop y MCP |
 | `bun run native:test`          | Ejecutar las pruebas en Rust de escritorio (Tauri)       |
 | `bun run verify`               | Ejecutar comprobación de tipos, linter, pruebas, pruebas en Rust, gobernanza y comprobaciones de esquema |
 | `bun mindwtr:cli`              | Ejecutar la herramienta CLI                              |
@@ -336,7 +336,7 @@ python3 apps/mobile/modules/whisper-engine/scripts/prepare_vendor.py node_module
 bash apps/ios-native/scripts/validate.sh
 ```
 
-`validate.sh` compila `Resources/core-host.js` y `Resources/label-keys.json`, ejecuta las pruebas de JavaScriptCore y SQLite del paquete Swift, y compila `apps/ios-native/MindwtrNative.xcodeproj` para el simulador. Los artefactos de compilación permanecen en `apps/ios-native/.build/`. Las compilaciones y pruebas nativas de iOS se ejecutan en equipos macOS, no en ejecutores de CI con Linux.
+`validate.sh` compila `Resources/core-host.js` y `Resources/label-keys.json`, ejecuta las pruebas de JavaScriptCore y SQLite del paquete Swift, y compila `apps/ios-native/MindwtrNative.xcodeproj` para el simulador. Los artefactos de compilación permanecen en `apps/ios-native/.build/`. Las compilaciones y pruebas nativas de iOS necesitan macOS; CI las ejecuta en ejecutores de macOS hospedados.
 
 **Android (`apps/android-native`):**
 

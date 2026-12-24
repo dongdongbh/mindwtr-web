@@ -49,7 +49,7 @@ cd apps/android-native/android
 
 ### 所有平台
 
-- [Bun](https://bun.sh/) — 套件管理員與執行階段。請使用 `.bun-version` 中固定的版本（目前為 1.4.4）或更新版本
+- [Bun](https://bun.sh/) — 套件管理員與執行階段。請使用 `.bun-version` 中固定的版本（目前為 1.4.5）或更新版本
 - [Node.js](https://nodejs.org/) — JavaScript 執行階段（部分工具使用）。需要 20 或更新版本；`apps/mcp-server` 會發布至 npm 並宣告了該下限
 - [Git](https://git-scm.com/) — 版本控制
 
@@ -155,9 +155,9 @@ Mindwtr/
 | `bun desktop:web:build` | 建置網頁應用程式（PWA） |
 | `bun run test` | 執行工作區單元測試 |
 | `bun run test:native-bundle` | 執行原生行動端宿主的共用 core-bundle 測試 |
-| `bun run typecheck` | 對所有工作區與原生宿主合約執行型別檢查 |
+| `bun run typecheck` | 對 core、原生宿主合約、cloud、desktop 與 MCP 執行型別檢查 |
 | `bun run typecheck:native-host` | 對原生行動端宿主 TypeScript（`tsconfig.host.json`）執行型別檢查 |
-| `bun run lint:all` | 對 core、cloud、desktop、mobile 與 MCP 套件執行程式碼檢查 |
+| `bun run lint:all` | 對 core、cloud、desktop 與 MCP 套件執行程式碼檢查 |
 | `bun run native:test` | 執行 Tauri 桌面版 Rust 測試 |
 | `bun run verify` | 執行型別檢查、程式碼檢查、測試、Rust 測試、治理與結構描述檢查 |
 | `bun mindwtr:cli` | 執行 CLI 工具 |
@@ -335,7 +335,7 @@ python3 apps/mobile/modules/whisper-engine/scripts/prepare_vendor.py node_module
 bash apps/ios-native/scripts/validate.sh
 ```
 
-`validate.sh` 會建置 `Resources/core-host.js` 與 `Resources/label-keys.json`、執行 Swift 套件的 JavaScriptCore 與 SQLite 測試，並為模擬器編譯 `apps/ios-native/MindwtrNative.xcodeproj`。建置產物保存在 `apps/ios-native/.build/` 下。原生 iOS 組建與測試在 macOS 機器上執行，不在 Linux CI 執行器上執行。
+`validate.sh` 會建置 `Resources/core-host.js` 與 `Resources/label-keys.json`、執行 Swift 套件的 JavaScriptCore 與 SQLite 測試，並為模擬器編譯 `apps/ios-native/MindwtrNative.xcodeproj`。建置產物保存在 `apps/ios-native/.build/` 下。原生 iOS 組建與測試需要 macOS；CI 會在託管的 macOS 執行器上執行它們。
 
 **Android（`apps/android-native`）：**
 

@@ -65,7 +65,7 @@ Ambas aplicaciones móviles nativas cargan un paquete JavaScript generado (`core
 
 ### Falla la compilación nativa de iOS o la preparación del paquete local de Whisper
 
-- Las compilaciones nativas de iOS requieren macOS con Xcode instalado; CI no ejecuta compilaciones nativas de iOS.
+- Las compilaciones nativas de iOS requieren macOS con Xcode instalado. CI compila la aplicación de iOS en ejecutores de macOS hospedados cuando cambia el código de iOS o el núcleo compartido.
 - Ejecuta primero `bun install` desde la raíz del repositorio y después ejecuta `python3 apps/mobile/modules/whisper-engine/scripts/prepare_vendor.py node_modules/whisper.rn` antes de `bash apps/ios-native/scripts/validate.sh` o de abrir `apps/ios-native/MindwtrNative.xcodeproj`.
 - `prepare_vendor.py` no realiza descargas de red y rechaza archivos locales modificados, por lo que `node_modules/whisper.rn` debe coincidir con las dependencias fijadas.
 

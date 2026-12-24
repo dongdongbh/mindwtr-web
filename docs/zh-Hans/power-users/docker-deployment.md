@@ -299,4 +299,4 @@ docker build -f docker/cloud/Dockerfile -t mindwtr-cloud .
 ## 技术说明
 
 - **PWA 服务**：Web 应用使用客户端渲染。Nginx 容器配置了 `try_files`，将所有请求重定向至 `index.html`，避免刷新页面时出现 404 错误。
-- **基础镜像**：构建使用 Bun（固定为 v1.3），并包含 `better-sqlite3` 所需的 C++20 标志。
+- **基础镜像**：构建使用各 Dockerfile 中固定版本的 Bun（`main` 上为 `1.4.5`），并包含 `better-sqlite3` 所需的 C++20 标志。

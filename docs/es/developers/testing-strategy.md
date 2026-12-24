@@ -25,8 +25,8 @@ Mindwtr usa una estrategia por capas en `core`, las aplicaciones de plataforma y
 
 - Pruebas compartidas del paquete del núcleo (`bun run test:native-bundle`) y comprobaciones de tipos del contrato del host (`bun run typecheck:native-host`).
 - Pruebas unitarias en JVM de Android nativo (`./gradlew :app:testDebugUnitTest` en `apps/android-native/android`), compiladas y ejecutadas en CI, además de scripts de comprobación en dispositivos físicos en `apps/android-native/scripts/`.
-- Pruebas de paquetes Swift con JavaScriptCore y SQLite y compilación para el simulador de iOS nativo (`bash apps/ios-native/scripts/validate.sh`), ejecutadas en equipos macOS en lugar de en CI.
-- La aplicación heredada en React Native (`apps/mobile`, congelada en `1.3.x`) conserva sus pruebas unitarias actuales en `bun run test` hasta que `apps/mobile` se retire.
+- Pruebas del paquete Swift de iOS nativo (JavaScriptCore y SQLite) y compilación para el simulador. CI ejecuta ambas en ejecutores de macOS hospedados cuando un push a `main` o un pull request cambia código de iOS o el núcleo compartido: `native-platform-ci.yml` compila la aplicación e `ios-unit.yml` ejecuta las pruebas de Swift. En un Mac, `bash apps/ios-native/scripts/validate.sh` ejecuta ambas.
+- La aplicación heredada en React Native (`apps/mobile`, congelada en `1.3.x`) conserva sus pruebas unitarias, pero `bun run test` y CI ya no ejecutan toda la suite. Ejecútala con `bun run --filter mobile test`.
 
 ## Nube (`apps/cloud`)
 
@@ -45,7 +45,7 @@ Mindwtr usa una estrategia por capas en `core`, las aplicaciones de plataforma y
 
 - `packages/core` tiene la cobertura automatizada más sólida y debe seguir siendo la primera defensa ante regresiones de integridad.
 - El escritorio cubre bien componentes de vistas esenciales, pero no todas las interacciones de extremo a extremo.
-- CI compila Android nativo y ejecuta sus pruebas en JVM y del paquete del núcleo, mientras que las compilaciones y pruebas de iOS nativo se ejecutan actualmente en equipos macOS. La accesibilidad, los gestos, las actualizaciones en el mismo lugar y las rutas de integración con el sistema operativo siguen requiriendo comprobaciones en dispositivos físicos.
+- CI compila ambas aplicaciones nativas y ejecuta las pruebas en JVM de Android, las pruebas de Swift de iOS y las pruebas del paquete del núcleo. Las pruebas de interfaz de iOS (XCUITest) no se ejecutan en CI. La accesibilidad, los gestos, las actualizaciones en el mismo lugar y las rutas de integración con el sistema operativo siguen requiriendo comprobaciones en dispositivos físicos.
 - Las pruebas Cloud y MCP cubren controladores y validaciones principales, pero no todos los casos límite de concurrencia o despliegue en producción.
 
 ## Qué probar primero

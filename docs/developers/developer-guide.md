@@ -49,7 +49,7 @@ cd apps/android-native/android
 
 ### All Platforms
 
-- [Bun](https://bun.sh/) — Package manager and runtime. Use the version pinned in `.bun-version` (currently 1.4.4) or newer
+- [Bun](https://bun.sh/) — Package manager and runtime. Use the version pinned in `.bun-version` (currently 1.4.5) or newer
 - [Node.js](https://nodejs.org/) — JavaScript runtime (for some tools). Version 20 or newer; `apps/mcp-server` is published to npm and declares that floor
 - [Git](https://git-scm.com/) — Version control
 
@@ -155,9 +155,9 @@ The [`mindwtr-web/docs` tree](https://github.com/dongdongbh/mindwtr-web/tree/mai
 | `bun desktop:web:build`        | Build web app (PWA)                                      |
 | `bun run test`                 | Run workspace unit tests                                 |
 | `bun run test:native-bundle`   | Run shared core-bundle tests for native mobile hosts     |
-| `bun run typecheck`            | Typecheck all workspaces and native host contracts       |
+| `bun run typecheck`            | Typecheck core, native host contracts, cloud, desktop, and MCP |
 | `bun run typecheck:native-host`| Typecheck native mobile host TypeScript (`tsconfig.host.json`) |
-| `bun run lint:all`             | Lint core, cloud, desktop, mobile, and MCP packages      |
+| `bun run lint:all`             | Lint core, cloud, desktop, and MCP packages              |
 | `bun run native:test`          | Run Tauri desktop Rust tests                             |
 | `bun run verify`               | Run typecheck, lint, tests, Rust tests, governance, and schema checks |
 | `bun mindwtr:cli`              | Run CLI tool                                             |
@@ -336,7 +336,7 @@ python3 apps/mobile/modules/whisper-engine/scripts/prepare_vendor.py node_module
 bash apps/ios-native/scripts/validate.sh
 ```
 
-`validate.sh` builds `Resources/core-host.js` and `Resources/label-keys.json`, runs the Swift package JavaScriptCore and SQLite tests, and compiles `apps/ios-native/MindwtrNative.xcodeproj` for the simulator. Build artifacts stay under `apps/ios-native/.build/`. Native iOS builds and tests run on macOS machines, not on Linux CI runners.
+`validate.sh` builds `Resources/core-host.js` and `Resources/label-keys.json`, runs the Swift package JavaScriptCore and SQLite tests, and compiles `apps/ios-native/MindwtrNative.xcodeproj` for the simulator. Build artifacts stay under `apps/ios-native/.build/`. Native iOS builds and tests need macOS; CI runs them on hosted macOS runners.
 
 **Android (`apps/android-native`):**
 

@@ -299,4 +299,4 @@ docker build -f docker/cloud/Dockerfile -t mindwtr-cloud .
 ## 技術注意事項
 
 - **PWA 服務**：網頁版使用用戶端渲染。Nginx 容器已設定 `try_files`，將所有要求重新導向至 `index.html`，避免重新整理頁面時出現 404 錯誤。
-- **Base Image**：組建使用 Bun（固定為 v1.3），並包含 `better-sqlite3` 所需的 C++20 flags。
+- **Base Image**：組建使用各 Dockerfile 中固定版本的 Bun（`main` 上為 `1.4.5`），並包含 `better-sqlite3` 所需的 C++20 flags。

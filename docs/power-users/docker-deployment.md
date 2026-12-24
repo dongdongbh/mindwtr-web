@@ -299,4 +299,4 @@ The `docker/compose.yaml` file is configured to use these images by default, mak
 ## Technical Notes
 
 - **PWA Serving:** The web app uses client-side rendering. The Nginx container is configured with `try_files` to redirect all requests to `index.html`, preventing 404 errors on page refresh.
-- **Base Image:** The build uses Bun (pinned to v1.3) and includes C++20 flags required for `better-sqlite3`.
+- **Base Image:** The build uses Bun at the version pinned in the Dockerfiles (`1.4.5` on `main`) and includes C++20 flags required for `better-sqlite3`.

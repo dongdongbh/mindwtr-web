@@ -299,4 +299,4 @@ El archivo `docker/compose.yaml` está configurado para usar estas imágenes de 
 ## Notas técnicas
 
 - **Servicio de la PWA:** La aplicación web usa renderizado del lado del cliente. El contenedor Nginx está configurado con `try_files` para redirigir todas las solicitudes a `index.html`, lo que evita errores 404 al actualizar la página.
-- **Imagen base:** La compilación usa Bun (fijado en v1.3) e incluye las opciones de C++20 que requiere `better-sqlite3`.
+- **Imagen base:** La compilación usa Bun en la versión fijada en los Dockerfiles (`1.4.5` en `main`) e incluye las opciones de C++20 que requiere `better-sqlite3`.

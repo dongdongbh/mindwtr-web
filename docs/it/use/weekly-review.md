@@ -69,13 +69,13 @@ Esamina ogni elemento della Inbox:
 
 **In Mindwtr:**
 - La revisione te li mostra da sola, senza bisogno di date di revisione
-- Gli elementi rimandati di proposito non contano come fermi: un’attività o un progetto con una data di revisione futura (o un’attività con una data di inizio futura) viene lasciato stare fino a quella data
+- Gli elementi che hai rimandato di proposito non vengono considerati fermi: un’attività o un progetto con una data di revisione futura (o un’attività con una data di inizio futura) viene lasciato così com’è fino all’arrivo di quella data
 - Aggiorna, completa o lascia andare ciascuno (sposta in Prima o poi, archivia o elimina)
 - Tocca un progetto fermo per vederne le attività: modificale sul posto, aggiungi un’attività o apri il progetto
 - Il passo viene saltato quando non c’è nulla di fermo
 - Se la revisione con l’IA è attiva, in questo passo compaiono i suggerimenti dell’IA (vedi sotto)
 
-Dalla v1.3.8, un prossimo passo che aspetta dietro un passo precedente in un progetto o in una sezione sequenziale è escluso dagli avvisi di inattività. Gli elementi In attesa e i progetti fermi hanno comunque i loro controlli. La visibilità di calendario e scadenze e le date di revisione esplicite non cambiano. L’inattività si misura sempre dall’ultima modifica: un’attività vecchia può risultare ferma appena arriva in testa alla sua sequenza.
+A partire dalla versione 1.3.8, un prossimo passo in attesa dietro un passo precedente in un progetto o in una sezione sequenziale viene escluso dai normali avvisi di inattività. Gli elementi In attesa e i progetti fermi continuano ad avere i loro controlli specifici. La visibilità del calendario e delle scadenze, così come le date di revisione esplicite, rimane invariata. L’inattività continua a misurare il tempo trascorso dall’ultima modifica: un’attività vecchia può risultare ferma non appena arriva in testa alla propria sequenza.
 
 ### Passo 3: Rivedi il calendario
 

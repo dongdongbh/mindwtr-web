@@ -184,7 +184,7 @@ npm install -g --omit=optional mindwtr-mcp
 | GTD 可执行性 `view` | 此后端不支持 |
 | 替换附件链接 | 不支持，因为 API 不提供带条件的附件更新 |
 
-其他不支持的字段会在写入之前被拒绝。桌面端 Local API 模式采用[重复任务完成操作的限制](/zh-Hans/power-users/local-api#endpoints)：相对开始偏移、按星期或月中日期安排、已存储的 RRULE 字符串，以及仅有开始日期时的补算，都可能需要在应用中处理。此后端不保证与 SQLite/Cloud 工具完全一致。
+其他不支持的字段会在写入之前被拒绝。桌面端 Local API 模式采用[重复任务完成操作的限制](/zh-Hans/power-users/local-api#endpoints)：相对开始偏移、按星期或月中日期安排以及已存储的 RRULE 字符串需要在应用中处理。此后端不保证与 SQLite/Cloud 工具完全一致。
 
 `--api-url` 选择辅助程序的**数据源**。`--http` 则选择 MCP 客户端如何**连接到辅助程序**；它可用于任何后端，并使用单独的身份验证令牌。
 
@@ -228,6 +228,7 @@ mindwtr-mcp --db "/path/to/mindwtr.db"
 
 - `--db "/path/to/mindwtr.db"`：本地模式下 SQLite 数据库的路径。
 - `--write`：在本地或 Cloud 模式下启用写入操作（添加、更新、完成、删除）。**若没有此标志，服务器为只读。**也可以设置环境变量 `MINDWTR_MCP_WRITE=true`。两者同时设置时，以此标志为准。
+- `--write=inbox`：从 MCP 1.1.17 起，仅允许 AI 客户端向收集箱添加任务，不允许执行其他操作。`MINDWTR_MCP_WRITE=inbox` 的效果相同。参见[仅写入收集箱](#inbox-only-writes)。
 - `--cloud-url "https://mindwtr.example.com"`：使用自托管的 Mindwtr Cloud 端点，而不是本地数据库。
 - `--cloud-token "<token>"`：自托管 Cloud 端点的 bearer token。
 - `--cloud-allow-insecure-http=true`：当你有意不使用 HTTPS 时，允许可信的私有 HTTP Cloud URL。
@@ -429,9 +430,9 @@ ChatGPT 的自定义 MCP 连接需要在网页端设置，可用性取决于套�
 
 ## 容器（Docker / Podman）
 
-镜像 `ghcr.io/dongdongbh/mindwtr-mcp:1.1.16` 使用 MCP 软件包版本号，与应用版本独立。它仅支持 API/Cloud 后端，不包含 SQLite 原生插件。无需数据卷；不要挂载桌面数据库。在容器网络中，请使用可访问的自托管 Cloud 端点。
+镜像 `ghcr.io/dongdongbh/mindwtr-mcp:1.1.17` 使用 MCP 软件包版本号，与应用版本独立。它仅支持 API/Cloud 后端，不包含 SQLite 原生插件。无需数据卷；不要挂载桌面数据库。在容器网络中，请使用可访问的自托管 Cloud 端点。
 
-1.1.16 之后的 MCP 版本还会把 `latest` 标签更新为最新的稳定镜像。需要固定版本时，请像这里的示例一样使用版本标签。
+`latest` 标签指向最新的稳定镜像。需要固定版本时，请像这里的示例一样使用版本标签。
 
 在启动 MCP 客户端的环境中设置 `MINDWTR_MCP_CLOUD_TOKEN`，然后配置客户端启动以下命令。也可以将 `docker` 替换为 `podman`：
 
@@ -441,7 +442,7 @@ export MINDWTR_MCP_CLOUD_URL="https://mindwtr.example.com"
 docker run --rm -i --read-only --cap-drop=ALL \
   --security-opt=no-new-privileges \
   -e MINDWTR_MCP_CLOUD_URL -e MINDWTR_MCP_CLOUD_TOKEN \
-  ghcr.io/dongdongbh/mindwtr-mcp:1.1.16
+  ghcr.io/dongdongbh/mindwtr-mcp:1.1.17
 ```
 
 默认使用 stdio：保留 `-i`，不要使用 `-t`，也不要发布端口。默认只读；只有需要启用修改时，才在镜像名后添加 `--write`。Cloud URL 请使用 HTTPS。对于可信的内部 HTTP 端点，添加 `--cloud-allow-insecure-http=true`。
@@ -458,7 +459,7 @@ docker run --rm --read-only --cap-drop=ALL \
   -p 127.0.0.1:8722:8722 \
   -e MINDWTR_MCP_CLOUD_URL -e MINDWTR_MCP_CLOUD_TOKEN \
   -e MINDWTR_MCP_HTTP_TOKEN \
-  ghcr.io/dongdongbh/mindwtr-mcp:1.1.16 \
+  ghcr.io/dongdongbh/mindwtr-mcp:1.1.17 \
   --http --http-host 0.0.0.0 --http-port 8722
 ```
 
@@ -470,7 +471,7 @@ docker run --rm --read-only --cap-drop=ALL \
 
 ### 日志与故障排查
 
-这些日志需要 1.1.16 之后的 MCP 版本。服务器把日志写入 stderr，从不写入 stdout，因为 stdout 用于传输 MCP 协议。在容器中，可用 `docker logs <container>` 或 `kubectl logs <pod>` 查看。服务器启动时会写一行日志，包含版本、后端、传输方式以及是否启用写入。对于 Cloud 和 Local API，它只显示 URL 的源（协议、主机和端口），从不显示令牌。
+这些日志需要 MCP 1.1.17 或更新版本。服务器把日志写入 stderr，从不写入 stdout，因为 stdout 用于传输 MCP 协议。在容器中，可用 `docker logs <container>` 或 `kubectl logs <pod>` 查看。服务器启动时会写一行日志，包含版本、后端、传输方式以及是否启用写入。对于 Cloud 和 Local API，它只显示 URL 的源（协议、主机和端口），从不显示令牌。
 
 在镜像名之后添加 `--debug`，或设置 `MINDWTR_MCP_DEBUG=1`，即可同时记录每个 Cloud 或 Local API 请求（方法、路径、HTTP 状态或错误类型、耗时）以及每次工具调用（工具名、`ok` 或错误代码、耗时）。日志从不包含令牌、任务文本或工具参数。
 
@@ -537,7 +538,8 @@ node apps/mcp-server/dist/cli.js --db "/path/to/mindwtr.db"
 | `mindwtr_list_people`   | 列出人员           | 否             |
 | `mindwtr_get_person`    | 获取一个人员       | 否             |
 | `mindwtr_get_task`      | 按 ID 获取一个任务 | 否             |
-| `mindwtr_add_task`      | 创建任务           | 是             |
+| `mindwtr_get_review_summary` | 每周回顾摘要 | 否 |
+| `mindwtr_add_task`      | 创建任务           | 是，或 `--write=inbox` |
 | `mindwtr_update_task`   | 更新任务           | 是             |
 | `mindwtr_complete_task` | 标记为已完成       | 是             |
 | `mindwtr_reopen_task` | 重新打开普通任务（Local API 模式） | 是 |
@@ -557,6 +559,17 @@ node apps/mcp-server/dist/cli.js --db "/path/to/mindwtr.db"
 | `mindwtr_rename_person` | 重命名人员         | 是             |
 | `mindwtr_delete_person` | 软删除人员         | 是             |
 
+### 仅写入收集箱 {#inbox-only-writes}
+
+从 MCP 1.1.17 起，如果只希望 AI 客户端捕获任务、留待你稍后处理，请使用 `--write=inbox` 或 `MINDWTR_MCP_WRITE=inbox` 启动服务器。
+
+- 服务器仅列出读取工具和 `mindwtr_add_task`，并拒绝其他所有写入工具。
+- `mindwtr_add_task` 接受 `title`、`dueDate`、`startTime`、`reviewAt`、`recurrence`、`contexts`、`tags`、`description`、`priority`、`energyLevel`、`assignedTo`、`timeEstimate`、`attachments`、`taskMode`、`relativeStartOffset`、`checklist`、`textDirection`、`location` 以及提醒字段。Local API 模式还接受 `idempotencyKey`。
+- 服务器会拒绝包含 `status`、`projectId`、`sectionId`、`areaId`、`viewSectionIds`、`cancelledAt`、`isFocusedToday` 或 `quickAdd` 的调用，且不会写入任何内容。
+- 任务的状态始终设为 `inbox`。
+
+此行为在本地数据库、Local API 和 Cloud 下一致。后端令牌仍具有完整写入权限，请妥善保管。`--readonly` 会关闭此选项。
+
 ### 读取工具
 
 - **`mindwtr_list_tasks`**：使用筛选条件（状态、项目、日期范围、搜索、用于今日专注的 `isFocusedToday`、用于 GTD 可执行性的 `view`）列出任务。
@@ -568,6 +581,7 @@ node apps/mcp-server/dist/cli.js --db "/path/to/mindwtr.db"
 - **`mindwtr_list_people`**：列出受管理的人员记录。
 - **`mindwtr_get_person`**：按 ID 获取特定人员的详情。
 - **`mindwtr_get_task`**：按 ID 获取特定任务的详情。
+- **`mindwtr_get_review_summary`**：从 MCP 1.1.17 起，获取每周回顾摘要：本周完成的任务、逾期任务、超过 14 天未变动的等待中任务、没有下一步行动或等待中任务的活动项目，以及从今天起至未来 6 天的开始日期和截止日期。`limit` 限制每个列表的条目数（1 到 1000，默认 200）。
 
 ### 写入工具（需要 `--write`）
 
@@ -617,6 +631,7 @@ Schema 说明：
 | `mindwtr_list_people`   | 人员行             | 无                | 允许     | 允许           |
 | `mindwtr_get_person`    | 按 ID 获取单个人员 | 无                | 允许     | 允许           |
 | `mindwtr_get_task`      | 按 ID 获取单个任务 | 无                | 允许     | 允许           |
+| `mindwtr_get_review_summary` | 任务和项目 | 无 | 允许 | 允许 |
 | `mindwtr_add_task`      | 任务表             | 插入              | 拒绝     | 允许           |
 | `mindwtr_update_task`   | 任务表             | 更新              | 拒绝     | 允许           |
 | `mindwtr_complete_task` | 任务表             | 更新状态          | 拒绝     | 允许           |
@@ -647,9 +662,10 @@ Schema 说明：
 
 ### 1）引导式每周回顾
 
-1. 使用 `status: "waiting"` 和 `status: "someday"` 调用 `mindwtr_list_tasks`。
-2. 按项目汇总停滞事项。
-3. 对选定事项调用 `mindwtr_update_task` 设置 `reviewAt`。
+1. 调用 `mindwtr_get_review_summary` 获取每周摘要（MCP 1.1.17 及更高版本）。
+2. 使用 `status: "waiting"` 和 `status: "someday"` 调用 `mindwtr_list_tasks`。
+3. 按项目汇总停滞事项。
+4. 对选定事项调用 `mindwtr_update_task` 设置 `reviewAt`。
 
 ### 2）收集箱整理会话
 

@@ -184,7 +184,7 @@ Les écritures restent désactivées tant qu’elles ne sont pas explicitement a
 | Disponibilité GTD `view` | Indisponible dans ce backend |
 | Remplacer les liens de pièces jointes | Indisponible car l’API ne fournit pas de mises à jour conditionnelles des pièces jointes |
 
-Les autres champs non pris en charge sont rejetés avant toute écriture. Le mode API locale de bureau applique les [limites d’achèvement des tâches récurrentes](/fr/power-users/local-api#endpoints) : les décalages de début relatifs, les calendriers par jour de semaine ou du mois, les chaînes RRULE enregistrées et le rattrapage des tâches avec seulement une date de début peuvent nécessiter l’application. Ce backend ne garantit pas une parité complète avec les outils SQLite/Cloud.
+Les autres champs non pris en charge sont rejetés avant toute écriture. Le mode API locale de bureau applique les [limites d’achèvement des tâches récurrentes](/fr/power-users/local-api#endpoints) : les décalages de début relatifs, les calendriers par jour de semaine ou du mois et les chaînes RRULE enregistrées nécessitent l’application. Ce backend ne garantit pas une parité complète avec les outils SQLite/Cloud.
 
 `--api-url` sélectionne la **source de données** de l’utilitaire. `--http` sélectionne plutôt la façon dont un client MCP se connecte **à l’utilitaire** ; il peut être utilisé avec n’importe quel backend et dispose d’un jeton d’authentification distinct.
 
@@ -228,6 +228,7 @@ mindwtr-mcp --db "/path/to/mindwtr.db"
 
 - `--db "/path/to/mindwtr.db"` : chemin de votre base de données SQLite en mode local.
 - `--write` : active les opérations d’écriture (ajout, mise à jour, achèvement, suppression) en mode local ou Cloud. **Sans cette option, le serveur est en lecture seule.** Vous pouvez aussi définir la variable d’environnement `MINDWTR_MCP_WRITE=true`. Si les deux sont présentes, l’option l’emporte.
+- `--write=inbox` : à partir de MCP 1.1.17, permet au client d’IA d’ajouter des tâches dans la boîte de réception et rien d’autre. `MINDWTR_MCP_WRITE=inbox` fait de même. Voir [Écritures limitées à la boîte de réception](#inbox-only-writes).
 - `--cloud-url "https://mindwtr.example.com"` : utilise un point de terminaison Mindwtr Cloud auto-hébergé à la place d’une base locale.
 - `--cloud-token "<token>"` : jeton porteur du point de terminaison Cloud auto-hébergé.
 - `--cloud-allow-insecure-http=true` : autorise les URL Cloud HTTP privées de confiance lorsque vous utilisez volontairement une connexion sans HTTPS.
@@ -429,9 +430,9 @@ Dans ChatGPT, les connexions MCP personnalisées se configurent sur le Web selon
 
 ## Conteneurs (Docker / Podman)
 
-L’image `ghcr.io/dongdongbh/mindwtr-mcp:1.1.16` utilise la version du paquet MCP, indépendante de celle de l’application. Elle prend uniquement en charge les backends API/Cloud et ne contient pas de module SQLite natif. Aucun volume de données n’est nécessaire ; ne montez pas la base de données de bureau. Sur le réseau du conteneur, utilisez un point de terminaison Cloud auto-hébergé accessible.
+L’image `ghcr.io/dongdongbh/mindwtr-mcp:1.1.17` utilise la version du paquet MCP, indépendante de celle de l’application. Elle prend uniquement en charge les backends API/Cloud et ne contient pas de module SQLite natif. Aucun volume de données n’est nécessaire ; ne montez pas la base de données de bureau. Sur le réseau du conteneur, utilisez un point de terminaison Cloud auto-hébergé accessible.
 
-Les versions MCP postérieures à 1.1.16 déplacent aussi l’étiquette `latest` vers l’image stable la plus récente. Utilisez l’étiquette de version, comme dans ces exemples, si vous avez besoin d’une version fixe.
+L’étiquette `latest` pointe vers l’image stable la plus récente. Utilisez l’étiquette de version, comme dans ces exemples, si vous avez besoin d’une version fixe.
 
 Définissez `MINDWTR_MCP_CLOUD_TOKEN` dans l’environnement qui lance votre client MCP, puis configurez le client pour exécuter cette commande. Vous pouvez remplacer `docker` par `podman` :
 
@@ -441,7 +442,7 @@ export MINDWTR_MCP_CLOUD_URL="https://mindwtr.example.com"
 docker run --rm -i --read-only --cap-drop=ALL \
   --security-opt=no-new-privileges \
   -e MINDWTR_MCP_CLOUD_URL -e MINDWTR_MCP_CLOUD_TOKEN \
-  ghcr.io/dongdongbh/mindwtr-mcp:1.1.16
+  ghcr.io/dongdongbh/mindwtr-mcp:1.1.17
 ```
 
 Stdio est le mode par défaut : conservez `-i`, omettez `-t` et ne publiez aucun port. L’accès est en lecture seule ; ajoutez `--write` après l’image uniquement pour autoriser les modifications. Utilisez HTTPS pour l’URL Cloud. Pour un point de terminaison HTTP interne de confiance, ajoutez `--cloud-allow-insecure-http=true`.
@@ -458,7 +459,7 @@ docker run --rm --read-only --cap-drop=ALL \
   -p 127.0.0.1:8722:8722 \
   -e MINDWTR_MCP_CLOUD_URL -e MINDWTR_MCP_CLOUD_TOKEN \
   -e MINDWTR_MCP_HTTP_TOKEN \
-  ghcr.io/dongdongbh/mindwtr-mcp:1.1.16 \
+  ghcr.io/dongdongbh/mindwtr-mcp:1.1.17 \
   --http --http-host 0.0.0.0 --http-port 8722
 ```
 
@@ -470,7 +471,7 @@ Avec un [opérateur ToolHive](https://github.com/stacklok/toolhive/blob/main/cmd
 
 ### Journaux et dépannage
 
-Ces journaux nécessitent une version MCP postérieure à 1.1.16. Le serveur écrit ses journaux sur stderr, jamais sur stdout, car stdout transporte le protocole MCP. Dans un conteneur, lisez-les avec `docker logs <container>` ou `kubectl logs <pod>`. Au démarrage, le serveur écrit une ligne avec sa version, le backend, le transport et l’état de l’écriture (activée ou non). Pour Cloud et l’API locale, il n’affiche que l’origine de l’URL (schéma, hôte et port), jamais le jeton.
+Ces journaux nécessitent MCP 1.1.17 ou une version ultérieure. Le serveur écrit ses journaux sur stderr, jamais sur stdout, car stdout transporte le protocole MCP. Dans un conteneur, lisez-les avec `docker logs <container>` ou `kubectl logs <pod>`. Au démarrage, le serveur écrit une ligne avec sa version, le backend, le transport et l’état de l’écriture (activée ou non). Pour Cloud et l’API locale, il n’affiche que l’origine de l’URL (schéma, hôte et port), jamais le jeton.
 
 Ajoutez `--debug` après le nom de l’image, ou définissez `MINDWTR_MCP_DEBUG=1`, pour journaliser aussi chaque requête vers Cloud ou l’API locale (méthode, chemin, statut HTTP ou type d’erreur, durée) et chaque appel d’outil (nom de l’outil, `ok` ou le code d’erreur, durée). Les journaux ne contiennent jamais de jetons, de texte de tâche ni d’arguments d’outil.
 
@@ -537,7 +538,8 @@ L’accès en écriture nécessite `--write` ou, à partir de MCP 1.1.17, `MINDW
 | `mindwtr_list_people`   | Répertorier les personnes     | Non             |
 | `mindwtr_get_person`    | Récupérer une personne        | Non             |
 | `mindwtr_get_task`      | Récupérer une tâche par ID    | Non             |
-| `mindwtr_add_task`      | Créer une tâche               | Oui             |
+| `mindwtr_get_review_summary` | Synthèse de revue hebdomadaire | Non |
+| `mindwtr_add_task`      | Créer une tâche               | Oui, ou `--write=inbox` |
 | `mindwtr_update_task`   | Mettre à jour une tâche       | Oui             |
 | `mindwtr_complete_task` | Marquer comme terminée        | Oui             |
 | `mindwtr_reopen_task` | Rouvrir une tâche ordinaire (mode API locale) | Oui |
@@ -557,6 +559,17 @@ L’accès en écriture nécessite `--write` ou, à partir de MCP 1.1.17, `MINDW
 | `mindwtr_rename_person` | Renommer une personne         | Oui             |
 | `mindwtr_delete_person` | Supprimer logiquement une personne | Oui         |
 
+### Écritures limitées à la boîte de réception {#inbox-only-writes}
+
+À partir de MCP 1.1.17, démarrez le serveur avec `--write=inbox` ou `MINDWTR_MCP_WRITE=inbox` lorsqu’un client d’IA doit uniquement capturer des tâches que vous traiterez plus tard.
+
+- Le serveur ne répertorie que les outils de lecture et `mindwtr_add_task`. Il refuse tout autre outil d’écriture.
+- `mindwtr_add_task` accepte `title`, `dueDate`, `startTime`, `reviewAt`, `recurrence`, `contexts`, `tags`, `description`, `priority`, `energyLevel`, `assignedTo`, `timeEstimate`, `attachments`, `taskMode`, `relativeStartOffset`, `checklist`, `textDirection`, `location` et les champs de rappel. Le mode API locale accepte aussi `idempotencyKey`.
+- Le serveur refuse un appel contenant `status`, `projectId`, `sectionId`, `areaId`, `viewSectionIds`, `cancelledAt`, `isFocusedToday` ou `quickAdd` et n’écrit rien.
+- La tâche reçoit toujours le statut `inbox`.
+
+Ce fonctionnement est identique avec la base de données locale, l’API locale et Cloud. Le jeton du backend conserve un accès complet en écriture : gardez-le confidentiel. `--readonly` désactive l’option.
+
 ### Outils de lecture
 
 - **`mindwtr_list_tasks`** : répertorier les tâches avec des filtres (statut, projet, plage de dates, recherche, `isFocusedToday` pour le focus du jour, `view` pour la disponibilité GTD).
@@ -568,6 +581,7 @@ L’accès en écriture nécessite `--write` ou, à partir de MCP 1.1.17, `MINDW
 - **`mindwtr_list_people`** : répertorier les fiches de personnes gérées.
 - **`mindwtr_get_person`** : obtenir les détails d’une personne précise par son ID.
 - **`mindwtr_get_task`** : obtenir les détails d’une tâche précise par son ID.
+- **`mindwtr_get_review_summary`** : à partir de MCP 1.1.17, obtenir une synthèse de revue hebdomadaire : tâches terminées cette semaine, tâches en retard, tâches en attente inchangées depuis plus de 14 jours, projets actifs sans action suivante ni tâche en attente, ainsi que les dates de début et d’échéance d’aujourd’hui aux 6 prochains jours. `limit` plafonne le nombre d’éléments par liste (de 1 à 1000, 200 par défaut).
 
 ### Outils d’écriture (exigent `--write`)
 
@@ -617,6 +631,7 @@ Utilisez cette matrice pour décider d’exécuter le serveur en lecture seule o
 | `mindwtr_list_people`   | Lignes de personnes           | Aucune                            | Autorisé          | Autorisé       |
 | `mindwtr_get_person`    | Une personne par ID           | Aucune                            | Autorisé          | Autorisé       |
 | `mindwtr_get_task`      | Une tâche par ID              | Aucune                            | Autorisé          | Autorisé       |
+| `mindwtr_get_review_summary` | Tâches et projets | Aucune | Autorisé | Autorisé |
 | `mindwtr_add_task`      | Table des tâches              | Insertion                         | Refusé            | Autorisé       |
 | `mindwtr_update_task`   | Table des tâches              | Mise à jour                       | Refusé            | Autorisé       |
 | `mindwtr_complete_task` | Table des tâches              | Mise à jour du statut             | Refusé            | Autorisé       |
@@ -647,9 +662,10 @@ Conseils pratiques :
 
 ### 1) Revue hebdomadaire guidée
 
-1. Appelez `mindwtr_list_tasks` avec `status: "waiting"` et `status: "someday"`.
-2. Résumez les éléments bloqués par projet.
-3. Pour les éléments sélectionnés, appelez `mindwtr_update_task` afin de définir `reviewAt`.
+1. Appelez `mindwtr_get_review_summary` pour la synthèse hebdomadaire (MCP 1.1.17 et versions ultérieures).
+2. Appelez `mindwtr_list_tasks` avec `status: "waiting"` et `status: "someday"`.
+3. Résumez les éléments bloqués par projet.
+4. Pour les éléments sélectionnés, appelez `mindwtr_update_task` afin de définir `reviewAt`.
 
 ### 2) Session de traitement de la boîte de réception
 

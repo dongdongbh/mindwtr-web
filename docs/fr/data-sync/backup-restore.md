@@ -21,6 +21,8 @@ La restauration reste ainsi simple et prévisible. Il ne s’agit pas d’une fu
 2. Dans **Sauvegarde**, choisissez **Exporter une sauvegarde**.
 3. Enregistrez le fichier JSON à l’emplacement voulu.
 
+Si le fichier de base de données sur l’ordinateur est endommagé, l’application pour ordinateur ne peut pas enregistrer les modifications. Elle affiche un message qui reste à l’écran et propose **Exporter une sauvegarde**. Exportez une sauvegarde avant de fermer Mindwtr. La sauvegarde contient la dernière copie que l’application a pu lire.
+
 ### Mobile
 
 1. Ouvrez **Paramètres → Données**.

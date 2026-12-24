@@ -21,6 +21,8 @@ This keeps restore simple and predictable. It is not a merge operation — for t
 2. In **Backup**, choose **Export Backup**
 3. Save the JSON file where you want
 
+If the database file on the computer is damaged, the desktop app cannot save changes. It shows a message that stays on the screen and offers **Export Backup**. Export a backup before you close Mindwtr. The backup holds the last copy that the app could read.
+
 ### Mobile
 
 1. Open **Settings → Data**

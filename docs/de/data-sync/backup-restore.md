@@ -21,6 +21,8 @@ Dadurch bleibt die Wiederherstellung einfach und vorhersehbar. Sie ist kein Zusa
 2. Wählen Sie unter **Backup** die Option **Sicherung exportieren**.
 3. Speichern Sie die JSON-Datei am gewünschten Ort.
 
+Ist die Datenbankdatei auf dem Computer beschädigt, kann die Desktop-App keine Änderungen speichern. Die App zeigt eine Meldung an, die auf dem Bildschirm bleibt und **Sicherung exportieren** anbietet. Exportieren Sie eine Sicherung, bevor Sie Mindwtr schließen. Die Sicherung enthält die letzte Kopie, die die App lesen konnte.
+
 ### Mobilgeräte
 
 1. Öffnen Sie **Einstellungen → Daten**.

@@ -21,6 +21,8 @@ Así la restauración es sencilla y predecible. No es una operación de combinac
 2. En **Backup**, elige **Exportar copia de seguridad**.
 3. Guarda el archivo JSON donde quieras.
 
+Si el archivo de la base de datos en el ordenador está dañado, la aplicación de escritorio no puede guardar los cambios. Muestra un mensaje que permanece en pantalla y ofrece **Exportar copia de seguridad**. Exporta una copia de seguridad antes de cerrar Mindwtr. La copia de seguridad contiene la última copia que la aplicación pudo leer.
+
 ### Dispositivos móviles
 
 1. Abre **Ajustes → Datos**.

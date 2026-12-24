@@ -363,6 +363,8 @@ Tempo stimato ed energia sono filtri e criteri di raggruppamento di Adesso, non 
 
 **Raggruppa i prossimi passi per** raggruppa solo la sezione Prossimi passi. Non cambia i gruppi di Scelte di oggi, Oggi, Revisione in scadenza o In arrivo.
 
+**Matrice di Eisenhower** (disponibile quando l’interruttore Matrice di Eisenhower è attivo in Impostazioni → GTD → Funzionalità) riunisce Oggi e Prossimi passi in un’unica sezione Prossimi passi sopra Revisione in scadenza, divisa in quattro quadranti in base alla priorità: Urgente è **Importante e urgente**, Alta è **Importante, non urgente**, Media è **Urgente, non importante** e Bassa è **Nessuno dei due**. Le regole complete sono in [Matrice di Eisenhower](/it/use/eisenhower-matrix).
+
 ### Filtrare per contesto
 
 1. Vai nella vista **Adesso** o **Contesti**

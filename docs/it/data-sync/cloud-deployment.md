@@ -277,13 +277,64 @@ Procedura sicura a passi:
 
 ## Rotazione dei token
 
-Procedura di rotazione consigliata:
+Ogni account ha una chiave dell’account: l’hash sha256 del primo token dell’account. Il server salva sotto questa chiave il file dei dati, gli allegati, il feed del calendario e i token di cattura dell’account.
 
-1. Aggiungi il nuovo token a `MINDWTR_CLOUD_AUTH_TOKENS` accanto a quello vecchio.
-2. Aggiorna i client con il nuovo token.
-3. Togli il vecchio token dopo il periodo di migrazione. Togliere un token ferma anche il suo feed del calendario pubblicato: da quel momento l’URL del feed risponde 404, e al riavvio successivo il server elimina lo stato salvato del feed; chi è abbonato ha bisogno di un nuovo URL del feed pubblicato con il nuovo token.
+Una voce in `MINDWTR_CLOUD_AUTH_TOKENS` ha una di queste forme:
 
-Poiché l’hash del token individua lo spazio dati e il file, cambiare token cambia lo spazio di archiviazione. Se ti serve continuità con un nuovo token, migra di proposito il file dei dati e la cartella degli allegati corrispondenti.
+- `TOKEN`: il token ha un account tutto suo. La chiave dell’account è lo sha256 di `TOKEN`. Due token semplici non condividono mai i dati.
+- `TOKEN@ACCOUNTKEY`: il token apre l’account che ha questa chiave.
+
+Calcola la chiave dell’account dal suo primo token:
+
+```bash
+printf %s "$FIRST_TOKEN" | sha256sum | cut -d' ' -f1
+```
+
+Il risultato ha 64 caratteri esadecimali minuscoli. La chiave dell’account non cambia mai, neanche dopo che hai sostituito il primo token. Per una rotazione successiva, copia la chiave dell’account dalla voce attuale.
+
+### Sostituire un token compromesso
+
+1. Crea un nuovo token.
+2. In `MINDWTR_CLOUD_AUTH_TOKENS`, sostituisci `OLD` con `NEW@ACCOUNTKEY`.
+3. Riavvia il server. Da ora il vecchio token riceve `401`.
+4. Imposta il nuovo token su ogni client.
+
+Nessun file viene spostato. Dati, allegati, token di cattura e feed del calendario pubblicato continuano a funzionare.
+
+### Ruotare con un periodo di sovrapposizione
+
+Usa questa procedura quando non puoi aggiornare tutti i client nello stesso momento.
+
+1. Imposta entrambi i token e riavvia:
+
+   ```dotenv
+   MINDWTR_CLOUD_AUTH_TOKENS=OLD,NEW@ACCOUNTKEY
+   ```
+
+2. Passa ogni client a NEW.
+3. Imposta `MINDWTR_CLOUD_AUTH_TOKENS=NEW@ACCOUNTKEY` e riavvia.
+
+Qui ACCOUNTKEY è la chiave dell’account di OLD. Se OLD è un token semplice, è lo sha256 di OLD. Durante la sovrapposizione entrambi i token aprono lo stesso account, perché la chiave dell’account di OLD è proprio ACCOUNTKEY. Se OLD è già scritto come `OLD@ACCOUNTKEY`, al passaggio 1 lascialo così.
+
+::: warning
+Non scrivere NEW come token semplice. Un NEW semplice apre un account nuovo e vuoto. Quando poi togli OLD e riavvii, il server elimina il feed del calendario dell’account vero, e chi è abbonato ha bisogno di un nuovo URL del feed.
+:::
+
+### Un token per ogni client
+
+Dai a ogni dispositivo e al server MCP un token proprio per lo stesso account:
+
+```dotenv
+MINDWTR_CLOUD_AUTH_TOKENS=PHONE_TOKEN@ACCOUNTKEY,LAPTOP_TOKEN@ACCOUNTKEY,MCP_TOKEN@ACCOUNTKEY
+```
+
+Per revocare un client, togli la sua voce e riavvia. Il token tolto riceve `401`, e gli altri client continuano a funzionare. Tutti i token di un account condividono lo stesso limite di richieste.
+
+### Controlli prima del riavvio
+
+- Un nuovo token scritto senza `@ACCOUNTKEY` apre un account nuovo e vuoto. Il server non può accorgersene. Dopo una rotazione, controlla che i client vedano ancora le loro attività.
+- Quando nessuna voce punta più a un account, il suo feed del calendario si ferma: l’URL del feed risponde `404`, e al riavvio successivo il server elimina lo stato salvato del feed. Chi è abbonato ha allora bisogno di un nuovo URL del feed.
+- Il server si rifiuta di partire se uno stesso token è elencato con due account diversi, se una chiave dell’account non ha 64 caratteri esadecimali minuscoli, se un lato di `@` è vuoto o se una voce con `@` indica un account che non esiste nella cartella dei dati. Un account del tutto nuovo comincia con un token semplice; i token con `@` si aggiungono dopo. Il log indica il numero della voce, mai il token.
 
 ## Osservabilità
 

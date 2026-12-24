@@ -16,7 +16,7 @@ Su Android la navigazione si adatta alla finestra disponibile per l’app: le fi
 
 ## Come si interagisce
 
-- **Tocca** per aprire un’attività. **Impostazioni → Layout editor attività → Apri attività in** decide su quale scheda arriva il tocco.
+- **Tocca** per aprire un’attività. Si apre in un’unica schermata, dove puoi leggerla e modificarla.
 - **Scorri** per le azioni rapide (vedi la sezione Gesti di scorrimento più sotto).
 - Il **menu Condividi** aggiunge elementi direttamente alla tua Inbox.
 
@@ -584,26 +584,20 @@ Rivedi le tue attività e aggiornane lo stato.
 
 ---
 
-## Editor dell’attività (Attività + Vista)
+## Schermata dell’attività
 
-L’editor dell’attività ha due modalità:
+Un’attività si apre in un’unica schermata che la mostra e ti permette di modificarla sul posto. Non ci sono schede separate per Anteprima e Modifica.
 
-- **Attività**: modifichi campi, checklist, date, tag, contesti
-- **Vista**: riepilogo dell’attività con una checklist da toccare
+- La parte alta della schermata mostra il titolo, le note, lo **Stato** con **Segna come completata**, tutti i campi che hanno un valore e la checklist.
+- I campi vuoti sono raccolti sotto **Altri campi**, che indica quanti ne contiene. Toccalo per aprirli o chiuderli. Il telefono ricorda la tua scelta. Un’attività aperta dalla Inbox o dalla Revisione parte sempre con **Altri campi** aperto.
+- Tieni premuta la riga del progetto, oppure l’etichetta di un contesto o di un tag selezionato, per aprire quel progetto, contesto o tag.
+- Tocca **+ Aggiungi elemento** sotto la checklist e scrivi per aggiungere un elemento. La tastiera resta aperta per il successivo. Tocca la matita accanto a **Checklist** per rinominare, riordinare o eliminare gli elementi.
+- **Salva** compare dopo che hai cambiato qualcosa. **Chiudi** su un’attività modificata ti chiede se salvare o scartare le modifiche.
+- Un’attività in sola lettura si apre in una schermata di sola consultazione.
 
-Scorri a sinistra o a destra per passare da **Attività** a **Vista**.
+Tocca **Segna come completata** per salvare le modifiche in corso e completare l’attività. Sono comprese le modifiche in sospeso alla checklist. La schermata si chiude dopo un salvataggio riuscito; se il salvataggio non riesce, tiene la bozza così puoi riprovare. L’azione non è disponibile per i riferimenti, le attività concluse o quelle in sola lettura.
 
-**Impostazioni → GTD → Editor attività → Apri attività in** decide la modalità di apertura su questo dispositivo:
-
-- **Automatico** (predefinito): le attività della Inbox si aprono in Modifica; quelle delle altre liste in Anteprima.
-- **Anteprima**: prima leggi l’attività.
-- **Modifica**: vai direttamente ai campi. La tastiera resta chiusa finché non tocchi un campo.
-
-Funziona allo stesso modo su Android e iOS. Le azioni esplicite di modifica aprono comunque Modifica, e le attività in sola lettura restano in Anteprima. Cambiare scheda per una singola attività non cambia questa preferenza.
-
-In Anteprima, tocca **Segna come completata** nella scheda dello stato per salvare le modifiche in corso e completare l’attività. Sono comprese le modifiche in sospeso alla checklist. L’editor si chiude dopo un salvataggio riuscito; se il salvataggio non riesce, tiene la bozza così puoi riprovare. L’azione non è disponibile per i riferimenti, le attività concluse o quelle in sola lettura.
-
-L’editor parte essenziale. I campi con un solo valore (Stato, Destinazione, Sezione, date, Ripetizione, Priorità, Energia, Stima e Persona) compaiono su righe compatte che, toccate, aprono un piccolo menu o una scheda dal basso. Tocca **Altre opzioni** per mostrare i campi avanzati; i campi che contengono già qualcosa restano visibili.
+La schermata dell’attività parte essenziale. I campi con un solo valore (Stato, Destinazione, Sezione, date, Ripetizione, Priorità, Energia, Stima e Persona) compaiono su righe compatte che, toccate, aprono un piccolo menu o una scheda dal basso. I campi senza valore aspettano sotto **Altri campi**.
 
 Tocca la stella delle **Scelte di oggi** nell’editor su dispositivo mobile per decidere se un’attività va tra le scelte di oggi. La modifica vale quando tocchi **Salva**; uscire dall’editor senza salvare la annulla. Se l’attività ha una data di inizio futura, salvare la stella la mette in coda per quel giorno senza occupare un posto delle scelte di oggi. La sola scadenza non la rimanda.
 
@@ -783,9 +777,9 @@ Gestisci in fretta le attività con i gesti di scorrimento:
 
 Scorri, poi tocca un pulsante. Fatto completa l’attività, anche nella Inbox. Scelte di oggi su un’attività della Inbox la sposta in Prossimo passo e le mette la stella in un solo passaggio, oppure la lascia com’è quando le scelte di oggi sono al completo. Un’attività completata mostra **Ripristina nella Inbox** al posto di Fatto e Scelte di oggi. I lettori di schermo offrono le stesse azioni nel menu delle azioni della riga.
 
-Completare un’attività registra l’ora attuale. Se in realtà hai finito prima, tieni premuto uno di questi comandi di completamento per scegliere l’ora vera: il pulsante Fatto mostrato dallo scorrimento, l’opzione Completata nel menu degli stati, l’etichetta Completata nell’editor dell’attività o il simbolo dello stato nell’anteprima dell’attività. Puoi anche toccare in seguito la data di **Completata** su un’attività completata o archiviata per correggerla.
+Completare un’attività registra l’ora attuale. Se in realtà hai finito prima, tieni premuto uno di questi comandi di completamento per scegliere l’ora vera: il pulsante Fatto mostrato dallo scorrimento, l’opzione Completata nel menu degli stati o **Segna come completata** nella schermata dell’attività. Puoi anche toccare in seguito la data di **Completata** su un’attività completata o archiviata per correggerla.
 
-Puoi anche tenere premuto **Segna come completata** nell’anteprima dell’attività. Nella finestra del completamento, tocca la data o l’ora per cambiarla. La durata che hai inserito resta com’è.
+Nella finestra del completamento, tocca la data o l’ora per cambiarla. La durata che hai inserito resta com’è.
 
 ---
 
@@ -948,6 +942,7 @@ Adatta Mindwtr al tuo modo di lavorare con GTD:
 
 **Funzionalità (facoltative):**
 - **Priorità**: mostra un indicatore di priorità sulle attività
+- **Matrice di Eisenhower**: mostra le priorità come i quattro quadranti di Eisenhower e aggiunge ad Adesso il raggruppamento a matrice (compare quando Priorità è attiva). Leggi [Matrice di Eisenhower](/it/use/eisenhower-matrix).
 - **Stime di tempo**: aggiunge un campo durata per organizzare il tempo a blocchi. L’editor elenca le durate standard più la scelta **Personalizzata**, in cui scrivi la tua, per esempio `2h30`. Non c’è un’impostazione per scegliere quali durate elencare.
 
 **Archivia automaticamente le attività completate:**
@@ -959,12 +954,11 @@ Adatta Mindwtr al tuo modo di lavorare con GTD:
 - Le stesse impostazioni condivise possono nascondere o mostrare la scorciatoia dei 2 minuti, la domanda iniziale sul progetto, la sezione contesti e tag, la sezione della pianificazione e l’opzione Riferimento
 
 **Layout editor attività:**
-- **Apri attività in** decide quale scheda apre un normale tocco su un’attività: **Automatico** (Modifica dalla Inbox, Anteprima ovunque altrove), **Anteprima** o **Modifica**. Un’attività in sola lettura si apre sempre in Anteprima, e un’azione esplicita di modifica apre sempre Modifica. La scelta resta su questo dispositivo e non si sincronizza.
 - Tocca un campo per mostrarlo o nasconderlo. I campi nascosti compaiono comunque quando hanno un valore, tranne **Stato**, che resta nascosto. Nascondere Stato nasconde anche il suo pulsante sulle righe delle attività.
 - Tieni premuta la maniglia per riordinare i campi
 - Sposta i campi tra sezioni come **Base**, **Pianificazione**, **Organizzazione** e **Dettagli**
 - Scegli quali sezioni comprimibili sono aperte in partenza
-- I campi nascosti si possono mostrare con il pulsante **Altro** nell’editor
+- I campi nascosti si possono mostrare con **Altri campi** nella schermata dell’attività
 
 **Gestisci:**
 - Usa **Impostazioni → Gestisci** per modificare **Ambiti**, **Persone**, **Contesti** e **Tag** salvati

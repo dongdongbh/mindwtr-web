@@ -349,7 +349,7 @@ gemini mcp add mindwtr \
 
 ### 5. App Gemini (app personalizzate)
 
-Le app Gemini per il web e per i dispositivi mobili possono collegarsi a un server MCP remoto tramite URL («custom apps» su gemini.google.com). Funziona con `mindwtr-mcp` in [modalità HTTP](#remote-access-http): ospitalo in un posto raggiungibile dai server di Google (un URL HTTPS pubblico dietro un reverse proxy; Gemini si collega dal lato di Google, quindi `localhost` non funziona), poi aggiungi quell’URL come app personalizzata insieme al tuo token bearer.
+Le app Gemini per il web e per i dispositivi mobili possono collegarsi a un server MCP remoto tramite URL («custom apps» su gemini.google.com). Funziona con `mindwtr-mcp` in [modalità HTTP](#remote-access-http): ospitalo in un posto raggiungibile dai server di Google (un URL HTTPS pubblico dietro un reverse proxy; Gemini si collega dal lato di Google, quindi `localhost` non funziona), poi aggiungi quell’URL come app personalizzata insieme al tuo token bearer. Al momento Google offre le app personalizzate di Gemini solo a chi si trova negli Stati Uniti (dai 18 anni in su, in inglese); leggi la [pagina di assistenza di Google](https://support.google.com/gemini/answer/17209137).
 
 ### 6. Google Antigravity
 
@@ -430,6 +430,8 @@ La configurazione di un MCP personalizzato in ChatGPT si fa sul web e dipende da
 
 L’immagine `ghcr.io/dongdongbh/mindwtr-mcp:1.1.16` usa il numero di versione del pacchetto MCP, indipendente da quello dell’app. Supporta solo i backend API e Cloud e non contiene il modulo nativo SQLite. Non serve un volume per i dati; non montare il database dell’app per computer. Per la rete del container, usa un endpoint Cloud self-hosted raggiungibile.
 
+Le versioni MCP successive alla 1.1.16 spostano anche il tag `latest` sull’immagine stabile più recente. Quando ti serve una versione fissa, indica il tag della versione, come negli esempi di questa pagina.
+
 Imposta `MINDWTR_MCP_CLOUD_TOKEN` nell’ambiente che avvia il client MCP, poi configura il client perché avvii questo comando. Se preferisci, sostituisci `docker` con `podman`:
 
 ```bash
@@ -464,6 +466,14 @@ Collegati a `http://127.0.0.1:8722/mcp` con `Authorization: Bearer <MINDWTR_MCP_
 ### ToolHive su Kubernetes
 
 Con un [operatore ToolHive](https://github.com/stacklok/toolhive/blob/main/cmd/thv-operator/README.md) già presente, adatta l’[esempio MCPServer di Mindwtr](https://github.com/dongdongbh/Mindwtr/blob/main/docker/mcp/toolhive.yaml). Usa `transport: stdio`, voci `env` con `name`/`value` e voci `secrets` con `name`/`key`/`targetEnvName`. Fornisci il token del Cloud tramite un Secret di Kubernetes. Mindwtr non ha bisogno di un operatore o di un chart Helm separati.
+
+### Log e risoluzione dei problemi
+
+Questi log richiedono una versione MCP successiva alla 1.1.16. Il server scrive i log su stderr, mai su stdout, perché stdout trasporta il protocollo MCP. In un container li leggi con `docker logs <container>` o `kubectl logs <pod>`. All’avvio il server scrive una riga con la versione, il backend, il trasporto e se le scritture sono attive. Per il Cloud e l’API locale mostra solo l’origine dell’URL (schema, host e porta), mai il token.
+
+Aggiungi `--debug` dopo il nome dell’immagine, o imposta `MINDWTR_MCP_DEBUG=1`, per registrare anche ogni richiesta al Cloud o all’API locale (metodo, percorso, stato HTTP o tipo di errore, durata) e ogni chiamata a uno strumento (nome dello strumento, `ok` o il codice di errore, durata). I log non contengono mai token, testo delle attività o argomenti degli strumenti.
+
+Se gli strumenti non restituiscono attività ma le tue app mostrano dei dati, cerca l’avviso `The Cloud server returned no data for this token`. Ogni token apre un solo account, e il server tiene separati i dati di ogni account. Usa un token dello stesso account con cui si sincronizzano le tue app.
 
 ---
 

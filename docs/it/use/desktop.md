@@ -726,6 +726,7 @@ I riepiloghi del mattino e della sera hanno interruttori propri. Funzionano anch
 - **Limite delle scelte di oggi**: scegli quante attività si possono segnare tra le scelte di oggi
 - **Funzionalità**: segnali facoltativi da attivare quando servono:
   - **Priorità**: mostra un indicatore di priorità sulle attività
+  - **Matrice di Eisenhower**: mostra le priorità come i quattro quadranti di Eisenhower e aggiunge ad Adesso il raggruppamento a matrice (compare quando Priorità è attiva). Leggi [Matrice di Eisenhower](/it/use/eisenhower-matrix).
   - **Stime di tempo**: aggiunge un campo durata per organizzare il tempo a blocchi. L’editor elenca le durate standard più la scelta **Personalizzata**, in cui scrivi la tua, per esempio `2h30`. Non c’è un’impostazione per scegliere quali durate elencare.
 - **Elaborazione Inbox**: mantieni l’elaborazione guidata della Inbox, utile per insegnare GTD, oppure passa per impostazione predefinita alla modalità **Rapida**, un flusso compatto in una sola schermata
   - Scegli se mostrare la scorciatoia dei 2 minuti, chiedere subito il progetto, includere contesti e tag, permettere la pianificazione e offrire Riferimento durante l’elaborazione

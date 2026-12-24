@@ -206,7 +206,7 @@ Ejecuta desde la raíz del repositorio en un Mac con Xcode instalado:
 
 ### Aplicación heredada en React Native (1.3.x, congelada)
 
-`apps/mobile` (y los scripts `mobile:*` de la raíz en `package.json`) es la aplicación heredada en React Native y Expo. Está congelada en `1.3.x` (última versión `1.3.9`), nunca publica `1.4.x` ni recibe funciones nuevas. Todos los cambios móviles nuevos van a `apps/ios-native` y `apps/android-native`. `apps/mobile` permanece por ahora en el repositorio porque las aplicaciones nativas aún compilan módulos compartidos de `apps/mobile/modules` (`sync-file-lock`, `attachment-file-installer`, `cloudkit-sync`, `watch-connectivity`, `whisper-engine`, `android-widget`) y el código fuente de los widgets de iOS y de Watch en `apps/mobile` (`widgets-ios`, `targets/watch`), las recetas de compilación de F-Droid e IzzyOnDroid siguen apuntando a ella hasta que cambien a la versión nativa, y los datos de prueba de paridad se capturaron a partir de ella. Se eliminará cuando las aplicaciones móviles nativas se hayan desplegado por completo durante al menos 30 días y se hayan publicado dos versiones nativas de mantenimiento.
+`apps/mobile` (y los scripts `mobile:*` de la raíz en `package.json`) es la aplicación heredada en React Native y Expo. Está congelada en `1.3.x` (última versión `1.3.9`), nunca publica `1.4.x` ni recibe funciones nuevas. Todos los cambios móviles nuevos van a `apps/ios-native` y `apps/android-native`. `apps/mobile` permanece por ahora en el repositorio porque las aplicaciones nativas aún compilan módulos compartidos de `apps/mobile/modules` (`sync-file-lock`, `attachment-file-installer`, `cloudkit-sync`, `watch-connectivity`, `whisper-engine`, `android-widget`) y el código fuente de los widgets de iOS y de Watch en `apps/mobile` (`widgets-ios`, `targets/watch`), y los datos de prueba de paridad se capturaron a partir de ella. Se eliminará cuando las aplicaciones móviles nativas se hayan desplegado por completo durante al menos 30 días y se hayan publicado dos versiones nativas de mantenimiento.
 
 ---
 
@@ -326,7 +326,7 @@ MINDWTR_DIAGNOSTICS=1 ./src-tauri/target/release/mindwtr
 
 ### Compilaciones de desarrollo para móviles nativos
 
-Desde `1.4.0`, los clientes móviles son aplicaciones nativas en `apps/ios-native` y `apps/android-native`. Las compilaciones de lanzamiento conservan la identidad de aplicación `tech.dongdongbh.mindwtr` para que las actualizaciones sobre `1.3.x` mantengan los datos locales y los ajustes. Las compilaciones de desarrollo locales usan identidades aisladas y bases de datos separadas para no sobrescribir nunca una compilación instalada desde una tienda. `1.4.0` se encuentra actualmente en versiones candidatas (TestFlight en iOS; canales de pruebas de Google Play y APK de prelanzamiento en GitHub en Android).
+Desde `1.4.0`, los clientes móviles son aplicaciones nativas en `apps/ios-native` y `apps/android-native`. Las compilaciones de lanzamiento conservan la identidad de aplicación `tech.dongdongbh.mindwtr` para que las actualizaciones sobre `1.3.x` mantengan los datos locales y los ajustes. Las compilaciones de desarrollo locales usan identidades aisladas y bases de datos separadas para no sobrescribir nunca una compilación instalada desde una tienda.
 
 **iOS (`apps/ios-native`, macOS con Xcode):**
 

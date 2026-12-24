@@ -206,7 +206,7 @@ Run from the repository root on a Mac with Xcode installed:
 
 ### Legacy React Native app (1.3.x, frozen)
 
-`apps/mobile` (and the root `mobile:*` scripts in `package.json`) is the legacy React Native and Expo app. It is frozen at `1.3.x` (last release `1.3.9`), never ships `1.4.x`, and gets no new feature work. All new mobile changes go to `apps/ios-native` and `apps/android-native`. `apps/mobile` remains in the repository for now because the native apps still compile shared modules from `apps/mobile/modules` (`sync-file-lock`, `attachment-file-installer`, `cloudkit-sync`, `watch-connectivity`, `whisper-engine`, `android-widget`) and iOS widget and Watch sources under `apps/mobile` (`widgets-ios`, `targets/watch`), the F-Droid and IzzyOnDroid build recipes still point to it until they switch to native, and parity test fixtures were captured from it. It will be removed once native mobile has been rolled out in full for at least 30 days and two native maintenance releases have shipped.
+`apps/mobile` (and the root `mobile:*` scripts in `package.json`) is the legacy React Native and Expo app. It is frozen at `1.3.x` (last release `1.3.9`), never ships `1.4.x`, and gets no new feature work. All new mobile changes go to `apps/ios-native` and `apps/android-native`. `apps/mobile` remains in the repository for now because the native apps still compile shared modules from `apps/mobile/modules` (`sync-file-lock`, `attachment-file-installer`, `cloudkit-sync`, `watch-connectivity`, `whisper-engine`, `android-widget`) and iOS widget and Watch sources under `apps/mobile` (`widgets-ios`, `targets/watch`), and parity test fixtures were captured from it. It will be removed once native mobile has been rolled out in full for at least 30 days and two native maintenance releases have shipped.
 
 ---
 
@@ -326,7 +326,7 @@ MINDWTR_DIAGNOSTICS=1 ./src-tauri/target/release/mindwtr
 
 ### Native Mobile Development Builds
 
-Since `1.4.0`, the mobile clients are native apps in `apps/ios-native` and `apps/android-native`. Release builds keep the `tech.dongdongbh.mindwtr` app identity so updates over `1.3.x` preserve local data and settings. Local development builds use isolated identities and separate databases so they never overwrite an installed store build. `1.4.0` is currently in release candidates (TestFlight on iOS; Google Play testing tracks and GitHub prerelease APKs on Android).
+Since `1.4.0`, the mobile clients are native apps in `apps/ios-native` and `apps/android-native`. Release builds keep the `tech.dongdongbh.mindwtr` app identity so updates over `1.3.x` preserve local data and settings. Local development builds use isolated identities and separate databases so they never overwrite an installed store build.
 
 **iOS (`apps/ios-native`, macOS with Xcode):**
 

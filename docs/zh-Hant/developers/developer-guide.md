@@ -206,7 +206,7 @@ Mindwtr/
 
 ### 舊版 React Native 應用程式（1.3.x，已凍結）
 
-`apps/mobile`（以及根目錄的 `mobile:*` 指令碼，位於 `package.json`）是舊版 React Native 與 Expo 應用程式。它已凍結在 `1.3.x`（最後一個版本為 `1.3.9`），不會發布 `1.4.x`，也不再加入新功能。所有新的行動版變更都移至 `apps/ios-native` 與 `apps/android-native`。`apps/mobile` 目前仍保留在儲存庫中，因為原生應用程式仍會編譯來自 `apps/mobile/modules`（`sync-file-lock`、`attachment-file-installer`、`cloudkit-sync`、`watch-connectivity`、`whisper-engine`、`android-widget`）的共用模組，以及 `apps/mobile` 下的 iOS 小工具與 Watch 原始碼（`widgets-ios`、`targets/watch`）。此外，F-Droid 與 IzzyOnDroid 建置配方在切換至原生版前仍指向它，一致性測試資料也擷取自該版本。待原生行動版完整推出至少 30 天並發布兩個原生維護版本後，就會將它移除。
+`apps/mobile`（以及根目錄的 `mobile:*` 指令碼，位於 `package.json`）是舊版 React Native 與 Expo 應用程式。它已凍結在 `1.3.x`（最後一個版本為 `1.3.9`），不會發布 `1.4.x`，也不再加入新功能。所有新的行動版變更都移至 `apps/ios-native` 與 `apps/android-native`。`apps/mobile` 目前仍保留在儲存庫中，因為原生應用程式仍會編譯來自 `apps/mobile/modules`（`sync-file-lock`、`attachment-file-installer`、`cloudkit-sync`、`watch-connectivity`、`whisper-engine`、`android-widget`）的共用模組，以及 `apps/mobile` 下的 iOS 小工具與 Watch 原始碼（`widgets-ios`、`targets/watch`）。此外，一致性測試資料也擷取自該版本。待原生行動版完整推出至少 30 天並發布兩個原生維護版本後，就會將它移除。
 
 ---
 
@@ -325,7 +325,7 @@ MINDWTR_DIAGNOSTICS=1 ./src-tauri/target/release/mindwtr
 
 ### 原生行動版開發組建
 
-自 `1.4.0` 起，行動版用戶端為位於 `apps/ios-native` 與 `apps/android-native` 的原生應用程式。正式發行組建保留 `tech.dongdongbh.mindwtr` 應用程式識別碼，因此在 `1.3.x` 之上覆蓋更新時會保留本機資料與設定。本機開發組建使用隔離的識別碼與獨立資料庫，絕不會覆寫已安裝的商店版本。`1.4.0` 目前處於候選發行階段（iOS 透過 TestFlight；Android 透過 Google Play 測試軌道與 GitHub 預發布 APK）。
+自 `1.4.0` 起，行動版用戶端為位於 `apps/ios-native` 與 `apps/android-native` 的原生應用程式。正式發行組建保留 `tech.dongdongbh.mindwtr` 應用程式識別碼，因此在 `1.3.x` 之上覆蓋更新時會保留本機資料與設定。本機開發組建使用隔離的識別碼與獨立資料庫，絕不會覆寫已安裝的商店版本。
 
 **iOS（`apps/ios-native`，已安裝 Xcode 的 macOS）：**
 

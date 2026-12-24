@@ -548,16 +548,19 @@ Aufgaben prüfen und Status aktualisieren:
 
 Eine Aufgabe öffnet sich auf einem Bildschirm, der sie zeigt und direkt bearbeiten lässt. Es gibt keine getrennten Tabs für Vorschau und Bearbeiten mehr.
 
-- Oben stehen Titel, Notizen, **Status** mit **Als Erledigt markieren**, jedes Feld mit einem Wert und die Checkliste.
+- Oben auf dem Bildschirm stehen ein Kreis, der Titel und der **Fokus**-Stern. Eine Zeile unter dem Titel zeigt den Status und das Projekt. Darunter folgen die Notizen, jedes Feld mit einem Wert und die Checkliste.
+- Tippen Sie auf den Status, um ihn zu ändern. Tippen Sie auf das Projekt, um die Aufgabe zu verschieben. Bei einer Aufgabe ohne Projekt steht dort **+ Ziel**.
 - Leere Felder liegen unter **Weitere Felder**; die Zahl zeigt, wie viele es sind. Tippen Sie darauf, um sie ein- oder auszuklappen. Ihr Telefon merkt sich die Wahl. Eine Aufgabe aus dem Eingang oder aus der Durchsicht öffnet immer mit ausgeklappten **Weiteren Feldern**.
-- Drücken Sie lange auf die Projektzeile oder einen ausgewählten Kontext- oder Tag-Chip, um dieses Projekt, diesen Kontext oder diesen Tag zu öffnen.
-- Tippen Sie unter der Checkliste auf **+ Element hinzufügen** und schreiben Sie den Eintrag. Die Tastatur bleibt für den nächsten Eintrag offen. Mit dem Stift neben **Checkliste** benennen Sie Einträge um, sortieren oder löschen sie.
+- Drücken Sie lange auf das Projekt unter dem Titel oder auf einen ausgewählten Kontext oder Tag, um das Projekt, den Kontext oder den Tag zu öffnen.
+- Tippen Sie unter der Checkliste auf **+ Element hinzufügen** und schreiben Sie den Eintrag. Die Tastatur bleibt für den nächsten Eintrag offen. Mit dem Stift neben **Checkliste** benennen Sie Einträge um, sortieren oder löschen sie. **Checklistenpunkt hinzufügen…** im **…**-Menü beginnt ebenfalls einen Eintrag.
 - **Speichern** erscheint, sobald Sie etwas ändern. **Schließen** fragt bei einer geänderten Aufgabe, ob Sie speichern oder verwerfen möchten.
 - Eine schreibgeschützte Aufgabe öffnet sich in einer reinen Leseansicht.
 
-Tippen Sie auf **Als Erledigt markieren**, um die aktuellen Änderungen zu speichern und die Aufgabe abzuschließen. Noch offene Checklistenänderungen werden mitgespeichert. Der Bildschirm schließt erst nach erfolgreichem Speichern; bei einem Fehler bleibt der Entwurf für einen erneuten Versuch erhalten. Für Referenzmaterial, abgeschlossene und schreibgeschützte Aufgaben ist die Aktion nicht verfügbar.
+Tippen Sie auf den Kreis vor dem Titel, um Ihre aktuellen Änderungen zu speichern und die Aufgabe abzuschließen. Noch offene Checklistenänderungen werden mitgespeichert. Nach erfolgreichem Speichern schließt sich der Bildschirm, und für einige Sekunden erscheint eine Meldung mit **Rückgängig**. **Rückgängig** stellt die Aufgabe wieder her und entfernt bei einer wiederkehrenden Aufgabe das nächste Exemplar. Schlägt das Speichern fehl, behält der Bildschirm den Entwurf, damit Sie es erneut versuchen können. Referenzmaterial, abgeschlossene und schreibgeschützte Aufgaben haben keinen Kreis. Der Kreis wird außerdem ausgeblendet, wenn **Status** im Layout des Aufgabeneditors ausgeblendet ist.
 
-Der Aufgabenbildschirm beginnt minimalistisch; Felder ohne Wert liegen unter **Weitere Felder**.
+Auf iPhone und iPad erscheinen Felder mit einem einzelnen Wert (Abschnitt, Daten, Wiederholung, Priorität, Energie, Schätzung und Person) als kompakte einzeilige Zeilen. Tippen Sie auf eine Zeile, um ein kleines Menü oder ein unteres Blatt zu öffnen.
+
+Unter Android werden Kontexte und Tags als Chips unter dem Titel angezeigt. Tippen Sie auf **+**, um einen Eintrag hinzuzufügen, oder auf **Kontexte oder Schlagwörter hinzufügen**, wenn die Aufgabe noch keine hat. Die nächste Zeile zeigt Start-, Fälligkeits- und Wiedervorlagedatum sowie die Wiederholung als Chips. Tippen Sie auf **+** oder, wenn noch nichts gesetzt ist, auf **Terminplanung**, um alle Angaben in einem Blatt zu bearbeiten. Eine gesetzte Zeitschätzung, Energie oder Priorität erscheint ebenfalls als Chip. Tippen Sie auf einen Chip, um seinen Wert zu ändern. Abschnitt und Person bleiben in einzeiligen Zeilen.
 
 Mit dem **Fokus**-Stern im mobilen Editor wählen Sie, ob eine Aufgabe zum Fokus des Tages gehört. Erst **Speichern** übernimmt die Änderung; wenn Sie den Editor ohne Speichern verlassen, wird sie verworfen. Bei einem künftigen Startdatum merkt Mindwtr die Markierung für diesen Tag vor, ohne heute einen Fokusplatz zu belegen. Ein Fälligkeitsdatum allein verschiebt die Aufgabe nicht.
 
@@ -711,9 +714,9 @@ Stellen Sie den **Ablaufmodus** des Projekts auf **Pro Abschnitt**. Öffnen Sie 
 | **Nach rechts** | **Erledigt**, **Fokus** (oder **Aus dem Fokus entfernen**) |
 | **Nach links** | **Organisieren** (Status und Ziel), **Termine…** (Start und Fällig), **Löschen** |
 
-Wischen Sie und tippen Sie dann auf eine Schaltfläche. Erledigt schließt die Aufgabe ab, auch im Eingang. Fokus verschiebt eine Eingangsaufgabe in einem Schritt zu Nächste Aktionen und markiert sie, oder lässt sie unverändert, wenn der Fokus voll ist. Eine erledigte Aufgabe zeigt **In den Eingang wiederherstellen** statt Erledigt und Fokus. Screenreader bieten dieselben Aktionen im Aktionsmenü der Zeile an.
+Wischen Sie und tippen Sie dann auf eine Schaltfläche. Erledigt schließt die Aufgabe ab, auch im Eingang. Fokus verschiebt eine Eingangsaufgabe in einem Schritt zu Nächste Aktionen und markiert sie, oder lässt sie unverändert, wenn der Fokus voll ist. In Fokus und im Fokus-Schritt der täglichen Durchsicht zeigt Wischen nach rechts nur Erledigt, weil der Stern in der Zeile Fokus bereits hinzufügt oder entfernt. Eine erledigte Aufgabe zeigt **In den Eingang wiederherstellen** statt Erledigt und Fokus. Screenreader bieten dieselben Aktionen im Aktionsmenü der Zeile an.
 
-Beim Abschluss wird die aktuelle Zeit gespeichert. Wenn Sie früher fertig waren, drücken Sie eine **Erledigt**-Steuerung lange, um die tatsächliche Zeit zu wählen (Wischschaltfläche, Statusmenü oder **Als Erledigt markieren** auf dem Aufgabenbildschirm). Der Zeitstempel **Abgeschlossen** lässt sich später ebenfalls korrigieren.
+Beim Abschluss einer Aufgabe wird die aktuelle Zeit gespeichert. Wenn Sie früher fertig waren, wählen Sie stattdessen die tatsächliche Abschlusszeit. Tippen Sie auf iPhone und iPad in einer Aufgabenzeile oder auf dem Aufgabenbildschirm auf den Status und wählen Sie dann **Erledigungszeitpunkt**. Drücken Sie unter Android lange auf die per Wischen eingeblendete Schaltfläche **Erledigt**, die Option **Erledigt** im Statusmenü einer Aufgabenzeile oder den Kreis auf dem Aufgabenbildschirm. Der Zeitstempel **Abgeschlossen** lässt sich später ebenfalls korrigieren.
 
 Tippen Sie im Abschlussdialog auf das Datum oder die Uhrzeit, um es zu ändern. Die eingegebene Dauer bleibt erhalten.
 
@@ -870,11 +873,13 @@ Morgenübersicht und Abenddurchsicht haben eigene Schalter. Sie funktionieren au
 - Gemeinsame Einstellungen steuern 2-Minuten-Abkürzung, frühe Projektfrage, Kontexte/Tags, Planung und Referenz
 
 **Layout des Aufgabeneditors:**
-- Felder ein-/ausblenden. Mit Wert bleiben ausgeblendete Felder sichtbar, außer **Status**, der ausgeblendet bleibt. Diese Einstellung blendet auch die Statusschaltfläche in Aufgabenzeilen aus.
+- Felder ein-/ausblenden. Mit Wert bleiben ausgeblendete Felder sichtbar, außer **Status**, der ausgeblendet bleibt. Diese Einstellung blendet auch die Statusschaltfläche in Aufgabenzeilen und den Erledigungskreis auf dem Aufgabenbildschirm aus.
+- Status und das Projekt haben einen festen Platz unter dem Titel. Die Liste zeigt sie ganz oben als **Im Kopfbereich**. Sie können sie ausblenden, aber nicht verschieben.
 - Griff lange drücken zum Sortieren
 - Zwischen **Grundlagen**, **Planung**, **Organisation**, **Details** verschieben
 - standardmäßig geöffnete Abschnitte wählen
 - ausgeblendete Felder über **Weitere Felder** auf dem Aufgabenbildschirm
+- **Editor-Layout-Hilfe** im **…**-Menü des Aufgabenbildschirms erklärt, wo Sie dieses Layout ändern.
 
 **Verwalten:**
 - Unter **Einstellungen → Verwalten** **Bereiche**, **Personen**, **Kontexte**, **Tags** bearbeiten

@@ -588,16 +588,19 @@ Review your tasks and update their status.
 
 A task opens on one screen that shows it and lets you edit it in place. There are no separate Preview and Edit tabs.
 
-- The top of the screen shows the title, notes, **Status** with **Mark Done**, every field that has a value, and the checklist.
+- The top of the screen shows a circle, the title, and the **Focus** star. One line under the title shows the status and the project. The notes, every field that has a value, and the checklist follow.
+- Tap the status to change it. Tap the project to move the task. A task with no project shows **+ Destination** there.
 - Empty fields are folded under **More fields**, which shows how many fields it holds. Tap it to open or close them. Your phone remembers the choice. A task opened from the Inbox or from Review always starts with **More fields** open.
-- Long-press the project row, or a selected context or tag chip, to open that project, context or tag.
-- Tap **+ Add Item** under the checklist and type to add an item. The keyboard stays open for the next item. Tap the pencil next to **Checklist** to rename, reorder or delete items.
+- Long-press the project under the title, or a selected context or tag, to open it.
+- Tap **+ Add Item** under the checklist and type to add an item. The keyboard stays open for the next item. Tap the pencil next to **Checklist** to rename, reorder or delete items. **Add checklist item…** in the **…** menu starts an item too.
 - **Save** appears after you change something. **Close** on a changed task asks whether to save or discard your changes.
 - A read-only task opens in a view-only layout.
 
-Tap **Mark Done** to save your current edits and complete the task. This includes pending checklist changes. The screen closes after saving succeeds; if saving fails, it keeps the draft so you can retry. The action is unavailable for Reference, finished, or read-only tasks.
+Tap the circle before the title to save your current edits and complete the task. This includes pending checklist changes. The screen closes after saving succeeds, and a message with **Undo** shows for a few seconds. **Undo** restores the task and removes the next copy of a repeating task. If saving fails, the screen keeps the draft so you can retry. Reference, finished, and read-only tasks have no circle. The circle is also hidden when **Status** is hidden in the task editor layout.
 
-The task screen starts minimal. Single-value fields (Status, Destination, Section, dates, Repeat, Priority, Energy, Estimate, and Person) appear on compact one-line rows that open a small menu or bottom sheet when tapped. Fields without a value wait under **More fields**.
+On iPhone and iPad, single-value fields (Section, dates, Repeat, Priority, Energy, Estimate, and Person) appear on compact one-line rows. Tap a row to open a small menu or bottom sheet.
+
+On Android, contexts and tags show as chips under the title. Tap **+** to add one, or **Add contexts or tags** when the task has none. The next row shows the start, due, and review dates and the repeat as chips. Tap **+**, or **Scheduling** when none is set, to edit them all in one sheet. A time estimate, energy, or priority that is set shows as a chip too. Tap a chip to change its value. Section and Person stay on one-line rows.
 
 Tap the **Focus** star in the mobile editor to choose whether a task belongs in Today's Focus. The change takes effect when you tap **Save**; leaving the editor without saving discards it. If the task has a future start date, saving the star queues it for that day without using one of today's Focus slots. A due date alone does not defer it.
 
@@ -775,9 +778,9 @@ Quickly manage tasks with swipe gestures:
 | **Right** | **Done**, **Focus** (or **Remove from focus**) |
 | **Left** | **Organize** (status and destination), **Dates…** (Start and Due), **Delete** |
 
-Swipe, then tap a button. Done completes the task, even in the Inbox. Focus on an Inbox task moves it to Next and stars it in one step, or leaves it untouched when Focus is full. A completed task shows **Restore to Inbox** instead of Done and Focus. Screen readers offer the same actions in the row's actions menu.
+Swipe, then tap a button. Done completes the task, even in the Inbox. Focus on an Inbox task moves it to Next and stars it in one step, or leaves it untouched when Focus is full. In Focus and in the Focus step of the Daily Review, swiping right shows only Done, because the star on the row already adds or removes Focus. A completed task shows **Restore to Inbox** instead of Done and Focus. Screen readers offer the same actions in the row's actions menu.
 
-Completing a task stamps the current time. If you actually finished earlier, long-press one of these **Done** controls to pick the real completion time instead: the swipe-revealed Done button, the Done option in the status menu, or **Mark Done** on the task screen. You can also tap the **Completed** timestamp on a done or archived task to correct it afterwards.
+Completing a task stamps the current time. If you finished earlier, pick the real completion time instead. On iPhone and iPad, tap the status on a task row or on the task screen, then choose **Completion time**. On Android, long-press the swipe-revealed **Done** button, the **Done** option in the status menu of a task row, or the circle on the task screen. You can also tap the **Completed** timestamp on a done or archived task to correct it afterwards.
 
 In the completion dialog, tap the date or time to change it. Any duration you have entered stays in place.
 
@@ -954,11 +957,13 @@ Customize how Mindwtr works for your GTD workflow:
 - The same shared settings can hide or show the 2-minute shortcut, project-first prompt, contexts/tags section, scheduling section, and reference option
 
 **Task Editor Layout:**
-- Tap a field to toggle visibility. Hidden fields still show when they have values, except **Status**, which stays hidden. Hiding Status also hides its button on task rows.
+- Tap a field to toggle visibility. Hidden fields still show when they have values, except **Status**, which stays hidden. Hiding Status also hides its button on task rows and the completion circle on the task screen.
+- Status and the project have a fixed place under the title. The list shows them at the top as **In header**. You can hide them, but you cannot move them.
 - Long-press the drag handle to reorder fields
 - Move fields between sections like **Basic**, **Scheduling**, **Organization**, and **Details**
 - Choose which collapsible sections open by default
 - Hidden fields can be revealed with **More fields** on the task screen
+- **Editor layout help** in the **…** menu of the task screen explains where to change this layout.
 
 **Manage:**
 - Use **Settings → Manage** to edit saved **Areas**, **People**, **Contexts**, and **Tags**

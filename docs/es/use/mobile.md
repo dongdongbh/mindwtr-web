@@ -579,16 +579,19 @@ Revisa tus tareas y actualiza su estado.
 
 Una tarea se abre en una sola pantalla que la muestra y te deja editarla en el mismo sitio. Ya no hay pestañas separadas de Vista previa y Editar.
 
-- Arriba ves el título, las notas, **Estado** con **Marcar como completada**, cada campo que tiene valor y la lista de verificación.
+- La parte superior de la pantalla muestra un círculo, el título y la estrella de **Foco**. Una línea debajo del título muestra el estado y el proyecto. A continuación aparecen las notas, cada campo que tiene valor y la lista de verificación.
+- Toca el estado para cambiarlo. Toca el proyecto para mover la tarea. Una tarea sin proyecto muestra ahí **+ Destino**.
 - Los campos vacíos quedan plegados en **Más campos**, que indica cuántos contiene. Tócalo para abrirlos o cerrarlos. El teléfono recuerda tu elección. Una tarea abierta desde la bandeja de entrada o desde la revisión siempre empieza con **Más campos** abierto.
-- Mantén pulsada la fila del proyecto, o una ficha de contexto o etiqueta seleccionada, para abrir ese proyecto, contexto o etiqueta.
-- Toca **+ Añadir elemento** bajo la lista de verificación y escribe para añadir un elemento. El teclado sigue abierto para el siguiente. Toca el lápiz junto a **Lista de verificación** para renombrar, reordenar o eliminar elementos.
+- Mantén pulsado el proyecto debajo del título, o un contexto o una etiqueta seleccionados, para abrirlo.
+- Toca **+ Añadir elemento** bajo la lista de verificación y escribe para añadir un elemento. El teclado sigue abierto para el siguiente. Toca el lápiz junto a **Lista de verificación** para renombrar, reordenar o eliminar elementos. **Añadir elemento a la lista de verificación…** en el menú **…** también inicia un elemento.
 - **Guardar** aparece cuando cambias algo. **Cerrar** en una tarea con cambios pregunta si quieres guardarlos o descartarlos.
 - Una tarea de solo lectura se abre en una vista solo de lectura.
 
-Toca **Marcar como completada** para guardar los cambios actuales y completar la tarea, incluidos los cambios pendientes en la lista de verificación. La pantalla se cierra cuando se ha guardado correctamente; si falla, conserva el borrador para que puedas reintentarlo. La acción no está disponible para material de referencia ni para tareas terminadas o de solo lectura.
+Toca el círculo situado antes del título para guardar los cambios actuales y completar la tarea. Esto incluye los cambios pendientes en la lista de verificación. La pantalla se cierra cuando el guardado se completa, y durante unos segundos aparece un mensaje con **Deshacer**. **Deshacer** restaura la tarea y elimina la siguiente copia de una tarea recurrente. Si el guardado falla, la pantalla conserva el borrador para que puedas reintentarlo. Las referencias y las tareas terminadas o de solo lectura no tienen círculo. El círculo también se oculta cuando **Estado** está oculto en el diseño del editor de tareas.
 
-La pantalla de tarea empieza mostrando lo mínimo. Los campos sin valor esperan en **Más campos**.
+En iPhone y iPad, los campos de un solo valor (Sección, fechas, Repetir, Prioridad, Energía, Estimación y Persona) aparecen en filas compactas de una línea. Toca una fila para abrir un pequeño menú o un panel inferior.
+
+En Android, los contextos y las etiquetas se muestran como fichas debajo del título. Toca **+** para añadir uno, o **Añadir contextos o etiquetas** cuando la tarea no tenga ninguno. La fila siguiente muestra las fechas de inicio, vencimiento y revisión y la repetición como fichas. Toca **+**, o **Planificación** si no hay ninguna configurada, para editarlas todas en un mismo panel. Si se ha definido una estimación de tiempo, un nivel de energía o una prioridad, también se muestra como ficha. Toca una ficha para cambiar su valor. Sección y Persona permanecen en filas de una línea.
 
 Toca la estrella de **Foco** en el editor móvil para incluir o quitar una tarea del Foco de hoy. El cambio se aplica al tocar **Guardar**; si sales sin guardar, se descarta. Si la tarea tiene una fecha de inicio futura, la estrella la reserva para ese día sin ocupar una plaza de Foco hoy. Una fecha de vencimiento por sí sola no la aplaza.
 
@@ -760,9 +763,9 @@ Gestiona tareas rápidamente mediante gestos:
 | **A la derecha** | **Hecho**, **Enfoque** (o **Quitar de la lista de enfoque**) |
 | **A la izquierda** | **Organizar** (estado y destino), **Fechas…** (inicio y vencimiento), **Eliminar** |
 
-Desliza y luego toca un botón. Hecho completa la tarea, también en la bandeja de entrada. Enfoque en una tarea de la bandeja de entrada la pasa a Siguiente y la marca en un solo paso, o la deja igual si Foco está lleno. Una tarea terminada muestra **Restaurar a la bandeja de entrada** en lugar de Hecho y Enfoque. Los lectores de pantalla ofrecen las mismas acciones en el menú de acciones de la fila.
+Desliza y luego toca un botón. Hecho completa la tarea, también en la bandeja de entrada. Enfoque en una tarea de la bandeja de entrada la pasa a Siguiente y la marca en un solo paso, o la deja igual si Foco está lleno. En Foco y en el paso de Foco de la Revisión diaria, deslizar a la derecha muestra solo Hecho, porque la estrella de la fila ya añade o quita Foco. Una tarea terminada muestra **Restaurar a la bandeja de entrada** en lugar de Hecho y Enfoque. Los lectores de pantalla ofrecen las mismas acciones en el menú de acciones de la fila.
 
-Completar una tarea registra la hora actual. Si en realidad terminaste antes, mantén pulsado cualquier control **Terminada** para elegir la hora real: el botón Terminada que aparece al deslizar, la opción Terminada del menú de estado o **Marcar como completada** en la pantalla de tarea. También puedes tocar la marca de tiempo **Completada** de una tarea terminada o archivada para corregirla después.
+Completar una tarea registra la hora actual. Si terminaste antes, elige en su lugar la hora real de finalización. En iPhone y iPad, toca el estado en la fila de una tarea o en la pantalla de tarea y elige **Fecha de finalización**. En Android, mantén pulsado el botón **Hecho** que aparece al deslizar, la opción **Hecho** del menú de estado de una fila de tarea o el círculo de la pantalla de tarea. También puedes tocar la marca de tiempo **Completada** de una tarea terminada o archivada para corregirla después.
 
 En el diálogo de finalización, toca la fecha o la hora para cambiarla. Se conserva la duración que ya hayas introducido.
 
@@ -932,11 +935,13 @@ Personaliza cómo funciona Mindwtr en tu flujo GTD:
 - Los mismos ajustes compartidos pueden ocultar o mostrar el atajo de 2 minutos, la pregunta inicial por el proyecto, la sección de contextos/etiquetas, la sección de programación y la opción de referencia
 
 **Diseño del editor de tareas:**
-- Toca un campo para alternar su visibilidad. Los campos ocultos siguen apareciendo cuando tienen valores, excepto **Estado**, que permanece oculto. Ocultar Estado también oculta su botón en las filas de tareas.
+- Toca un campo para alternar su visibilidad. Los campos ocultos siguen apareciendo cuando tienen valores, excepto **Estado**, que permanece oculto. Ocultar Estado también oculta su botón en las filas de tareas y el círculo para completar en la pantalla de tarea.
+- El estado y el proyecto tienen un lugar fijo debajo del título. La lista los muestra arriba como **En el encabezado**. Puedes ocultarlos, pero no moverlos.
 - Mantén pulsada el asa de arrastre para reordenar campos
 - Mueve campos entre secciones como **Básico**, **Programación**, **Organización** y **Detalles**
 - Elige qué secciones plegables se abren de forma predeterminada
 - Los campos ocultos se pueden revelar con **Más campos** en la pantalla de tarea
+- **Ayuda del diseño del editor** en el menú **…** de la pantalla de tarea explica dónde cambiar este diseño.
 
 **Gestionar:**
 - Usa **Ajustes → Gestionar** para editar **Áreas**, **Personas**, **Contextos** y **Etiquetas** guardados

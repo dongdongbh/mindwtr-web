@@ -579,16 +579,19 @@ Passez vos tâches en revue et mettez leur statut à jour.
 
 Une tâche s’ouvre sur un seul écran qui l’affiche et permet de la modifier sur place. Il n’y a plus d’onglets Aperçu et Modification séparés.
 
-- Le haut de l’écran affiche le titre, les notes, **Statut** avec **Marquer terminé**, chaque champ qui a une valeur et la liste de contrôle.
+- Le haut de l’écran affiche un cercle, le titre et l’étoile **Focus**. Une ligne sous le titre affiche le statut et le projet. Les notes, chaque champ qui a une valeur et la liste de contrôle suivent.
+- Touchez le statut pour le modifier. Touchez le projet pour déplacer la tâche. Une tâche sans projet affiche **+ Emplacement** à cet endroit.
 - Les champs vides sont repliés sous **Plus de champs**, qui indique combien il en contient. Touchez-le pour les afficher ou les masquer. Le téléphone retient ce choix. Une tâche ouverte depuis la boîte de réception ou depuis la revue s’ouvre toujours avec **Plus de champs** déplié.
-- Appuyez longuement sur la ligne du projet, ou sur une pastille de contexte ou d’étiquette sélectionnée, pour ouvrir ce projet, ce contexte ou cette étiquette.
-- Touchez **+ Ajouter un élément** sous la liste de contrôle et tapez pour ajouter un élément. Le clavier reste ouvert pour le suivant. Touchez le crayon à côté de **Liste de contrôle** pour renommer, réordonner ou supprimer des éléments.
+- Appuyez longuement sur le projet sous le titre, ou sur un contexte ou une étiquette sélectionnés, pour l’ouvrir.
+- Touchez **+ Ajouter un élément** sous la liste de contrôle et tapez pour ajouter un élément. Le clavier reste ouvert pour le suivant. Touchez le crayon à côté de **Liste de contrôle** pour renommer, réordonner ou supprimer des éléments. **Ajouter un élément à la liste de contrôle…** dans le menu **…** démarre aussi un élément.
 - **Enregistrer** apparaît dès que vous modifiez quelque chose. **Fermer** sur une tâche modifiée demande s’il faut enregistrer ou abandonner vos modifications.
 - Une tâche en lecture seule s’ouvre dans une vue en lecture seule.
 
-Touchez **Marquer terminé** pour enregistrer vos modifications et terminer la tâche, y compris les modifications en attente de la liste de contrôle. L’écran se ferme après un enregistrement réussi ; en cas d’échec, il conserve le brouillon pour réessayer. Cette action n’est pas disponible pour les références ni pour les tâches terminées ou en lecture seule.
+Touchez le cercle devant le titre pour enregistrer vos modifications en cours et terminer la tâche. Cela inclut les modifications en attente de la liste de contrôle. L’écran se ferme une fois l’enregistrement réussi, et un message avec **Annuler** s’affiche pendant quelques secondes. **Annuler** restaure la tâche et supprime l’exemplaire suivant d’une tâche récurrente. Si l’enregistrement échoue, l’écran conserve le brouillon pour que vous puissiez réessayer. Les références ainsi que les tâches terminées ou en lecture seule n’ont pas de cercle. Le cercle est aussi masqué lorsque **Statut** est masqué dans la mise en page de l’éditeur de tâche.
 
-L’écran de tâche s’ouvre sous une forme minimale. Les champs sans valeur attendent sous **Plus de champs**.
+Sur iPhone et iPad, les champs à valeur unique (Section, dates, Répétition, Priorité, Énergie, Estimation et Personne) s’affichent sur des lignes compactes d’une seule ligne. Touchez une ligne pour ouvrir un petit menu ou un panneau inférieur.
+
+Sur Android, les contextes et les étiquettes s’affichent sous forme de pastilles sous le titre. Touchez **+** pour en ajouter, ou **Ajouter des contextes ou des tags** lorsque la tâche n’en a aucun. La ligne suivante affiche les dates de début, d’échéance et de revue ainsi que la répétition sous forme de pastilles. Touchez **+**, ou **Planification** si rien n’est défini, pour tout modifier dans un même panneau. Une estimation de temps, un niveau d’énergie ou une priorité définis s’affichent aussi sous forme de pastille. Touchez une pastille pour modifier sa valeur. Section et Personne restent sur des lignes simples.
 
 Touchez l’étoile **Focus** dans l’éditeur mobile pour ajouter ou retirer une tâche du Focus du jour. Le changement prend effet avec **Enregistrer** ; quitter l’éditeur sans enregistrer l’annule. Si la tâche a une date de début future, l’étoile la réserve pour ce jour sans prendre de place dans le Focus d’aujourd’hui. Une date d’échéance seule ne la reporte pas.
 
@@ -760,9 +763,9 @@ Gérez rapidement les tâches avec des gestes de balayage :
 | **Vers la droite** | **Terminé**, **Priorités du jour** (ou **Retirer des priorités du jour**) |
 | **Vers la gauche** | **Organiser** (statut et destination), **Dates…** (début et échéance), **Supprimer** |
 
-Balayez, puis touchez un bouton. Terminé achève la tâche, même dans la boîte de réception. Priorités du jour fait passer une tâche de la boîte de réception en Prochaines actions et l’ajoute au Focus en une seule étape, ou la laisse inchangée si le Focus est plein. Une tâche terminée affiche **Restaurer dans la boîte de réception** à la place de Terminé et Priorités du jour. Les lecteurs d’écran proposent les mêmes actions dans le menu d’actions de la ligne.
+Balayez, puis touchez un bouton. Terminé achève la tâche, même dans la boîte de réception. Priorités du jour fait passer une tâche de la boîte de réception en Prochaines actions et l’ajoute au Focus en une seule étape, ou la laisse inchangée si le Focus est plein. Dans Focus et à l’étape Focus de la Revue quotidienne, balayer vers la droite affiche uniquement Terminé, car l’étoile sur la ligne ajoute ou retire déjà Focus. Une tâche terminée affiche **Restaurer dans la boîte de réception** à la place de Terminé et Priorités du jour. Les lecteurs d’écran proposent les mêmes actions dans le menu d’actions de la ligne.
 
-Terminer une tâche enregistre l’heure actuelle. Si vous l’avez en réalité terminée plus tôt, appuyez longuement sur n’importe quelle commande **Terminé** pour choisir l’heure réelle d’achèvement : le bouton Terminé révélé par le balayage, l’option Terminé dans le menu de statut ou **Marquer terminé** sur l’écran de tâche. Vous pouvez également toucher l’horodatage **Terminée** d’une tâche terminée ou archivée pour le corriger après coup.
+Terminer une tâche enregistre l’heure actuelle. Si vous avez terminé plus tôt, choisissez plutôt l’heure réelle d’achèvement. Sur iPhone et iPad, touchez le statut sur une ligne de tâche ou sur l’écran de tâche, puis choisissez **Date d'achèvement**. Sur Android, appuyez longuement sur le bouton **Terminé** révélé par le balayage, sur l’option **Terminé** dans le menu de statut d’une ligne de tâche ou sur le cercle de l’écran de tâche. Vous pouvez également toucher l’horodatage **Terminée** d’une tâche terminée ou archivée pour le corriger après coup.
 
 Dans la boîte de dialogue, touchez la date ou l’heure pour la modifier. La durée déjà saisie est conservée.
 
@@ -932,11 +935,13 @@ Personnalisez le fonctionnement de Mindwtr pour votre flux de travail GTD :
 - Les mêmes paramètres partagés peuvent masquer ou afficher le raccourci des 2 minutes, l’invite demandant d’abord le projet, la section des contextes et étiquettes, la section de planification et l’option de référence
 
 **Mise en page de l’éditeur de tâche :**
-- Touchez un champ pour basculer sa visibilité. Les champs masqués restent affichés lorsqu’ils ont une valeur, sauf **Statut**, qui reste masqué. Masquer Statut masque aussi son bouton sur les lignes de tâches.
+- Touchez un champ pour basculer sa visibilité. Les champs masqués restent affichés lorsqu’ils ont une valeur, sauf **Statut**, qui reste masqué. Masquer Statut masque aussi son bouton sur les lignes de tâches et le cercle d’achèvement sur l’écran de tâche.
+- Le statut et le projet ont une place fixe sous le titre. La liste les affiche en haut avec la mention **Dans l’en-tête**. Vous pouvez les masquer, mais vous ne pouvez pas les déplacer.
 - Appuyez longuement sur la poignée de déplacement pour réorganiser les champs
 - Déplacez les champs entre des sections telles que **Éléments de base**, **Planification**, **Organisation** et **Détails**
 - Choisissez les sections réductibles ouvertes par défaut
 - Les champs masqués peuvent être révélés avec **Plus de champs** sur l’écran de tâche
+- **Aide à la disposition de l’éditeur** dans le menu **…** de l’écran de tâche explique où modifier cette mise en page.
 
 **Gérer :**
 - Utilisez **Paramètres → Gérer** pour modifier les **Domaines**, **Personnes**, **Contextes** et **Étiquettes** enregistrés

@@ -23,6 +23,16 @@ This keeps restore simple and predictable. It is not a merge operation — for t
 
 If the database file on the computer is damaged, the desktop app cannot save changes. It shows a message that stays on the screen and offers **Export Backup**. Export a backup before you close Mindwtr. The backup holds the last copy that the app could read.
 
+Starting with v1.4.1, the app also tells you when it could not read any of your tasks. The list is then empty, and there is nothing to export. Do not add tasks. Do the steps below.
+
+Some versions keep the data folder in another place. The Mac App Store version uses `~/Library/Containers/tech.dongdongbh.mindwtr/Data/Library/Application Support/mindwtr/data/`. The Snap version uses `~/snap/mindwtr/current/.local/share/mindwtr/`. The portable Windows version uses `profile\data\` beside `mindwtr.exe`. If you use a workspace other than the default one, its files are in `workspaces/<id>/` inside the data folder.
+
+1. Quit Mindwtr. If it keeps running in the tray, quit it there.
+2. Open the [data folder](/start/desktop-installation#data-location). Move `data.json` and every file that starts with `mindwtr.db` to a new folder on your desktop. Leave the other files and folders where they are. Keep the moved files until your tasks are back.
+3. Start Mindwtr. The list is empty.
+4. If you use sync, wait until the sync ends. In **Settings → Sync**, **Last sync** then shows a new time and **Sync completed**. If it shows **Sync failed**, solve that first and choose **Sync now**. If your tasks are back, you are done. Do not restore a snapshot or a backup then: a restore deletes newer tasks on all your devices.
+5. Only if your tasks do not come back, restore a snapshot (**Settings → Sync → Recovery snapshots**) or a backup (**Settings → Data → Restore Backup**).
+
 ### Mobile
 
 1. Open **Settings → Data**

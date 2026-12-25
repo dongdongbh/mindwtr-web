@@ -23,6 +23,16 @@ Dadurch bleibt die Wiederherstellung einfach und vorhersehbar. Sie ist kein Zusa
 
 Ist die Datenbankdatei auf dem Computer beschädigt, kann die Desktop-App keine Änderungen speichern. Die App zeigt eine Meldung an, die auf dem Bildschirm bleibt und **Sicherung exportieren** anbietet. Exportieren Sie eine Sicherung, bevor Sie Mindwtr schließen. Die Sicherung enthält die letzte Kopie, die die App lesen konnte.
 
+Ab v1.4.1 meldet die App auch, wenn sie keine Ihrer Aufgaben lesen konnte. Die Liste ist dann leer, und es gibt nichts zu exportieren. Fügen Sie keine Aufgaben hinzu. Gehen Sie wie unten beschrieben vor.
+
+Bei einigen Versionen liegt der Datenordner an einem anderen Ort. Die Version aus dem Mac App Store verwendet `~/Library/Containers/tech.dongdongbh.mindwtr/Data/Library/Application Support/mindwtr/data/`. Die Snap-Version verwendet `~/snap/mindwtr/current/.local/share/mindwtr/`. Die portable Windows-Version verwendet `profile\data\` neben `mindwtr.exe`. Wenn Sie einen anderen Arbeitsbereich als den Standard-Arbeitsbereich nutzen, liegen seine Dateien in `workspaces/<id>/` im Datenordner.
+
+1. Beenden Sie Mindwtr. Wenn es im Infobereich weiterläuft, beenden Sie es dort.
+2. Öffnen Sie den [Datenordner](/de/start/desktop-installation#speicherort-der-daten). Verschieben Sie `data.json` und alle Dateien, die mit `mindwtr.db` beginnen, in einen neuen Ordner auf Ihrem Schreibtisch. Lassen Sie die anderen Dateien und Ordner an ihrem Ort. Behalten Sie die verschobenen Dateien, bis Ihre Aufgaben wieder da sind.
+3. Starten Sie Mindwtr. Die Liste ist leer.
+4. Wenn Sie die Synchronisierung nutzen, warten Sie, bis sie fertig ist. Unter **Einstellungen → Synchronisieren** zeigt **Letzte Synchronisierung** dann eine neue Uhrzeit und **Sync abgeschlossen**. Steht dort **Sync fehlgeschlagen**, beheben Sie zuerst dieses Problem und wählen Sie **Jetzt synchronisieren**. Sind Ihre Aufgaben wieder da, sind Sie fertig. Stellen Sie dann keinen Schnappschuss und keine Sicherung wieder her: Eine Wiederherstellung löscht neuere Aufgaben auf allen Ihren Geräten.
+5. Nur wenn Ihre Aufgaben nicht zurückkommen, stellen Sie einen Schnappschuss (**Einstellungen → Synchronisieren → Wiederherstellungs-Schnappschüsse**) oder eine Sicherung (**Einstellungen → Daten → Sicherung wiederherstellen**) wieder her.
+
 ### Mobilgeräte
 
 1. Öffnen Sie **Einstellungen → Daten**.

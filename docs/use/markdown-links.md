@@ -61,7 +61,7 @@ When editing a supported Markdown field, type `[[` and start searching.
 
 - Live task links open the right Mindwtr view and highlight the task.
 - Live project links open the Projects view and select the project.
-- External links still support `http`, `https`, `mailto`, `tel`, and `upnote`.
+- External links still support `http`, `https`, `mailto`, `tel`, `upnote`, `obsidian`, `message`, and `x-devonthink-item`.
 
 ## Deleted Items
 
@@ -105,4 +105,13 @@ From v1.3.8, task descriptions and project notes also support explicit Obsidian 
 
 ```markdown
 [Note](obsidian://open?vault=Obsidian%20Vault&file=Folder%2FNote)
+```
+
+## Apple Mail and DEVONthink links
+
+From v1.4.1, task descriptions and project notes also open links to an email in Apple Mail (`message://`) and to an item in DEVONthink (`x-devonthink-item://`). An app on the device must be able to open the link. If none can, Mindwtr offers **Copy link**. **Add link** accepts these links too.
+
+```markdown
+[Email](message://%3CMESSAGE_ID%3E)
+[Document](x-devonthink-item://ITEM_ID)
 ```

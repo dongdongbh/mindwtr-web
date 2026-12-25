@@ -475,7 +475,7 @@ The same workflow applies. Avoid editing on multiple devices simultaneously to p
 ## Troubleshooting Checklist
 
 - **Confirm `data.json` exists** in your sync folder and is being updated.
-- **Read the setup message.** When you set up WebDAV, self-hosted Cloud, Dropbox, or File Sync and the location holds no data yet, Mindwtr says "No Mindwtr data was found at this sync location". This is normal on your first device. On a second device, check that the address, folder, or account is the same as on the first one. The message does not stop the setup.
+- **Read the setup message.** When you set up WebDAV, self-hosted Cloud, Dropbox, or File Sync and the location holds no data yet, Mindwtr says "No Mindwtr data was found here". This is normal on your first device. On a second device, check that the address, folder, or account is the same as on the first one. The message does not stop the setup.
 - **Wait for Syncthing to fully sync** before opening Mindwtr on the second device.
 - **Use “Sync” manually** in Settings if you want an immediate pull/push.
 - **Check for duplicate attachment folders** (`attachments (1)`, etc.) and merge them.

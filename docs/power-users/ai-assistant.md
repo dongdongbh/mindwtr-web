@@ -33,7 +33,7 @@ A Proxmox VM is optional. If you later need server access, see the MCP guide's s
 
 - **Local-first storage**: Your task database is stored on your device. Using an optional AI provider sends the task content needed for that request to the provider you selected.
 - **On-demand**: Requests are only sent when you tap AI actions or enable Copilot suggestions. Opening the AI settings with a key configured also asks your provider for its current model list, so the model picker stays up to date — no task data is included in that request.
-- **Scoped**: The assistant only receives the task data it needs.
+- **What a request can contain**: The title, notes and dates of your task, the titles, status, dates and IDs of other tasks and projects, the names of all your contexts and tags, and the names and IDs of areas. Each request holds only the part that it needs. For example, Review Analysis sends up to 16 tasks and projects that did not change for more than 14 days.
 
 ## Supported Providers
 

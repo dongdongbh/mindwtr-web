@@ -33,7 +33,7 @@ Una máquina virtual de Proxmox es opcional. Si más adelante necesitas acceso m
 
 - **Almacenamiento local:** tu base de datos de tareas se guarda en tu dispositivo. Al utilizar un proveedor de IA opcional, el contenido necesario para la solicitud se envía al proveedor que elegiste.
 - **Bajo demanda:** las solicitudes solo se envían cuando pulsas una acción de IA o activas las sugerencias de Copilot. Al abrir los ajustes de IA con una clave configurada también se consulta la lista de modelos actual de tu proveedor, para que el selector de modelos esté al día — esa solicitud no incluye datos de tareas.
-- **Alcance limitado:** el asistente solo recibe los datos de la tarea que necesita.
+- **Qué puede contener una solicitud:** el título, las notas y las fechas de tu tarea, los títulos, el estado, las fechas y los ID de otras tareas y proyectos, los nombres de todos tus contextos y etiquetas, y los nombres e ID de las áreas. Cada solicitud lleva solo la parte que necesita. Por ejemplo, el Análisis de revisión envía hasta 16 tareas y proyectos que no han cambiado en más de 14 días.
 
 ## Proveedores compatibles
 

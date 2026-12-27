@@ -67,7 +67,7 @@ Ejemplos:
 
 En una tarea nueva, pon la fecha en la que quieres hacerla por primera vez y deja la tarea abierta. No hace falta marcarla como Terminada para iniciar la repetición. Márcala como Terminada solo cuando la hayas hecho: Mindwtr cuenta el intervalo desde ese día. Por ejemplo, una tarea que se repite cada 60 días tiene su primera fecha el 17 de enero. Si la completas ese día, la siguiente será el 18 de marzo. Si la completas el 20 de enero, la siguiente será el 21 de marzo.
 
-Los ajustes de repetición también muestran una vista previa de la próxima fecha. Con **Repetir después de completar**, la vista previa cuenta desde hoy, como si completaras la tarea hoy, así que avanza un día cada día. La fecha de la tarea no se mueve. Desde la versión 1.4.2, esta vista previa se llama **Próxima si se completa hoy**.
+Los ajustes de repetición también muestran una vista previa de la próxima fecha. Con **Repetir después de completar**, la vista previa cuenta desde hoy, como si completaras la tarea hoy, así que avanza un día cada día. La fecha de la tarea no se mueve. Desde la versión 1.4.2, esta vista previa se llama **Si se completa hoy, próxima fecha**.
 
 Si una repetición posterior a la finalización también selecciona días de la semana o del mes, la tarea siguiente cae en el primer día coincidente de la última semana o el último mes del intervalo. Si completas un martes una tarea que se repite «cada 2 semanas el domingo», volverá el domingo de la semana siguiente, no el domingo inmediato.
 

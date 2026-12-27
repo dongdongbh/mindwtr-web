@@ -67,7 +67,7 @@ Exemples :
 
 Pour une nouvelle tâche, indiquez la date à laquelle vous voulez la faire pour la première fois et laissez la tâche ouverte. Vous n’avez pas besoin de la marquer comme terminée pour lancer la répétition. Marquez-la comme terminée seulement quand vous l’avez faite : Mindwtr compte l’intervalle à partir de ce jour. Par exemple, une tâche qui se répète tous les 60 jours a sa première date le 17 janvier. Si vous la terminez ce jour-là, la prochaine tombe le 18 mars. Si vous la terminez le 20 janvier, la prochaine tombe le 21 mars.
 
-Les réglages de répétition affichent aussi un aperçu de la prochaine date. Avec **Répéter après achèvement**, l’aperçu compte à partir d’aujourd’hui, comme si vous terminiez la tâche aujourd’hui. Il avance donc d’un jour chaque jour. La date de la tâche elle-même ne change pas. À partir de la version 1.4.2, cet aperçu s’appelle **Prochaine si terminée aujourd’hui**.
+Les réglages de répétition affichent aussi un aperçu de la prochaine date. Avec **Répéter après achèvement**, l’aperçu compte à partir d’aujourd’hui, comme si vous terminiez la tâche aujourd’hui. Il avance donc d’un jour chaque jour. La date de la tâche elle-même ne change pas. À partir de la version 1.4.2, cet aperçu s’appelle **Si terminée aujourd’hui, prochaine date**.
 
 Lorsque cette répétition choisit aussi des jours de semaine ou un jour du mois, la prochaine tâche tombe le premier jour correspondant de la dernière semaine ou du dernier mois de l’intervalle. Si vous terminez un mardi une tâche « toutes les 2 semaines le dimanche », elle revient le dimanche de la semaine suivante, pas le dimanche immédiatement à venir.
 

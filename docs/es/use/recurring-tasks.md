@@ -69,7 +69,7 @@ En una tarea nueva, pon la fecha en la que quieres hacerla por primera vez y dej
 
 La fecha de inicio es el día en que la tarea aparece por primera vez. Mindwtr no le suma el intervalo. Si ya hiciste la tarea una vez, por ejemplo el 18 de noviembre, haz clic derecho en el botón de completar (en móvil, mantén pulsado **Terminada**) y elige ese día como fecha de finalización. La siguiente tarea empezará entonces el 17 de enero. Una fecha sin hora solo envía una notificación si defines una hora en **Ajustes → Notificaciones → Recordatorios de inicio sin hora**.
 
-Los ajustes de repetición también muestran una vista previa de la próxima fecha. Con **Repetir después de completar**, la vista previa muestra la próxima fecha que obtendrías si completaras la tarea hoy. Cuando la fecha de la tarea ya ha pasado, esta vista previa avanza un día cada día. La fecha de la tarea no se mueve. Desde la versión 1.4.2, esta vista previa se llama **Si se completa hoy, próxima fecha**.
+En escritorio, iPhone y iPad, los ajustes de repetición también muestran una vista previa de la próxima fecha. Con **Repetir después de completar**, la vista previa muestra la próxima fecha que obtendrías si completaras la tarea hoy. Cuando la fecha de la tarea ya ha pasado, esta vista previa avanza un día cada día. La fecha de la tarea no se mueve. Desde la versión 1.4.2, esta vista previa se llama **Si se completa hoy, próxima fecha**.
 
 Si una repetición posterior a la finalización también selecciona días de la semana o del mes, la tarea siguiente cae en el primer día coincidente de la última semana o el último mes del intervalo. Si completas un martes una tarea que se repite «cada 2 semanas el domingo», volverá el domingo de la semana siguiente, no el domingo inmediato.
 

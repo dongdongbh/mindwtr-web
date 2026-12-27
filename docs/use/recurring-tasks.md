@@ -71,7 +71,7 @@ For a new task, set the date of the first time you want to do it, and leave the 
 
 The start date is the day the task first appears. Mindwtr does not add the interval to it. If you have already done the task once, for example on November 18, right-click the complete button (long-press **Done** on mobile) and choose that day as the completion time. The next task then starts on January 17. A date without a time sends a notification only if you set a time under **Settings → Notifications → Date-only start reminders**.
 
-The repeat settings also show a preview of the next date. With **Repeat after completion**, the preview shows the next date you would get if you completed the task today. Once the task's date has passed, this preview moves forward by one day every day. The date of the task itself does not move. From version 1.4.2, this preview says **If done today, next**.
+On desktop, iPhone and iPad, the repeat settings also show a preview of the next date. With **Repeat after completion**, the preview shows the next date you would get if you completed the task today. Once the task's date has passed, this preview moves forward by one day every day. The date of the task itself does not move. From version 1.4.2, this preview says **If done today, next**.
 
 When an after-completion repeat also picks weekdays or a day of the month, the next task lands on the first matching day in the last week (or month) of the interval. Completing "every 2 weeks on Sunday" on a Tuesday brings it back the Sunday after next, not the coming Sunday.
 

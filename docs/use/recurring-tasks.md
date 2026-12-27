@@ -69,6 +69,8 @@ Examples:
 
 For a new task, set the date of the first time you want to do it, and leave the task open. You do not need to mark it Done to start the repeat. Mark it Done only when you have done it: Mindwtr counts the interval from that day. For example, a task that repeats every 60 days has its first date on January 17. If you complete it that day, the next one is on March 18. If you complete it on January 20, the next one is on March 21.
 
+The start date is the day the task first appears. Mindwtr does not add the interval to it. If you have already done the task once, for example on November 18, right-click the complete button (long-press **Done** on mobile) and choose that day as the completion time. The next task then starts on January 17. A date without a time sends a notification only if you set a time under **Settings → Notifications → Date-only start reminders**.
+
 The repeat settings also show a preview of the next date. With **Repeat after completion**, the preview counts from today, as if you completed the task today, so it moves forward by one day every day. The date of the task itself does not move. From version 1.4.2, this preview says **If done today, next**.
 
 When an after-completion repeat also picks weekdays or a day of the month, the next task lands on the first matching day in the last week (or month) of the interval. Completing "every 2 weeks on Sunday" on a Tuesday brings it back the Sunday after next, not the coming Sunday.

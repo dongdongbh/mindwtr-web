@@ -67,6 +67,10 @@ Examples:
 - Clean filters 2 weeks after completion.
 - Follow up 1 month after the previous follow-up.
 
+For a new task, set the date of the first time you want to do it, and leave the task open. You do not need to mark it Done to start the repeat. Mark it Done only when you have done it: Mindwtr counts the interval from that day. For example, a task that repeats every 60 days has its first date on January 17. If you complete it that day, the next one is on March 18. If you complete it on January 20, the next one is on March 21.
+
+The repeat settings also show a preview of the next date. With **Repeat after completion**, the preview counts from today, as if you completed the task today, so it moves forward by one day every day. The date of the task itself does not move. From version 1.4.2, the label of this preview is **Next if done today**.
+
 When an after-completion repeat also picks weekdays or a day of the month, the next task lands on the first matching day in the last week (or month) of the interval. Completing "every 2 weeks on Sunday" on a Tuesday brings it back the Sunday after next, not the coming Sunday.
 
 If you finished a task earlier but only mark it Done later, complete it with the actual time instead (right-click the complete button on desktop, or long-press **Done** in the mobile status menu), and the next occurrence is scheduled from when you finished.

@@ -27,6 +27,10 @@ Mindwtr 将工作数据保存在本地，并允许你导出 JSON 备份，以便
 
 部分版本的数据文件夹在其他位置。Mac App Store 版本使用 `~/Library/Containers/tech.dongdongbh.mindwtr/Data/Library/Application Support/mindwtr/data/`。Snap 版本使用 `~/snap/mindwtr/current/.local/share/mindwtr/`。Windows 便携版使用 `mindwtr.exe` 旁边的 `profile\data\`。如果你使用的不是默认工作区，其文件位于数据文件夹内的 `workspaces/<id>/`。
 
+::: warning
+请仅在 v1.4.1 或更高版本中执行这些步骤。在更早的版本中，在没有数据库的情况下启动，可能会在你的所有设备上删除已同步的任务。如果你的版本较旧，请先更新 Mindwtr。
+:::
+
 1. 退出 Mindwtr。如果它仍在托盘中运行，请在托盘中退出。
 2. 打开[数据文件夹](/zh-Hans/start/desktop-installation#数据位置)。把 `data.json` 和所有名称以 `mindwtr.db` 开头的文件移到桌面上的一个新文件夹。其他文件和文件夹保持原位。在任务回来之前，请保留移走的文件。
 3. 启动 Mindwtr。列表是空的。

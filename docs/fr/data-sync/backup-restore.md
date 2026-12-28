@@ -27,6 +27,10 @@ Si le fichier de base de données sur l’ordinateur est endommagé, l’applica
 
 Certaines versions placent le dossier de données ailleurs. La version du Mac App Store utilise `~/Library/Containers/tech.dongdongbh.mindwtr/Data/Library/Application Support/mindwtr/data/`. La version Snap utilise `~/snap/mindwtr/current/.local/share/mindwtr/`. La version portable pour Windows utilise `profile\data\` à côté de `mindwtr.exe`. Si vous utilisez un autre espace de travail que celui par défaut, ses fichiers se trouvent dans `workspaces/<id>/`, à l’intérieur du dossier de données.
 
+::: warning
+Suivez ces étapes uniquement avec v1.4.1 ou une version ultérieure. Dans les versions antérieures, un démarrage sans la base de données peut supprimer vos tâches synchronisées sur tous vos appareils. Si votre version est plus ancienne, mettez d’abord Mindwtr à jour.
+:::
+
 1. Quittez Mindwtr. S’il continue à fonctionner dans la zone de notification, quittez-le à cet endroit.
 2. Ouvrez le [dossier de données](/fr/start/desktop-installation#emplacement-des-donnees). Déplacez `data.json` et tous les fichiers dont le nom commence par `mindwtr.db` dans un nouveau dossier sur votre bureau. Laissez les autres fichiers et dossiers à leur place. Conservez les fichiers déplacés jusqu’au retour de vos tâches.
 3. Relancez Mindwtr. La liste est vide.

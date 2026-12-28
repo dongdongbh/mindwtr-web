@@ -27,6 +27,10 @@ A partir de v1.4.1, la aplicación también te avisa cuando no ha podido leer ni
 
 Algunas versiones guardan la carpeta de datos en otro lugar. La versión de la Mac App Store usa `~/Library/Containers/tech.dongdongbh.mindwtr/Data/Library/Application Support/mindwtr/data/`. La versión Snap usa `~/snap/mindwtr/current/.local/share/mindwtr/`. La versión portátil de Windows usa `profile\data\` junto a `mindwtr.exe`. Si usas un espacio de trabajo distinto del predeterminado, sus archivos están en `workspaces/<id>/`, dentro de la carpeta de datos.
 
+::: warning
+Sigue estos pasos solo con v1.4.1 o posterior. En versiones anteriores, un inicio sin la base de datos puede eliminar tus tareas sincronizadas en todos tus dispositivos. Si tu versión es anterior, actualiza primero Mindwtr.
+:::
+
 1. Sal de Mindwtr. Si sigue abierto en la bandeja, sal de él desde allí.
 2. Abre la [carpeta de datos](/es/start/desktop-installation#ubicacion-de-los-datos). Mueve `data.json` y todos los archivos que empiezan por `mindwtr.db` a una carpeta nueva en tu escritorio. Deja los demás archivos y carpetas donde están. Conserva los archivos movidos hasta que tus tareas hayan vuelto.
 3. Abre Mindwtr. La lista está vacía.

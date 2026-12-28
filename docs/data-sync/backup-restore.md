@@ -27,6 +27,10 @@ Starting with v1.4.1, the app also tells you when it could not read any of your 
 
 Some versions keep the data folder in another place. The Mac App Store version uses `~/Library/Containers/tech.dongdongbh.mindwtr/Data/Library/Application Support/mindwtr/data/`. The Snap version uses `~/snap/mindwtr/current/.local/share/mindwtr/`. The portable Windows version uses `profile\data\` beside `mindwtr.exe`. If you use a workspace other than the default one, its files are in `workspaces/<id>/` inside the data folder.
 
+::: warning
+Do these steps only with v1.4.1 or later. In older versions, a start without the database can delete your synced tasks on all your devices. If your version is older, update Mindwtr first.
+:::
+
 1. Quit Mindwtr. If it keeps running in the tray, quit it there.
 2. Open the [data folder](/start/desktop-installation#data-location). Move `data.json` and every file that starts with `mindwtr.db` to a new folder on your desktop. Leave the other files and folders where they are. Keep the moved files until your tasks are back.
 3. Start Mindwtr. The list is empty.

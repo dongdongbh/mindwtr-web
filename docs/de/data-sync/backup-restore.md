@@ -27,6 +27,10 @@ Ab v1.4.1 meldet die App auch, wenn sie keine Ihrer Aufgaben lesen konnte. Die L
 
 Bei einigen Versionen liegt der Datenordner an einem anderen Ort. Die Version aus dem Mac App Store verwendet `~/Library/Containers/tech.dongdongbh.mindwtr/Data/Library/Application Support/mindwtr/data/`. Die Snap-Version verwendet `~/snap/mindwtr/current/.local/share/mindwtr/`. Die portable Windows-Version verwendet `profile\data\` neben `mindwtr.exe`. Wenn Sie einen anderen Arbeitsbereich als den Standard-Arbeitsbereich nutzen, liegen seine Dateien in `workspaces/<id>/` im Datenordner.
 
+::: warning
+Führen Sie diese Schritte nur mit v1.4.1 oder neuer aus. In älteren Versionen kann ein Start ohne die Datenbank Ihre synchronisierten Aufgaben auf allen Ihren Geräten löschen. Wenn Ihre Version älter ist, aktualisieren Sie zuerst Mindwtr.
+:::
+
 1. Beenden Sie Mindwtr. Wenn es im Infobereich weiterläuft, beenden Sie es dort.
 2. Öffnen Sie den [Datenordner](/de/start/desktop-installation#speicherort-der-daten). Verschieben Sie `data.json` und alle Dateien, die mit `mindwtr.db` beginnen, in einen neuen Ordner auf Ihrem Schreibtisch. Lassen Sie die anderen Dateien und Ordner an ihrem Ort. Behalten Sie die verschobenen Dateien, bis Ihre Aufgaben wieder da sind.
 3. Starten Sie Mindwtr. Die Liste ist leer.

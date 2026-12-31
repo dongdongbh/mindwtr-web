@@ -125,6 +125,8 @@ docker compose --env-file docker/.env.https.local -f docker/compose.https.yaml c
 MINDWTR_CLOUD_AUTH_TOKENS=your_token_here
 ```
 
+使用 20-512 個字元：英文字母、數字或 `. _ ~ + / = -`。一般 token 不能包含 `@`，因為伺服器會把 `@` 後面的文字當作現有帳戶的金鑰。`openssl rand -hex 32` 輸出的 token 一定可用。變更 token 後，請執行 `docker compose up -d`。只重新啟動容器會保留舊值。
+
 為維持向後相容，目前仍接受 `MINDWTR_CLOUD_TOKEN`，但已棄用。
 
 若要使用以檔案為基礎的 Docker secret，請從 `.env` 檔案中移除 `MINDWTR_CLOUD_AUTH_TOKENS`，將 token 存放在只有擁有者可讀取的主機檔案中，並以 `docker/compose.secrets.yaml` 疊加檔啟動 Compose。`MINDWTR_CLOUD_AUTH_TOKENS_FILE_HOST` 必須是主機上的絕對路徑：

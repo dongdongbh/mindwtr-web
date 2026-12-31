@@ -125,6 +125,8 @@ In `docker/compose.yaml` (or via environment variable), set:
 MINDWTR_CLOUD_AUTH_TOKENS=your_token_here
 ```
 
+Use 20-512 characters: letters, numbers, or `. _ ~ + / = -`. A plain token cannot contain `@`, because the server reads the text after `@` as the key of an existing account. `openssl rand -hex 32` prints a token that always works. After you change the token, run `docker compose up -d`. A restart alone keeps the old value.
+
 `MINDWTR_CLOUD_TOKEN` is still accepted for backward compatibility, but deprecated.
 
 For a file-backed Docker secret, remove `MINDWTR_CLOUD_AUTH_TOKENS` from your `.env` file, put the token in a host file only its owner can read, and start Compose with the `docker/compose.secrets.yaml` overlay. `MINDWTR_CLOUD_AUTH_TOKENS_FILE_HOST` must be an absolute host path:

@@ -125,6 +125,8 @@ Dans `docker/compose.yaml` (ou via une variable d’environnement), définissez 
 MINDWTR_CLOUD_AUTH_TOKENS=your_token_here
 ```
 
+Utilisez de 20 à 512 caractères : lettres, chiffres ou `. _ ~ + / = -`. Un jeton simple ne peut pas contenir `@`, car le serveur lit le texte après `@` comme la clé d’un compte existant. `openssl rand -hex 32` affiche un jeton qui fonctionne toujours. Après avoir modifié le jeton, exécutez `docker compose up -d`. Un simple redémarrage conserve l’ancienne valeur.
+
 `MINDWTR_CLOUD_TOKEN` reste accepté pour la rétrocompatibilité, mais il est obsolète.
 
 Pour un secret Docker basé sur un fichier, retirez `MINDWTR_CLOUD_AUTH_TOKENS` de votre fichier `.env`, placez le jeton dans un fichier de l’hôte que seul son propriétaire peut lire, puis démarrez Compose avec la surcouche `docker/compose.secrets.yaml`. `MINDWTR_CLOUD_AUTH_TOKENS_FILE_HOST` doit être un chemin absolu sur l’hôte :

@@ -125,6 +125,8 @@ docker compose --env-file docker/.env.https.local -f docker/compose.https.yaml c
 MINDWTR_CLOUD_AUTH_TOKENS=your_token_here
 ```
 
+使用 20-512 个字符：字母、数字或 `. _ ~ + / = -`。普通令牌不能包含 `@`，因为服务器会把 `@` 后面的文字当作现有账户的密钥。`openssl rand -hex 32` 输出的令牌始终可用。更改令牌后，请运行 `docker compose up -d`。仅重启容器会保留旧值。
+
 为了向后兼容，仍接受 `MINDWTR_CLOUD_TOKEN`，但该变量已弃用。
 
 如果要使用基于文件的 Docker secret，请从 `.env` 文件中删除 `MINDWTR_CLOUD_AUTH_TOKENS`，把令牌保存到只有所有者可读的主机文件中，并使用 `docker/compose.secrets.yaml` 叠加文件启动 Compose。`MINDWTR_CLOUD_AUTH_TOKENS_FILE_HOST` 必须是主机上的绝对路径：

@@ -292,6 +292,8 @@ printf %s "$FIRST_TOKEN" | sha256sum | cut -d' ' -f1
 
 Le résultat compte 64 caractères hexadécimaux en minuscules. La clé de compte ne change jamais, même après le remplacement du premier jeton. Lors d’une rotation suivante, copiez la clé de compte depuis l’entrée actuelle.
 
+Avec Docker, « redémarrer » dans ces étapes signifie `docker compose up -d`. `docker compose restart` conserve les anciennes variables d’environnement ; un jeton supprimé fonctionnerait donc encore.
+
 ### Remplacer un jeton divulgué
 
 1. Créez un nouveau jeton.

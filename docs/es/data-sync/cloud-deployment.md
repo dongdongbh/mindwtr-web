@@ -292,6 +292,8 @@ printf %s "$FIRST_TOKEN" | sha256sum | cut -d' ' -f1
 
 El resultado tiene 64 caracteres hexadecimales en minúscula. La clave de cuenta nunca cambia, tampoco después de reemplazar el primer token. En una rotación posterior, copia la clave de cuenta de la entrada actual.
 
+Con Docker, «reiniciar» en estos pasos significa `docker compose up -d`. `docker compose restart` conserva las variables de entorno anteriores, así que un token eliminado seguiría funcionando.
+
 ### Reemplazar un token filtrado
 
 1. Crea un token nuevo.

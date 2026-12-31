@@ -292,6 +292,8 @@ printf %s "$FIRST_TOKEN" | sha256sum | cut -d' ' -f1
 
 Das Ergebnis hat 64 hexadezimale Zeichen in Kleinbuchstaben. Der Kontoschlüssel ändert sich nie, auch nicht, wenn Sie das erste Token ersetzen. Kopieren Sie den Kontoschlüssel bei einer späteren Rotation aus dem aktuellen Eintrag.
 
+Mit Docker bedeutet „neu starten“ in diesen Schritten `docker compose up -d`. `docker compose restart` behält die alten Umgebungsvariablen, ein entferntes Token würde also weiter funktionieren.
+
 ### Ein geleaktes Token ersetzen
 
 1. Erstellen Sie ein neues Token.

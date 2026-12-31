@@ -292,6 +292,8 @@ printf %s "$FIRST_TOKEN" | sha256sum | cut -d' ' -f1
 
 The result has 64 lowercase hex characters. The account key never changes, also after you replace the first token. For a later rotation, copy the account key from the current entry.
 
+With Docker, "restart" in these steps means `docker compose up -d`. `docker compose restart` keeps the old environment variables, so a removed token would still work.
+
 ### Replace a leaked token
 
 1. Create a new token.

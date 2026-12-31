@@ -125,7 +125,7 @@ Setzen Sie in `docker/compose.yaml` (oder über eine Umgebungsvariable):
 MINDWTR_CLOUD_AUTH_TOKENS=your_token_here
 ```
 
-Verwende 20-512 Zeichen: Buchstaben, Ziffern oder `. _ ~ + / = -`. Ein einfaches Token darf kein `@` enthalten, weil der Server den Text nach `@` als Schlüssel eines vorhandenen Kontos liest. `openssl rand -hex 32` gibt ein Token aus, das immer funktioniert. Führe nach einer Änderung des Tokens `docker compose up -d` aus. Ein bloßer Neustart behält den alten Wert.
+Verwenden Sie 20-512 Zeichen: Buchstaben, Ziffern oder `. _ ~ + / = -`. Ein einfaches Token darf kein `@` enthalten, weil der Server den Text nach `@` als Schlüssel eines vorhandenen Kontos liest. `openssl rand -hex 32` gibt ein Token aus, das immer funktioniert. Führen Sie nach einer Änderung des Tokens `docker compose up -d` aus. Ein bloßer Neustart behält den alten Wert.
 
 `MINDWTR_CLOUD_TOKEN` wird aus Gründen der Abwärtskompatibilität weiterhin akzeptiert, ist aber veraltet.
 

@@ -292,6 +292,8 @@ printf %s "$FIRST_TOKEN" | sha256sum | cut -d' ' -f1
 
 结果是 64 个小写十六进制字符。账户密钥永远不变，替换第一个令牌后也不变。以后再轮换时，从当前条目中复制账户密钥。
 
+使用 Docker 时，这些步骤中的“重启”是指运行 `docker compose up -d`。`docker compose restart` 会保留旧的环境变量，已移除的令牌仍然有效。
+
 ### 替换泄露的令牌
 
 1. 创建一个新令牌。

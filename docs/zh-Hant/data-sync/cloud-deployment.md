@@ -292,6 +292,8 @@ printf %s "$FIRST_TOKEN" | sha256sum | cut -d' ' -f1
 
 結果是 64 個小寫十六進位字元。帳戶金鑰永遠不變，替換第一個 token 後也不變。之後再輪替時，從目前的項目複製帳戶金鑰。
 
+使用 Docker 時，這些步驟中的「重啟」是指執行 `docker compose up -d`。`docker compose restart` 會保留舊的環境變數，已移除的 token 仍然有效。
+
 ### 替換外洩的 token
 
 1. 建立一個新 token。

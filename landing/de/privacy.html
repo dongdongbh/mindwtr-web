@@ -27,7 +27,6 @@
           <ul>
             <li><a href="#section-1">1. Datenspeicherung</a></li>
             <li><a href="#section-2">2. Datensynchronisierung</a></li>
-            <li><a href="#gmail-capture">Gmail-Erfassung</a></li>
             <li><a href="#section-3">3. Anonyme Nutzungsanalyse (Heartbeat)</a></li>
             <li><a href="#section-4">4. Feedback in der App</a></li>
             <li><a href="#section-5">5. Dienste von Drittanbietern (KI)</a></li>
@@ -39,7 +38,7 @@
 
       <section class="legal section-band" aria-labelledby="privacy-title">
         <div class="legal-body">
-          <p class="legal-updated">Zuletzt aktualisiert am 13. Dezember 2026</p>
+          <p class="legal-updated">Zuletzt aktualisiert am 1. Januar 2027</p>
 
           <p>
             Diese Seite ist eine Übersetzung der <a href="/privacy">englischen Datenschutzrichtlinie</a>. Wenn dir etwas unklar oder fehlerhaft erscheint, schreib uns bitte an <a href="mailto:support@mindwtr.app">support@mindwtr.app</a> oder eröffne ein Issue unter <a href="https://github.com/dongdongbh/mindwtr-web/issues">GitHub</a>.
@@ -72,12 +71,6 @@
             <li><strong>FOSS-Builds:</strong> Dropbox OAuth kann in FOSS-Distributionen deaktiviert sein.</li>
             <li><strong>Andere Anbieter über die Dateisynchronisierung:</strong> iCloud Drive, Google Drive, OneDrive, Syncthing und ähnliche Werkzeuge können weiterhin indirekt über die Dateisynchronisierung verwendet werden.</li>
           </ul>
-
-          <h3 id="gmail-capture">Gmail-Erfassung</h3>
-          <p>Die Gmail-Erfassung für Desktop und Mobilgeräte wird von Google geprüft und bleibt auf bestimmte Testkonten in konfigurierten Testversionen beschränkt. Die allgemeine Verfügbarkeit setzt die Genehmigung und den Abschluss unserer Prüfung der aus E-Mails abgeleiteten Datenflüsse voraus. Aktuelles unter <a href="https://github.com/dongdongbh/Mindwtr/issues/1326">#1326</a>.</p>
-          <p><strong>Zugriff:</strong> Google gewährt über <code>gmail.readonly</code> Lesezugriff auf das <strong>gesamte Postfach</strong>. Das gewählte Label filtert die Importe: Betreffzeilen werden zu Aufgabentiteln, Absender und begrenzter Nachrichtentext zu Beschreibungen. Mindwtr sendet, ändert oder löscht keine E-Mails, ändert keine Labels und importiert keine Anhänge.</p>
-          <p><strong>Speicherung und Weitergabe:</strong> Gmail-Anfragen gehen direkt vom Gerät an Google, nicht über einen Mindwtr-Server. Die Autorisierung bleibt im nativen Plattformcode; Desktop und iOS nutzen sicheren Systemspeicher, Android den Google-Autorisierungsdienst. Tokens bleiben außerhalb von Aufgabendaten, Synchronisierung und gewöhnlichen Backups/Exporten. Lokale Importbelege verhindern Duplikate und werden nicht synchronisiert. Importierte E-Mails werden zu Aufgabendaten und können gemäß Ihrer Konfiguration und bestehenden Einwilligung in Synchronisierung, Backups, Exporte und optionale KI einfließen. Wir nutzen den Gmail-Zugriff nicht für Werbung oder sachfremdes Modelltraining. Nachgelagerte Nutzungen werden weiterhin anhand der <a href="https://developers.google.com/workspace/workspace-api-user-data-developer-policy">Google-Richtlinie für Workspace-Nutzerdaten</a> einschließlich Limited Use geprüft.</p>
-          <p><strong>Trennen und Löschen:</strong> Beim Trennen stoppt die weitere Erfassung und die lokale Verbindung wird entfernt, bevor der Google-Zugriff widerrufen wird; ein laufender Speichervorgang kann noch enden. Importierte Aufgaben und Belege bleiben erhalten. Löschen Sie unerwünschte Aufgaben, entfernte Kopien, Backups und Exporte separat. Falls der Widerruf fehlschlägt, entfernen Sie Mindwtr in den Berechtigungen Ihres Google-Kontos. Andere Geräte müssen eventuell erneut verbunden werden.</p>
 
           <h3 id="link-titles">Linktitel</h3>
           <p>Wenn du einen reinen Weblink speicherst, kann Mindwtr die Website direkt von deinem Gerät aus abrufen, um den Seitentitel zu lesen und als Namen des Links zu verwenden. Die Anfrage geht nur an diese Website, nicht über einen Mindwtr-Server. Du kannst das in den Einstellungen mit <em>Seitentitel abrufen</em> ausschalten.</p>

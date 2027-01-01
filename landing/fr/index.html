@@ -47,7 +47,7 @@
             <picture>
               <source media="(max-width: 600px)" type="image/webp" srcset="/assets/screenshots/showcase-mobile.webp" />
               <source type="image/webp" srcset="/assets/screenshots/landing_image-840.webp 840w, /assets/screenshots/landing_image-1672.webp 1672w" sizes="(max-width: 980px) calc(100vw - 28px), 57vw" />
-              <img src="/assets/screenshots/landing_image.png" alt="Saisie rapide et projet sur deux téléphones" width="1672" height="941" fetchpriority="high" decoding="async" />
+              <img src="/assets/screenshots/landing_image.png" alt="Mindwtr sur ordinateur et téléphone : les tâches du jour et les prochaines actions dans Focus" width="1672" height="941" fetchpriority="high" decoding="async" />
             </picture>
           </figure>
         </div>
@@ -91,7 +91,7 @@
               <img src="/assets/screenshots/showcase-dark.webp" alt="Vue Priorités de Mindwtr en mode sombre" loading="lazy" />
             </button>
             <button type="button" class="coverflow-slide is-prev" tabindex="-1" aria-label="Afficher l'application mobile">
-              <img src="/assets/screenshots/showcase-mobile.webp" alt="Mindwtr sur Android : capture rapide et un projet avec sections" loading="lazy" />
+              <img src="/assets/screenshots/showcase-mobile.webp" alt="Mindwtr sur Android : capture rapide et la liste Focus" loading="lazy" />
             </button>
           </div>
           <div class="coverflow-controls">
@@ -132,11 +132,119 @@
         </div>
       </section>
 
-      <section class="why section-band" id="compare" aria-labelledby="compare-title">
+      <section class="compare section-band" id="compare" aria-labelledby="compare-title">
         <div class="section-copy">
           <h2 id="compare-title">Un système GTD complet, sans verrouillage.</h2>
-          <p><a class="text-link" href="/compare">Comparer les applications <span aria-hidden="true">→</span></a></p>
+          <p>
+            Une comparaison brève et respectueuse, fondée sur les capacités
+            publiques actuelles de chaque produit.
+          </p>
         </div>
+        <p class="compare-legend">
+          <span><i class="lg-yes"></i> Oui</span>
+          <span><i class="lg-partial"></i> Partiel</span>
+          <span><i class="lg-no"></i> Non</span>
+        </p>
+        <div class="compare-wrap">
+          <table class="compare-table">
+            <caption class="sr-only">Les capacités de Mindwtr comparées à Todoist, TickTick, Everdo et NirvanaHQ</caption>
+            <thead>
+              <tr>
+                <th scope="col">Capacité</th>
+                <th scope="col" class="col-me">Mindwtr</th>
+                <th scope="col">Todoist</th>
+                <th scope="col">TickTick</th>
+                <th scope="col">Everdo</th>
+                <th scope="col">Nirvana</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Open source</th>
+                <td class="col-me yes" aria-label="Oui"></td>
+                <td class="no" aria-label="Non"></td>
+                <td class="no" aria-label="Non"></td>
+                <td class="no" aria-label="Non"></td>
+                <td class="no" aria-label="Non"></td>
+              </tr>
+              <tr>
+                <th scope="row">Méthode GTD complète d’origine</th>
+                <td class="col-me yes" aria-label="Oui"></td>
+                <td class="partial" aria-label="Partiel"></td>
+                <td class="partial" aria-label="Partiel"></td>
+                <td class="yes" aria-label="Oui"></td>
+                <td class="yes" aria-label="Oui"></td>
+              </tr>
+              <tr>
+                <th scope="row">Toutes les plateformes, y compris Linux</th>
+                <td class="col-me yes" aria-label="Oui"></td>
+                <td class="yes" aria-label="Oui"></td>
+                <td class="yes" aria-label="Oui"></td>
+                <td class="yes" aria-label="Oui"></td>
+                <td class="partial" aria-label="Partiel"></td>
+              </tr>
+              <tr>
+                <th scope="row">Fonctionne hors ligne</th>
+                <td class="col-me yes" aria-label="Oui"></td>
+                <td class="yes" aria-label="Oui"></td>
+                <td class="no" aria-label="Non"></td>
+                <td class="yes" aria-label="Oui"></td>
+                <td class="no" aria-label="Non"></td>
+              </tr>
+              <tr>
+                <th scope="row">Aucun compte requis</th>
+                <td class="col-me yes" aria-label="Oui"></td>
+                <td class="no" aria-label="Non"></td>
+                <td class="no" aria-label="Non"></td>
+                <td class="yes" aria-label="Oui"></td>
+                <td class="no" aria-label="Non"></td>
+              </tr>
+              <tr>
+                <th scope="row">Votre propre clé d’API IA ou un modèle local</th>
+                <td class="col-me yes" aria-label="Oui"></td>
+                <td class="no" aria-label="Non"></td>
+                <td class="no" aria-label="Non"></td>
+                <td class="no" aria-label="Non"></td>
+                <td class="no" aria-label="Non"></td>
+              </tr>
+              <tr>
+                <th scope="row">Vous choisissez où vos données se synchronisent (Dropbox, WebDAV, votre serveur)</th>
+                <td class="col-me yes" aria-label="Oui"></td>
+                <td class="no" aria-label="Non"></td>
+                <td class="no" aria-label="Non"></td>
+                <td class="partial" aria-label="Partiel"></td>
+                <td class="no" aria-label="Non"></td>
+              </tr>
+              <tr>
+                <th scope="row">Entièrement gratuit</th>
+                <td class="col-me yes" aria-label="Oui"></td>
+                <td class="no" aria-label="Non"></td>
+                <td class="no" aria-label="Non"></td>
+                <td class="no" aria-label="Non"></td>
+                <td class="no" aria-label="Non"></td>
+              </tr>
+              <tr>
+                <th scope="row">Prise en charge des wearables (montres ou bagues connectées)</th>
+                <td class="col-me yes" aria-label="Oui"></td>
+                <td class="yes" aria-label="Oui"></td>
+                <td class="yes" aria-label="Oui"></td>
+                <td class="no" aria-label="Non"></td>
+                <td class="no" aria-label="Non"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="compare-notes">
+          <p>
+            <strong>Pour qui.</strong> Mindwtr convient à une personne qui veut un flux GTD complet,
+            des données locales et une synchronisation facultative de son choix. Il n’est pas conçu
+            pour les espaces partagés, l’attribution de tâches ou les discussions d’équipe.
+            <a href="https://docs.mindwtr.app/fr/start/what-mindwtr-is">Voir le périmètre du produit.</a>
+          </p>
+        </div>
+      </section>
+
+      <section class="why section-band" aria-labelledby="philosophy-title">
         <details id="philosophy">
           <summary id="philosophy-title">Pourquoi « mind like water » ?</summary>
           <p class="philosophy-lead">Mindwtr tire son nom de <em>mind like water</em>, « l’esprit comme l’eau » : un esprit clair, prêt à accorder à chaque chose l’attention dont elle a besoin.</p>
@@ -191,57 +299,52 @@
               <span class="review-src"><svg class="review-glyph" aria-hidden="true"><use href="#rv-googleplay"/></svg>Google Play</span>
             </figcaption>
           </figure>
+          <figure class="review">
+            <blockquote lang="en">Exactly the kind of to-do app I’ve been looking for for so long. For Android, Linux, and macOS. Excellent data protection. Offline. Clear, minimalist design without looking ugly. And then it’s also free and open source&hellip;</blockquote>
+            <figcaption class="review-by">
+              <span class="review-name">Dads-finest</span>
+              <span class="review-src"><svg class="review-glyph" aria-hidden="true"><use href="#rv-reddit"/></svg>Reddit</span>
+            </figcaption>
+          </figure>
+          <figure class="review">
+            <p class="review-stars" role="img" aria-label="Noté 5 étoiles sur 5">&starf;&starf;&starf;&starf;&starf;</p>
+            <blockquote lang="en">Pretty solid cross-platform GTD app with various sync options. Not perfect, but very close to it, and the developer is super responsive.</blockquote>
+            <figcaption class="review-by">
+              <span class="review-name">Srijan</span>
+              <span class="review-src"><svg class="review-glyph" aria-hidden="true"><use href="#rv-googleplay"/></svg>Google Play</span>
+            </figcaption>
+          </figure>
+          <figure class="review">
+            <blockquote lang="en">I yearned for GTD again and just cannot go back to Notion &hellip; I looked for 'Todoist open source' alternative and found this recent post. So grateful I did. I added a few tasks and &hellip; this feels fantastic!</blockquote>
+            <figcaption class="review-by">
+              <span class="review-name">NicoLargi</span>
+              <span class="review-src"><svg class="review-glyph" aria-hidden="true"><use href="#rv-reddit"/></svg>Reddit</span>
+            </figcaption>
+          </figure>
+          <figure class="review">
+            <p class="review-stars" role="img" aria-label="Noté 5 étoiles sur 5">&starf;&starf;&starf;&starf;&starf;</p>
+            <blockquote lang="en">The best digital fast-capture GTD-oriented app I’ve ever used and rapidly improving all the time, and will always be free thanks to the creator’s licensing philosophy.</blockquote>
+            <figcaption class="review-by">
+              <span class="review-name">Jonathan</span>
+              <span class="review-src"><svg class="review-glyph" aria-hidden="true"><use href="#rv-googleplay"/></svg>Google Play</span>
+            </figcaption>
+          </figure>
+          <figure class="review">
+            <p class="review-stars" role="img" aria-label="Noté 5 étoiles sur 5">&starf;&starf;&starf;&starf;&starf;</p>
+            <blockquote lang="en">A revolutionary task manager application, I can note down anything, and process it later, encouraging me to think freely&hellip;</blockquote>
+            <figcaption class="review-by">
+              <span class="review-name">Richardo</span>
+              <span class="review-src"><svg class="review-glyph" aria-hidden="true"><use href="#rv-googleplay"/></svg>Google Play<span class="review-note">traduit</span></span>
+            </figcaption>
+          </figure>
+          <figure class="review">
+            <blockquote lang="en">I have used several TODO/Task apps in the past and have not much success with them i.e. I never Got Things Done! I have used Mindwtr for a few weeks now and I am very impressed and have actually managed to get a few things done.</blockquote>
+            <figcaption class="review-by">
+              <span class="review-name">gum-leaf</span>
+              <span class="review-src"><svg class="review-glyph" aria-hidden="true"><use href="#rv-github"/></svg>GitHub</span>
+            </figcaption>
+          </figure>
         </div>
-        <details>
-          <summary>Plus d’avis</summary>
-          <div class="reviews-masonry">
-            <figure class="review">
-              <blockquote lang="en">Exactly the kind of to-do app I’ve been looking for for so long. For Android, Linux, and macOS. Excellent data protection. Offline. Clear, minimalist design without looking ugly. And then it’s also free and open source&hellip;</blockquote>
-              <figcaption class="review-by">
-                <span class="review-name">Dads-finest</span>
-                <span class="review-src"><svg class="review-glyph" aria-hidden="true"><use href="#rv-reddit"/></svg>Reddit</span>
-              </figcaption>
-            </figure>
-            <figure class="review">
-              <p class="review-stars" role="img" aria-label="Noté 5 étoiles sur 5">&starf;&starf;&starf;&starf;&starf;</p>
-              <blockquote lang="en">Pretty solid cross-platform GTD app with various sync options. Not perfect, but very close to it, and the developer is super responsive.</blockquote>
-              <figcaption class="review-by">
-                <span class="review-name">Srijan</span>
-                <span class="review-src"><svg class="review-glyph" aria-hidden="true"><use href="#rv-googleplay"/></svg>Google Play</span>
-              </figcaption>
-            </figure>
-            <figure class="review">
-              <blockquote lang="en">I yearned for GTD again and just cannot go back to Notion &hellip; I looked for 'Todoist open source' alternative and found this recent post. So grateful I did. I added a few tasks and &hellip; this feels fantastic!</blockquote>
-              <figcaption class="review-by">
-                <span class="review-name">NicoLargi</span>
-                <span class="review-src"><svg class="review-glyph" aria-hidden="true"><use href="#rv-reddit"/></svg>Reddit</span>
-              </figcaption>
-            </figure>
-            <figure class="review">
-              <p class="review-stars" role="img" aria-label="Noté 5 étoiles sur 5">&starf;&starf;&starf;&starf;&starf;</p>
-              <blockquote lang="en">The best digital fast-capture GTD-oriented app I’ve ever used and rapidly improving all the time, and will always be free thanks to the creator’s licensing philosophy.</blockquote>
-              <figcaption class="review-by">
-                <span class="review-name">Jonathan</span>
-                <span class="review-src"><svg class="review-glyph" aria-hidden="true"><use href="#rv-googleplay"/></svg>Google Play</span>
-              </figcaption>
-            </figure>
-            <figure class="review">
-              <p class="review-stars" role="img" aria-label="Noté 5 étoiles sur 5">&starf;&starf;&starf;&starf;&starf;</p>
-              <blockquote lang="en">A revolutionary task manager application, I can note down anything, and process it later, encouraging me to think freely&hellip;</blockquote>
-              <figcaption class="review-by">
-                <span class="review-name">Richardo</span>
-                <span class="review-src"><svg class="review-glyph" aria-hidden="true"><use href="#rv-googleplay"/></svg>Google Play<span class="review-note">traduit</span></span>
-              </figcaption>
-            </figure>
-            <figure class="review">
-              <blockquote lang="en">I have used several TODO/Task apps in the past and have not much success with them i.e. I never Got Things Done! I have used Mindwtr for a few weeks now and I am very impressed and have actually managed to get a few things done.</blockquote>
-              <figcaption class="review-by">
-                <span class="review-name">gum-leaf</span>
-                <span class="review-src"><svg class="review-glyph" aria-hidden="true"><use href="#rv-github"/></svg>GitHub</span>
-              </figcaption>
-            </figure>
-          </div>
-        </details>
       </section>
 
       <section class="download section-band" id="download" aria-labelledby="download-title">

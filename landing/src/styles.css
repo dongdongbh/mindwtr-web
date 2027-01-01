@@ -1035,7 +1035,7 @@ h2 {
   margin-bottom: clamp(36px, 5vw, 60px);
 }
 
-.platform-copy p:last-child {
+.platform-copy p {
   margin-top: 24px;
 }
 
@@ -1207,14 +1207,12 @@ h2 {
 }
 
 /* Secondary reading stays available without interrupting the download path. */
-.why details,
-.reviews details {
+.why details {
   border-top: 1px solid var(--line);
   padding-bottom: 12px;
 }
 
-.why summary,
-.reviews summary {
+.why summary {
   padding: 18px 0;
   color: var(--blue-deep);
   cursor: pointer;
@@ -2393,7 +2391,10 @@ main > section:last-child {
   /* The Mindwtr header is extra-bold on desktop; trim the weight so the name
      stays on one line in its narrow mobile column. */
   .compare-table thead .col-me {
+    padding-inline: 0;
     font-weight: 700;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
   }
 
   .compare-table tbody th[scope="row"] {
@@ -2554,6 +2555,13 @@ main > section:last-child {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: var(--space-lg) clamp(24px, 3vw, 48px);
+}
+
+/* Six topics fill two rows of three; auto-fit would leave the last one alone. */
+@media (min-width: 981px) {
+  .help-grid:has(> li:nth-child(6):last-child) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 /* No cards. This one rule is shared by /features, /gtd, /support and /donate —

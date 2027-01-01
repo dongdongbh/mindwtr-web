@@ -263,3 +263,54 @@ body,
   line-height: 1.5;
   text-align: center;
 }
+
+@media (max-width: 480px) {
+  .VPNavBarTitle .title span {
+    max-width: calc(100vw - 160px);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+}
+
+.VPHome .VPHomeHero {
+  margin-top: 0;
+  padding-block: clamp(44px, 6vw, 80px) 36px;
+}
+
+.VPHomeHero .main {
+  text-align: center;
+}
+
+.VPHomeHero .name {
+  max-width: none;
+  margin-inline: auto;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.docs-search {
+  display: flex;
+  align-items: center;
+  width: min(100%, 36rem);
+  min-height: 56px;
+  margin: 24px auto 0;
+  padding: 12px 20px;
+  gap: 14px;
+  border: 1px solid var(--vp-c-text-2);
+  border-radius: 12px;
+  color: var(--vp-c-text-2);
+  background: var(--vp-c-bg-soft);
+  text-align: left;
+}
+
+.docs-search:is(:hover, :focus-visible) {
+  border-color: var(--vp-c-brand-1);
+  color: var(--vp-c-brand-1);
+}
+
+.docs-search .vp-icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}

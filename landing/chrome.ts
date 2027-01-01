@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { basename, relative, sep } from "node:path";
 import type { Plugin } from "vite";
 
@@ -587,6 +588,11 @@ export function chrome(): Plugin {
           html.match(/<meta\s+property="og:description"\s+content="([^"]*)"\s*\/?>/i)?.[1] ??
           description;
         const meta = { title, description, socialTitle, socialDescription };
+        // The homepage and GTD guide share a localized, server-rendered tour.
+        if (html.includes("<!-- workflow -->")) {
+          const tour = readFileSync(new URL(`./partials/tour-${locale}.html`, import.meta.url), "utf8");
+          html = html.replace("      <!-- workflow -->", tour.trimEnd());
+        }
         return html
           .replace(/[ \t]*<!-- chrome:.*?-->\n/gs, "")
           .replaceAll("__GITHUB_STARS__", `${starsRounded.toLocaleString(STAR_LOCALE[locale])}+`)

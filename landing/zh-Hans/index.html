@@ -11,7 +11,8 @@
       property="og:description"
       content="把一切从脑中清空。几秒钟记下任务，一眼看到下一步。免费、无需账号、离线可用。"
     />
-    <link rel="preload" as="image" href="/assets/screenshots/landing_image-840.webp" imagesrcset="/assets/screenshots/landing_image-840.webp 840w, /assets/screenshots/landing_image-1672.webp 1672w" imagesizes="(max-width: 900px) calc(100vw - 28px), 62vw" type="image/webp" fetchpriority="high" />
+    <link rel="preload" as="image" media="(max-width: 600px)" href="/assets/screenshots/showcase-mobile.webp" type="image/webp" fetchpriority="high" />
+    <link rel="preload" as="image" media="(min-width: 601px)" href="/assets/screenshots/landing_image-840.webp" imagesrcset="/assets/screenshots/landing_image-840.webp 840w, /assets/screenshots/landing_image-1672.webp 1672w" imagesizes="(max-width: 980px) calc(100vw - 28px), 57vw" type="image/webp" fetchpriority="high" />
     <title>Mindwtr — 免费开源的 GTD 待办应用</title>
   </head>
   <body>
@@ -28,83 +29,31 @@
         <div class="hero-copy">
           <h1 id="hero-title">心静如<span class="accent">水。</span></h1>
           <p class="hero-subhead">
-            一款免费开源的待办应用，用来记录任务和想法。把惦记的事写下来，再决定下一步做什么。
+            Mindwtr 是一款基于 Getting Things Done（GTD）的免费开源任务管理应用。任务保存在本机，由你决定同步到哪里。
           </p>
           <div class="hero-actions">
             <a class="button primary" id="primary-download" href="#download">下载 Mindwtr</a>
-            <a class="button secondary" href="#intro-video">观看演示</a>
+            <a class="demo-link" href="#intro-video">观看演示 <span>55 s</span></a>
           </div>
           <ul class="proof-list" aria-label="Mindwtr 的特点">
             <li>永久免费</li>
             <li>离线可用</li>
             <li>无需账号</li>
           </ul>
-          <p class="hero-adoption">已有 30,000+ 用户使用 Mindwtr</p>
         </div>
 
         <div class="hero-media" aria-label="Mindwtr 应用截图">
           <figure class="desktop-frame">
             <picture>
-              <source type="image/webp" srcset="/assets/screenshots/landing_image-840.webp 840w, /assets/screenshots/landing_image-1672.webp 1672w" sizes="(max-width: 900px) calc(100vw - 28px), 62vw" />
-              <img src="/assets/screenshots/landing_image.png" alt="Mindwtr 在桌面端和手机上显示专注与回顾视图" width="1672" height="941" fetchpriority="high" decoding="async" />
+              <source media="(max-width: 600px)" type="image/webp" srcset="/assets/screenshots/showcase-mobile.webp" />
+              <source type="image/webp" srcset="/assets/screenshots/landing_image-840.webp 840w, /assets/screenshots/landing_image-1672.webp 1672w" sizes="(max-width: 980px) calc(100vw - 28px), 57vw" />
+              <img src="/assets/screenshots/landing_image.png" alt="手机上的快速记录和项目视图" width="1672" height="941" fetchpriority="high" decoding="async" />
             </picture>
           </figure>
         </div>
       </section>
 
-      <section class="hero-features" aria-label="Mindwtr 核心功能">
-        <article>
-          <span class="feature-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4.5 13h2.6a2 2 0 0 1 1.8 1.1l.3.6a2 2 0 0 0 1.8 1.1h2.4a2 2 0 0 0 1.8-1.1l.3-.6a2 2 0 0 1 1.8-1.1h2.4" />
-              <path d="M6 6.5h12l1.5 6.5v3.5a1.5 1.5 0 0 1-1.5 1.5H6a1.5 1.5 0 0 1-1.5-1.5V13z" />
-            </svg>
-          </span>
-          <div>
-            <h2>记下想法</h2>
-            <p>想到一件事，就把它放进收集箱。</p>
-          </div>
-        </article>
-        <article>
-          <span class="feature-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3.5" y="4.5" width="17" height="15" rx="2.2" />
-              <path d="M9.2 4.5v15M14.8 4.5v15" />
-            </svg>
-          </span>
-          <div>
-            <h2>想清下一步</h2>
-            <p>决定要做什么、什么可以等，以及哪些事属于同一个项目。</p>
-          </div>
-        </article>
-        <article>
-          <span class="feature-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="8.5" />
-              <circle cx="12" cy="12" r="4.4" />
-              <circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none" />
-            </svg>
-          </span>
-          <div>
-            <h2>选一件能做的事</h2>
-            <p>根据所处的地点和手头的时间，选择下一步行动。</p>
-          </div>
-        </article>
-        <article>
-          <span class="feature-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4.8 12a7.2 7.2 0 0 1 12.2-5.2L19.5 9" />
-              <path d="M19.5 4.6V9H15" />
-              <path d="M19.2 12a7.2 7.2 0 0 1-12.2 5.2L4.5 15" />
-              <path d="M4.5 19.4V15H9" />
-            </svg>
-          </span>
-          <div>
-            <h2>每周回顾</h2>
-            <p>跟着每周回顾向导检查项目，整理尚未处理的事。</p>
-          </div>
-        </article>
-      </section>
+      <!-- workflow -->
 
       <section class="video-showcase section-band" id="intro-video" aria-labelledby="videos-title">
         <div class="section-copy">
@@ -124,56 +73,11 @@
         </figure>
       </section>
 
-      <section class="features section-band" aria-labelledby="features-title">
-        <div class="section-copy">
-          <h2 id="features-title">计划和下一步，都放在一起。</h2>
-          <p>从一张简单的清单开始，按需要使用这些工具。</p>
-        </div>
-        <ul class="feature-grid">
-          <li>
-            <h3>项目</h3>
-            <p>把大计划拆成可以动手做的小步骤。</p>
-          </li>
-          <li>
-            <h3>专注</h3>
-            <p>在同一屏查看今天的日程和下一步行动。</p>
-          </li>
-          <li>
-            <h3>日历</h3>
-            <p>将有日期的任务与现有日历放在一起安排。</p>
-          </li>
-          <li>
-            <h3>等待中</h3>
-            <p>记下别人答应的事，方便后续跟进。</p>
-          </li>
-          <li>
-            <h3>重复任务</h3>
-            <p>为家务、账单和其他日常事务设置重复任务。</p>
-          </li>
-          <li>
-            <h3>导入任务</h3>
-            <p>从 Todoist、TickTick、OmniFocus 等应用带入现有任务。</p>
-          </li>
-        </ul>
-        <p class="feature-see-all">
-          <a class="text-link" href="/zh-Hans/features">查看全部功能 <span aria-hidden="true">→</span></a>
-        </p>
-      </section>
-
-      <section class="philosophy section-band" id="philosophy" aria-labelledby="philosophy-title">
-        <h2 id="philosophy-title">为什么叫 Mindwtr？</h2>
-        <p class="philosophy-lead">Mindwtr 的名字来自 <em>mind like water</em>（心静如水）：让思绪清晰，给每件事恰当的注意力。</p>
-        <p class="philosophy-lead">从简单的清单开始，需要时再打开进阶工具。生活忙乱时，随时都可以回来继续。这里没有需要维持的连续打卡，也没有要追赶的效率评分。</p>
-        <p class="philosophy-link philosophy-links">
-          <a class="text-link" href="/zh-Hans/gtd">了解 Getting Things Done（GTD）方法 <span aria-hidden="true">→</span></a>
-          <a class="text-link" href="https://docs.mindwtr.app/zh-Hans/developers/developer-guide#产品理念">我们的产品理念 <span aria-hidden="true">→</span></a>
-        </p>
-      </section>
-
       <section class="platforms" aria-labelledby="platforms-title">
         <div class="platform-copy">
           <h2 id="platforms-title">电脑和手机，都能用。</h2>
           <p>在 Windows、macOS、Linux、iPhone、iPad 和 Android 上使用完整的 GTD 流程。按需要开启同步，让设备上的任务保持一致。</p>
+          <p id="features-title"><a class="text-link" href="/zh-Hans/features">查看全部功能 <span aria-hidden="true">→</span></a></p>
         </div>
         <div class="coverflow" role="group" aria-roledescription="carousel" aria-label="Mindwtr 视图">
           <div class="coverflow-stage">
@@ -228,134 +132,25 @@
         </div>
       </section>
 
-      <section class="compare section-band" id="compare" aria-labelledby="compare-title">
+      <section class="why section-band" id="compare" aria-labelledby="compare-title">
         <div class="section-copy">
           <h2 id="compare-title">完整的 GTD 系统，不把你锁在里面。</h2>
-          <p>
-            基于各产品当前公开功能的一份简短、客观的对比。
-          </p>
+          <p><a class="text-link" href="/compare">对比其他应用 <span aria-hidden="true">→</span></a></p>
         </div>
-        <p class="compare-legend">
-          <span><i class="lg-yes"></i> 是</span>
-          <span><i class="lg-partial"></i> 部分</span>
-          <span><i class="lg-no"></i> 否</span>
-        </p>
-        <div class="compare-wrap">
-          <table class="compare-table">
-            <caption class="sr-only">Mindwtr 与 Todoist、TickTick、Everdo、NirvanaHQ 的功能对比</caption>
-            <thead>
-              <tr>
-                <th scope="col">功能</th>
-                <th scope="col" class="col-me">Mindwtr</th>
-                <th scope="col">Todoist</th>
-                <th scope="col">TickTick</th>
-                <th scope="col">Everdo</th>
-                <th scope="col">Nirvana</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">开源</th>
-                <td class="col-me yes" aria-label="是"></td>
-                <td class="no" aria-label="否"></td>
-                <td class="no" aria-label="否"></td>
-                <td class="no" aria-label="否"></td>
-                <td class="no" aria-label="否"></td>
-              </tr>
-              <tr>
-                <th scope="row">开箱即用的完整 GTD 方法</th>
-                <td class="col-me yes" aria-label="是"></td>
-                <td class="partial" aria-label="部分"></td>
-                <td class="partial" aria-label="部分"></td>
-                <td class="yes" aria-label="是"></td>
-                <td class="yes" aria-label="是"></td>
-              </tr>
-              <tr>
-                <th scope="row">全平台支持，包括 Linux</th>
-                <td class="col-me yes" aria-label="是"></td>
-                <td class="yes" aria-label="是"></td>
-                <td class="yes" aria-label="是"></td>
-                <td class="yes" aria-label="是"></td>
-                <td class="partial" aria-label="部分"></td>
-              </tr>
-              <tr>
-                <th scope="row">离线可用</th>
-                <td class="col-me yes" aria-label="是"></td>
-                <td class="yes" aria-label="是"></td>
-                <td class="no" aria-label="否"></td>
-                <td class="yes" aria-label="是"></td>
-                <td class="no" aria-label="否"></td>
-              </tr>
-              <tr>
-                <th scope="row">无需账号</th>
-                <td class="col-me yes" aria-label="是"></td>
-                <td class="no" aria-label="否"></td>
-                <td class="no" aria-label="否"></td>
-                <td class="yes" aria-label="是"></td>
-                <td class="no" aria-label="否"></td>
-              </tr>
-              <tr>
-                <th scope="row">自备 AI API 密钥或本地模型</th>
-                <td class="col-me yes" aria-label="是"></td>
-                <td class="no" aria-label="否"></td>
-                <td class="no" aria-label="否"></td>
-                <td class="no" aria-label="否"></td>
-                <td class="no" aria-label="否"></td>
-              </tr>
-              <tr>
-                <th scope="row">数据同步到哪里由你选（Dropbox、WebDAV、你的服务器）</th>
-                <td class="col-me yes" aria-label="是"></td>
-                <td class="no" aria-label="否"></td>
-                <td class="no" aria-label="否"></td>
-                <td class="partial" aria-label="部分"></td>
-                <td class="no" aria-label="否"></td>
-              </tr>
-              <tr>
-                <th scope="row">完全免费</th>
-                <td class="col-me yes" aria-label="是"></td>
-                <td class="no" aria-label="否"></td>
-                <td class="no" aria-label="否"></td>
-                <td class="no" aria-label="否"></td>
-                <td class="no" aria-label="否"></td>
-              </tr>
-              <tr>
-                <th scope="row">可穿戴设备支持（智能手表或智能戒指）</th>
-                <td class="col-me yes" aria-label="是"></td>
-                <td class="yes" aria-label="是"></td>
-                <td class="yes" aria-label="是"></td>
-                <td class="no" aria-label="否"></td>
-                <td class="no" aria-label="否"></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="compare-notes">
-          <p>
-            <strong>方法。</strong>本表于 <time datetime="2026-07-21">2026 年 7 月 21 日</time>
-            根据各产品的官方介绍、价格、下载和帮助页面核对。“完整 GTD”要求收件箱、下一步、等待、
-            将来／也许、回顾和顺序项目均为原生功能。“全平台”要求 Linux、macOS、Windows、iOS 和
-            Android 均有原生应用。“否”表示官方资料未说明该能力；“部分”表示只支持其中一部分。来源：
-            <a href="https://docs.mindwtr.app/zh-Hans/start/what-mindwtr-is">Mindwtr</a>、
-            <a href="https://www.todoist.com/pricing">Todoist 方案</a>、
-            <a href="https://www.todoist.com/downloads">应用</a>和
-            <a href="https://www.todoist.com/help/articles/use-todoist-while-offline-4rbaZw">离线模式</a>、
-            <a href="https://www.ticktick.com/upgrade">TickTick 方案</a>和
-            <a href="https://ticktick.com/download">应用</a>、
-            <a href="https://everdo.net/">Everdo</a>，以及
-            <a href="https://www.nirvanahq.com/pricing">Nirvana</a>。
+        <details id="philosophy">
+          <summary id="philosophy-title">为什么叫 Mindwtr？</summary>
+          <p class="philosophy-lead">Mindwtr 的名字来自 <em>mind like water</em>（心静如水）：让思绪清晰，给每件事恰当的注意力。</p>
+          <p class="philosophy-lead">从简单的清单开始，需要时再打开进阶工具。生活忙乱时，随时都可以回来继续。这里没有需要维持的连续打卡，也没有要追赶的效率评分。</p>
+          <p class="philosophy-link philosophy-links">
+            <a class="text-link" href="/zh-Hans/gtd">了解 Getting Things Done（GTD）方法 <span aria-hidden="true">→</span></a>
+            <a class="text-link" href="https://docs.mindwtr.app/zh-Hans/developers/developer-guide#产品理念">我们的产品理念 <span aria-hidden="true">→</span></a>
           </p>
-          <p>
-            <strong>适用范围。</strong>Mindwtr 适合需要完整个人 GTD 流程、本地数据和自主选择同步方式的人。
-            它不提供共享工作区、任务指派或团队讨论。
-            <a href="https://docs.mindwtr.app/zh-Hans/start/what-mindwtr-is">查看产品边界。</a>
-          </p>
-        </div>
-      </section>
-
-      <section class="power" aria-labelledby="power-title">
-        <h2 id="power-title">自动化和 AI 始终是可选项。</h2>
-        <p>AI 助手默认关闭。需要时可以接入自己的服务或本地模型，也可以通过 API 和 MCP 连接其他工具。</p>
-        <a class="text-link" href="https://docs.mindwtr.app/power-users/mcp">浏览高级用户文档</a>
+        </details>
+        <details>
+          <summary id="power-title">自动化和 AI 始终是可选项。</summary>
+          <p>AI 助手默认关闭。需要时可以接入自己的服务或本地模型，也可以通过 API 和 MCP 连接其他工具。</p>
+          <a class="text-link" href="https://docs.mindwtr.app/power-users/mcp">浏览高级用户文档</a>
+        </details>
       </section>
 
       <section class="reviews section-band" aria-labelledby="reviews-title">
@@ -369,6 +164,7 @@
         <div class="section-copy">
           <h2 id="reviews-title">用户如何评价 Mindwtr。</h2>
           <p>来自 GitHub、Reddit、App Store、Google Play 和 Discord 的评价。保留英文原文，只做删减。</p>
+          <p class="community-story">超过 30,000 人在使用 Mindwtr · <a class="text-link" href="https://ecs.syracuse.edu/stories/phd-students-winter-break-project-grows-into-global-productivity-app">阅读雪城大学的报道</a></p>
           <p class="proof-strip">GitHub __GITHUB_STARS__ 星标 · 24 种语言 · macOS · Windows · Linux · iOS · Android</p>
         </div>
         <div class="reviews-masonry">
@@ -395,52 +191,57 @@
               <span class="review-src"><svg class="review-glyph" aria-hidden="true"><use href="#rv-googleplay"/></svg>Google Play</span>
             </figcaption>
           </figure>
-          <figure class="review">
-            <blockquote lang="en">Exactly the kind of to-do app I’ve been looking for for so long. For Android, Linux, and macOS. Excellent data protection. Offline. Clear, minimalist design without looking ugly. And then it’s also free and open source&hellip;</blockquote>
-            <figcaption class="review-by">
-              <span class="review-name">Dads-finest</span>
-              <span class="review-src"><svg class="review-glyph" aria-hidden="true"><use href="#rv-reddit"/></svg>Reddit</span>
-            </figcaption>
-          </figure>
-          <figure class="review">
-            <p class="review-stars" role="img" aria-label="评分 5 星（满分 5 星）">&starf;&starf;&starf;&starf;&starf;</p>
-            <blockquote lang="en">Pretty solid cross-platform GTD app with various sync options. Not perfect, but very close to it, and the developer is super responsive.</blockquote>
-            <figcaption class="review-by">
-              <span class="review-name">Srijan</span>
-              <span class="review-src"><svg class="review-glyph" aria-hidden="true"><use href="#rv-googleplay"/></svg>Google Play</span>
-            </figcaption>
-          </figure>
-          <figure class="review">
-            <blockquote lang="en">I yearned for GTD again and just cannot go back to Notion &hellip; I looked for 'Todoist open source' alternative and found this recent post. So grateful I did. I added a few tasks and &hellip; this feels fantastic!</blockquote>
-            <figcaption class="review-by">
-              <span class="review-name">NicoLargi</span>
-              <span class="review-src"><svg class="review-glyph" aria-hidden="true"><use href="#rv-reddit"/></svg>Reddit</span>
-            </figcaption>
-          </figure>
-          <figure class="review">
-            <p class="review-stars" role="img" aria-label="评分 5 星（满分 5 星）">&starf;&starf;&starf;&starf;&starf;</p>
-            <blockquote lang="en">The best digital fast-capture GTD-oriented app I’ve ever used and rapidly improving all the time, and will always be free thanks to the creator’s licensing philosophy.</blockquote>
-            <figcaption class="review-by">
-              <span class="review-name">Jonathan</span>
-              <span class="review-src"><svg class="review-glyph" aria-hidden="true"><use href="#rv-googleplay"/></svg>Google Play</span>
-            </figcaption>
-          </figure>
-          <figure class="review">
-            <p class="review-stars" role="img" aria-label="评分 5 星（满分 5 星）">&starf;&starf;&starf;&starf;&starf;</p>
-            <blockquote lang="en">A revolutionary task manager application, I can note down anything, and process it later, encouraging me to think freely&hellip;</blockquote>
-            <figcaption class="review-by">
-              <span class="review-name">Richardo</span>
-              <span class="review-src"><svg class="review-glyph" aria-hidden="true"><use href="#rv-googleplay"/></svg>Google Play<span class="review-note">翻译</span></span>
-            </figcaption>
-          </figure>
-          <figure class="review">
-            <blockquote lang="en">I have used several TODO/Task apps in the past and have not much success with them i.e. I never Got Things Done! I have used Mindwtr for a few weeks now and I am very impressed and have actually managed to get a few things done.</blockquote>
-            <figcaption class="review-by">
-              <span class="review-name">gum-leaf</span>
-              <span class="review-src"><svg class="review-glyph" aria-hidden="true"><use href="#rv-github"/></svg>GitHub</span>
-            </figcaption>
-          </figure>
         </div>
+        <details>
+          <summary>更多评价</summary>
+          <div class="reviews-masonry">
+            <figure class="review">
+              <blockquote lang="en">Exactly the kind of to-do app I’ve been looking for for so long. For Android, Linux, and macOS. Excellent data protection. Offline. Clear, minimalist design without looking ugly. And then it’s also free and open source&hellip;</blockquote>
+              <figcaption class="review-by">
+                <span class="review-name">Dads-finest</span>
+                <span class="review-src"><svg class="review-glyph" aria-hidden="true"><use href="#rv-reddit"/></svg>Reddit</span>
+              </figcaption>
+            </figure>
+            <figure class="review">
+              <p class="review-stars" role="img" aria-label="评分 5 星（满分 5 星）">&starf;&starf;&starf;&starf;&starf;</p>
+              <blockquote lang="en">Pretty solid cross-platform GTD app with various sync options. Not perfect, but very close to it, and the developer is super responsive.</blockquote>
+              <figcaption class="review-by">
+                <span class="review-name">Srijan</span>
+                <span class="review-src"><svg class="review-glyph" aria-hidden="true"><use href="#rv-googleplay"/></svg>Google Play</span>
+              </figcaption>
+            </figure>
+            <figure class="review">
+              <blockquote lang="en">I yearned for GTD again and just cannot go back to Notion &hellip; I looked for 'Todoist open source' alternative and found this recent post. So grateful I did. I added a few tasks and &hellip; this feels fantastic!</blockquote>
+              <figcaption class="review-by">
+                <span class="review-name">NicoLargi</span>
+                <span class="review-src"><svg class="review-glyph" aria-hidden="true"><use href="#rv-reddit"/></svg>Reddit</span>
+              </figcaption>
+            </figure>
+            <figure class="review">
+              <p class="review-stars" role="img" aria-label="评分 5 星（满分 5 星）">&starf;&starf;&starf;&starf;&starf;</p>
+              <blockquote lang="en">The best digital fast-capture GTD-oriented app I’ve ever used and rapidly improving all the time, and will always be free thanks to the creator’s licensing philosophy.</blockquote>
+              <figcaption class="review-by">
+                <span class="review-name">Jonathan</span>
+                <span class="review-src"><svg class="review-glyph" aria-hidden="true"><use href="#rv-googleplay"/></svg>Google Play</span>
+              </figcaption>
+            </figure>
+            <figure class="review">
+              <p class="review-stars" role="img" aria-label="评分 5 星（满分 5 星）">&starf;&starf;&starf;&starf;&starf;</p>
+              <blockquote lang="en">A revolutionary task manager application, I can note down anything, and process it later, encouraging me to think freely&hellip;</blockquote>
+              <figcaption class="review-by">
+                <span class="review-name">Richardo</span>
+                <span class="review-src"><svg class="review-glyph" aria-hidden="true"><use href="#rv-googleplay"/></svg>Google Play<span class="review-note">翻译</span></span>
+              </figcaption>
+            </figure>
+            <figure class="review">
+              <blockquote lang="en">I have used several TODO/Task apps in the past and have not much success with them i.e. I never Got Things Done! I have used Mindwtr for a few weeks now and I am very impressed and have actually managed to get a few things done.</blockquote>
+              <figcaption class="review-by">
+                <span class="review-name">gum-leaf</span>
+                <span class="review-src"><svg class="review-glyph" aria-hidden="true"><use href="#rv-github"/></svg>GitHub</span>
+              </figcaption>
+            </figure>
+          </div>
+        </details>
       </section>
 
       <section class="download section-band" id="download" aria-labelledby="download-title">
@@ -466,7 +267,7 @@
             </div>
             <ul class="dl-options">
               <li>
-                <a class="dl-direct" href="https://github.com/dongdongbh/Mindwtr/releases/latest">直接下载 <code>.dmg</code> <span aria-hidden="true">→</span></a>
+                <a class="dl-direct" href="https://github.com/dongdongbh/Mindwtr/releases/latest">GitHub · <code>.dmg</code> <span aria-hidden="true">→</span></a>
               </li>
             </ul>
             <details class="dl-more">
@@ -495,7 +296,7 @@
             </div>
             <ul class="dl-options">
               <li>
-                <a class="dl-direct" href="https://github.com/dongdongbh/Mindwtr/releases/latest">直接下载 <code>.exe</code> · 便携版 <code>.zip</code> <span aria-hidden="true">→</span></a>
+                <a class="dl-direct" href="https://github.com/dongdongbh/Mindwtr/releases/latest">GitHub · <code>.exe</code> · 便携版 <code>.zip</code> <span aria-hidden="true">→</span></a>
               </li>
             </ul>
             <details class="dl-more">
@@ -528,7 +329,7 @@
                 <a class="dl-direct" href="https://appimage.github.io/Mindwtr/">AppImage 应用目录 <span aria-hidden="true">→</span></a>
               </li>
               <li>
-                <a class="dl-direct" href="https://github.com/dongdongbh/Mindwtr/releases/latest">直接下载 <code>AppImage</code> · <code>.deb</code> · <code>.rpm</code> <span aria-hidden="true">→</span></a>
+                <a class="dl-direct" href="https://github.com/dongdongbh/Mindwtr/releases/latest">GitHub · <code>AppImage</code> · <code>.deb</code> · <code>.rpm</code> <span aria-hidden="true">→</span></a>
               </li>
             </ul>
             <details class="dl-more">
@@ -583,7 +384,7 @@
             </div>
             <ul class="dl-options">
               <li>
-                <a class="dl-direct" href="https://github.com/dongdongbh/Mindwtr/releases/latest">直接下载 <code>.apk</code> <span aria-hidden="true">→</span></a>
+                <a class="dl-direct" href="https://github.com/dongdongbh/Mindwtr/releases/latest">GitHub · <code>.apk</code> <span aria-hidden="true">→</span></a>
               </li>
             </ul>
             <details class="dl-more">

@@ -3,40 +3,26 @@ description: Offizielle Dokumentation für Mindwtr, eine kostenlose, quelloffene
 layout: home
 hero:
   name: Mindwtr-Dokumentation
-  text: Durchsuchbare Dokumentation für ein entspanntes GTD-System
-  tagline: Installieren Sie Mindwtr, lernen Sie den Arbeitsablauf kennen und behalten Sie die Kontrolle über Ihre Daten.
-  image:
-    src: /assets/brand/icon.png
-    alt: Mindwtr
-  actions:
-    - theme: brand
-      text: Erste Schritte
-      link: /de/start/getting-started
-    - theme: alt
-      text: Daten und Synchronisierung
-      link: /de/data-sync/
-    - theme: alt
-      text: Videos ansehen
-      link: /de/start/videos
+searchLabel: Mindwtr-Dokumentation durchsuchen
 features:
-  - title: Hier beginnen
-    details: Installieren Sie Mindwtr auf dem Desktop oder Mobilgerät, erfassen Sie Ihre erste Aufgabe und führen Sie Ihre erste Durchsicht durch.
+  - title: Erste Schritte
+    details: Installiere Mindwtr und erfasse deine erste Aufgabe.
     link: /de/start/getting-started
-  - title: Mindwtr verwenden
-    details: Lernen Sie Desktop-, Mobil- und Apple-Watch-App, den GTD-Arbeitsablauf, Kontexte, Durchsichten, Kalender, Anhänge und Tastaturkürzel kennen.
-    link: /de/use/desktop
-  - title: Daten und Synchronisierung
-    details: Erfahren Sie mehr über lokale Daten, Sicherungen, den Synchronisierungsalgorithmus, iCloud, Dropbox, WebDAV, Diagnose und selbst gehostete Synchronisierung.
+  - title: GTD kennenlernen
+    details: Leite nächste Schritte aus dem Eingang ab und prüfe deine Projekte.
+    link: /de/use/gtd-workflow
+  - title: Synchronisierung einrichten
+    details: Wähle iCloud, Dropbox, WebDAV, einen Ordner oder deinen Server.
     link: /de/data-sync/
-  - title: Import und Umstieg
-    details: Übernehmen Sie Daten aus TickTick, Todoist, DGT GTD, OmniFocus, Textdateien, Skripten, APIs oder anderen Systemen.
+  - title: Aufgaben importieren
+    details: Übernimm Listen aus Todoist, TickTick, OmniFocus und weiteren Apps.
     link: /de/import/
-  - title: Für Fortgeschrittene
-    details: Optionale KI, Apple-Kurzbefehle, lokale API, MCP, Obsidian, Web-App, Docker und Selbsthosting.
-    link: /de/power-users/ai-assistant
-  - title: Für Entwickler
-    details: Entwicklungsumgebung, Architektur, Core-API, Cloud-API, Schema, Tests, Releases und Hinweise zum Mitwirken.
-    link: /de/developers/developer-guide
+  - title: Sichern und wiederherstellen
+    details: Speichere eine Kopie deiner Aufgaben und stelle deine Daten wieder her.
+    link: /de/data-sync/backup-restore
+  - title: Probleme lösen
+    details: Finde Antworten auf häufige Fragen zur App.
+    link: /de/start/faq
 ---
 
 > **Hinweis zur Übersetzung:** Englisch ist der maßgebliche Ausgangstext. Falls eine deutsche Formulierung unpassend klingt, nutzen Sie bitte den lokalisierten Link „Diese Seite bearbeiten“ oder [eröffnen Sie ein GitHub-Issue](https://github.com/dongdongbh/mindwtr-web/issues).

@@ -383,12 +383,12 @@ main {
 .hero {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(340px, 0.62fr) minmax(600px, 1.2fr);
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
   align-items: center;
   gap: clamp(30px, 5vw, 78px);
   width: min(var(--page-max), calc(100% - var(--page-gutter)));
   margin: 0 auto;
-  padding: clamp(70px, 7vw, 108px) 0 30px;
+  padding: clamp(42px, 5vw, 80px) 0;
 }
 
 .hero > .hero-copy,
@@ -482,19 +482,30 @@ h1 .accent {
   color: var(--blue);
 }
 
+.hero h1 {
+  max-width: none;
+  font-size: clamp(4rem, 7.4vw, 6rem);
+  text-wrap: balance;
+}
+
+.hero h1:lang(zh) {
+  font-size: clamp(3rem, 5.6vw, 5rem);
+}
+
 .hero-subhead {
   max-width: 520px;
   margin-bottom: 30px;
   color: var(--muted);
-  font-size: clamp(1.15rem, 2vw, 1.42rem);
+  font-size: clamp(1.05rem, 1.48vw, 1.32rem);
   line-height: 1.55;
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 26px;
+  gap: 6px 22px;
+  align-items: center;
+  margin-bottom: 14px;
 }
 
 .button {
@@ -523,7 +534,7 @@ h1 .accent {
 .button.primary {
   background: var(--blue);
   color: var(--surface-raised);
-  box-shadow: 0 16px 34px var(--blue-a30);
+  box-shadow: 0 5px 14px var(--blue-a20);
 }
 
 .button.primary:hover {
@@ -541,35 +552,52 @@ h1 .accent {
   color: var(--blue-deep);
 }
 
+.demo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--blue-deep);
+  font-weight: 650;
+}
+
+.demo-link::before {
+  content: "";
+  border-block: 5px solid transparent;
+  border-left: 8px solid currentColor;
+}
+
+.demo-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.demo-link span {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+
 .proof-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 4px 10px;
   margin: 0;
   padding: 0;
   list-style: none;
-}
-
-.proof-list li {
-  border: 1px solid var(--blue-a20);
-  border-radius: 999px;
-  padding: 8px 14px;
-  background: var(--blue-soft);
-  color: var(--blue-deep);
-  font-size: 0.92rem;
-  font-weight: 600;
-}
-
-.hero-adoption {
-  margin: var(--space-md) 0 0;
+  font-size: 0.9rem;
   color: var(--muted);
-  font-size: 1rem;
+}
+
+.proof-list li + li::before {
+  content: "·";
+  margin-right: 10px;
 }
 
 .hero-media {
   display: flex;
   align-items: center;
-  min-height: clamp(360px, 45vw, 690px);
+  min-width: 0;
 }
 
 .desktop-frame {
@@ -598,65 +626,9 @@ h1 .accent {
   border-radius: inherit;
 }
 
-/* Feature row ------------------------------------------------------------- */
-/* No cards. Four columns under a shared rule — the hairline does the grouping
-   that a rounded box with a drop shadow was doing, without competing with the
-   real cards further down the page. The icon sits inline in the accent, not in
-   a coloured tile: the tile was the universal icon-card template. */
-.hero-features {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0 clamp(24px, 3vw, 42px);
-  width: min(var(--page-max), calc(100% - var(--page-gutter)));
-  margin: 0 auto;
-  padding: 18px 0 clamp(74px, 8vw, 104px);
-}
-
-.hero-features article {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 13px;
-  align-items: start;
-  padding-top: var(--space-md);
-  border-top: 2px solid var(--line-strong);
-}
-
-.feature-icon {
-  display: grid;
-  place-items: center;
-  width: 24px;
-  height: 24px;
-  color: var(--blue);
-}
-
-.feature-icon svg {
-  width: 24px;
-  height: 24px;
-}
-
-/* These are section-level headings in the outline but card-sized labels on the
-   page — they stay on the sans. The display serif is for the two headline
-   levels a reader looks at, not the ones they scan. */
-.hero-features h2 {
-  margin-bottom: 5px;
-  font-family: var(--font-sans);
-  font-weight: 700;
-  font-size: 1.06rem;
-  line-height: 1.25;
-  letter-spacing: -0.01em;
-}
-
-.hero-features p {
-  margin-bottom: 0;
-  color: var(--muted);
-  font-size: 0.96rem;
-  line-height: 1.45;
-}
-
 /* Shared section layout --------------------------------------------------- */
 .section-band,
-.platforms,
-.power {
+.platforms {
   position: relative;
   width: min(var(--page-max), calc(100% - var(--page-gutter)));
   margin: 0 auto;
@@ -708,8 +680,7 @@ h1 .accent {
 }
 
 .section-copy .eyebrow,
-.platform-copy .eyebrow,
-.power .eyebrow {
+.platform-copy .eyebrow {
   grid-column: 1 / -1;
   margin-bottom: 0;
 }
@@ -724,8 +695,7 @@ h2 {
 }
 
 .section-copy p,
-.platform-copy p,
-.power p {
+.platform-copy p {
   color: var(--muted);
   font-size: clamp(1rem, 1.5vw, 1.18rem);
 }
@@ -967,6 +937,49 @@ h2 {
   color: var(--muted);
 }
 
+@media (min-width: 981px) {
+  .workflow .loop-tour,
+  .video-showcase {
+    display: grid;
+    align-items: center;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: clamp(32px, 4vw, 68px);
+  }
+
+  .workflow .loop-rail,
+  .video-showcase .section-copy {
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin-bottom: 0;
+  }
+
+  .workflow .loop-step {
+    border: 0;
+    border-top: 1px solid var(--line);
+    border-radius: 0;
+    padding: 14px 12px;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .workflow .loop-step:is(:hover, .is-active) {
+    background: var(--blue-soft);
+    border-color: var(--blue);
+  }
+
+  .workflow .step-tag {
+    margin-bottom: 4px;
+  }
+
+  .workflow .loop-status {
+    display: none;
+  }
+
+  .video-showcase .section-copy p {
+    margin-top: 18px;
+  }
+}
+
 /* Native video tours ------------------------------------------------------
    A quiet 16:9 stage keeps the meaningful poster visible before playback and
    gives the browser's own controls a stable target at every viewport width. */
@@ -1193,28 +1206,32 @@ h2 {
   color: var(--muted);
 }
 
-/* Power ------------------------------------------------------------------- */
-/* Left-aligned, not a second centred slab. The philosophy beat is the page's
-   one deliberate centred pause — breaking symmetry once is the point, twice is
-   just a habit. */
-.power {
-  display: grid;
-  justify-items: start;
-  text-align: left;
+/* Secondary reading stays available without interrupting the download path. */
+.why details,
+.reviews details {
+  border-top: 1px solid var(--line);
+  padding-bottom: 12px;
 }
 
-.power h2 {
-  max-width: 16ch;
-  margin-bottom: 18px;
+.why summary,
+.reviews summary {
+  padding: 18px 0;
+  color: var(--blue-deep);
+  cursor: pointer;
+  font-weight: 650;
 }
 
-.power p {
-  max-width: 620px;
+.why details p {
+  max-width: 68ch;
+  margin: 0 0 12px;
 }
 
-.power .text-link {
-  justify-self: start;
-  margin-top: 18px;
+.reviews .section-copy {
+  row-gap: 16px;
+}
+
+.community-story {
+  grid-column: 1 / -1;
 }
 
 /* Reviews ----------------------------------------------------------------- */
@@ -1343,7 +1360,24 @@ h2 {
 }
 
 /* Download ---------------------------------------------------------------- */
-/* The hero's proof chips, repeated at the moment of decision. */
+#primary-download[hidden] {
+  display: none;
+}
+
+.download h1 {
+  max-width: none;
+  font-size: clamp(2.7rem, 5vw, 4rem);
+  margin: 0;
+}
+
+.download .section-copy {
+  margin-bottom: 14px;
+}
+
+.download .community-actions:has([hidden]) {
+  display: none;
+}
+
 .download .proof-list {
   margin: 0 0 30px;
 }
@@ -1375,10 +1409,11 @@ h2 {
 
 .dl-platform.is-detected {
   border-color: var(--blue);
-  box-shadow: 0 22px 48px var(--blue-a20);
+  background: var(--blue-soft);
 }
 
 .dl-platform-head {
+  flex-wrap: wrap;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1913,57 +1948,6 @@ main > section:last-child {
   min-height: 44px;
 }
 
-/* Feature grid ------------------------------------------------------------ */
-/* Nine cards in a 3x3 was the page's densest block of identical boxes. The
-   accent square beside each heading was already doing the marking; the box
-   around it was redundant. This is now a list with a hanging marker, in three
-   columns, and it reads faster than the cards did. */
-.feature-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-lg) clamp(24px, 4vw, 56px);
-  margin: 0 0 34px;
-  padding: 0;
-  list-style: none;
-}
-
-.feature-grid h3 {
-  position: relative;
-  margin: 0 0 8px;
-  padding-left: 18px;
-  font-size: 1.1rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-}
-
-.feature-grid h3::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.42em;
-  width: 9px;
-  height: 9px;
-  border-radius: 3px;
-  background: var(--blue);
-}
-
-.feature-grid p {
-  margin: 0;
-  padding-left: 18px;
-  color: var(--muted);
-  font-size: 0.96rem;
-  line-height: 1.5;
-}
-
-.feature-foot {
-  margin: 0;
-  text-align: center;
-  color: var(--teal-ink);
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
-  letter-spacing: 0.04em;
-}
-
 /* Verifiable-numbers strip under a section intro (reviews). */
 .proof-strip {
   grid-column: 1 / -1;
@@ -2168,7 +2152,6 @@ main > section:last-child {
 
   /* Stacked, the hairline-ruled columns read as a list — they need a row gap
      back, since the desktop grid deliberately runs at row-gap 0. */
-  .hero-features,
   .trust-grid {
     grid-template-columns: 1fr;
     gap: var(--space-lg);
@@ -2191,6 +2174,7 @@ main > section:last-child {
   }
 
   .loop-step {
+    scroll-margin-inline: 4px;
     height: 100%;
     min-width: 200px;
     max-width: 240px;
@@ -2272,26 +2256,34 @@ main > section:last-child {
   }
 
   .hero,
-  .hero-features,
   .section-band,
   .platforms,
-  .power,
   .site-header-inner,
   .site-footer {
     width: min(100% - 28px, var(--page-max));
   }
 
   .hero {
-    padding-top: 28px;
+    padding: 28px 0;
+    gap: 24px;
   }
 
-  .hero-features {
-    padding-bottom: 56px;
+  .hero h1 {
+    font-size: clamp(3.2rem, 14vw, 4.6rem);
+    margin-bottom: 16px;
+  }
+
+  .hero-subhead {
+    margin-bottom: 20px;
+  }
+
+  .hero .proof-list {
+    font-size: 0.82rem;
+    justify-content: center;
   }
 
   .section-band,
-  .platforms,
-  .power {
+  .platforms {
     padding: 56px 0;
   }
 
@@ -2315,14 +2307,12 @@ main > section:last-child {
 
   .hero-actions {
     flex-direction: column;
+    gap: 4px;
+    margin-bottom: 4px;
   }
 
   .button {
     width: 100%;
-  }
-
-  .hero-media {
-    min-height: 330px;
   }
 
   .desktop-frame {
@@ -2344,10 +2334,6 @@ main > section:last-child {
     transform: translate(-50%, -50%) scale(0.96);
     opacity: 0;
     pointer-events: none;
-  }
-
-  .feature-grid {
-    grid-template-columns: 1fr;
   }
 
   .download-platforms {
@@ -2446,6 +2432,18 @@ main > section:last-child {
     font-size: 0.78rem;
     white-space: nowrap;
     overflow-wrap: normal;
+  }
+}
+
+@media (max-width: 600px) {
+  /* Crop the empty sides of the mobile screenshot. */
+  .desktop-frame img {
+    aspect-ratio: 1;
+  }
+
+  .section-band,
+  .platforms {
+    padding-block: 36px;
   }
 }
 
@@ -2721,10 +2719,6 @@ main > section:last-child {
   text-align: center;
   color: var(--muted);
   font-size: 0.9rem;
-}
-
-.feature-see-all {
-  margin: 16px 0 0;
 }
 
 .features-cta {

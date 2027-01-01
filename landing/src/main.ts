@@ -54,32 +54,26 @@ function applyPlatform(platform: Platform | null): void {
   const directDownload = cta instanceof HTMLAnchorElement && cta.hasAttribute("data-direct-download");
   const directStore = directDownload ? DIRECT_STORE_URL[platform] : undefined;
   if (directStore && cta instanceof HTMLAnchorElement) {
+    cta.hidden = false;
     cta.setAttribute("href", directStore);
     window.location.replace(directStore);
     return;
   }
 
-  // Unrecognized and genuine Linux visitors stay on the complete download
-  // page, where every platform remains available.
-  if (directDownload) return;
+  const card = document.querySelector<HTMLElement>(`.dl-platform[data-platform="${platform}"]`);
+  if (!card) return;
 
-  const card = document.querySelector<HTMLElement>(
-    `.dl-platform[data-platform="${platform}"]`,
-  );
-  if (card) {
-    card.classList.add("is-detected");
-    const pill = card.querySelector<HTMLElement>(".dl-recommended");
-    if (pill) pill.hidden = false;
-  }
+  // Keep the visual and keyboard order aligned, including arrivals via /#download.
+  card.parentElement?.prepend(card);
+  card.classList.add("is-detected");
+  const pill = card.querySelector<HTMLElement>(".dl-recommended");
+  if (pill) pill.hidden = false;
 
-  if (cta instanceof HTMLAnchorElement) {
+  if (!directDownload && cta instanceof HTMLAnchorElement) {
     cta.textContent = JS_STRINGS[pageLocale()].downloadFor(PLATFORM_LABEL[platform]);
-    // Anchor at the detected card, not the section wrapper, so a stacked
-    // mobile layout scrolls to the visitor's card (e.g. Android, far down the
-    // stack) rather than the section top (macOS, first card).
-    if (card) {
-      cta.setAttribute("href", `#download-${platform}`);
-    }
+    cta.hash = card.id;
+    const nav = document.querySelector<HTMLAnchorElement>(".nav-download");
+    if (nav) nav.hash = card.id;
   }
 }
 

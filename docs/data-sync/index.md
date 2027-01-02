@@ -648,10 +648,15 @@ If you see unexpected data:
 
 ### Reset Sync
 
-To start fresh:
-1. Delete the sync folder contents
-2. Export from one device
-3. Import/sync on other devices
+Use these steps when a damaged sync folder cannot be repaired in another way. They are for a sync folder without sync encryption. Every device keeps its own full library, so you do not import anything.
+
+1. If sync still works, sync every device once.
+2. On each device, use **Export Backup** and keep the file outside the sync folder.
+3. Close Mindwtr on every device.
+4. Move `data.json` and `data.json.bak` out of the sync folder to a safe place. Leave the `attachments` folder where it is, because a backup does not contain the attached files.
+5. Open Mindwtr on the device with the most complete data and sync. When it has finished, do the same on the other devices, one at a time. Each device adds what only it has.
+
+Do not use **Restore Backup** for this. It replaces the data on that device, and the next sync can delete newer tasks on your other devices.
 
 ---
 

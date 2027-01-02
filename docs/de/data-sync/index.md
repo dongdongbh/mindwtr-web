@@ -645,10 +645,15 @@ Wenn unerwartete Daten erscheinen:
 
 ### Synchronisierung zurücksetzen
 
-Für einen vollständigen Neustart:
-1. Inhalt des Synchronisierungsordners löschen.
-2. Von einem Gerät exportieren.
-3. Auf anderen Geräten importieren/synchronisieren.
+Verwenden Sie diese Schritte, wenn sich ein beschädigter Synchronisierungsordner nicht anders reparieren lässt. Sie gelten für einen Ordner ohne Sync-Verschlüsselung. Jedes Gerät hat seine eigene vollständige Bibliothek, Sie müssen also nichts importieren.
+
+1. Wenn die Synchronisierung noch funktioniert, synchronisieren Sie jedes Gerät einmal.
+2. Wählen Sie auf jedem Gerät **Sicherung exportieren** und bewahren Sie die Datei außerhalb des Synchronisierungsordners auf.
+3. Schließen Sie Mindwtr auf allen Geräten.
+4. Verschieben Sie `data.json` und `data.json.bak` aus dem Synchronisierungsordner an einen sicheren Ort. Lassen Sie den Ordner `attachments`, wo er ist, denn eine Sicherung enthält die angehängten Dateien nicht.
+5. Öffnen Sie Mindwtr auf dem Gerät mit den vollständigsten Daten und synchronisieren Sie. Wenn das fertig ist, tun Sie dasselbe nacheinander auf den anderen Geräten. Jedes Gerät ergänzt, was nur dort vorhanden ist.
+
+Verwenden Sie dafür nicht **Sicherung wiederherstellen**. Das ersetzt die Daten auf diesem Gerät, und die nächste Synchronisierung kann neuere Aufgaben auf Ihren anderen Geräten löschen.
 
 ---
 

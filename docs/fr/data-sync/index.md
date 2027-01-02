@@ -644,10 +644,15 @@ Si vous voyez des données inattendues :
 
 ### Réinitialiser la synchronisation
 
-Pour repartir de zéro :
-1. Supprimez le contenu du dossier de synchronisation
-2. Effectuez une exportation depuis un appareil
-3. Importez/synchronisez sur les autres appareils
+Suivez ces étapes lorsqu’un dossier de synchronisation endommagé ne peut pas être réparé autrement. Elles concernent un dossier sans chiffrement de la synchronisation. Chaque appareil conserve sa propre bibliothèque complète, il n’y a donc rien à importer.
+
+1. Si la synchronisation fonctionne encore, synchronisez chaque appareil une fois.
+2. Sur chaque appareil, utilisez **Exporter une sauvegarde** et conservez le fichier en dehors du dossier de synchronisation.
+3. Fermez Mindwtr sur tous les appareils.
+4. Déplacez `data.json` et `data.json.bak` du dossier de synchronisation vers un endroit sûr. Laissez le dossier `attachments` à sa place, car une sauvegarde ne contient pas les fichiers joints.
+5. Ouvrez Mindwtr sur l’appareil dont les données sont les plus complètes et synchronisez. Une fois l’opération terminée, faites de même sur les autres appareils, un par un. Chaque appareil ajoute ce qu’il est seul à avoir.
+
+N’utilisez pas **Restaurer une sauvegarde** pour cela. Cette action remplace les données de l’appareil, et la synchronisation suivante peut supprimer des tâches plus récentes sur vos autres appareils.
 
 ---
 

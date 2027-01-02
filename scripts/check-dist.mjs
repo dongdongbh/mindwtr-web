@@ -35,6 +35,7 @@ const landingLocales = [
   { key: "de", hreflang: "de", lang: "de" },
   { key: "es", hreflang: "es", lang: "es" },
   { key: "fr", hreflang: "fr", lang: "fr" },
+  { key: "it", hreflang: "it", lang: "it" },
   { key: "zh-Hans", hreflang: "zh-Hans", lang: "zh-Hans" },
   { key: "zh-Hant", hreflang: "zh-Hant", lang: "zh-Hant" }
 ];

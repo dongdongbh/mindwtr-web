@@ -102,7 +102,7 @@ it belong together. An unrelated landing redesign does not.
 ## Documentation translations
 
 Mindwtr publishes the complete docs in the languages shown on the landing
-site, plus Traditional Chinese:
+site:
 
 | Language menu label | Language tag | Directory and URL prefix |
 | --- | --- | --- |
@@ -164,9 +164,10 @@ client-side routing.
 
 ## Landing page translations
 
-The landing site currently publishes English, German, Spanish, French, and
-Simplified Chinese. When changing an English marketing page, update its `de`,
-`es`, `fr`, and `zh` copies in the same pull request.
+The landing site currently publishes English, German, Spanish, French,
+Italian, Simplified Chinese, and Traditional Chinese. When changing an English
+marketing page, update its `de`, `es`, `fr`, `it`, `zh-Hans`, and `zh-Hant`
+copies in the same pull request.
 
 Keep review quotes verbatim in English and mark them with `lang="en"`. The
 brand and privacy pages are translated for accessibility, with English kept as

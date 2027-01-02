@@ -19,7 +19,7 @@ const PLATFORM_LABEL: Record<Platform, string> = {
   android: "Android",
 };
 
-type Locale = "en" | "de" | "es" | "fr" | "zh-Hans" | "zh-Hant";
+type Locale = "en" | "de" | "es" | "fr" | "it" | "zh-Hans" | "zh-Hant";
 
 /**
  * The few strings this script writes into the page. Everything else is
@@ -31,6 +31,7 @@ const JS_STRINGS: Record<Locale, { downloadFor: (platform: string) => string; co
   de: { downloadFor: (p) => `Für ${p} herunterladen`, copied: "Kopiert" },
   es: { downloadFor: (p) => `Descargar para ${p}`, copied: "Copiado" },
   fr: { downloadFor: (p) => `Télécharger pour ${p}`, copied: "Copié" },
+  it: { downloadFor: (p) => `Scarica per ${p}`, copied: "Copiato" },
   "zh-Hans": { downloadFor: (p) => `下载 ${p} 版`, copied: "已复制" },
   "zh-Hant": { downloadFor: (p) => `下載 ${p} 版`, copied: "已複製" },
 };

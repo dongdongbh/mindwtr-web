@@ -13,7 +13,7 @@ import type { Plugin } from "vite";
 
 const ORIGIN = "https://mindwtr.app";
 
-export const LOCALES = ["en", "de", "es", "fr", "zh-Hans", "zh-Hant"] as const;
+export const LOCALES = ["en", "de", "es", "fr", "it", "zh-Hans", "zh-Hant"] as const;
 export type Locale = (typeof LOCALES)[number];
 
 // Pages that exist in every locale. English remains the source text for the
@@ -34,6 +34,7 @@ const HREFLANG: Record<Locale, string> = {
   de: "de",
   es: "es",
   fr: "fr",
+  it: "it",
   "zh-Hans": "zh-Hans",
   "zh-Hant": "zh-Hant"
 };
@@ -43,6 +44,7 @@ const LANGUAGE_NAMES: Record<Locale, string> = {
   de: "Deutsch",
   es: "Español",
   fr: "Français",
+  it: "Italiano",
   "zh-Hans": "简体中文",
   "zh-Hant": "繁體中文"
 };
@@ -53,6 +55,7 @@ const LANGUAGE_SHORT: Record<Locale, string> = {
   de: "DE",
   es: "ES",
   fr: "FR",
+  it: "IT",
   "zh-Hans": "简中",
   "zh-Hant": "繁中"
 };
@@ -62,6 +65,7 @@ const DOCS_PATH: Record<Locale, string> = {
   de: "https://docs.mindwtr.app/de/",
   es: "https://docs.mindwtr.app/es/",
   fr: "https://docs.mindwtr.app/fr/",
+  it: "https://docs.mindwtr.app/it/",
   "zh-Hans": "https://docs.mindwtr.app/zh-Hans/",
   "zh-Hant": "https://docs.mindwtr.app/zh-Hant/"
 };
@@ -191,6 +195,31 @@ const STRINGS: Record<Locale, ChromeStrings> = {
       "Company. Mindwtr n'est ni affilié à la David Allen Company, ni " +
       "approuvé ou sponsorisé par elle."
   },
+  it: {
+    skip: "Vai al contenuto",
+    compare: "Confronta le app",
+    features: "Funzioni",
+    gtd: "Che cos’è GTD",
+    guides: "Guide",
+    docs: "Docs",
+    support: "Aiuto",
+    download: "Scarica",
+    donate: "Dona",
+    brand: "Marchio",
+    privacy: "Privacy",
+    terms: "Termini",
+    homeAria: "Pagina iniziale di Mindwtr",
+    primaryNavAria: "Navigazione principale",
+    footerAria: "Piè di pagina",
+    languageAria: "Lingua",
+    copyright: "Gratuito e open source (AGPL-3.0)",
+    socialImageAlt: "Mindwtr — Getting Things Done. Locale e open source.",
+    legal:
+      "Mindwtr e il logo di Mindwtr sono marchi del progetto Mindwtr. " +
+      "Getting Things Done e GTD sono marchi registrati della David Allen " +
+      "Company. Mindwtr non è affiliato alla David Allen Company, né " +
+      "approvato o sponsorizzato da essa."
+  },
   "zh-Hans": {
     skip: "跳到正文",
     compare: "应用对比",
@@ -270,7 +299,7 @@ const DETECT_SCRIPT = `    <script>
           if (localStorage.getItem("mindwtr-lang")) return;
           var page = location.pathname.match(/^\\/(features|gtd|donate|support|brand|privacy|get)?\\/?$/);
           if (!page) return;
-          var offered = ["de", "es", "fr"];
+          var offered = ["de", "es", "fr", "it"];
           var langs = navigator.languages || [navigator.language || ""];
           var target = "";
           for (var i = 0; i < langs.length && !target; i++) {
@@ -292,6 +321,7 @@ const OG_LOCALE: Record<Locale, string> = {
   de: "de_DE",
   es: "es_ES",
   fr: "fr_FR",
+  it: "it_IT",
   "zh-Hans": "zh_CN",
   "zh-Hant": "zh_TW"
 };
@@ -555,6 +585,7 @@ const STAR_LOCALE: Record<Locale, string> = {
   de: "de-DE",
   es: "es-ES",
   fr: "fr-FR",
+  it: "it-IT",
   "zh-Hans": "zh-Hans-CN",
   "zh-Hant": "zh-Hant-TW"
 };

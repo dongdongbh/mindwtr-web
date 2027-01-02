@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <!-- chrome: shared head meta, header, and footer are injected at build time by chrome.ts -->
+    <meta
+      name="description"
+      content="Mindwtr è local-first e raccoglie pochi dati per scelta. Scopri che cosa resta sul tuo dispositivo, che cosa può usare la rete e come controllare ogni funzione."
+    />
+    <meta property="og:title" content="Informativa sulla privacy di Mindwtr" />
+    <meta
+      property="og:description"
+      content="Local-first per scelta. Le tue attività restano sul tuo dispositivo. L’informativa spiega la sincronizzazione facoltativa, il feedback, l’IA con la tua chiave (BYOK) e come disattivare le statistiche."
+    />
+    <title>Informativa sulla privacy — Mindwtr</title>
+  </head>
+  <body>
+
+    <main>
+      <section class="support-hero" aria-labelledby="privacy-title">
+        <h1 id="privacy-title">Informativa sulla privacy</h1>
+        <p class="support-lead">Scopri dove Mindwtr conserva i tuoi dati, quali funzioni usano la rete e che cosa puoi scegliere per la sincronizzazione e le statistiche anonime sull’uso.</p>
+      </section>
+
+      <nav class="page-contents" aria-label="In questa pagina">
+        <details>
+          <summary>In questa pagina</summary>
+          <ul>
+            <li><a href="#section-1">1. Conservazione dei dati</a></li>
+            <li><a href="#section-2">2. Sincronizzazione dei dati</a></li>
+            <li><a href="#section-3">3. Statistiche anonime sull’uso (heartbeat)</a></li>
+            <li><a href="#section-4">4. Feedback dall’app</a></li>
+            <li><a href="#section-5">5. Servizi di terze parti (IA)</a></li>
+            <li><a href="#section-6">6. Sicurezza, conservazione ed eliminazione</a></li>
+            <li><a href="#section-7">7. Contatti</a></li>
+          </ul>
+        </details>
+      </nav>
+
+      <section class="legal section-band" aria-labelledby="privacy-title">
+        <div class="legal-body">
+          <p class="legal-updated">Ultimo aggiornamento: 1° gennaio 2027</p>
+
+          <p>
+            Questa è una traduzione dell’ <a href="/privacy">informativa sulla privacy in inglese</a>. Se un passaggio non è chiaro o non è corretto, scrivi a
+            <a href="mailto:support@mindwtr.app">support@mindwtr.app</a> o apri una issue su
+            <a href="https://github.com/dongdongbh/mindwtr-web/issues">GitHub</a>.
+          </p>
+
+          <p>
+            Mindwtr («noi», «nostro» o «ci») è progettato come un’applicazione local-first. Rispettiamo la tua privacy e cerchiamo di ridurre al minimo la raccolta di dati già nella progettazione.
+          </p>
+
+          <h2 id="section-1">1. Conservazione dei dati</h2>
+          <p>
+            Tutti i dati creati nell’app (attività, progetti, note) sono conservati localmente sul tuo dispositivo.
+          </p>
+
+          <h2 id="section-2">2. Sincronizzazione dei dati</h2>
+          <p>
+            Se scegli di usare le funzioni di sincronizzazione (per esempio la sincronizzazione tramite file, WebDAV, la sincronizzazione self-hosted o Dropbox OAuth nelle build compatibili), i tuoi dati passano direttamente dal tuo dispositivo al fornitore di archiviazione o sincronizzazione che hai scelto. Noi (lo sviluppatore) non abbiamo accesso a questi dati.
+          </p>
+          <ul>
+            <li><strong>Sincronizzazione con Dropbox OAuth (build compatibili):</strong> Mindwtr chiede l’accesso alla cartella dell’app in Dropbox e sincronizza solo i file di dati dell’app in <code>/Apps/Mindwtr/</code> (per esempio <code>data.json</code> e <code>attachments/*</code>).</li>
+            <li><strong>Gestione dei token:</strong> i token OAuth di accesso e di aggiornamento sono conservati localmente sul tuo dispositivo e servono solo a chiamare le API di Dropbox per il tuo account.</li>
+            <li><strong>Build FOSS:</strong> Dropbox OAuth può essere disattivato nelle distribuzioni FOSS.</li>
+            <li><strong>Altri fornitori tramite file:</strong> iCloud Drive, Google Drive, OneDrive, Syncthing e strumenti simili si possono comunque usare in modo indiretto con la sincronizzazione tramite file.</li>
+          </ul>
+
+          <h3 id="link-titles">Titoli dei link</h3>
+          <p>Quando salvi un link web senza nome, Mindwtr può contattare quel sito direttamente dal tuo dispositivo per leggere il titolo della pagina e usarlo come nome del link. La richiesta va solo a quel sito e non passa da un server di Mindwtr. Puoi disattivare questa funzione nelle Impostazioni con <em>Recupera i titoli delle pagine</em>.</p>
+
+          <h2 id="section-3">3. Statistiche anonime sull’uso (heartbeat)</h2>
+          <p>
+            Nelle build configurate con l’endpoint heartbeat, Mindwtr può inviare un piccolo evento heartbeat al massimo una volta al giorno. Ci aiuta a misurare la salute e la diffusione dell’app (per esempio DAU/MAU e l’uso per canale di distribuzione).
+          </p>
+          <ul>
+            <li><strong>Che cosa può essere inviato:</strong> la piattaforma (per esempio iOS/Android/macOS/Windows/Linux), la versione dell’app, il canale di distribuzione (per esempio App Store/Play Store/F-Droid/IzzyOnDroid/winget/Homebrew), la classe generica del dispositivo (per esempio telefono/tablet/computer), il modello del dispositivo nelle app per iOS e Android (per esempio iPhone13,2 o samsung SM-S911U; usato solo per diagnosticare problemi che riguardano dispositivi specifici, come i layout per pieghevoli o tablet), la versione principale generica del sistema operativo (per esempio iOS 18 o Android 15), la lingua e la regione (per esempio en-US) e due identificatori casuali generati dall’app: un identificatore di installazione conservato solo su quel dispositivo, e un identificatore di profilo conservato nei tuoi dati di Mindwtr, che quindi si sincronizza con le tue altre installazioni. In questo modo più dispositivi che usano gli stessi dati contano come un solo profilo e non come più persone.</li>
+            <li><strong>Identificatore di profilo:</strong> è un valore casuale senza informazioni personali. Viene creato al primo avvio dell’app, e un dispositivo che si collega a dati già sincronizzati adotta l’identificatore che trova in quei dati. Viene inviato solo mentre l’impostazione delle statistiche è attiva.</li>
+            <li><strong>Dati sul paese:</strong> il paese può essere ricavato sul server dai metadati della rete edge durante la gestione della richiesta.</li>
+            <li><strong>Che cosa non viene inviato con l’heartbeat:</strong> i dati delle attività, i dati dei progetti, il contenuto delle note, i file, il contenuto dei prompt per l’IA, l’indirizzo email, il nome, i contatti, i dati degli account o altri contenuti personali.</li>
+            <li><strong>Disattivazione:</strong> le build compatibili hanno nelle Impostazioni un interruttore per disattivare le statistiche heartbeat future. Quando lo disattivi, Mindwtr invia un ultimo heartbeat anonimo <code>opt_out</code> con lo stesso identificatore generato dall’app, così il server può smettere di contare quell’installazione come attiva.</li>
+          </ul>
+
+          <h2 id="section-4">4. Feedback dall’app</h2>
+          <p>
+            Se invii un feedback dall’app (Impostazioni &rarr; Informazioni &rarr; Invia feedback), quello che scrivi arriva direttamente a noi, al nostro endpoint per il feedback. Viene inviato solo quando scegli di inviare il feedback.
+          </p>
+          <ul>
+            <li><strong>Che cosa viene inviato:</strong> la categoria che scegli (errore, funzione o altro), il tuo messaggio e alcune informazioni di base sulla tua installazione: versione dell’app, piattaforma, sistema operativo, canale di distribuzione, lingua e regione, e build.</li>
+            <li><strong>Email (facoltativa):</strong> un indirizzo email è incluso solo se scegli di inserirlo, così possiamo risponderti.</li>
+            <li><strong>Diagnostica recente (facoltativa):</strong> se selezioni <em>Includi la diagnostica recente</em>, Mindwtr allega un’istantanea limitata dell’attività recente nell’app, degli errori, dello stato dei log dettagliati e dei log salvati disponibili. Per aiutare a diagnosticare i problemi senza attivare i log dettagliati, l’app tiene in memoria un buffer ripulito: fino a 30 minuti, 160 voci e 64.000 caratteri. Questo buffer non viene salvato su disco; si svuota quando riavvii l’app o scegli <em>Cancella log</em>. Le voci scadute escono dal buffer alla lettura o all’aggiornamento successivo. La diagnostica viene inviata solo quando la selezioni e invii il feedback. L’allegato dà la precedenza agli errori ed è limitato a 20.000 caratteri. Il contenuto delle attività, i backup e le schermate non vengono allegati.</li>
+            <li><strong>Registrazione locale degli arresti anomali su dispositivi mobili:</strong> separatamente dal buffer in memoria, le build per dispositivi mobili possono salvare un rapporto su un errore JavaScript fatale, fino a 16 KiB, anche con i log dettagliati disattivati. Contiene l’ora, la versione dell’app e della build, la piattaforma e dettagli tecnici limitati sull’errore; i messaggi non riconosciuti vengono omessi per la privacy. Il rapporto passa nel log locale dopo un riavvio riuscito. Viene condiviso solo se esporti tu il log o con la diagnostica facoltativa del feedback, e non viene mai caricato automaticamente. <em>Cancella log</em> rimuove il rapporto conservato e il log locale.</li>
+            <li><strong>A differenza dell’heartbeat,</strong> il feedback può contenere informazioni che ti identificano, perché lo scrivi tu: il tuo messaggio, e l’email o i log che scegli di includere. Lo usiamo solo per capire la tua segnalazione e risponderti.</li>
+          </ul>
+
+          <h2 id="section-5">5. Servizi di terze parti (IA)</h2>
+          <p>Se usi le funzioni facoltative di IA con la tua chiave API (BYOK):</p>
+          <ul>
+            <li><strong>Quali dati vengono inviati:</strong> il testo che sottoponi all’IA (per esempio il titolo di un’attività, le note o il contenuto di un prompt). Se scegli un fornitore remoto per la trascrizione vocale, Mindwtr invia anche la registrazione vocale che chiedi di trascrivere.</li>
+            <li><strong>Chi li riceve:</strong> il fornitore che hai scelto (per esempio OpenAI, Google Gemini o Anthropic).</li>
+            <li><strong>Quando vengono inviati:</strong> solo dopo che hai attivato l’IA e accettato la richiesta di consenso nell’app.</li>
+            <li><strong>Come vengono inviati:</strong> direttamente dal tuo dispositivo a quel fornitore.</li>
+            <li><strong>Accesso dello sviluppatore di Mindwtr:</strong> queste richieste non passano da noi, e non raccogliamo né conserviamo il loro contenuto.</li>
+          </ul>
+
+          <h2 id="section-6">6. Sicurezza, conservazione ed eliminazione</h2>
+          <ul>
+            <li><strong>Sicurezza:</strong> i nostri endpoint per le statistiche e il feedback usano HTTPS, e l’accesso ai dati ricevuti e conservati è limitato. Per la sincronizzazione e l’IA, il trasporto e la conservazione dipendono anche dal fornitore e dall’endpoint che scegli; usa endpoint HTTPS e controlla le opzioni di privacy di quel fornitore.</li>
+            <li><strong>Dati sul dispositivo:</strong> attività, progetti, note, impostazioni e allegati locali restano finché non li elimini, cancelli i dati dell’app Mindwtr o disinstalli l’app. Le copie nei backup del dispositivo, nelle cartelle condivise o presso i fornitori di sincronizzazione restano finché non le rimuovi da quei servizi.</li>
+            <li><strong>Statistiche anonime sull’uso:</strong> conserviamo questi dati solo per il tempo ragionevolmente necessario a capire la salute dell’app, le installazioni attive e la diffusione delle versioni. Disattivare le statistiche ferma gli eventi giornalieri futuri e registra la disattivazione, ma non cancella automaticamente i dati anonimi precedenti. Questi dati usano un identificatore casuale generato dall’app e non sono collegati a un account Mindwtr, a un nome o a un indirizzo email.</li>
+            <li><strong>Feedback:</strong> conserviamo i feedback ricevuti e le eventuali informazioni di contatto o di diagnostica per il tempo ragionevolmente necessario a esaminarli, rispondere e mantenere la storia del progetto, poi li eliminiamo quando non servono più.</li>
+            <li><strong>Fornitori di IA e di sincronizzazione:</strong> non conserviamo i contenuti inviati direttamente al fornitore di IA o di sincronizzazione che hai scelto. Valgono le regole di conservazione ed eliminazione di quel fornitore.</li>
+            <li><strong>Richieste di eliminazione:</strong> puoi chiederci di eliminare il feedback in nostro possesso o altre informazioni che possiamo identificare, scrivendo a <a href="mailto:support@mindwtr.app?subject=Data%20Deletion%20Request">support@mindwtr.app</a>. Se li hai, indica l’ID della segnalazione o l’indirizzo email che hai usato. Poiché le statistiche anonime non sono collegate a un account o a un contatto, potremmo non riuscire a trovare un dato specifico partendo solo dal tuo nome o dalla tua email. Possiamo conservare alcune informazioni limitate quando servono per la sicurezza, la prevenzione delle frodi o gli obblighi di legge.</li>
+          </ul>
+
+          <h2 id="section-7">7. Contatti</h2>
+          <p>
+            Per qualsiasi domanda su questa informativa sulla privacy, scrivi a
+            <a href="mailto:support@mindwtr.app?subject=Privacy%20Policy">support@mindwtr.app</a>
+            o contattaci dal nostro
+            <a href="https://github.com/dongdongbh/Mindwtr">repository GitHub</a>.
+          </p>
+        </div>
+      </section>
+    </main>
+
+  </body>
+</html>

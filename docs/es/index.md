@@ -3,40 +3,26 @@ description: Documentación oficial de Mindwtr, una aplicación GTD y de tareas 
 layout: home
 hero:
   name: Documentación de Mindwtr
-  text: Documentación consultable para un sistema GTD tranquilo
-  tagline: Instala Mindwtr, aprende el flujo de trabajo y mantén tus datos bajo tu control.
-  image:
-    src: /assets/brand/icon.png
-    alt: Mindwtr
-  actions:
-    - theme: brand
-      text: Primeros pasos
-      link: /es/start/getting-started
-    - theme: alt
-      text: Datos y sincronización
-      link: /es/data-sync/
-    - theme: alt
-      text: Ver vídeos
-      link: /es/start/videos
+searchLabel: Buscar en la documentación de Mindwtr
 features:
-  - title: Empieza aquí
-    details: Instala Mindwtr en tu equipo o dispositivo móvil, captura tu primera tarea y realiza tu primera revisión.
+  - title: Primeros pasos
+    details: Instala Mindwtr y captura tu primera tarea.
     link: /es/start/getting-started
-  - title: Usar Mindwtr
-    details: Aprende a usar las versiones de escritorio, móvil y Apple Watch, el flujo GTD, los contextos, las revisiones, el calendario, los adjuntos y los atajos.
-    link: /es/use/desktop
-  - title: Datos y sincronización
-    details: Conoce los datos locales, las copias de seguridad, el algoritmo de sincronización, iCloud, Dropbox, WebDAV, el diagnóstico y la sincronización autohospedada.
+  - title: Aprender el método GTD
+    details: Convierte elementos de la bandeja de entrada en acciones y revisa tus proyectos.
+    link: /es/use/gtd-workflow
+  - title: Configurar la sincronización
+    details: Elige iCloud, Dropbox, WebDAV, una carpeta o tu propio servidor.
     link: /es/data-sync/
-  - title: Importar y migrar
-    details: Migra desde TickTick, Todoist, DGT GTD, OmniFocus, archivos de texto, scripts, API u otros sistemas.
+  - title: Importar tareas
+    details: Trae tus listas de Todoist, TickTick, OmniFocus y otras aplicaciones.
     link: /es/import/
-  - title: Usuarios avanzados
-    details: IA opcional, Atajos de Apple, API local, MCP, Obsidian, aplicación web, Docker y alojamiento propio.
-    link: /es/power-users/ai-assistant
-  - title: Desarrollo
-    details: Entorno de desarrollo, arquitectura, API del núcleo y de la nube, esquema, pruebas, publicaciones y notas para contribuir.
-    link: /es/developers/developer-guide
+  - title: Copias de seguridad
+    details: Guarda una copia de tus tareas y recupera tus datos.
+    link: /es/data-sync/backup-restore
+  - title: Resolver problemas
+    details: Encuentra respuestas a preguntas frecuentes sobre la aplicación.
+    link: /es/start/faq
 ---
 
 > ¿Alguna traducción no suena bien? Usa el enlace localizado **Editar esta página o mejorar su traducción** o [abre una incidencia en GitHub](https://github.com/dongdongbh/mindwtr-web/issues). El texto en inglés es la fuente original.

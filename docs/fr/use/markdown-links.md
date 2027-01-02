@@ -61,7 +61,7 @@ Dans un champ Markdown compatible, saisissez `[[` puis commencez votre recherche
 
 - Les liens vers des tâches existantes ouvrent la vue Mindwtr correspondante et mettent la tâche en évidence.
 - Les liens vers des projets existants ouvrent la vue Projets et sélectionnent le projet.
-- Les liens externes acceptent toujours `http`, `https`, `mailto`, `tel` et `upnote`.
+- Les liens externes acceptent toujours `http`, `https`, `mailto`, `tel`, `upnote`, `obsidian`, `message` et `x-devonthink-item`.
 
 ## Éléments supprimés
 
@@ -105,4 +105,13 @@ Mindwtr ouvre le lien uniquement lorsque vous cliquez ou appuyez dessus. UpNote 
 
 ```markdown
 [Note](obsidian://open?vault=Obsidian%20Vault&file=Folder%2FNote)
+```
+
+## Liens vers Apple Mail et DEVONthink
+
+À partir de v1.4.1, les descriptions de tâches et les notes de projets ouvrent aussi les liens vers un e-mail dans Apple Mail (`message://`) et vers un élément dans DEVONthink (`x-devonthink-item://`). Une application de l’appareil doit pouvoir ouvrir le lien. Sinon, Mindwtr propose **Copier le lien**. **Ajouter un lien** accepte aussi ces liens.
+
+```markdown
+[Email](message://%3CMESSAGE_ID%3E)
+[Document](x-devonthink-item://ITEM_ID)
 ```

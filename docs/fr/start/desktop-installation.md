@@ -8,6 +8,8 @@ Pour les versions candidates et bêta, consultez [Rejoindre les canaux bêta](/f
 
 ## Linux
 
+À partir de la version 1.4.1, l’AppImage, les fichiers `.deb` et `.rpm`, ainsi que les dépôts APT et DNF sont disponibles pour deux types de processeurs : Intel et AMD 64 bits (`x86_64`, aussi appelé `amd64`) et ARM 64 bits (`arm64`, aussi appelé `aarch64`). Les fichiers ARM portent `arm64` dans leur nom. Le paquet Snap et les paquets AUR officiels sont uniquement destinés à `x86_64`.
+
 ### Arch Linux (AUR, paquet précompilé)
 
 [![Version AUR de mindwtr-bin](https://img.shields.io/aur/version/mindwtr-bin?logo=arch-linux&logoColor=white&color=1793d1&label=mindwtr-bin)](https://aur.archlinux.org/packages/mindwtr-bin)
@@ -48,7 +50,7 @@ sudo apt update
 sudo apt install mindwtr
 ```
 
-Installation manuelle : téléchargez le fichier `.deb` depuis les [versions GitHub](https://github.com/dongdongbh/Mindwtr/releases), puis exécutez `sudo dpkg -i mindwtr_*.deb`.
+Installation manuelle : téléchargez le fichier `.deb` pour votre processeur (`amd64` ou `arm64`) depuis les [versions GitHub](https://github.com/dongdongbh/Mindwtr/releases), puis exécutez `sudo dpkg -i mindwtr_*.deb`.
 
 ### Fedora / RHEL / openSUSE
 
@@ -70,7 +72,7 @@ EOF
 sudo dnf install mindwtr
 ```
 
-Installation manuelle : téléchargez le fichier `.rpm` depuis les [versions GitHub](https://github.com/dongdongbh/Mindwtr/releases), puis exécutez `sudo rpm -i mindwtr-*.rpm`.
+Installation manuelle : téléchargez le fichier `.rpm` pour votre processeur (`x86_64` ou `arm64`) depuis les [versions GitHub](https://github.com/dongdongbh/Mindwtr/releases), puis exécutez `sudo rpm -i mindwtr-*.rpm`.
 
 ### Flatpak (Flathub)
 
@@ -126,7 +128,7 @@ Consultez le README du flake pour la configuration NixOS et les mises à jour. S
 
 [Fiche dans le catalogue AppImage](https://appimage.github.io/Mindwtr/)
 
-Fonctionne sur la plupart des distributions Linux :
+Fonctionne sur la plupart des distributions Linux. Choisissez le fichier pour votre processeur (`x86_64` ou `arm64`) :
 
 ```bash
 # Download the versioned AppImage from:
@@ -326,7 +328,7 @@ La recherche de mises à jour tient compte du canal : Mindwtr détecte son mode 
 - **Microsoft Store, Winget, Chocolatey, Homebrew, AUR** : le rappel de mise à jour n’apparaît que lorsque la nouvelle version est disponible sur votre canal ; effectuez la mise à jour avec votre gestionnaire de paquets comme d’habitude (par exemple `winget upgrade dongdongbh.Mindwtr`, `choco upgrade mindwtr`, `brew upgrade --cask mindwtr`).
 - **Scoop** : Mindwtr ne recherche aucune mise à jour automatiquement, car n’importe quel bucket peut contenir le manifeste et Scoop gère les mises à jour (`scoop update mindwtr`). La recherche manuelle dans Paramètres → À propos reste disponible.
 - **Flatpak, Snap et mise à jour automatique des boutiques d’applications** : les mises à jour arrivent automatiquement ; Mindwtr n’affiche donc aucun rappel.
-- **Téléchargement direct, version portable, AppImage, .deb/.rpm** : dans Paramètres → À propos, sélectionnez Rechercher les mises à jour, puis téléchargez la nouvelle version depuis les [versions](https://github.com/dongdongbh/Mindwtr/releases) et installez-la par-dessus votre installation existante.
+- **Téléchargement direct, version portable, AppImage, .deb/.rpm** : dans Paramètres → À propos, sélectionnez Rechercher les mises à jour, puis sélectionnez **Télécharger**. Sous Windows et Linux, Mindwtr télécharge le fichier pour votre processeur, le vérifie par rapport à la liste `SHA256SUMS` de la version et l’enregistre dans votre dossier Téléchargements. Installez-le par-dessus votre installation existante. Si le fichier ne correspond pas, Mindwtr n’enregistre rien et vous en informe. Si la vérification ne peut pas s’exécuter, Mindwtr l’indique, et un second appui télécharge le fichier dans votre navigateur sans la vérification. Sous macOS, le bouton ouvre la page Homebrew. Vous pouvez aussi télécharger chaque version depuis [Releases](https://github.com/dongdongbh/Mindwtr/releases).
 
 Vos données sont conservées entre les mises à jour.
 

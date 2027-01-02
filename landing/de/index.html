@@ -11,7 +11,8 @@
       property="og:description"
       content="Hol alles aus deinem Kopf. Halte Aufgaben in Sekunden fest und sieh den nächsten Schritt. Kostenlos, ohne Konto, funktioniert offline."
     />
-    <link rel="preload" as="image" href="/assets/screenshots/landing_image-840.webp" imagesrcset="/assets/screenshots/landing_image-840.webp 840w, /assets/screenshots/landing_image-1672.webp 1672w" imagesizes="(max-width: 900px) calc(100vw - 28px), 62vw" type="image/webp" fetchpriority="high" />
+    <link rel="preload" as="image" media="(max-width: 600px)" href="/assets/screenshots/showcase-mobile.webp" type="image/webp" fetchpriority="high" />
+    <link rel="preload" as="image" media="(min-width: 601px)" href="/assets/screenshots/landing_image-840.webp" imagesrcset="/assets/screenshots/landing_image-840.webp 840w, /assets/screenshots/landing_image-1672.webp 1672w" imagesizes="(max-width: 980px) calc(100vw - 28px), 57vw" type="image/webp" fetchpriority="high" />
     <title>Mindwtr — Kostenlose Open-Source-GTD-App</title>
   </head>
   <body>
@@ -28,83 +29,31 @@
         <div class="hero-copy">
           <h1 id="hero-title">Kopf frei. Klar wie <span class="accent">Wasser.</span></h1>
           <p class="hero-subhead">
-            Eine kostenlose Open-Source-To-do-App für deine Aufgaben und Ideen. Halte sie fest und entscheide, was du als Nächstes tust.
+            Mindwtr ist ein kostenloser Open-Source-Aufgabenmanager nach Getting Things Done (GTD). Deine Aufgaben bleiben auf deinem Gerät. Du entscheidest, wo du sie synchronisierst.
           </p>
           <div class="hero-actions">
             <a class="button primary" id="primary-download" href="#download">Mindwtr herunterladen</a>
-            <a class="button secondary" href="#intro-video">Demo ansehen</a>
+            <a class="demo-link" href="#intro-video">Demo ansehen <span>55 s</span></a>
           </div>
           <ul class="proof-list" aria-label="Mindwtr auf einen Blick">
             <li>Für immer kostenlos</li>
             <li>Funktioniert offline</li>
             <li>Kein Konto</li>
           </ul>
-          <p class="hero-adoption">Über 30.000 Menschen nutzen Mindwtr</p>
         </div>
 
         <div class="hero-media" aria-label="Mindwtr App-Screenshots">
           <figure class="desktop-frame">
             <picture>
-              <source type="image/webp" srcset="/assets/screenshots/landing_image-840.webp 840w, /assets/screenshots/landing_image-1672.webp 1672w" sizes="(max-width: 900px) calc(100vw - 28px), 62vw" />
-              <img src="/assets/screenshots/landing_image.png" alt="Mindwtr auf Desktop und Smartphone mit Fokus- und Revisionsansicht" width="1672" height="941" fetchpriority="high" decoding="async" />
+              <source media="(max-width: 600px)" type="image/webp" srcset="/assets/screenshots/showcase-mobile.webp" />
+              <source type="image/webp" srcset="/assets/screenshots/landing_image-840.webp 840w, /assets/screenshots/landing_image-1672.webp 1672w" sizes="(max-width: 980px) calc(100vw - 28px), 57vw" />
+              <img src="/assets/screenshots/landing_image.png" alt="Mindwtr auf Computer und Smartphone: heutige Aufgaben und nächste Aktionen im Fokus" width="1672" height="941" fetchpriority="high" decoding="async" />
             </picture>
           </figure>
         </div>
       </section>
 
-      <section class="hero-features" aria-label="Das Wichtigste von Mindwtr">
-        <article>
-          <span class="feature-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4.5 13h2.6a2 2 0 0 1 1.8 1.1l.3.6a2 2 0 0 0 1.8 1.1h2.4a2 2 0 0 0 1.8-1.1l.3-.6a2 2 0 0 1 1.8-1.1h2.4" />
-              <path d="M6 6.5h12l1.5 6.5v3.5a1.5 1.5 0 0 1-1.5 1.5H6a1.5 1.5 0 0 1-1.5-1.5V13z" />
-            </svg>
-          </span>
-          <div>
-            <h2>Eine Idee festhalten</h2>
-            <p>Lege eine Aufgabe oder Idee im Posteingang ab, sobald sie dir einfällt.</p>
-          </div>
-        </article>
-        <article>
-          <span class="feature-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3.5" y="4.5" width="17" height="15" rx="2.2" />
-              <path d="M9.2 4.5v15M14.8 4.5v15" />
-            </svg>
-          </span>
-          <div>
-            <h2>Den nächsten Schritt wählen</h2>
-            <p>Entscheide, was zu tun ist, was warten kann und was zu einem Projekt gehört.</p>
-          </div>
-        </article>
-        <article>
-          <span class="feature-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="8.5" />
-              <circle cx="12" cy="12" r="4.4" />
-              <circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none" />
-            </svg>
-          </span>
-          <div>
-            <h2>Das Machbare angehen</h2>
-            <p>Wähle eine nächste Aktion, die zu deinem Ort und deiner verfügbaren Zeit passt.</p>
-          </div>
-        </article>
-        <article>
-          <span class="feature-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4.8 12a7.2 7.2 0 0 1 12.2-5.2L19.5 9" />
-              <path d="M19.5 4.6V9H15" />
-              <path d="M19.2 12a7.2 7.2 0 0 1-12.2 5.2L4.5 15" />
-              <path d="M4.5 19.4V15H9" />
-            </svg>
-          </span>
-          <div>
-            <h2>Jede Woche zurückblicken</h2>
-            <p>Prüfe deine Projekte und offenen Enden mit der geführten wöchentlichen Revision.</p>
-          </div>
-        </article>
-      </section>
+      <!-- workflow -->
 
       <section class="video-showcase section-band" id="intro-video" aria-labelledby="videos-title">
         <div class="section-copy">
@@ -124,56 +73,11 @@
         </figure>
       </section>
 
-      <section class="features section-band" aria-labelledby="features-title">
-        <div class="section-copy">
-          <h2 id="features-title">Pläne und nächste Schritte an einem Ort.</h2>
-          <p>Beginne mit einer einfachen Liste. Nutze weitere Werkzeuge, wenn deine Pläne wachsen.</p>
-        </div>
-        <ul class="feature-grid">
-          <li>
-            <h3>Projekte</h3>
-            <p>Teile einen größeren Plan in Schritte auf, die du angehen kannst.</p>
-          </li>
-          <li>
-            <h3>Fokus</h3>
-            <p>Sieh den heutigen Terminplan und deine nächsten Aktionen in einer Ansicht.</p>
-          </li>
-          <li>
-            <h3>Kalender</h3>
-            <p>Plane Aufgaben mit Datum neben den Kalendern, die du schon nutzt.</p>
-          </li>
-          <li>
-            <h3>Warten auf</h3>
-            <p>Behalte Zusagen anderer im Blick, damit du nachfragen kannst.</p>
-          </li>
-          <li>
-            <h3>Wiederkehrende Aufgaben</h3>
-            <p>Wiederhole Aufgaben für Haushalt, Rechnungen und andere Routinen.</p>
-          </li>
-          <li>
-            <h3>Aufgaben importieren</h3>
-            <p>Übernimm Aufgaben aus Todoist, TickTick, OmniFocus und weiteren Apps.</p>
-          </li>
-        </ul>
-        <p class="feature-see-all">
-          <a class="text-link" href="/de/features">Alle Funktionen ansehen <span aria-hidden="true">→</span></a>
-        </p>
-      </section>
-
-      <section class="philosophy section-band" id="philosophy" aria-labelledby="philosophy-title">
-        <h2 id="philosophy-title">Warum „mind like water“?</h2>
-        <p class="philosophy-lead">Der Name Mindwtr kommt von <em>mind like water</em>: ein klarer Kopf, der jeder Sache die Aufmerksamkeit geben kann, die sie braucht.</p>
-        <p class="philosophy-lead">Beginne mit einer einfachen Liste und nutze erweiterte Werkzeuge, wenn du sie brauchst. Wenn das Leben dazwischenkommt, mach weiter, sobald du kannst. Es gibt keine Streaks zu halten und keine Produktivitätspunkte zu sammeln.</p>
-        <p class="philosophy-link philosophy-links">
-          <a class="text-link" href="/de/gtd">Mehr über die Getting-Things-Done-Methode (GTD) <span aria-hidden="true">→</span></a>
-          <a class="text-link" href="https://docs.mindwtr.app/de/developers/developer-guide#produktphilosophie">Unsere Produktphilosophie <span aria-hidden="true">→</span></a>
-        </p>
-      </section>
-
       <section class="platforms" aria-labelledby="platforms-title">
         <div class="platform-copy">
           <h2 id="platforms-title">Auf deinem Handy und deinem Computer.</h2>
           <p>Nutze den vollständigen GTD-Ablauf auf Windows, macOS, Linux, iPhone, iPad und Android. Mit optionaler Synchronisierung bleiben deine Geräte auf demselben Stand.</p>
+          <p id="features-title"><a class="text-link" href="/de/features">Alle Funktionen ansehen <span aria-hidden="true">→</span></a></p>
         </div>
         <div class="coverflow" role="group" aria-roledescription="carousel" aria-label="Mindwtr Ansichten">
           <div class="coverflow-stage">
@@ -187,7 +91,7 @@
               <img src="/assets/screenshots/showcase-dark.webp" alt="Mindwtr Fokus-Ansicht im dunklen Modus" loading="lazy" />
             </button>
             <button type="button" class="coverflow-slide is-prev" tabindex="-1" aria-label="Mobile App zeigen">
-              <img src="/assets/screenshots/showcase-mobile.webp" alt="Mindwtr auf Android: schnelle Aufgabenerfassung und ein Projekt mit Abschnitten" loading="lazy" />
+              <img src="/assets/screenshots/showcase-mobile.webp" alt="Mindwtr auf Android und iPhone: schnelle Aufgabenerfassung und die Fokus-Liste" loading="lazy" />
             </button>
           </div>
           <div class="coverflow-controls">
@@ -332,22 +236,6 @@
         </div>
         <div class="compare-notes">
           <p>
-            <strong>Methode.</strong> Am <time datetime="2026-07-21">21. Juli 2026</time> anhand
-            offizieller Produkt-, Preis-, Download- und Hilfeseiten geprüft. „Volles GTD“ verlangt
-            eigene Bereiche für Eingang, Nächste Aktionen, Warten auf, Irgendwann, Review und
-            sequenzielle Projekte. „Alle Plattformen“ verlangt native Apps für Linux, macOS,
-            Windows, iOS und Android. „Nein“ bedeutet, dass offizielle Quellen die Funktion nicht
-            belegen; „Teilweise“ bedeutet eingeschränkte Unterstützung. Quellen:
-            <a href="https://docs.mindwtr.app/de/start/what-mindwtr-is">Mindwtr</a>,
-            <a href="https://www.todoist.com/de/pricing">Todoist-Tarife</a>,
-            <a href="https://www.todoist.com/downloads">Apps</a> und
-            <a href="https://www.todoist.com/help/articles/use-todoist-while-offline-4rbaZw">Offline-Modus</a>,
-            <a href="https://www.ticktick.com/upgrade">TickTick-Tarife</a> und
-            <a href="https://ticktick.com/download">Apps</a>,
-            <a href="https://everdo.net/">Everdo</a> sowie
-            <a href="https://www.nirvanahq.com/pricing">Nirvana</a>.
-          </p>
-          <p>
             <strong>Passend für.</strong> Mindwtr eignet sich für eine Person, die ein vollständiges
             GTD-System, lokale Daten und frei wählbare Synchronisierung möchte. Es ist nicht für
             gemeinsame Arbeitsbereiche, Aufgabenzuweisungen oder Teamdiskussionen gedacht.
@@ -356,10 +244,21 @@
         </div>
       </section>
 
-      <section class="power" aria-labelledby="power-title">
-        <h2 id="power-title">Automatisierung und KI bleiben optional.</h2>
-        <p>Die KI-Unterstützung ist standardmäßig aus. Verbinde bei Bedarf deinen eigenen Anbieter oder ein lokales Modell. Über API und MCP kannst du weitere Werkzeuge anbinden.</p>
-        <a class="text-link" href="https://docs.mindwtr.app/power-users/mcp">Doku für Power-User</a>
+      <section class="why section-band" aria-labelledby="philosophy-title">
+        <details id="philosophy">
+          <summary id="philosophy-title">Warum „mind like water“?</summary>
+          <p class="philosophy-lead">Der Name Mindwtr kommt von <em>mind like water</em>: ein klarer Kopf, der jeder Sache die Aufmerksamkeit geben kann, die sie braucht.</p>
+          <p class="philosophy-lead">Beginne mit einer einfachen Liste und nutze erweiterte Werkzeuge, wenn du sie brauchst. Wenn das Leben dazwischenkommt, mach weiter, sobald du kannst. Es gibt keine Streaks zu halten und keine Produktivitätspunkte zu sammeln.</p>
+          <p class="philosophy-link philosophy-links">
+            <a class="text-link" href="/de/gtd">Mehr über die Getting-Things-Done-Methode (GTD) <span aria-hidden="true">→</span></a>
+            <a class="text-link" href="https://docs.mindwtr.app/de/developers/developer-guide#produktphilosophie">Unsere Produktphilosophie <span aria-hidden="true">→</span></a>
+          </p>
+        </details>
+        <details>
+          <summary id="power-title">Automatisierung und KI bleiben optional.</summary>
+          <p>Die KI-Unterstützung ist standardmäßig aus. Verbinde bei Bedarf deinen eigenen Anbieter oder ein lokales Modell. Über API und MCP kannst du weitere Werkzeuge anbinden.</p>
+          <a class="text-link" href="https://docs.mindwtr.app/power-users/mcp">Doku für Power-User</a>
+        </details>
       </section>
 
       <section class="reviews section-band" aria-labelledby="reviews-title">
@@ -373,6 +272,7 @@
         <div class="section-copy">
           <h2 id="reviews-title">Was Menschen über Mindwtr sagen.</h2>
           <p>Bewertungen von GitHub, Reddit, App Store, Google Play und Discord. Zitate im englischen Original, unverändert oder gekürzt.</p>
+          <p class="community-story">Über 30.000 Menschen nutzen Mindwtr · <a class="text-link" href="https://ecs.syracuse.edu/stories/phd-students-winter-break-project-grows-into-global-productivity-app">Bericht der Syracuse University lesen</a></p>
           <p class="proof-strip">__GITHUB_STARS__ Sterne auf GitHub · 24 Sprachen · macOS · Windows · Linux · iOS · Android</p>
         </div>
         <div class="reviews-masonry">
@@ -470,7 +370,7 @@
             </div>
             <ul class="dl-options">
               <li>
-                <a class="dl-direct" href="https://github.com/dongdongbh/Mindwtr/releases/latest">Direkt als <code>.dmg</code> <span aria-hidden="true">→</span></a>
+                <a class="dl-direct" href="https://github.com/dongdongbh/Mindwtr/releases/latest">GitHub · <code>.dmg</code> <span aria-hidden="true">→</span></a>
               </li>
             </ul>
             <details class="dl-more">
@@ -499,7 +399,7 @@
             </div>
             <ul class="dl-options">
               <li>
-                <a class="dl-direct" href="https://github.com/dongdongbh/Mindwtr/releases/latest">Direkt als <code>.exe</code> · portable <code>.zip</code> <span aria-hidden="true">→</span></a>
+                <a class="dl-direct" href="https://github.com/dongdongbh/Mindwtr/releases/latest">GitHub · <code>.exe</code> · portable <code>.zip</code> <span aria-hidden="true">→</span></a>
               </li>
             </ul>
             <details class="dl-more">
@@ -532,7 +432,7 @@
                 <a class="dl-direct" href="https://appimage.github.io/Mindwtr/">Eintrag im AppImage-Katalog <span aria-hidden="true">→</span></a>
               </li>
               <li>
-                <a class="dl-direct" href="https://github.com/dongdongbh/Mindwtr/releases/latest">Direkt als <code>AppImage</code> · <code>.deb</code> · <code>.rpm</code> <span aria-hidden="true">→</span></a>
+                <a class="dl-direct" href="https://github.com/dongdongbh/Mindwtr/releases/latest">GitHub · <code>AppImage</code> · <code>.deb</code> · <code>.rpm</code> <span aria-hidden="true">→</span></a>
               </li>
             </ul>
             <details class="dl-more">
@@ -587,7 +487,7 @@
             </div>
             <ul class="dl-options">
               <li>
-                <a class="dl-direct" href="https://github.com/dongdongbh/Mindwtr/releases/latest">Direkt als <code>.apk</code> <span aria-hidden="true">→</span></a>
+                <a class="dl-direct" href="https://github.com/dongdongbh/Mindwtr/releases/latest">GitHub · <code>.apk</code> <span aria-hidden="true">→</span></a>
               </li>
             </ul>
             <details class="dl-more">

@@ -215,7 +215,7 @@ Root Tabs + Stack Screens
 
 ### 舊版 React Native 應用程式（`apps/mobile`）
 
-`apps/mobile`（React Native + Expo）已凍結在 `1.3.x`（最後一個版本為 `1.3.9`）。它不會發布 `1.4.x`，也不再加入新功能；所有新的行動版工作都移至 `apps/ios-native` 與 `apps/android-native`。`apps/mobile` 目前仍保留在儲存庫中，因為原生應用程式仍會編譯來自 `apps/mobile/modules`（`sync-file-lock`、`attachment-file-installer`、`cloudkit-sync`、`watch-connectivity`、`whisper-engine`、`android-widget`）的共用模組，以及 `apps/mobile` 下的 iOS 小工具與 Watch 原始碼（`widgets-ios`、`targets/watch`）。此外，F-Droid 與 IzzyOnDroid 建置配方在切換至原生版前仍指向它，一致性測試資料也擷取自該版本。待原生行動版完整推出至少 30 天並發布兩個原生維護版本後，就會將它移除。
+`apps/mobile`（React Native + Expo）已凍結在 `1.3.x`（最後一個版本為 `1.3.9`）。它不會發布 `1.4.x`，也不再加入新功能；所有新的行動版工作都移至 `apps/ios-native` 與 `apps/android-native`。`apps/mobile` 目前仍保留在儲存庫中，因為原生應用程式仍會編譯來自 `apps/mobile/modules`（`sync-file-lock`、`attachment-file-installer`、`cloudkit-sync`、`watch-connectivity`、`whisper-engine`、`android-widget`）的共用模組，以及 `apps/mobile` 下的 iOS 小工具與 Watch 原始碼（`widgets-ios`、`targets/watch`）。此外，一致性測試資料也擷取自該版本。待原生行動版完整推出至少 30 天並發布兩個原生維護版本後，就會將它移除。
 
 ---
 

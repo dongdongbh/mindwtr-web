@@ -49,7 +49,7 @@ cd apps/android-native/android
 
 ### Alle Plattformen
 
-- [Bun](https://bun.sh/) — Paketmanager und Laufzeit. Verwenden Sie die in `.bun-version` festgelegte Version (derzeit 1.4.4) oder neuer
+- [Bun](https://bun.sh/) — Paketmanager und Laufzeit. Verwenden Sie die in `.bun-version` festgelegte Version (derzeit 1.4.5) oder neuer
 - [Node.js](https://nodejs.org/) — JavaScript-Laufzeit (für einige Werkzeuge). Version 20 oder neuer; `apps/mcp-server` wird auf npm veröffentlicht und gibt diese Untergrenze an
 - [Git](https://git-scm.com/) — Versionsverwaltung
 
@@ -155,9 +155,9 @@ Der [`mindwtr-web/docs`-Baum](https://github.com/dongdongbh/mindwtr-web/tree/mai
 | `bun desktop:web:build`        | Web-App (PWA) bauen                                      |
 | `bun run test`                 | Unit-Tests des Workspaces ausführen                      |
 | `bun run test:native-bundle`   | Gemeinsame Core-Bundle-Tests für native Mobil-Hosts ausführen |
-| `bun run typecheck`            | Typprüfung für alle Workspaces und nativen Host-Verträge ausführen |
+| `bun run typecheck`            | Typprüfung für Core, native Host-Verträge, Cloud, Desktop und MCP ausführen |
 | `bun run typecheck:native-host`| Typprüfung für das TypeScript des nativen Mobil-Hosts (`tsconfig.host.json`) ausführen |
-| `bun run lint:all`             | Core-, Cloud-, Desktop-, Mobile- und MCP-Pakete linten   |
+| `bun run lint:all`             | Core-, Cloud-, Desktop- und MCP-Pakete linten            |
 | `bun run native:test`          | Rust-Tests der Tauri-Desktop-App ausführen               |
 | `bun run verify`               | Typprüfung, Lint, Tests, Rust-Tests, Governance- und Schemaprüfungen ausführen |
 | `bun mindwtr:cli`              | CLI-Werkzeug ausführen                                   |
@@ -206,7 +206,7 @@ Im Stammverzeichnis des Repositorys auf einem Mac mit installiertem Xcode ausfü
 
 ### Legacy-React-Native-App (1.3.x, eingefroren)
 
-`apps/mobile` (sowie die `mobile:*`-Skripte auf Stammebene in `package.json`) ist die bisherige React-Native- und Expo-App. Sie ist auf dem Stand `1.3.x` eingefroren (letztes Release `1.3.9`), wird niemals als `1.4.x` veröffentlicht und erhält keine neuen Funktionen mehr. Alle neuen mobilen Änderungen fließen in `apps/ios-native` und `apps/android-native`. `apps/mobile` verbleibt vorerst im Repository, weil die nativen Apps weiterhin gemeinsame Module aus `apps/mobile/modules` (`sync-file-lock`, `attachment-file-installer`, `cloudkit-sync`, `watch-connectivity`, `whisper-engine`, `android-widget`) sowie iOS-Widget- und Watch-Quellen unter `apps/mobile` (`widgets-ios`, `targets/watch`) kompilieren. Zudem verweisen die Build-Rezepte von F-Droid und IzzyOnDroid bis zur Umstellung auf die nativen Apps noch darauf, und die Test-Fixtures für die Funktionsparität wurden daraus aufgezeichnet. Das Verzeichnis wird entfernt, sobald die nativen Mobil-Apps seit mindestens 30 Tagen vollständig ausgerollt sind und zwei native Wartungs-Releases veröffentlicht wurden.
+`apps/mobile` (sowie die `mobile:*`-Skripte auf Stammebene in `package.json`) ist die bisherige React-Native- und Expo-App. Sie ist auf dem Stand `1.3.x` eingefroren (letztes Release `1.3.9`), wird niemals als `1.4.x` veröffentlicht und erhält keine neuen Funktionen mehr. Alle neuen mobilen Änderungen fließen in `apps/ios-native` und `apps/android-native`. `apps/mobile` verbleibt vorerst im Repository, weil die nativen Apps weiterhin gemeinsame Module aus `apps/mobile/modules` (`sync-file-lock`, `attachment-file-installer`, `cloudkit-sync`, `watch-connectivity`, `whisper-engine`, `android-widget`) sowie iOS-Widget- und Watch-Quellen unter `apps/mobile` (`widgets-ios`, `targets/watch`) kompilieren. Zudem wurden die Test-Fixtures für die Funktionsparität daraus aufgezeichnet. Das Verzeichnis wird entfernt, sobald die nativen Mobil-Apps seit mindestens 30 Tagen vollständig ausgerollt sind und zwei native Wartungs-Releases veröffentlicht wurden.
 
 ---
 
@@ -328,7 +328,7 @@ MINDWTR_DIAGNOSTICS=1 ./src-tauri/target/release/mindwtr
 
 ### Native Entwicklungs-Builds für Mobilgeräte
 
-Seit `1.4.0` sind die mobilen Clients native Apps in `apps/ios-native` und `apps/android-native`. Release-Builds behalten die App-Identität `tech.dongdongbh.mindwtr`, sodass Updates über `1.3.x` lokale Daten und Einstellungen bewahren. Lokale Entwicklungs-Builds verwenden isolierte Identitäten und eigene Datenbanken, damit sie niemals einen installierten Store-Build überschreiben. `1.4.0` befindet sich derzeit in der Release-Candidate-Phase (TestFlight unter iOS; Google-Play-Test-Tracks und GitHub-Prerelease-APKs unter Android).
+Seit `1.4.0` sind die mobilen Clients native Apps in `apps/ios-native` und `apps/android-native`. Release-Builds behalten die App-Identität `tech.dongdongbh.mindwtr`, sodass Updates über `1.3.x` lokale Daten und Einstellungen bewahren. Lokale Entwicklungs-Builds verwenden isolierte Identitäten und eigene Datenbanken, damit sie niemals einen installierten Store-Build überschreiben.
 
 **iOS (`apps/ios-native`, macOS mit Xcode):**
 
@@ -338,7 +338,7 @@ python3 apps/mobile/modules/whisper-engine/scripts/prepare_vendor.py node_module
 bash apps/ios-native/scripts/validate.sh
 ```
 
-`validate.sh` baut `Resources/core-host.js` und `Resources/label-keys.json`, führt die Swift-Pakettests für JavaScriptCore und SQLite aus und kompiliert `apps/ios-native/MindwtrNative.xcodeproj` für den Simulator. Build-Artefakte bleiben unter `apps/ios-native/.build/`. Native iOS-Builds und -Tests laufen auf macOS-Rechnern, nicht auf Linux-CI-Runnern.
+`validate.sh` baut `Resources/core-host.js` und `Resources/label-keys.json`, führt die Swift-Pakettests für JavaScriptCore und SQLite aus und kompiliert `apps/ios-native/MindwtrNative.xcodeproj` für den Simulator. Build-Artefakte bleiben unter `apps/ios-native/.build/`. Native iOS-Builds und -Tests benötigen macOS; die CI führt sie auf gehosteten macOS-Runnern aus.
 
 **Android (`apps/android-native`):**
 
@@ -524,7 +524,7 @@ bun desktop:web
 bun desktop:web:build
 ```
 
-Verwendet localStorage zur Datenspeicherung und bietet Offline-Unterstützung über einen Service Worker.
+Verwendet `localStorage` zur Datenspeicherung, verschiebt die Bibliothek nach `IndexedDB`, wenn ein Speichervorgang das `localStorage`-Kontingent überschreitet, und bietet Offline-Unterstützung über einen Service Worker.
 
 ---
 

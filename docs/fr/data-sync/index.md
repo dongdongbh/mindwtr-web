@@ -471,6 +471,7 @@ La même procédure s’applique. Évitez d’effectuer des modifications simult
 ## Liste de contrôle de dépannage
 
 - **Vérifiez que `data.json` existe** dans votre dossier de synchronisation et qu’il est mis à jour.
+- **Lisez le message de configuration.** Lorsque vous configurez WebDAV, le Cloud auto-hébergé, Dropbox ou la synchronisation de fichiers et que l’emplacement ne contient pas encore de données, Mindwtr indique « Aucune donnée Mindwtr n’a été trouvée ici ». C’est normal sur votre premier appareil. Sur un deuxième appareil, vérifiez que l’adresse, le dossier ou le compte est le même que sur le premier. Le message n’arrête pas la configuration.
 - **Attendez que Syncthing termine complètement la synchronisation** avant d’ouvrir Mindwtr sur le deuxième appareil.
 - **Utilisez « Synchroniser » manuellement** dans les Réglages si vous souhaitez un envoi/une récupération immédiat.
 - **Recherchez les dossiers de pièces jointes en double** (`attachments (1)`, etc.) et fusionnez-les.
@@ -643,10 +644,15 @@ Si vous voyez des données inattendues :
 
 ### Réinitialiser la synchronisation
 
-Pour repartir de zéro :
-1. Supprimez le contenu du dossier de synchronisation
-2. Effectuez une exportation depuis un appareil
-3. Importez/synchronisez sur les autres appareils
+Suivez ces étapes lorsqu’un dossier de synchronisation endommagé ne peut pas être réparé autrement. Elles concernent un dossier sans chiffrement de la synchronisation. Chaque appareil conserve sa propre bibliothèque complète, il n’y a donc rien à importer.
+
+1. Si la synchronisation fonctionne encore, synchronisez chaque appareil une fois.
+2. Sur chaque appareil, utilisez **Exporter une sauvegarde** et conservez le fichier en dehors du dossier de synchronisation.
+3. Fermez Mindwtr sur tous les appareils.
+4. Déplacez `data.json` et `data.json.bak` du dossier de synchronisation vers un endroit sûr. Laissez le dossier `attachments` à sa place, car une sauvegarde ne contient pas les fichiers joints.
+5. Ouvrez Mindwtr sur l’appareil dont les données sont les plus complètes et synchronisez. Une fois l’opération terminée, faites de même sur les autres appareils, un par un. Chaque appareil ajoute ce qu’il est seul à avoir.
+
+N’utilisez pas **Restaurer une sauvegarde** pour cela. Cette action remplace les données de l’appareil, et la synchronisation suivante peut supprimer des tâches plus récentes sur vos autres appareils.
 
 ---
 

@@ -8,15 +8,15 @@ The Mindwtr mobile app provides the complete guided GTD workflow on iPhone and A
 
 ## Overview
 
-The mobile app uses bottom tabs for core flows and a Menu page for additional views.
+On a phone, the mobile app uses bottom tabs for core flows and a Menu page for additional views.
 
-Android navigation adapts to the available app window: roomy windows use a side rail, while narrow or short windows keep compact navigation. Task editors and Quick Capture fit within a usable pane when Android reports a separating or obstructing hinge. There is no foldable mode to enable. Foldable emulator checks cover these layouts; physical Galaxy Z Fold and Z Flip confirmation is still pending.
+On an iPad, an iPhone Duo, an Android tablet or an unfolded foldable, the navigation moves to the side and the open task shows beside the list. See [Large screens](#large-screens). There is no tablet or foldable mode to enable.
 
 ---
 
 ## Interaction Patterns
 
-- **Tap** to open a task. It opens on one screen where you can read and edit it.
+- **Tap** to open a task. It opens on one screen where you can read and edit it. On a large screen it opens beside the list.
 - **Swipe** for quick actions (see Swipe Actions section below).
 - **Share sheet** adds items directly to your Inbox.
 
@@ -72,6 +72,26 @@ In Done, sort by **Completion date** to show the newest completions first. Group
 Open **Trash** and tap **Select** to manage several deleted tasks and projects. Tap **Select All** or choose items, then restore or permanently delete them in one step. Permanent deletion always asks for confirmation. Items left in Trash are removed for good after 90 days.
 
 ---
+
+## Large Screens {#large-screens}
+
+The size of the app window decides the layout, not the device. A small window beside another app uses the phone layout. An iPhone other than the iPhone Duo always uses the phone layout.
+
+On a larger window you see more at once:
+
+- **Navigation:** A bar with icons at the side replaces the bottom tabs. On a very wide window, such as a large tablet in landscape, a sidebar with labels replaces the icons. It also lists the screens of the **Menu** tab. The button at the top of the sidebar hides it, and the same button above the icons shows it again. The device remembers your choice.
+- **iPhone Duo:** Folded, or unfolded in landscape, it shows the icons at the side. Unfolded and held upright, it keeps the bottom tabs, and the task still opens beside the list.
+- **Android with a mouse or touchpad, or in desktop mode:** The icons sit at the top of the icon bar. On a touch tablet they sit at the bottom, near your thumb.
+- **List and task:** In list screens such as Inbox, Focus and Projects, the list stays on the screen and the open task shows beside it. The list marks that task. If the window is too narrow, or the text size is large, the task covers the list, as on a phone.
+- **Changes are saved first:** When you tap another task, use an action in the list, or go to another screen, Mindwtr first saves the open task. If it cannot save, the task stays open and shows the error. **Save** keeps the task open beside the list. **Close** closes it, and asks first if you have unsaved changes.
+- **Calendar, Board and Settings:** They use the full width. A task that you open shows beside them if there is room. In the month view of the Calendar, the day panel still opens under the month. The Board shows its columns side by side. In this layout, cards have no swipe actions.
+- **Process Inbox and the reviews:** They stay in one column in the middle, and the navigation stays visible.
+- **Fold, unfold or rotate:** The open task, the text you typed and your place in the list stay. If the window becomes narrow, the open task stays in front. Close it to see the list.
+- **Half open:** The navigation, dialogs and messages stay off the fold. When you hold the device half open like a book, the list is on one half and the task on the other.
+
+With a hardware keyboard, the Up and Down keys move through the list, Return opens the task, and Escape closes it.
+
+These layouts were checked on simulators and emulators. Tests on a real iPhone Duo, iPad, Galaxy Z Fold and Android tablet are still missing. If something looks wrong on yours, please [open an issue](https://github.com/dongdongbh/Mindwtr/issues/new/choose).
 
 ## Reference
 
@@ -588,16 +608,19 @@ Review your tasks and update their status.
 
 A task opens on one screen that shows it and lets you edit it in place. There are no separate Preview and Edit tabs.
 
-- The top of the screen shows the title, notes, **Status** with **Mark Done**, every field that has a value, and the checklist.
+- The top of the screen shows a circle, the title, and the **Focus** star. One line under the title shows the status and the project. The notes, every field that has a value, and the checklist follow.
+- Tap the status to change it. Tap the project to move the task. A task with no project shows **+ Destination** there.
 - Empty fields are folded under **More fields**, which shows how many fields it holds. Tap it to open or close them. Your phone remembers the choice. A task opened from the Inbox or from Review always starts with **More fields** open.
-- Long-press the project row, or a selected context or tag chip, to open that project, context or tag.
-- Tap **+ Add Item** under the checklist and type to add an item. The keyboard stays open for the next item. Tap the pencil next to **Checklist** to rename, reorder or delete items.
+- Long-press the project under the title, or a selected context or tag, to open it.
+- Tap **+ Add Item** under the checklist and type to add an item. The keyboard stays open for the next item. Tap the pencil next to **Checklist** to rename, reorder or delete items. **Add checklist item…** in the **…** menu starts an item too.
 - **Save** appears after you change something. **Close** on a changed task asks whether to save or discard your changes.
 - A read-only task opens in a view-only layout.
 
-Tap **Mark Done** to save your current edits and complete the task. This includes pending checklist changes. The screen closes after saving succeeds; if saving fails, it keeps the draft so you can retry. The action is unavailable for Reference, finished, or read-only tasks.
+Tap the circle before the title to save your current edits and complete the task. This includes pending checklist changes. The screen closes after saving succeeds, and a message with **Undo** shows for a few seconds. **Undo** restores the task and removes the next copy of a repeating task. If saving fails, the screen keeps the draft so you can retry. Reference, finished, and read-only tasks have no circle. The circle is also hidden when **Status** is hidden in the task editor layout.
 
-The task screen starts minimal. Single-value fields (Status, Destination, Section, dates, Repeat, Priority, Energy, Estimate, and Person) appear on compact one-line rows that open a small menu or bottom sheet when tapped. Fields without a value wait under **More fields**.
+On iPhone and iPad, single-value fields (Section, dates, Repeat, Priority, Energy, Estimate, and Person) appear on compact one-line rows. Tap a row to open a small menu or bottom sheet.
+
+On Android, contexts and tags show as chips under the title. Tap **+** to add one, or **Add contexts or tags** when the task has none. The next row shows the start, due, and review dates and the repeat as chips. Tap **+**, or **Scheduling** when none is set, to edit them all in one sheet. A time estimate, energy, or priority that is set shows as a chip too. Tap a chip to change its value. Section and Person stay on one-line rows.
 
 Tap the **Focus** star in the mobile editor to choose whether a task belongs in Today's Focus. The change takes effect when you tap **Save**; leaving the editor without saving discards it. If the task has a future start date, saving the star queues it for that day without using one of today's Focus slots. A due date alone does not defer it.
 
@@ -746,6 +769,8 @@ Starting with v1.3.4, **Convert to section…** in the project actions menu move
 
 Conversion requires active projects. Parallel projects can be converted into parallel destinations. A sequential project can also be converted into a destination already set to **Sequential → Within sections**: the new section keeps its task sequence, while other sections continue independently. A sequential project converted into a **Per section** destination becomes a Sequential section. Conversion never changes the destination’s flow mode. The source cannot have sections or project metadata that a section cannot retain, such as attachments, dates, tags, a priority star, or a custom task sort. Task attachments and dates do not block conversion. **Undo** also restores the source project’s sequential mode and task order.
 
+Starting with v1.4.1, **Settings → GTD → New project tasks start as** sets the status of a task that you add inside a project: **Next** (the default) or **Someday**. A status that you type, such as `/waiting`, always comes first. If you choose Someday, a task with a star, a start date or a due date still starts as Next, also when Mindwtr reads the date from your text. A review date alone leaves it in Someday. Existing tasks do not change, and the choice syncs to your other devices.
+
 Starting with v1.4.0, **Convert to project** in a section’s **⋯** menu turns that section into its own project. The new project takes the section’s name and notes, plus the original project’s Area and status. It is Sequential if the section was sequential, and Parallel otherwise. All non-deleted tasks in the section move into it in the same order, and the section is removed. A message shows the new project’s name and task count, with **Undo**. The original project must be active.
 
 Starting with v1.4.0, **Move to project** in a section’s **⋯** menu moves that section and all its non-deleted tasks into another active project in the same order, keeping the section’s notes and offering **Undo**.
@@ -775,9 +800,9 @@ Quickly manage tasks with swipe gestures:
 | **Right** | **Done**, **Focus** (or **Remove from focus**) |
 | **Left** | **Organize** (status and destination), **Dates…** (Start and Due), **Delete** |
 
-Swipe, then tap a button. Done completes the task, even in the Inbox. Focus on an Inbox task moves it to Next and stars it in one step, or leaves it untouched when Focus is full. A completed task shows **Restore to Inbox** instead of Done and Focus. Screen readers offer the same actions in the row's actions menu.
+Swipe, then tap a button. Done completes the task, even in the Inbox. Focus on an Inbox task moves it to Next and stars it in one step, or leaves it untouched when Focus is full. In Focus and in the Focus step of the Daily Review, swiping right shows only Done, because the star on the row already adds or removes Focus. A completed task shows **Restore to Inbox** instead of Done and Focus. Screen readers offer the same actions in the row's actions menu.
 
-Completing a task stamps the current time. If you actually finished earlier, long-press one of these **Done** controls to pick the real completion time instead: the swipe-revealed Done button, the Done option in the status menu, or **Mark Done** on the task screen. You can also tap the **Completed** timestamp on a done or archived task to correct it afterwards.
+Completing a task stamps the current time. If you finished earlier, pick the real completion time instead. On iPhone and iPad, tap the status on a task row or on the task screen, then choose **Completion time**. On Android, long-press the swipe-revealed **Done** button, the **Done** option in the status menu of a task row, or the circle on the task screen. You can also tap the **Completed** timestamp on a done or archived task to correct it afterwards.
 
 In the completion dialog, tap the date or time to change it. Any duration you have entered stays in place.
 
@@ -917,7 +942,7 @@ Starting with v1.3.4, Android discards one-time reminders that arrive more than 
 - **Appearance**: System, Light, Dark, Material 3 (Light), Material 3 (Dark), E-Ink, Nord, Catppuccin Macchiato, Dracula, Gruvbox Light, Gruvbox Dark, Sepia, or OLED / Midnight. Choose **System (Light / OLED Dark)** for the normal light palette in light mode and OLED in dark mode. **OLED / Midnight** stays black in either mode.
 - **Language**: 24 languages: English, Chinese (Simplified), Chinese (Traditional), Hindi, Spanish, Arabic, French, Portuguese (Brazil), Russian, German, Japanese, Persian, Vietnamese, Turkish, Korean, Italian, Polish, Dutch, Czech, Swedish, Danish, Hungarian, Ukrainian, and Indonesian
 - **Date format**: On iOS, **System** uses supported Gregorian short-date preferences from the device. After changing the device preference, return to Mindwtr to refresh task dates and the Settings preview. An explicit format overrides System; unsupported patterns use the locale fallback.
-- **App lock**: Asks for your device lock (fingerprint, face or passcode) when you open Mindwtr or return to it. It protects what the app shows, not the database on the phone. While App lock is on, **Require unlock** sets how long Mindwtr can stay in the background before it asks again: **Immediately** (the default), **After 1 minute**, **After 5 minutes** or **After 15 minutes**. Opening Mindwtr after it was closed always asks. This setting stays on this phone. It does not sync, and restoring a backup does not change it.
+- **App lock**: Asks for your device lock (fingerprint, face or passcode) when you open Mindwtr or return to it. It protects what the app shows, not the database on the phone. While App lock is on, **Require unlock** sets how long Mindwtr can stay in the background before it asks again: **Immediately** (the default), **After 1 minute**, **After 5 minutes** or **After 15 minutes**. Opening Mindwtr after it was closed always asks. This setting stays on this phone. It does not sync, and restoring a backup does not change it. App lock does not hide reminders: they can show the task title and notes on the lock screen. To hide the text on iPhone and iPad, open **Settings → Notifications → Mindwtr → Show Previews** in the system settings and choose any option except **Always**. On Android, hide sensitive content on the lock screen in the notification settings of the phone.
 
 ### Notifications
 
@@ -954,11 +979,13 @@ Customize how Mindwtr works for your GTD workflow:
 - The same shared settings can hide or show the 2-minute shortcut, project-first prompt, contexts/tags section, scheduling section, and reference option
 
 **Task Editor Layout:**
-- Tap a field to toggle visibility. Hidden fields still show when they have values, except **Status**, which stays hidden. Hiding Status also hides its button on task rows.
+- Tap a field to toggle visibility. Hidden fields still show when they have values, except **Status**, which stays hidden. Hiding Status also hides its button on task rows and the completion circle on the task screen.
+- Status and the project have a fixed place under the title. The list shows them at the top as **In header**. You can hide them, but you cannot move them.
 - Long-press the drag handle to reorder fields
 - Move fields between sections like **Basic**, **Scheduling**, **Organization**, and **Details**
 - Choose which collapsible sections open by default
 - Hidden fields can be revealed with **More fields** on the task screen
+- **Editor layout help** in the **…** menu of the task screen explains where to change this layout.
 
 **Manage:**
 - Use **Settings → Manage** to edit saved **Areas**, **People**, **Contexts**, and **Tags**

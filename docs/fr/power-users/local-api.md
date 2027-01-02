@@ -117,7 +117,7 @@ L’utilitaire Bun exige lui aussi un jeton : il s’arrête immédiatement si `
 
 **Terminer des tâches récurrentes sur ordinateur.** L’API de bureau reconnaît les règles de base `daily`, `weekly`, `monthly` et `yearly`, avec la stratégie `strict` (calendrier fixe) ou `fluid` (après achèvement). Terminer une tâche active utilisant l’une de ces règles renvoie `409` / `recurrence_requires_app` si `relativeStartOffset` n’est pas null, si `byDay` ou `byMonthDay` n’est pas vide, ou si la chaîne `rrule` n’est pas vide, y compris `FREQ=DAILY`. Atteindre le nombre limite d’occurrences ne contourne pas ces restrictions.
 
-Une tâche `strict` avec `startTime` et sans `dueDate` nécessite aussi l’application lorsque son prochain début exige un rattrapage des occurrences manquées ou ne peut pas être calculé de manière sûre. Un prochain début sans heure est autorisé le jour local actuel ; s’il comporte une heure, il doit être postérieur à l’achèvement. En cas de refus, la tâche et ses occurrences suivantes restent inchangées ; terminez cette occurrence dans l’application.
+L’API renvoie aussi `409` / `recurrence_requires_app` lorsqu’elle ne peut pas calculer les prochaines dates de manière sûre : un nombre de répétitions ou un jour d’ancrage qui n’est pas un nombre entier, une date qu’elle ne peut pas lire, ou une heure locale qu’un changement d’heure d’été saute ou répète. Une tâche en retard avec une date de début se termine et effectue le rattrapage comme dans l’application. En cas de refus, la tâche et ses occurrences suivantes restent inchangées ; terminez cette occurrence dans l’application.
 
 Un achèvement accepté ne crée aucune tâche suivante lorsque count ou until met fin à la série. Terminer une tâche déjà terminée ne change rien ; terminer une tâche archivée est une correction sans tâche suivante. L’archivage ne crée jamais de tâche suivante. Les règles de récurrence enregistrées mais non reconnues ne génèrent pas de tâche suivante.
 
@@ -299,6 +299,8 @@ curl -s -X PATCH "http://127.0.0.1:3456/areas/$AREA_ID" \
 Utilisez `PATCH /tasks/:id` avec `status` pour déplacer une tâche active entre `inbox`, `next`, `waiting`, `someday` et `reference`. Continuez à utiliser les actions dédiées `/complete`, `/archive` et `/restore` pour ces opérations. PATCH n’accepte pas les états terminaux.
 
 PATCH ne peut pas rouvrir une tâche terminée ou archivée (`409`) ; rouvrez-la d’abord dans l’application. Restaurez une tâche supprimée avec `/restore` avant de la classer. Les tâches purgées ne peuvent pas être classées.
+
+Définir `relativeStartOffset`, ou modifier `dueDate` sur une tâche qui possède un tel décalage, amène l’API à calculer le début à partir de la date d’échéance. Si elle ne peut pas lire cette date d’échéance, par exemple `2026-12-25 09:00` ou `soon`, elle renvoie `409` avec un texte `error` et sans `code`. La tâche reste inchangée. Définissez le début dans l’application, ou envoyez une date d’échéance telle que `2026-12-25` ou `2026-12-25T09:00`. Un décalage en minutes ou en heures nécessite une date d’échéance avec une heure ; avec une date seule, l’API efface le décalage.
 
 Déplacer une tâche vers `inbox`, `next`, `waiting` ou `someday` dans un projet archivé renvoie `409`. Réactivez d’abord le projet avec `PATCH /projects/:id` et `{"status":"active"}`, ou déplacez la tâche hors de ce projet dans le même PATCH de tâche.
 

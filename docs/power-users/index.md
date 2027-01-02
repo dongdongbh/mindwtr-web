@@ -73,8 +73,8 @@ A REST API for scripts, shortcuts, and small tools that need to read and write y
 
 | Question | Answer |
 | --- | --- |
-| What it can read | All task data, plus read-only access to projects and areas. |
-| What it can change | Create, update, complete, archive, soft-delete, and restore tasks. Projects and areas stay read-only. |
+| What it can read | All task data, plus projects, areas, sections, and people. |
+| What it can change | Create, update, complete, archive, soft-delete, and restore tasks. Create, update, soft-delete, and restore projects. Create and update areas. Create and rename sections. |
 | Where it runs | Inside the desktop app, bound to `127.0.0.1` and requiring a bearer token on every request. |
 | What leaves your device | Nothing. Requests stay on localhost. |
 

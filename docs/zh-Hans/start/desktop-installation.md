@@ -8,6 +8,8 @@
 
 ## Linux
 
+从 1.4.1 版本起，AppImage、`.deb` 和 `.rpm` 文件以及 APT 和 DNF 仓库均提供两种处理器版本：64 位 Intel 与 AMD（`x86_64`，也称 `amd64`）和 64 位 ARM（`arm64`，也称 `aarch64`）。ARM 文件的名称中带有 `arm64`。Snap 和官方 AUR 软件包仅支持 `x86_64`。
+
 ### Arch Linux（AUR，预构建）
 
 [![AUR mindwtr-bin 版本](https://img.shields.io/aur/version/mindwtr-bin?logo=arch-linux&logoColor=white&color=1793d1&label=mindwtr-bin)](https://aur.archlinux.org/packages/mindwtr-bin)
@@ -48,7 +50,7 @@ sudo apt update
 sudo apt install mindwtr
 ```
 
-手动安装：从 [GitHub Releases](https://github.com/dongdongbh/Mindwtr/releases) 下载 `.deb`，然后运行 `sudo dpkg -i mindwtr_*.deb`。
+手动安装：从 [GitHub Releases](https://github.com/dongdongbh/Mindwtr/releases) 下载适用于你的处理器（`amd64` 或 `arm64`）的 `.deb`，然后运行 `sudo dpkg -i mindwtr_*.deb`。
 
 ### Fedora / RHEL / openSUSE
 
@@ -70,7 +72,7 @@ EOF
 sudo dnf install mindwtr
 ```
 
-手动安装：从 [GitHub Releases](https://github.com/dongdongbh/Mindwtr/releases) 下载 `.rpm`，然后运行 `sudo rpm -i mindwtr-*.rpm`。
+手动安装：从 [GitHub Releases](https://github.com/dongdongbh/Mindwtr/releases) 下载适用于你的处理器（`x86_64` 或 `arm64`）的 `.rpm`，然后运行 `sudo rpm -i mindwtr-*.rpm`。
 
 ### Flatpak（Flathub）
 
@@ -126,7 +128,7 @@ NixOS 配置和更新方法请参阅 flake 的 README。软件包或构建问题
 
 [AppImage 应用目录](https://appimage.github.io/Mindwtr/)
 
-适用于大多数 Linux 发行版：
+适用于大多数 Linux 发行版。请选择适用于你的处理器（`x86_64` 或 `arm64`）的文件：
 
 ```bash
 # 从以下地址下载带版本号的 AppImage：
@@ -326,7 +328,7 @@ v1.3.2 之前，Windows 和 macOS 把这些文件都直接放在 `mindwtr` 目�
 - **Microsoft Store、Winget、Chocolatey、Homebrew、AUR**：只有当你的渠道已有新版本时才会显示更新提醒；请像往常一样使用包管理器更新（例如 `winget upgrade dongdongbh.Mindwtr`、`choco upgrade mindwtr`、`brew upgrade --cask mindwtr`）。
 - **Scoop**：Mindwtr 完全不会自动检查更新，因为任何 bucket 都可以提供清单，且更新由 Scoop 管理（`scoop update mindwtr`）。“设置 → 关于”中的手动检查仍然有效。
 - **Flatpak、Snap 和应用商店的自动更新**：更新会自动送达，因此 Mindwtr 不会显示提醒。
-- **直接下载、便携版、AppImage、.deb/.rpm**：在“设置 → 关于 → 检查更新”中检查，然后从 [Releases](https://github.com/dongdongbh/Mindwtr/releases) 下载新版本，并覆盖现有安装进行安装。
+- **直接下载、便携版、AppImage、.deb/.rpm**：在“设置 → 关于 → 检查更新”中检查，然后选择**下载**。在 Windows 和 Linux 上，Mindwtr 会下载适用于你的处理器的文件，对照该发布版本的 `SHA256SUMS` 列表进行校验，并将其保存到你的“下载”文件夹中。请将其覆盖现有安装进行安装。如果文件不匹配，Mindwtr 不会保存任何内容，并会告知你。如果校验无法运行，Mindwtr 会说明情况，再次点击会在你的浏览器中下载文件，不进行校验。在 macOS 上，该按钮会打开 Homebrew 页面。你也可以从 [Releases](https://github.com/dongdongbh/Mindwtr/releases) 下载各个版本。
 
 更新不会影响你的数据。
 

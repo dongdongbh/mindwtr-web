@@ -25,8 +25,8 @@ Mindwtr 針對 `core`、各平台應用程式與整合介面採用分層測試�
 
 - 共用 core-bundle 測試（`bun run test:native-bundle`）與宿主合約型別檢查（`bun run typecheck:native-host`）
 - 原生 Android JVM 單元測試（`./gradlew :app:testDebugUnitTest`，位於 `apps/android-native/android`），會在 CI 中建置及執行，另搭配 `apps/android-native/scripts/` 下的實機檢查指令碼
-- 原生 iOS Swift 套件 JavaScriptCore/SQLite 測試與模擬器編譯（`bash apps/ios-native/scripts/validate.sh`），在 macOS 機器上執行，不在 CI 中執行
-- 舊版 React Native（`apps/mobile`，凍結在 `1.3.x`）會在 `bun run test` 中保留既有單元測試，直到 `apps/mobile` 退役為止
+- 原生 iOS Swift 套件測試（JavaScriptCore 與 SQLite）及模擬器編譯。當推送至 `main` 或 pull request 變更了 iOS 程式碼或共用核心時，CI 會在託管的 macOS 執行器上執行這兩項：`native-platform-ci.yml` 編譯應用程式，`ios-unit.yml` 執行 Swift 測試。在 Mac 上，`bash apps/ios-native/scripts/validate.sh` 會執行這兩項
+- 舊版 React Native（`apps/mobile`，凍結在 `1.3.x`）保留其單元測試，但 `bun run test` 與 CI 不再執行整套測試。請以 `bun run --filter mobile test` 執行
 
 ## 雲端（`apps/cloud`）
 
@@ -45,7 +45,7 @@ Mindwtr 針對 `core`、各平台應用程式與整合介面採用分層測試�
 
 - `packages/core` 的自動化測試涵蓋最完整，應持續作為資料完整性迴歸的第一道防線。
 - 桌面版對關鍵檢視有良好的元件測試涵蓋，但並非每條互動路徑都有端對端測試。
-- CI 會建置原生 Android 並執行其 JVM 與 core-bundle 測試，而原生 iOS 的建置與測試目前在 macOS 機器上執行。無障礙功能、手勢、原地升級與作業系統整合路徑仍需在實體裝置上檢查。
+- CI 會建置兩個原生應用程式，並執行 Android JVM 測試、iOS Swift 測試與 core-bundle 測試。iOS UI 測試（XCUITest）不在 CI 中執行。無障礙功能、手勢、原地升級與作業系統整合路徑仍需在實體裝置上檢查。
 - 雲端與 MCP 伺服器測試涵蓋核心處理常式與驗證路徑，但尚未模擬所有正式環境的並行或部署邊界情況。
 
 ## 優先測試項目

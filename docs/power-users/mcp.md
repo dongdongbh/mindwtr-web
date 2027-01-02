@@ -125,7 +125,7 @@ Recommended install-free command for MCP clients:
 }
 ```
 
-The package is read-only by default. Add `--write` only when you explicitly want an AI client to add, update, complete, or delete Mindwtr data.
+The package is read-only by default. Add `--write` only when you explicitly want an AI client to add, update, complete, or delete Mindwtr data. From MCP 1.1.17, `MINDWTR_MCP_WRITE=true` also enables writes. When both are set, the `--write` flag wins, so `--write=false` keeps the server read-only.
 
 ### Safe task writes (v1.3.8)
 
@@ -169,7 +169,7 @@ Configure your MCP client to pass the token through its environment, rather than
 
 Use the port shown in Settings. `MINDWTR_MCP_API_URL` can replace `--api-url`. URLs must use literal `127.0.0.1` (the desktop Local API listens only there), with no credentials, path, query or fragment; redirects are refused. Do not combine API and Cloud/`--db` options. Existing database-path environment variables are ignored in API mode.
 
-Writes remain disabled unless explicitly enabled with `--write`. If the app is closed or the token is invalid, the helper returns an error. A timed-out write may have reached the app: inspect the task before retrying, as the helper does not retry writes automatically.
+Writes remain disabled unless explicitly enabled with `--write` (or, from MCP 1.1.17, `MINDWTR_MCP_WRITE=true`). If the app is closed or the token is invalid, the helper returns an error. A timed-out write may have reached the app: inspect the task before retrying, as the helper does not retry writes automatically.
 
 | MCP capability | Desktop Local API support |
 | --- | --- |
@@ -184,7 +184,7 @@ Writes remain disabled unless explicitly enabled with `--write`. If the app is c
 | GTD availability `view` | Unavailable in this backend |
 | Replacing attachment links | Unavailable because the API does not provide conditional attachment updates |
 
-Other unsupported fields are rejected before a write. Desktop Local API mode uses the [recurring-completion limits](/power-users/local-api#endpoints): relative start offsets, weekday/month-day schedules, stored RRULE strings, and start-only catch-up can require the app. This backend does not promise full SQLite/Cloud tool parity.
+Other unsupported fields are rejected before a write. Desktop Local API mode uses the [recurring-completion limits](/power-users/local-api#endpoints): relative start offsets, weekday/month-day schedules, and stored RRULE strings require the app. This backend does not promise full SQLite/Cloud tool parity.
 
 `--api-url` selects the helper's **data source**. `--http` instead selects how an MCP client connects **to the helper**; it can be used with any backend and has a separate authentication token.
 
@@ -211,7 +211,7 @@ Or use environment variables in an MCP client configuration:
 }
 ```
 
-Cloud mode reads the current `/v1/data` snapshot from your self-hosted Cloud server and exposes read tools for tasks, projects, sections, areas, and people. With `--write`, task, project, section, and area writes go through the Cloud server's per-resource [REST endpoints](../developers/cloud-api.md) (`POST /v1/tasks`, `PATCH /v1/tasks/:id`, and so on), so every edit gets the same validation and revision tracking as edits from your apps. Without `--write`, write tools return `read_only`. Person edits and restoring deleted tasks are not available in Cloud mode yet. Use the local database backend for those.
+Cloud mode reads the current `/v1/data` snapshot from your self-hosted Cloud server and exposes read tools for tasks, projects, sections, areas, and people. With `--write`, task, project, section, and area writes go through the Cloud server's per-resource [REST endpoints](../developers/cloud-api.md) (`POST /v1/tasks`, `PATCH /v1/tasks/:id`, and so on), so every edit gets the same validation and revision tracking as edits from your apps. Without `--write`, write tools return `read_only`. Person edits and restoring deleted tasks are not available in Cloud mode yet. Use the local database backend for those. From MCP 1.1.17, Cloud mode does not list these tools.
 
 Updating link attachments through Cloud-backed MCP requires Mindwtr Cloud 1.2.8 or later. The helper uses conditional writes to preserve file attachments changed by another client and retries concurrent changes up to three attempts. If your server does not provide an entity `ETag`, upgrade it before updating links; the helper refuses the update without writing. Scalar-only edits and creating tasks or projects retain their existing behavior.
 
@@ -228,9 +228,11 @@ mindwtr-mcp --db "/path/to/mindwtr.db"
 
 - `--db "/path/to/mindwtr.db"`: Path to your SQLite database for local mode.
 - `--write`: Enable write operations (add, update, complete, delete) in local or Cloud mode. **Without this flag, the server is read-only.** You can also set the environment variable `MINDWTR_MCP_WRITE=true`. When both are set, the flag wins.
+- `--write=inbox`: From MCP 1.1.17, let the AI client add Inbox tasks and nothing else. `MINDWTR_MCP_WRITE=inbox` does the same. See [Inbox-only writes](#inbox-only-writes).
 - `--cloud-url "https://mindwtr.example.com"`: Use a self-hosted Mindwtr Cloud endpoint instead of a local database.
 - `--cloud-token "<token>"`: Bearer token for the self-hosted Cloud endpoint.
 - `--cloud-allow-insecure-http=true`: Allow trusted private HTTP Cloud URLs when you intentionally run without HTTPS.
+- `--debug`: From MCP 1.1.17, log each Cloud or Local API request and each tool call to stderr. `MINDWTR_MCP_DEBUG=1` does the same; the flag wins when both are set. These lines never contain tokens, task text, or tool arguments.
 
 ### 1. Claude Desktop
 
@@ -428,9 +430,9 @@ ChatGPT custom MCP setup is on the web and depends on your plan and workspace pe
 
 ## Containers (Docker / Podman)
 
-The image `ghcr.io/dongdongbh/mindwtr-mcp:1.1.16` uses the MCP package version, independently of the app version. It supports API/Cloud backends only and contains no native SQLite addon. No data volume is needed; do not mount the desktop database. For the container network, use a reachable self-hosted Cloud endpoint.
+The image `ghcr.io/dongdongbh/mindwtr-mcp:1.1.17` uses the MCP package version, independently of the app version. It supports API/Cloud backends only and contains no native SQLite addon. No data volume is needed; do not mount the desktop database. For the container network, use a reachable self-hosted Cloud endpoint.
 
-MCP releases after 1.1.16 also move the `latest` tag to the newest stable image. Pin the version tag, as in the examples here, when you need a fixed version.
+The `latest` tag points to the newest stable image. Pin the version tag, as in the examples here, when you need a fixed version.
 
 Set `MINDWTR_MCP_CLOUD_TOKEN` in the environment that launches your MCP client, then configure the client to launch this command. Replace `docker` with `podman` if preferred:
 
@@ -440,7 +442,7 @@ export MINDWTR_MCP_CLOUD_URL="https://mindwtr.example.com"
 docker run --rm -i --read-only --cap-drop=ALL \
   --security-opt=no-new-privileges \
   -e MINDWTR_MCP_CLOUD_URL -e MINDWTR_MCP_CLOUD_TOKEN \
-  ghcr.io/dongdongbh/mindwtr-mcp:1.1.16
+  ghcr.io/dongdongbh/mindwtr-mcp:1.1.17
 ```
 
 Stdio is the default: keep `-i`, omit `-t`, and publish no port. Reads are enabled by default; append `--write` after the image only to enable changes. Use HTTPS for the Cloud URL. For a trusted internal HTTP endpoint, append `--cloud-allow-insecure-http=true`.
@@ -457,7 +459,7 @@ docker run --rm --read-only --cap-drop=ALL \
   -p 127.0.0.1:8722:8722 \
   -e MINDWTR_MCP_CLOUD_URL -e MINDWTR_MCP_CLOUD_TOKEN \
   -e MINDWTR_MCP_HTTP_TOKEN \
-  ghcr.io/dongdongbh/mindwtr-mcp:1.1.16 \
+  ghcr.io/dongdongbh/mindwtr-mcp:1.1.17 \
   --http --http-host 0.0.0.0 --http-port 8722
 ```
 
@@ -469,7 +471,7 @@ With an existing [ToolHive operator](https://github.com/stacklok/toolhive/blob/m
 
 ### Logs and troubleshooting
 
-These logs need an MCP release newer than 1.1.16. The server writes its logs to stderr, never to stdout, because stdout carries the MCP protocol. In a container, read them with `docker logs <container>` or `kubectl logs <pod>`. At startup the server writes one line with its version, backend, transport and whether writes are on. For Cloud and the Local API it shows only the URL origin (scheme, host and port), never the token.
+These logs need MCP 1.1.17 or later. The server writes its logs to stderr, never to stdout, because stdout carries the MCP protocol. In a container, read them with `docker logs <container>` or `kubectl logs <pod>`. At startup the server writes one line with its version, backend, transport and whether writes are on. For Cloud and the Local API it shows only the URL origin (scheme, host and port), never the token.
 
 Add `--debug` after the image name, or set `MINDWTR_MCP_DEBUG=1`, to also log each Cloud or Local API request (method, path, HTTP status or error type, duration) and each tool call (tool name, `ok` or the error code, duration). The logs never contain tokens, task text or tool arguments.
 
@@ -522,7 +524,7 @@ Tool names now use underscore notation, such as `mindwtr_list_tasks`; older dot-
 ## Available Tools
 
 When connected, the AI agent has access to these tools. By default the server is **read-only**; pass `--write` to enable any write tool.
-Only `--write` is supported for write access (no alternate aliases).
+Write access needs `--write` or, from MCP 1.1.17, `MINDWTR_MCP_WRITE=true`. There are no other aliases. From MCP 1.1.17, `--readonly=false` does not enable writes.
 
 | Tool                    | Operation            | Requires `--write` |
 | ----------------------- | -------------------- | ------------------ |
@@ -536,7 +538,8 @@ Only `--write` is supported for write access (no alternate aliases).
 | `mindwtr_list_people`   | List people          | No                 |
 | `mindwtr_get_person`    | Fetch one person     | No                 |
 | `mindwtr_get_task`      | Fetch one task by ID | No                 |
-| `mindwtr_add_task`      | Create task          | Yes                |
+| `mindwtr_get_review_summary` | Weekly review digest | No |
+| `mindwtr_add_task`      | Create task          | Yes, or `--write=inbox` |
 | `mindwtr_update_task`   | Update task          | Yes                |
 | `mindwtr_complete_task` | Mark done            | Yes                |
 | `mindwtr_reopen_task` | Reopen ordinary task (Local API mode) | Yes |
@@ -556,6 +559,17 @@ Only `--write` is supported for write access (no alternate aliases).
 | `mindwtr_rename_person` | Rename person        | Yes                |
 | `mindwtr_delete_person` | Soft-delete person   | Yes                |
 
+### Inbox-only writes {#inbox-only-writes}
+
+From MCP 1.1.17, start the server with `--write=inbox` or `MINDWTR_MCP_WRITE=inbox` when an AI client should only capture tasks for you to process later.
+
+- The server lists the read tools and `mindwtr_add_task` only. It refuses every other write tool.
+- `mindwtr_add_task` accepts `title`, `dueDate`, `startTime`, `reviewAt`, `recurrence`, `contexts`, `tags`, `description`, `priority`, `energyLevel`, `assignedTo`, `timeEstimate`, `attachments`, `taskMode`, `relativeStartOffset`, `checklist`, `textDirection`, `location`, and the reminder fields. Local API mode also accepts `idempotencyKey`.
+- The server refuses a call with `status`, `projectId`, `sectionId`, `areaId`, `viewSectionIds`, `cancelledAt`, `isFocusedToday`, or `quickAdd` and writes nothing.
+- The task always gets the status `inbox`.
+
+This works the same with the local database, the Local API, and Cloud. The backend token still has full write access, so keep it private. `--readonly` turns the option off.
+
 ### Read Tools
 
 - **`mindwtr_list_tasks`**: List tasks with filters (status, project, date range, search, `isFocusedToday` for today's focus, `view` for GTD availability).
@@ -567,10 +581,11 @@ Only `--write` is supported for write access (no alternate aliases).
 - **`mindwtr_list_people`**: List managed people records.
 - **`mindwtr_get_person`**: Get details of a specific person by ID.
 - **`mindwtr_get_task`**: Get details of a specific task by ID.
+- **`mindwtr_get_review_summary`**: From MCP 1.1.17, get a weekly review digest: tasks completed this week, overdue tasks, Waiting For tasks unchanged for more than 14 days, active projects with no next action or waiting task, and start and due dates from today through the next 6 days. `limit` caps the items per list (1 to 1000, default 200).
 
 ### Write Tools (Requires `--write`)
 
-Write tools work against both the local database and a self-hosted Cloud backend, with two Cloud-mode exceptions: person write tools and `mindwtr_restore_task` return a clear error in Cloud mode because the Cloud API has no endpoints for them yet.
+Write tools work against both the local database and a self-hosted Cloud backend, with two Cloud-mode exceptions: person write tools and `mindwtr_restore_task` return a clear error in Cloud mode because the Cloud API has no endpoints for them yet. From MCP 1.1.17, Cloud mode does not list these tools.
 
 mindwtr-mcp allows an existing network-share link to be kept or renamed when updating a task or project. Keep its URI exactly unchanged and reuse its attachment ID, or omit the ID to match by URI. The link must still be live on that same item. MCP continues to reject new network-share links, changed network-share URIs, and restoration of deleted network-share links.
 
@@ -616,6 +631,7 @@ Use this matrix when deciding whether to run the server in read-only mode or wit
 | `mindwtr_list_people`   | Person rows          | None                | Allowed        | Allowed        |
 | `mindwtr_get_person`    | Single person by ID  | None                | Allowed        | Allowed        |
 | `mindwtr_get_task`      | Single task by ID    | None                | Allowed        | Allowed        |
+| `mindwtr_get_review_summary` | Tasks and projects | None | Allowed | Allowed |
 | `mindwtr_add_task`      | Task table           | Insert              | Denied         | Allowed        |
 | `mindwtr_update_task`   | Task table           | Update              | Denied         | Allowed        |
 | `mindwtr_complete_task` | Task table           | Update status       | Denied         | Allowed        |
@@ -646,9 +662,10 @@ Practical guidance:
 
 ### 1) Guided Weekly Review
 
-1. `mindwtr_list_tasks` with `status: "waiting"` and `status: "someday"`.
-2. Summarize stalled items by project.
-3. For selected items, call `mindwtr_update_task` to set `reviewAt`.
+1. `mindwtr_get_review_summary` for the weekly digest (MCP 1.1.17 and later).
+2. `mindwtr_list_tasks` with `status: "waiting"` and `status: "someday"`.
+3. Summarize stalled items by project.
+4. For selected items, call `mindwtr_update_task` to set `reviewAt`.
 
 ### 2) Inbox Triage Session
 

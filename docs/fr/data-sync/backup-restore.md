@@ -21,6 +21,22 @@ La restauration reste ainsi simple et prévisible. Il ne s’agit pas d’une fu
 2. Dans **Sauvegarde**, choisissez **Exporter une sauvegarde**.
 3. Enregistrez le fichier JSON à l’emplacement voulu.
 
+Si le fichier de base de données sur l’ordinateur est endommagé, l’application pour ordinateur ne peut pas enregistrer les modifications. Elle affiche un message qui reste à l’écran et propose **Exporter une sauvegarde**. Exportez une sauvegarde avant de fermer Mindwtr. La sauvegarde contient la dernière copie que l’application a pu lire.
+
+À partir de v1.4.1, l’application vous avertit aussi quand elle n’a pu lire aucune de vos tâches. La liste est alors vide et il n’y a rien à exporter. N’ajoutez pas de tâches. Suivez les étapes ci-dessous.
+
+Certaines versions placent le dossier de données ailleurs. La version du Mac App Store utilise `~/Library/Containers/tech.dongdongbh.mindwtr/Data/Library/Application Support/mindwtr/data/`. La version Snap utilise `~/snap/mindwtr/current/.local/share/mindwtr/`. La version portable pour Windows utilise `profile\data\` à côté de `mindwtr.exe`. Si vous utilisez un autre espace de travail que celui par défaut, ses fichiers se trouvent dans `workspaces/<id>/`, à l’intérieur du dossier de données.
+
+::: warning
+Suivez ces étapes uniquement avec v1.4.1 ou une version ultérieure. Dans les versions antérieures, un démarrage sans la base de données peut supprimer vos tâches synchronisées sur tous vos appareils. Si votre version est plus ancienne, mettez d’abord Mindwtr à jour.
+:::
+
+1. Quittez Mindwtr. S’il continue à fonctionner dans la zone de notification, quittez-le à cet endroit.
+2. Ouvrez le [dossier de données](/fr/start/desktop-installation#emplacement-des-donnees). Déplacez `data.json` et tous les fichiers dont le nom commence par `mindwtr.db` dans un nouveau dossier sur votre bureau. Laissez les autres fichiers et dossiers à leur place. Conservez les fichiers déplacés jusqu’au retour de vos tâches.
+3. Relancez Mindwtr. La liste est vide.
+4. Si vous utilisez la synchronisation, attendez qu’elle se termine. Dans **Paramètres → Synchronisation**, **Dernière synchronisation** affiche alors une nouvelle heure et **Synchronisation terminée**. Si vous voyez **La synchronisation a échoué**, réglez d’abord ce problème, puis choisissez **Synchroniser maintenant**. Si vos tâches sont revenues, vous avez terminé. Dans ce cas, ne restaurez ni snapshot ni sauvegarde : une restauration supprime les tâches plus récentes sur tous vos appareils.
+5. Si vos tâches ne reviennent pas, et seulement dans ce cas, restaurez un snapshot (**Paramètres → Synchronisation → Snapshots de récupération**) ou une sauvegarde (**Paramètres → Données → Restaurer une sauvegarde**).
+
 ### Mobile
 
 1. Ouvrez **Paramètres → Données**.

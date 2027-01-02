@@ -8,15 +8,15 @@ La aplicación móvil Mindwtr ofrece el flujo de trabajo GTD guiado completo en 
 
 ## Descripción general
 
-La aplicación móvil usa pestañas inferiores para los flujos principales y una página Menú para las vistas adicionales.
+En un teléfono, la aplicación móvil usa pestañas inferiores para los flujos principales y una página Menú para las vistas adicionales.
 
-En Android, la navegación se adapta al espacio disponible en la ventana: las ventanas amplias usan una barra lateral, mientras que las estrechas o de poca altura mantienen la navegación compacta. El editor de tareas y la captura rápida se ajustan a una zona utilizable cuando Android informa de una bisagra que separa u obstruye la pantalla. No hay que activar ningún modo para dispositivos plegables. Estos diseños se han comprobado en emuladores; aún falta confirmarlos en dispositivos Galaxy Z Fold y Z Flip físicos.
+En un iPad, un iPhone Duo, una tableta Android o un dispositivo plegable desplegado, la navegación pasa a un lado y la tarea abierta se muestra junto a la lista. Consulta [Pantallas grandes](#large-screens). No hay que activar ningún modo para tabletas ni dispositivos plegables.
 
 ---
 
 ## Patrones de interacción
 
-- **Toca** para abrir una tarea. Se abre en una sola pantalla donde puedes leerla y editarla.
+- **Toca** para abrir una tarea. Se abre en una sola pantalla donde puedes leerla y editarla. En una pantalla grande se abre junto a la lista.
 - **Desliza** para realizar acciones rápidas (consulta la sección Gestos de deslizamiento más abajo).
 - La **hoja para compartir** añade elementos directamente a tu Bandeja de entrada.
 
@@ -66,6 +66,26 @@ En **Terminadas**, ordena por **Fecha de finalización** para mostrar primero la
 Abre **Papelera** y toca **Seleccionar** para gestionar varias tareas y proyectos eliminados. Toca **Seleccionar todo** o elige elementos y después restáuralos o elimínalos permanentemente en un solo paso. La eliminación permanente siempre pide confirmación. Los elementos que quedan en la Papelera se eliminan definitivamente a los 90 días.
 
 ---
+
+## Pantallas grandes {#large-screens}
+
+El tamaño de la ventana de la aplicación decide el diseño, no el dispositivo. Una ventana pequeña junto a otra aplicación usa el diseño de teléfono. Un iPhone distinto del iPhone Duo usa siempre el diseño de teléfono.
+
+En una ventana más grande ves más contenido a la vez:
+
+- **Navegación:** Una barra lateral con iconos sustituye a las pestañas inferiores. En una ventana muy ancha, como una tableta grande en horizontal, una barra lateral con nombres sustituye a los iconos. También incluye las pantallas de la pestaña **Menú**. El botón situado en la parte superior de la barra lateral la oculta, y ese mismo botón encima de los iconos la vuelve a mostrar. El dispositivo recuerda tu elección.
+- **iPhone Duo:** Plegado, o desplegado en horizontal, muestra los iconos a un lado. Desplegado y sujeto en vertical, mantiene las pestañas inferiores, y la tarea sigue abriéndose junto a la lista.
+- **Android con ratón o panel táctil, o en modo de escritorio:** Los iconos se sitúan en la parte superior de la barra de iconos. En una tableta táctil se sitúan abajo, cerca del pulgar.
+- **Lista y tarea:** En pantallas de lista como Bandeja de entrada, Foco y Proyectos, la lista permanece en pantalla y la tarea abierta se muestra a su lado. La lista resalta esa tarea. Si la ventana es demasiado estrecha o el tamaño del texto es grande, la tarea cubre la lista, como en un teléfono.
+- **Los cambios se guardan primero:** Cuando tocas otra tarea, usas una acción en la lista o cambias de pantalla, Mindwtr guarda primero la tarea abierta. Si no puede guardarla, la tarea sigue abierta y muestra el error. **Guardar** mantiene la tarea abierta junto a la lista. **Cerrar** la cierra, y pregunta antes si tienes cambios sin guardar.
+- **Calendario, Tablero y Ajustes:** Usan todo el ancho. Si abres una tarea y hay espacio, se muestra a su lado. En la vista mensual del Calendario, el panel del día sigue abriéndose debajo del mes. El Tablero muestra sus columnas una al lado de otra. En este diseño, las tarjetas no tienen acciones al deslizar.
+- **Procesar Bandeja de entrada y las revisiones:** Permanecen en una sola columna en el centro, y la navegación sigue visible.
+- **Plegar, desplegar o girar:** La tarea abierta, el texto que has escrito y tu posición en la lista se conservan. Si la ventana se vuelve estrecha, la tarea abierta queda delante. Ciérrala para ver la lista.
+- **Medio abierto:** La navegación, los diálogos y los mensajes quedan fuera del pliegue. Cuando sujetas el dispositivo medio abierto como un libro, la lista queda en una mitad y la tarea en la otra.
+
+Con un teclado físico, las teclas Arriba y Abajo recorren la lista, Intro abre la tarea y Escape la cierra.
+
+Estos diseños se comprobaron en simuladores y emuladores. Aún faltan pruebas en un iPhone Duo, un iPad, un Galaxy Z Fold y una tableta Android reales. Si algo se ve mal en tu dispositivo, por favor, [abre una incidencia](https://github.com/dongdongbh/Mindwtr/issues/new/choose).
 
 ## Referencia
 
@@ -579,16 +599,19 @@ Revisa tus tareas y actualiza su estado.
 
 Una tarea se abre en una sola pantalla que la muestra y te deja editarla en el mismo sitio. Ya no hay pestañas separadas de Vista previa y Editar.
 
-- Arriba ves el título, las notas, **Estado** con **Marcar como completada**, cada campo que tiene valor y la lista de verificación.
+- La parte superior de la pantalla muestra un círculo, el título y la estrella de **Foco**. Una línea debajo del título muestra el estado y el proyecto. A continuación aparecen las notas, cada campo que tiene valor y la lista de verificación.
+- Toca el estado para cambiarlo. Toca el proyecto para mover la tarea. Una tarea sin proyecto muestra ahí **+ Destino**.
 - Los campos vacíos quedan plegados en **Más campos**, que indica cuántos contiene. Tócalo para abrirlos o cerrarlos. El teléfono recuerda tu elección. Una tarea abierta desde la bandeja de entrada o desde la revisión siempre empieza con **Más campos** abierto.
-- Mantén pulsada la fila del proyecto, o una ficha de contexto o etiqueta seleccionada, para abrir ese proyecto, contexto o etiqueta.
-- Toca **+ Añadir elemento** bajo la lista de verificación y escribe para añadir un elemento. El teclado sigue abierto para el siguiente. Toca el lápiz junto a **Lista de verificación** para renombrar, reordenar o eliminar elementos.
+- Mantén pulsado el proyecto debajo del título, o un contexto o una etiqueta seleccionados, para abrirlo.
+- Toca **+ Añadir elemento** bajo la lista de verificación y escribe para añadir un elemento. El teclado sigue abierto para el siguiente. Toca el lápiz junto a **Lista de verificación** para renombrar, reordenar o eliminar elementos. **Añadir elemento a la lista de verificación…** en el menú **…** también inicia un elemento.
 - **Guardar** aparece cuando cambias algo. **Cerrar** en una tarea con cambios pregunta si quieres guardarlos o descartarlos.
 - Una tarea de solo lectura se abre en una vista solo de lectura.
 
-Toca **Marcar como completada** para guardar los cambios actuales y completar la tarea, incluidos los cambios pendientes en la lista de verificación. La pantalla se cierra cuando se ha guardado correctamente; si falla, conserva el borrador para que puedas reintentarlo. La acción no está disponible para material de referencia ni para tareas terminadas o de solo lectura.
+Toca el círculo situado antes del título para guardar los cambios actuales y completar la tarea. Esto incluye los cambios pendientes en la lista de verificación. La pantalla se cierra cuando el guardado se completa, y durante unos segundos aparece un mensaje con **Deshacer**. **Deshacer** restaura la tarea y elimina la siguiente copia de una tarea recurrente. Si el guardado falla, la pantalla conserva el borrador para que puedas reintentarlo. Las referencias y las tareas terminadas o de solo lectura no tienen círculo. El círculo también se oculta cuando **Estado** está oculto en el diseño del editor de tareas.
 
-La pantalla de tarea empieza mostrando lo mínimo. Los campos sin valor esperan en **Más campos**.
+En iPhone y iPad, los campos de un solo valor (Sección, fechas, Repetir, Prioridad, Energía, Estimación y Persona) aparecen en filas compactas de una línea. Toca una fila para abrir un pequeño menú o un panel inferior.
+
+En Android, los contextos y las etiquetas se muestran como fichas debajo del título. Toca **+** para añadir uno, o **Añadir contextos o etiquetas** cuando la tarea no tenga ninguno. La fila siguiente muestra las fechas de inicio, vencimiento y revisión y la repetición como fichas. Toca **+**, o **Planificación** si no hay ninguna configurada, para editarlas todas en un mismo panel. Si se ha definido una estimación de tiempo, un nivel de energía o una prioridad, también se muestra como ficha. Toca una ficha para cambiar su valor. Sección y Persona permanecen en filas de una línea.
 
 Toca la estrella de **Foco** en el editor móvil para incluir o quitar una tarea del Foco de hoy. El cambio se aplica al tocar **Guardar**; si sales sin guardar, se descarta. Si la tarea tiene una fecha de inicio futura, la estrella la reserva para ese día sin ocupar una plaza de Foco hoy. Una fecha de vencimiento por sí sola no la aplaza.
 
@@ -733,6 +756,8 @@ Abre Proyectos desde **Menú → Proyectos**.
 - Completa el proyecto desde **Acciones** en los detalles del proyecto; las tareas restantes se completan con él, el proyecto pasa a la sección **Completados** al final de la lista de proyectos y **Reactivar** lo deshace
 - Duplica el proyecto: desliza su fila hacia la derecha en la lista de proyectos, o usa **Duplicar** en la ficha de detalle, para copiar sus secciones y tareas en una copia nueva (consulta [Listas reutilizables](/es/use/reusable-lists))
 
+A partir de v1.4.1, **Ajustes → GTD → Las tareas nuevas de un proyecto empiezan como** define el estado de una tarea que añades dentro de un proyecto: **Siguiente** (predeterminado) o **Algún día/Tal vez**. Un estado que escribes, como `/waiting`, siempre tiene prioridad. Si eliges Algún día/Tal vez, una tarea con estrella, fecha de inicio o fecha de vencimiento empieza igualmente como Siguiente, también cuando Mindwtr lee la fecha en tu texto. Con solo una fecha de revisión, se queda en Algún día/Tal vez. Las tareas existentes no cambian, y la elección se sincroniza con tus otros dispositivos.
+
 A partir de v1.4.0, **Convertir en proyecto** en el menú **⋯** de una sección convierte esa sección en un proyecto propio. El proyecto nuevo toma el nombre y las notas de la sección, además del área y el estado del proyecto original. Es Secuencial si la sección era secuencial, y Paralelo en caso contrario. Todas las tareas no eliminadas de la sección pasan al proyecto nuevo en el mismo orden, y la sección se elimina. Un aviso muestra el nombre del proyecto nuevo y el número de tareas, con **Deshacer**. El proyecto original debe estar activo.
 
 El campo **Sección del proyecto** del editor asigna una tarea a una de las secciones de su proyecto actual. Solo importa cuando la tarea pertenece a un proyecto con secciones; de lo contrario, déjalo vacío.
@@ -760,9 +785,9 @@ Gestiona tareas rápidamente mediante gestos:
 | **A la derecha** | **Hecho**, **Enfoque** (o **Quitar de la lista de enfoque**) |
 | **A la izquierda** | **Organizar** (estado y destino), **Fechas…** (inicio y vencimiento), **Eliminar** |
 
-Desliza y luego toca un botón. Hecho completa la tarea, también en la bandeja de entrada. Enfoque en una tarea de la bandeja de entrada la pasa a Siguiente y la marca en un solo paso, o la deja igual si Foco está lleno. Una tarea terminada muestra **Restaurar a la bandeja de entrada** en lugar de Hecho y Enfoque. Los lectores de pantalla ofrecen las mismas acciones en el menú de acciones de la fila.
+Desliza y luego toca un botón. Hecho completa la tarea, también en la bandeja de entrada. Enfoque en una tarea de la bandeja de entrada la pasa a Siguiente y la marca en un solo paso, o la deja igual si Foco está lleno. En Foco y en el paso de Foco de la Revisión diaria, deslizar a la derecha muestra solo Hecho, porque la estrella de la fila ya añade o quita Foco. Una tarea terminada muestra **Restaurar a la bandeja de entrada** en lugar de Hecho y Enfoque. Los lectores de pantalla ofrecen las mismas acciones en el menú de acciones de la fila.
 
-Completar una tarea registra la hora actual. Si en realidad terminaste antes, mantén pulsado cualquier control **Terminada** para elegir la hora real: el botón Terminada que aparece al deslizar, la opción Terminada del menú de estado o **Marcar como completada** en la pantalla de tarea. También puedes tocar la marca de tiempo **Completada** de una tarea terminada o archivada para corregirla después.
+Completar una tarea registra la hora actual. Si terminaste antes, elige en su lugar la hora real de finalización. En iPhone y iPad, toca el estado en la fila de una tarea o en la pantalla de tarea y elige **Fecha de finalización**. En Android, mantén pulsado el botón **Hecho** que aparece al deslizar, la opción **Hecho** del menú de estado de una fila de tarea o el círculo de la pantalla de tarea. También puedes tocar la marca de tiempo **Completada** de una tarea terminada o archivada para corregirla después.
 
 En el diálogo de finalización, toca la fecha o la hora para cambiarla. Se conserva la duración que ya hayas introducido.
 
@@ -895,7 +920,7 @@ Toca **Permitir** para abrir la pantalla de permisos de Android para Mindwtr. Ta
 - **Apariencia**: Sistema, Clara, Oscura, Material 3 (Claro), Material 3 (Oscuro), E-Ink, Nord, Catppuccin Macchiato, Dracula, Gruvbox Light, Gruvbox Dark, Sepia u OLED / Medianoche. Elige **Sistema (Claro / OLED Oscuro)** para usar el tema claro normal en modo claro y OLED en modo oscuro. **OLED / Medianoche** permanece negro en ambos modos.
 - **Idioma**: inglés, chino (simplificado), chino (tradicional), hindi, español, árabe, francés, portugués (Brasil), ruso, alemán, japonés, persa, vietnamita, turco, coreano, italiano, polaco, neerlandés, checo, sueco, danés, húngaro, ucraniano
 - **Formato de fecha**: En iOS, **Sistema** usa las preferencias de fecha corta gregoriana compatibles del dispositivo. Tras cambiarlas, vuelve a Mindwtr para actualizar las fechas y la vista previa de Ajustes. Un formato elegido explícitamente tiene prioridad; los patrones no compatibles usan el formato regional.
-- **Bloqueo de la app**: pide el bloqueo del dispositivo (huella, rostro o código) al abrir Mindwtr o al volver a la app. Protege lo que muestra la app, no la base de datos del teléfono. Con el bloqueo activado, **Pedir desbloqueo** define cuánto tiempo puede estar Mindwtr en segundo plano antes de volver a pedirlo: **Inmediatamente** (predeterminado), **Después de 1 minuto**, **Después de 5 minutos** o **Después de 15 minutos**. Si abres Mindwtr después de cerrarlo, siempre lo pide. Este ajuste se queda en este teléfono. No se sincroniza, y restaurar una copia de seguridad no lo cambia.
+- **Bloqueo de la app**: pide el bloqueo del dispositivo (huella, rostro o código) al abrir Mindwtr o al volver a la app. Protege lo que muestra la app, no la base de datos del teléfono. Con el bloqueo activado, **Pedir desbloqueo** define cuánto tiempo puede estar Mindwtr en segundo plano antes de volver a pedirlo: **Inmediatamente** (predeterminado), **Después de 1 minuto**, **Después de 5 minutos** o **Después de 15 minutos**. Si abres Mindwtr después de cerrarlo, siempre lo pide. Este ajuste se queda en este teléfono. No se sincroniza, y restaurar una copia de seguridad no lo cambia. El bloqueo de la app no oculta los recordatorios: pueden mostrar el título y las notas de la tarea en la pantalla bloqueada. Para ocultar el texto en iPhone y iPad, abre **Ajustes → Notificaciones → Mindwtr → Previsualización** en los ajustes del sistema y elige cualquier opción excepto **Siempre**. En Android, oculta el contenido sensible en la pantalla bloqueada desde los ajustes de notificaciones del teléfono.
 
 ### Notificaciones
 
@@ -932,11 +957,13 @@ Personaliza cómo funciona Mindwtr en tu flujo GTD:
 - Los mismos ajustes compartidos pueden ocultar o mostrar el atajo de 2 minutos, la pregunta inicial por el proyecto, la sección de contextos/etiquetas, la sección de programación y la opción de referencia
 
 **Diseño del editor de tareas:**
-- Toca un campo para alternar su visibilidad. Los campos ocultos siguen apareciendo cuando tienen valores, excepto **Estado**, que permanece oculto. Ocultar Estado también oculta su botón en las filas de tareas.
+- Toca un campo para alternar su visibilidad. Los campos ocultos siguen apareciendo cuando tienen valores, excepto **Estado**, que permanece oculto. Ocultar Estado también oculta su botón en las filas de tareas y el círculo para completar en la pantalla de tarea.
+- El estado y el proyecto tienen un lugar fijo debajo del título. La lista los muestra arriba como **En el encabezado**. Puedes ocultarlos, pero no moverlos.
 - Mantén pulsada el asa de arrastre para reordenar campos
 - Mueve campos entre secciones como **Básico**, **Programación**, **Organización** y **Detalles**
 - Elige qué secciones plegables se abren de forma predeterminada
 - Los campos ocultos se pueden revelar con **Más campos** en la pantalla de tarea
+- **Ayuda del diseño del editor** en el menú **…** de la pantalla de tarea explica dónde cambiar este diseño.
 
 **Gestionar:**
 - Usa **Ajustes → Gestionar** para editar **Áreas**, **Personas**, **Contextos** y **Etiquetas** guardados

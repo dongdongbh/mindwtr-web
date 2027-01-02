@@ -25,8 +25,8 @@ Mindwtr 在 `core`、平台应用和集成接口之间采用分层测试策略�
 
 - 共享核心产包测试（`bun run test:native-bundle`）与宿主契约类型检查（`bun run typecheck:native-host`）
 - 原生 Android JVM 单元测试（`./gradlew :app:testDebugUnitTest`，位于 `apps/android-native/android`），在 CI 中构建并运行，另加 `apps/android-native/scripts/` 下的真机检查脚本
-- 原生 iOS Swift 包 JavaScriptCore/SQLite 测试与模拟器编译（`bash apps/ios-native/scripts/validate.sh`），在 macOS 机器上运行，不在 CI 中执行
-- 旧版 React Native（`apps/mobile`，冻结在 `1.3.x`）在 `bun run test` 中保留现有单元测试，直至 `apps/mobile` 退役
+- 原生 iOS Swift 包测试（JavaScriptCore 与 SQLite）与模拟器编译。当向 `main` 的推送或拉取请求更改了 iOS 代码或共享核心时，CI 会在托管的 macOS 运行器上运行这两项：`native-platform-ci.yml` 编译应用，`ios-unit.yml` 运行 Swift 测试。在 Mac 上，`bash apps/ios-native/scripts/validate.sh` 会运行这两项
+- 旧版 React Native（`apps/mobile`，冻结在 `1.3.x`）保留其单元测试，但 `bun run test` 和 CI 不再运行整套测试。请使用 `bun run --filter mobile test` 运行
 
 ## 云端（`apps/cloud`）
 
@@ -45,7 +45,7 @@ Mindwtr 在 `core`、平台应用和集成接口之间采用分层测试策略�
 
 - `packages/core` 的自动化覆盖最强，应继续作为防止数据完整性回归的第一道防线。
 - 桌面端对关键视图有良好的组件覆盖，但并非每条交互路径都有端到端测试。
-- CI 会构建原生 Android 并运行其 JVM 和核心产包测试，而原生 iOS 构建和测试目前在 macOS 机器上运行。无障碍、手势、就地升级和操作系统集成路径仍需真机检查。
+- CI 会构建两个原生应用，并运行 Android JVM 测试、iOS Swift 测试和核心产包测试。iOS UI 测试（XCUITest）不在 CI 中运行。无障碍、手势、就地升级和操作系统集成路径仍需真机检查。
 - 云端和 MCP 服务器测试覆盖核心处理程序与验证路径，但尚未模拟所有生产并发或部署边界情况。
 
 ## 优先测试什么

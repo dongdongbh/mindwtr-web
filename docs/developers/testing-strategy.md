@@ -25,8 +25,8 @@ Mindwtr uses a layered testing strategy across `core`, platform apps, and integr
 
 - Shared core-bundle tests (`bun run test:native-bundle`) and host-contract typechecks (`bun run typecheck:native-host`)
 - Native Android JVM unit tests (`./gradlew :app:testDebugUnitTest` in `apps/android-native/android`), built and run in CI, plus physical-device check scripts under `apps/android-native/scripts/`
-- Native iOS Swift package JavaScriptCore/SQLite tests and simulator compilation (`bash apps/ios-native/scripts/validate.sh`), run on macOS machines rather than in CI
-- Legacy React Native (`apps/mobile`, frozen at `1.3.x`) keeps its existing unit tests in `bun run test` until `apps/mobile` is retired
+- Native iOS Swift package tests (JavaScriptCore and SQLite) and simulator compilation. CI runs both on hosted macOS runners when a push to `main` or a pull request changes iOS code or the shared core: `native-platform-ci.yml` compiles the app, and `ios-unit.yml` runs the Swift tests. On a Mac, `bash apps/ios-native/scripts/validate.sh` runs both
+- Legacy React Native (`apps/mobile`, frozen at `1.3.x`) keeps its unit tests, but `bun run test` and CI no longer run the whole suite. Run it with `bun run --filter mobile test`
 
 ## Cloud (`apps/cloud`)
 
@@ -45,7 +45,7 @@ Mindwtr uses a layered testing strategy across `core`, platform apps, and integr
 
 - `packages/core` has the strongest automated coverage and should remain the first line of defense for data integrity regressions.
 - Desktop has good component coverage in critical views, but not every interaction path is covered end-to-end.
-- CI builds native Android and runs its JVM and core-bundle tests, while native iOS builds and tests currently run on macOS machines. Accessibility, gestures, in-place upgrades, and OS integration paths still need physical-device checks.
+- CI builds both native apps and runs the Android JVM tests, the iOS Swift tests, and the core-bundle tests. The iOS UI tests (XCUITest) do not run in CI. Accessibility, gestures, in-place upgrades, and OS integration paths still need physical-device checks.
 - Cloud and MCP server tests cover core handlers and validation paths, but do not yet simulate every production concurrency or deployment edge case.
 
 ## What to Test First

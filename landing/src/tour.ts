@@ -48,7 +48,11 @@ export function initLoopTour(): void {
   }
 
   tabs.forEach((tab, i) => {
-    tab.addEventListener("click", () => go(i, false));
+    tab.addEventListener("click", () => {
+      go(i, false);
+      // A partially visible step in the mobile rail needs its full caption.
+      tab.scrollIntoView({ block: "nearest", inline: "nearest" });
+    });
     tab.addEventListener("keydown", (event) => {
       if (event.key === "ArrowRight" || event.key === "ArrowDown") {
         go(active + 1, true);

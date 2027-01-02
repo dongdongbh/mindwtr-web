@@ -214,7 +214,7 @@ Root Tabs + Stack Screens
 
 ### Legacy React Native App (`apps/mobile`)
 
-`apps/mobile` (React Native + Expo) is frozen at `1.3.x` (last release `1.3.9`). It never ships `1.4.x` and gets no new feature work; all new mobile work goes to `apps/ios-native` and `apps/android-native`. `apps/mobile` stays in the repository for now because the native apps still compile shared modules from `apps/mobile/modules` (`sync-file-lock`, `attachment-file-installer`, `cloudkit-sync`, `watch-connectivity`, `whisper-engine`, `android-widget`) and the iOS widget and Watch sources under `apps/mobile` (`widgets-ios`, `targets/watch`), the F-Droid and IzzyOnDroid build recipes still point at it until they switch to native, and parity test fixtures were captured from it. It will be removed once native mobile has been rolled out in full for at least 30 days and two native maintenance releases have shipped.
+`apps/mobile` (React Native + Expo) is frozen at `1.3.x` (last release `1.3.9`). It never ships `1.4.x` and gets no new feature work; all new mobile work goes to `apps/ios-native` and `apps/android-native`. `apps/mobile` stays in the repository for now because the native apps still compile shared modules from `apps/mobile/modules` (`sync-file-lock`, `attachment-file-installer`, `cloudkit-sync`, `watch-connectivity`, `whisper-engine`, `android-widget`) and the iOS widget and Watch sources under `apps/mobile` (`widgets-ios`, `targets/watch`), and parity test fixtures were captured from it. It will be removed once native mobile has been rolled out in full for at least 30 days and two native maintenance releases have shipped.
 
 ---
 

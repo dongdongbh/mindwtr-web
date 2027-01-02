@@ -131,6 +131,8 @@ Résultats en plusieurs étapes contenant des tâches liées.
 - **Terminer** : utilisez **Terminer** dans le menu **...** de l’en-tête du projet une fois le résultat atteint — les tâches restantes sont terminées avec lui, le projet passe dans la section **Terminés** en bas de la barre latérale, et **Réactiver** annule cette action
 - **Dupliquer** : faites un clic droit sur un projet dans la barre latérale, ou utilisez **Dupliquer** dans le menu **...** de l’en-tête du projet, pour copier tout le projet avec ses sections et ses tâches. La copie repart à zéro — voir [Listes réutilisables](/fr/use/reusable-lists)
 
+À partir de v1.4.1, **Paramètres → GTD → Statut des nouvelles tâches de projet** définit le statut d’une tâche que vous ajoutez dans un projet : **Prochaine action** (par défaut) ou **Un jour**. Un statut que vous saisissez, comme `/waiting`, est toujours prioritaire. Si vous choisissez Un jour, une tâche avec une étoile, une date de début ou une échéance commence quand même en Prochaine action, même lorsque Mindwtr lit la date dans votre texte. Avec seulement une date de revue, elle reste dans Un jour. Les tâches existantes ne changent pas, et votre choix est synchronisé avec vos autres appareils.
+
 À partir de v1.4.0, **Convertir en projet** dans le menu **⋯** d’une section transforme cette section en projet à part entière. Le nouveau projet reprend le nom et les notes de la section, ainsi que le domaine et le statut du projet d’origine. Il est Séquentiel si la section était séquentielle, et Parallèle dans le cas contraire. Toutes les tâches non supprimées de la section passent dans le nouveau projet dans le même ordre, et la section est supprimée. Une notification affiche le nom du nouveau projet et le nombre de tâches, avec **Annuler**. Le projet d’origine doit être actif.
 
 Le champ **Section du projet** de l’éditeur de tâche affecte une tâche à l’une des sections de son projet actuel. Il n’a de valeur utile qu’une fois la tâche rattachée à un projet comportant des sections.
@@ -203,9 +205,10 @@ Vue d’ensemble des tâches datées. Chaque tâche ayant des dates est représe
 
 Le filtre **Statut** permet de sélectionner plusieurs statuts. Au départ, il inclut Boîte de réception, Prochaine action, En attente et Un jour. **Terminé** inclut aussi les tâches terminées archivées, mais exclut les tâches annulées ; leurs projets terminés ou archivés restent visibles pour conserver le contexte.
 
-- Les tâches qui n’ont qu’une date de début, ou qu’une échéance, affichent un petit repère sur ce jour
-- Les tâches sans dates n’apparaissent pas ici
-- Un projet ayant une date de début ou une échéance reçoit sa propre barre pleine, plus épaisse que les barres de tâches, au-dessus de ses tâches, même avant que ces tâches aient leurs propres dates ; si une seule des deux est définie, la barre va jusqu’au début le plus tôt ou à l’échéance la plus tardive de ces tâches
+- Les tâches qui n’ont qu’une échéance s’affichent sous forme de losange ce jour-là, avec le titre à côté. Les tâches qui n’ont qu’une date de début affichent un petit repère rond
+- Les tâches sans dates n’apparaissent pas ici. Activez **Afficher les projets non planifiés** dans la barre d’outils pour lister aussi les projets actifs sans dates ; cliquez sur le nom d’un projet pour l’ouvrir et définir ses dates
+- Un projet ayant une date de début ou une échéance reçoit sa propre barre pleine, plus épaisse que les barres de tâches, au-dessus de ses tâches, même avant que ces tâches aient leurs propres dates ; si une seule des deux est définie, la barre va jusqu’au début le plus tôt ou à l’échéance la plus tardive de ces tâches ; un projet qui n’a qu’une échéance et aucune tâche datée s’affiche sous forme de losange
+- Cliquez sur la flèche devant le nom d’un projet pour replier ses tâches en une seule barre. **Tout réduire** et **Tout développer** dans la barre d’outils replient ou ouvrent tous les projets. Chaque appareil retient les projets repliés et **Afficher les projets non planifiés**
 - Une ligne verticale marque aujourd’hui ; la vue s’ouvre centrée dessus, se recentre quand vous changez de zoom, et le bouton **Aujourd’hui** y ramène
 - Trois niveaux de zoom — jour, semaine et mois — arbitrent entre détail et période
 

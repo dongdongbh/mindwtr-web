@@ -32,11 +32,11 @@ Für den letzten Montag bis Freitag eines Monats wählen Sie **Benutzerdefiniert
 
 ## Nur in bestimmten Monaten
 
-Auf dem Desktop kann eine tägliche, wöchentliche oder monatliche Wiederholung einen Teil des Jahres auslassen. Öffnen Sie die Wiederholungseinstellungen, aktivieren Sie **Nur in diesen Monaten** und wählen Sie die Monate. Wählen Sie zum Beispiel **Täglich** mit Januar für eine Aufgabe, die Sie jeden Tag im Januar erledigen, oder **Wöchentlich** am Samstag mit Juli für eine Sommeraufgabe. Der Monat des Aufgabendatums ist zuerst ausgewählt.
+Eine tägliche, wöchentliche oder monatliche Wiederholung kann einen Teil des Jahres auslassen. Öffnen Sie auf dem Desktop die Wiederholungseinstellungen und aktivieren Sie **Nur in diesen Monaten**. Öffnen Sie auf iPhone, iPad und Android die Wiederholungseinstellungen der Aufgabe, wählen Sie **Täglich**, **Wöchentlich** oder **Monatlich** und schalten Sie **Nur in diesen Monaten** ein. Wählen Sie dann die Monate. Wählen Sie zum Beispiel **Täglich** mit Januar für eine Aufgabe, die Sie jeden Tag im Januar erledigen, oder **Wöchentlich** am Samstag mit Juli für eine Sommeraufgabe. Der Monat des Aufgabendatums ist zuerst ausgewählt. Mindestens ein Monat muss ausgewählt bleiben. Um wieder in jedem Monat zu wiederholen, schalten Sie die Option aus.
 
 Mindwtr lässt die anderen Monate aus. Eine tägliche Aufgabe, die auf Januar begrenzt ist und die Sie am 31. Januar erledigen, kommt am 1. Januar des nächsten Jahres zurück. **Endet** beendet die Serie weiterhin an ihrem Datum oder nach ihrer Anzahl. Eine Wiederholung lässt sich noch nicht auf ungerade oder gerade Jahre begrenzen, etwa jeden Tag im Januar 2027, 2029 und 2031.
 
-Aktualisieren Sie jedes Gerät, bevor Sie diese Option nutzen. Mindwtr 1.4.0 und älter behalten die Monate bei den meisten Bearbeitungen, aber ihr monatlicher Dialog **Benutzerdefiniert** entfernt sie. Erledigt eines dieser Geräte die Aufgabe, wiederholt sich die nächste Aufgabe in jedem Monat. Die mobilen Apps zeigen die Begrenzung und behalten sie; Monate auf dem Handy auswählen kommt in einem späteren Update.
+Aktualisieren Sie jedes Gerät, bevor Sie diese Option nutzen. Mindwtr 1.4.0 und älter behalten die Monate bei den meisten Bearbeitungen, aber ihr monatlicher Dialog **Benutzerdefiniert** entfernt sie. Erledigt eines dieser Geräte die Aufgabe, wiederholt sich die nächste Aufgabe in jedem Monat.
 
 ## Kurze Monate und das Monatsende
 
@@ -64,6 +64,12 @@ Beispiele:
 - Pflanzen 3 Tage nach dem letzten Gießen erneut gießen.
 - Filter 2 Wochen nach dem Abschluss erneut reinigen.
 - 1 Monat nach der vorherigen Nachfrage erneut nachfragen.
+
+Legen Sie bei einer neuen Aufgabe das Datum fest, an dem Sie sie zum ersten Mal erledigen möchten, und lassen Sie die Aufgabe offen. Sie müssen sie nicht als erledigt markieren, um die Wiederholung zu starten. Markieren Sie sie erst dann als erledigt, wenn Sie sie erledigt haben: Mindwtr zählt das Intervall ab diesem Tag. Beispiel: Eine Aufgabe, die sich alle 60 Tage wiederholt, hat ihr erstes Datum am 17. Januar. Schließen Sie sie an diesem Tag ab, folgt die nächste am 18. März. Schließen Sie sie am 20. Januar ab, folgt die nächste am 21. März. Schließen Sie sie vor ihrem Datum ab, zählt Mindwtr ab diesem Datum, und die nächste folgt weiterhin am 18. März.
+
+Das Startdatum ist der Tag, an dem die Aufgabe zum ersten Mal erscheint. Mindwtr zählt das Intervall nicht dazu. Haben Sie die Aufgabe schon einmal erledigt, zum Beispiel am 18. November, klicken Sie mit der rechten Maustaste auf die Abschlussschaltfläche (mobil: lange auf **Erledigt** drücken) und wählen Sie diesen Tag als Erledigungszeitpunkt. Die nächste Aufgabe beginnt dann am 17. Januar. Ein Datum ohne Uhrzeit löst nur dann eine Benachrichtigung aus, wenn Sie unter **Einstellungen → Benachrichtigungen → Starterinnerungen bei Datum ohne Uhrzeit** eine Uhrzeit festlegen.
+
+Auf Desktop, iPhone und iPad zeigen die Wiederholungseinstellungen auch eine Vorschau des nächsten Datums. Bei **Nach Abschluss wiederholen** zeigt die Vorschau das nächste Datum, das sich ergibt, wenn Sie die Aufgabe heute abschließen. Sobald das Datum der Aufgabe vorbei ist, rückt diese Vorschau jeden Tag um einen Tag weiter. Das Datum der Aufgabe selbst ändert sich nicht. Ab Version 1.4.2 heißt diese Vorschau **Bei Abschluss heute nächster Termin**.
 
 Wenn bei einer Wiederholung nach Abschluss zusätzlich Wochentage oder ein Monatstag gewählt sind, fällt die nächste Aufgabe auf den ersten passenden Tag in der letzten Woche (oder im letzten Monat) des Intervalls. Wenn Sie „alle 2 Wochen am Sonntag“ an einem Dienstag abschließen, erscheint die Aufgabe am übernächsten Sonntag erneut, nicht am kommenden Sonntag.
 

@@ -3,40 +3,26 @@ description: Mindwtr 的官方文档。这是一款免费、开源、本地优�
 layout: home
 hero:
   name: Mindwtr 文档
-  text: 为从容有序的 GTD 系统而写的可搜索文档
-  tagline: 安装 Mindwtr、掌握工作流程，并始终掌控自己的数据。
-  image:
-    src: /assets/brand/icon.png
-    alt: Mindwtr
-  actions:
-    - theme: brand
-      text: 开始使用
-      link: /zh-Hans/start/getting-started
-    - theme: alt
-      text: 数据与同步
-      link: /zh-Hans/data-sync/
-    - theme: alt
-      text: 观看视频
-      link: /zh-Hans/start/videos
+searchLabel: 搜索 Mindwtr 文档
 features:
-  - title: 从这里开始
-    details: 在桌面端或移动端安装 Mindwtr，记录第一项任务，并完成第一次回顾。
+  - title: 快速入门
+    details: 安装 Mindwtr，记录第一项任务。
     link: /zh-Hans/start/getting-started
-  - title: 使用 Mindwtr
-    details: 了解桌面端、移动端、Apple Watch、GTD 工作流程、情境、回顾、日历、附件和快捷键。
-    link: /zh-Hans/use/desktop
-  - title: 数据与同步
-    details: 了解本地数据、备份、同步算法、iCloud、Dropbox、WebDAV、诊断和自托管同步。
+  - title: 了解 GTD 工作流程
+    details: 把收集箱里的想法变成下一步行动，定期回顾项目。
+    link: /zh-Hans/use/gtd-workflow
+  - title: 设置同步
+    details: 选择 iCloud、Dropbox、WebDAV、文件夹或自己的服务器。
     link: /zh-Hans/data-sync/
-  - title: 导入与迁移
-    details: 从 TickTick、Todoist、DGT GTD、OmniFocus、文本、脚本、API 或其他系统迁移。
+  - title: 导入任务
+    details: 从 Todoist、TickTick、OmniFocus 等应用导入清单。
     link: /zh-Hans/import/
-  - title: 高级用户
-    details: 可选的 AI、Apple 快捷指令、本地 API、MCP、Obsidian、Web 应用、Docker 和自托管功能。
-    link: /zh-Hans/power-users/ai-assistant
-  - title: 开发者
-    details: 开发环境、架构、核心 API、云端 API、数据结构、测试、发布和贡献说明。
-    link: /zh-Hans/developers/developer-guide
+  - title: 备份与恢复
+    details: 保存任务副本，恢复数据。
+    link: /zh-Hans/data-sync/backup-restore
+  - title: 排查问题
+    details: 查找常见问题的解答。
+    link: /zh-Hans/start/faq
 ---
 
 > 本文档以英文为源文本。如果译文读起来不自然或含义有误，欢迎使用页面底部已本地化的“编辑此页面或改进翻译”链接，或提交 [GitHub issue](https://github.com/dongdongbh/mindwtr-web/issues)。

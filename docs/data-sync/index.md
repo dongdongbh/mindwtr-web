@@ -475,6 +475,7 @@ The same workflow applies. Avoid editing on multiple devices simultaneously to p
 ## Troubleshooting Checklist
 
 - **Confirm `data.json` exists** in your sync folder and is being updated.
+- **Read the setup message.** When you set up WebDAV, self-hosted Cloud, Dropbox, or File Sync and the location holds no data yet, Mindwtr says "No Mindwtr data was found here". This is normal on your first device. On a second device, check that the address, folder, or account is the same as on the first one. The message does not stop the setup.
 - **Wait for Syncthing to fully sync** before opening Mindwtr on the second device.
 - **Use “Sync” manually** in Settings if you want an immediate pull/push.
 - **Check for duplicate attachment folders** (`attachments (1)`, etc.) and merge them.
@@ -647,10 +648,15 @@ If you see unexpected data:
 
 ### Reset Sync
 
-To start fresh:
-1. Delete the sync folder contents
-2. Export from one device
-3. Import/sync on other devices
+Use these steps when a damaged sync folder cannot be repaired in another way. They are for a sync folder without sync encryption. Every device keeps its own full library, so you do not import anything.
+
+1. If sync still works, sync every device once.
+2. On each device, use **Export Backup** and keep the file outside the sync folder.
+3. Close Mindwtr on every device.
+4. Move `data.json` and `data.json.bak` out of the sync folder to a safe place. Leave the `attachments` folder where it is, because a backup does not contain the attached files.
+5. Open Mindwtr on the device with the most complete data and sync. When it has finished, do the same on the other devices, one at a time. Each device adds what only it has.
+
+Do not use **Restore Backup** for this. It replaces the data on that device, and the next sync can delete newer tasks on your other devices.
 
 ---
 

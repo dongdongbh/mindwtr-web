@@ -125,6 +125,8 @@ Setzen Sie in `docker/compose.yaml` (oder über eine Umgebungsvariable):
 MINDWTR_CLOUD_AUTH_TOKENS=your_token_here
 ```
 
+Verwenden Sie 20-512 Zeichen: Buchstaben, Ziffern oder `. _ ~ + / = -`. Ein einfaches Token darf kein `@` enthalten, weil der Server den Text nach `@` als Schlüssel eines vorhandenen Kontos liest. `openssl rand -hex 32` gibt ein Token aus, das immer funktioniert. Führen Sie nach einer Änderung des Tokens `docker compose up -d` aus. Ein bloßer Neustart behält den alten Wert.
+
 `MINDWTR_CLOUD_TOKEN` wird aus Gründen der Abwärtskompatibilität weiterhin akzeptiert, ist aber veraltet.
 
 Für ein dateibasiertes Docker Secret entfernen Sie `MINDWTR_CLOUD_AUTH_TOKENS` aus Ihrer `.env`-Datei, legen das Token in einer Host-Datei ab, die nur ihr Eigentümer lesen kann, und starten Compose mit dem Overlay `docker/compose.secrets.yaml`. `MINDWTR_CLOUD_AUTH_TOKENS_FILE_HOST` muss ein absoluter Pfad auf dem Host sein:
@@ -290,6 +292,8 @@ Das Projekt enthält einen GitHub-Actions-Workflow, der Images automatisch baut 
 - `ghcr.io/dongdongbh/mindwtr-app:latest`
 - `ghcr.io/dongdongbh/mindwtr-cloud:latest`
 
+Beide Images werden für `linux/amd64` und `linux/arm64` gebaut. Jedes Release erhält außerdem einen Tag mit seiner Versionsnummer. Ab Version 1.4.1 enthält das Cloud-Image `ghcr.io/dongdongbh/mindwtr-cloud:1.4.1` nur noch den Server. Es belegt auf der Festplatte etwa 190 MB statt 1,8 GB, und der Download umfasst etwa 61 MB statt 386 MB. Außerdem beendet es sich sauber in weniger als einer Sekunde, wenn Docker es stoppt. Ihre Compose-Datei, der Port und der Datenordner bleiben unverändert.
+
 Vorabversionen sind unter dem beweglichen Tag `beta` verfügbar, der immer auf die neueste Veröffentlichung (Release Candidate oder stabile Version) verweist, oder über eine feste Version, z. B. `ghcr.io/dongdongbh/mindwtr-app:1.2.0-rc.1`. `latest` bleibt stets bei der stabilen Version. Weitere Plattformen finden Sie unter [An den Beta-Kanälen teilnehmen](/de/start/beta-channels).
 
 Die Datei `docker/compose.yaml` ist standardmäßig für diese Images konfiguriert, sodass Sie die neueste Version einfach abrufen können, ohne lokal zu bauen.
@@ -299,4 +303,4 @@ Die Datei `docker/compose.yaml` ist standardmäßig für diese Images konfigurie
 ## Technische Hinweise
 
 - **PWA-Bereitstellung:** Die Web-App verwendet clientseitiges Rendering. Der Nginx-Container ist mit `try_files` so konfiguriert, dass alle Anfragen an `index.html` umgeleitet werden. Dadurch entstehen beim Neuladen einer Seite keine 404-Fehler.
-- **Basis-Image:** Der Build verwendet Bun (fest auf v1.3 gesetzt) und enthält die für `better-sqlite3` erforderlichen C++20-Flags.
+- **Basis-Image:** Der Build verwendet Bun in der in den Dockerfiles festgelegten Version (`1.4.5` auf `main`) und enthält die für `better-sqlite3` erforderlichen C++20-Flags.

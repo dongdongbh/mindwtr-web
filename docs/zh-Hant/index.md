@@ -3,40 +3,26 @@ description: Mindwtr 是一款免費、開放原始碼且在地優先的 GTD 與
 layout: home
 hero:
   name: Mindwtr 文件
-  text: 為從容實踐 GTD 而寫的可搜尋文件
-  tagline: 安裝 Mindwtr、熟悉工作流程，並讓資料始終由你掌控。
-  image:
-    src: /assets/brand/icon.png
-    alt: Mindwtr
-  actions:
-    - theme: brand
-      text: 開始使用
-      link: /zh-Hant/start/getting-started
-    - theme: alt
-      text: 資料與同步
-      link: /zh-Hant/data-sync/
-    - theme: alt
-      text: 觀看影片
-      link: /zh-Hant/start/videos
+searchLabel: 搜尋 Mindwtr 文件
 features:
-  - title: 從這裡開始
-    details: 在桌面或行動裝置安裝 Mindwtr，收集第一項任務，並完成第一次回顧。
+  - title: 快速入門
+    details: 安裝 Mindwtr，記錄第一項任務。
     link: /zh-Hant/start/getting-started
-  - title: 使用 Mindwtr
-    details: 認識桌面版、行動版、Apple Watch、GTD 工作流程、情境、回顧、行事曆、附件與快速鍵。
-    link: /zh-Hant/use/desktop
-  - title: 資料與同步
-    details: 瞭解本機資料、備份、同步演算法、iCloud、Dropbox、WebDAV、診斷與自行託管同步。
+  - title: 瞭解 GTD 工作流程
+    details: 把收件匣的想法變成下一步行動，定期回顧專案。
+    link: /zh-Hant/use/gtd-workflow
+  - title: 設定同步
+    details: 選擇 iCloud、Dropbox、WebDAV、資料夾或自己的伺服器。
     link: /zh-Hant/data-sync/
-  - title: 匯入與遷移
-    details: 從 TickTick、Todoist、DGT GTD、OmniFocus、文字、指令碼、API 或其他系統搬移資料。
+  - title: 匯入任務
+    details: 從 Todoist、TickTick、OmniFocus 等應用程式匯入清單。
     link: /zh-Hant/import/
-  - title: 進階使用者
-    details: 選用 AI、Apple 捷徑、本機 API、MCP、Obsidian、網頁版、Docker 與自行託管功能。
-    link: /zh-Hant/power-users/ai-assistant
-  - title: 開發者
-    details: 開發環境設定、架構、核心 API、雲端 API、結構描述、測試、發行與貢獻說明。
-    link: /zh-Hant/developers/developer-guide
+  - title: 備份與還原
+    details: 儲存任務副本，還原資料。
+    link: /zh-Hant/data-sync/backup-restore
+  - title: 疑難排解
+    details: 尋找常見問題的解答。
+    link: /zh-Hant/start/faq
 ---
 
 > 英文版是本文件的來源文字。若翻譯讀起來不自然，歡迎使用頁面底部在地化的「編輯本頁或改善翻譯」連結，或[提出 GitHub issue](https://github.com/dongdongbh/mindwtr-web/issues) 告訴我們。

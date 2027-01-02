@@ -49,7 +49,7 @@ cd apps/android-native/android
 
 ### Toutes les plateformes
 
-- [Bun](https://bun.sh/) — Gestionnaire de paquets et environnement d'exécution. Utilisez la version fixée dans `.bun-version` (actuellement 1.4.4) ou plus récente
+- [Bun](https://bun.sh/) — Gestionnaire de paquets et environnement d'exécution. Utilisez la version fixée dans `.bun-version` (actuellement 1.4.5) ou plus récente
 - [Node.js](https://nodejs.org/) — Environnement d'exécution JavaScript (pour certains outils). Version 20 ou plus récente ; `apps/mcp-server` est publié sur npm et déclare ce minimum
 - [Git](https://git-scm.com/) — Gestion de versions
 
@@ -155,9 +155,9 @@ L’[arborescence `mindwtr-web/docs`](https://github.com/dongdongbh/mindwtr-web/
 | `bun desktop:web:build` | Construire l'application web (PWA) |
 | `bun run test` | Exécuter les tests unitaires des espaces de travail |
 | `bun run test:native-bundle` | Exécuter les tests du bundle du noyau partagé pour les hôtes mobiles natifs |
-| `bun run typecheck` | Vérifier les types de tous les espaces de travail et des contrats d'hôte natifs |
+| `bun run typecheck` | Vérifier les types de core, des contrats d'hôte natifs, de cloud, de desktop et de MCP |
 | `bun run typecheck:native-host` | Vérifier les types TypeScript de l'hôte mobile natif (`tsconfig.host.json`) |
-| `bun run lint:all` | Analyser avec le linter les paquets core, cloud, desktop, mobile et MCP |
+| `bun run lint:all` | Analyser avec le linter les paquets core, cloud, desktop et MCP |
 | `bun run native:test` | Exécuter les tests Rust de l'application de bureau Tauri |
 | `bun run verify` | Exécuter la vérification des types, le linter, les tests, les tests Rust, la gouvernance et les contrôles de schéma |
 | `bun mindwtr:cli` | Exécuter l'outil CLI |
@@ -206,7 +206,7 @@ Exécutez ces commandes depuis la racine du dépôt sur un Mac avec Xcode instal
 
 ### Application React Native héritée (1.3.x, figée)
 
-`apps/mobile` (ainsi que les scripts racine `mobile:*` dans `package.json`) correspond à l'application React Native et Expo héritée. Elle est figée en version `1.3.x` (dernière publication `1.3.9`), ne publie jamais de version `1.4.x` et ne reçoit plus de nouvelles fonctionnalités. Toutes les nouvelles modifications mobiles sont effectuées dans `apps/ios-native` et `apps/android-native`. `apps/mobile` reste dans le dépôt pour le moment car les applications natives compilent encore des modules partagés depuis `apps/mobile/modules` (`sync-file-lock`, `attachment-file-installer`, `cloudkit-sync`, `watch-connectivity`, `whisper-engine`, `android-widget`) ainsi que les sources des widgets iOS et de l'application Watch situées sous `apps/mobile` (`widgets-ios`, `targets/watch`). Les recettes de build F-Droid et IzzyOnDroid pointent aussi encore vers ce dossier en attendant leur passage au natif, et les jeux de données des tests de parité en ont été extraits. Il sera supprimé une fois les applications mobiles natives déployées intégralement depuis au moins 30 jours et après la publication de deux versions correctives natives.
+`apps/mobile` (ainsi que les scripts racine `mobile:*` dans `package.json`) correspond à l'application React Native et Expo héritée. Elle est figée en version `1.3.x` (dernière publication `1.3.9`), ne publie jamais de version `1.4.x` et ne reçoit plus de nouvelles fonctionnalités. Toutes les nouvelles modifications mobiles sont effectuées dans `apps/ios-native` et `apps/android-native`. `apps/mobile` reste dans le dépôt pour le moment car les applications natives compilent encore des modules partagés depuis `apps/mobile/modules` (`sync-file-lock`, `attachment-file-installer`, `cloudkit-sync`, `watch-connectivity`, `whisper-engine`, `android-widget`) ainsi que les sources des widgets iOS et de l'application Watch situées sous `apps/mobile` (`widgets-ios`, `targets/watch`). Les jeux de données des tests de parité ont aussi été extraits de ce dossier. Il sera supprimé une fois les applications mobiles natives déployées intégralement depuis au moins 30 jours et après la publication de deux versions correctives natives.
 
 ---
 
@@ -326,7 +326,7 @@ MINDWTR_DIAGNOSTICS=1 ./src-tauri/target/release/mindwtr
 
 ### Builds de développement mobile natifs
 
-Depuis la version `1.4.0`, les clients mobiles sont des applications natives situées dans `apps/ios-native` et `apps/android-native`. Les builds de publication conservent l'identité d'application `tech.dongdongbh.mindwtr` afin que les mises à jour depuis `1.3.x` préservent les données et paramètres locaux. Les builds de développement locaux utilisent des identités isolées et des bases de données distinctes afin de ne jamais écraser une version installée depuis une boutique. La version `1.4.0` est actuellement en versions candidates (TestFlight sur iOS ; pistes de test Google Play et APK de préversion GitHub sur Android).
+Depuis la version `1.4.0`, les clients mobiles sont des applications natives situées dans `apps/ios-native` et `apps/android-native`. Les builds de publication conservent l'identité d'application `tech.dongdongbh.mindwtr` afin que les mises à jour depuis `1.3.x` préservent les données et paramètres locaux. Les builds de développement locaux utilisent des identités isolées et des bases de données distinctes afin de ne jamais écraser une version installée depuis une boutique.
 
 **iOS (`apps/ios-native`, macOS avec Xcode) :**
 
@@ -336,7 +336,7 @@ python3 apps/mobile/modules/whisper-engine/scripts/prepare_vendor.py node_module
 bash apps/ios-native/scripts/validate.sh
 ```
 
-`validate.sh` construit `Resources/core-host.js` et `Resources/label-keys.json`, exécute les tests JavaScriptCore et SQLite du paquet Swift et compile `apps/ios-native/MindwtrNative.xcodeproj` pour le simulateur. Les artefacts de build restent sous `apps/ios-native/.build/`. Les builds et tests iOS natifs s'exécutent sur des machines macOS, et non sur les runners CI Linux.
+`validate.sh` construit `Resources/core-host.js` et `Resources/label-keys.json`, exécute les tests JavaScriptCore et SQLite du paquet Swift et compile `apps/ios-native/MindwtrNative.xcodeproj` pour le simulateur. Les artefacts de build restent sous `apps/ios-native/.build/`. Les builds et tests iOS natifs nécessitent macOS ; la CI les exécute sur des runners macOS hébergés.
 
 **Android (`apps/android-native`) :**
 
@@ -520,7 +520,7 @@ bun desktop:web
 bun desktop:web:build
 ```
 
-Utilise localStorage pour le stockage des données et inclut une prise en charge hors ligne via un service worker.
+Utilise `localStorage` pour le stockage des données, déplace la bibliothèque vers `IndexedDB` lorsqu'un enregistrement dépasse le quota de `localStorage` et inclut une prise en charge hors ligne via un service worker.
 
 ---
 

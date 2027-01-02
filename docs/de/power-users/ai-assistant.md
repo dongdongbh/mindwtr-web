@@ -33,7 +33,7 @@ Eine Proxmox-VM ist optional. Wenn Sie später Serverzugriff benötigen, finden 
 
 - **Lokale Speicherung**: Ihre Aufgabendatenbank wird auf Ihrem Gerät gespeichert. Wenn Sie einen optionalen KI-Anbieter verwenden, werden die für die Anfrage benötigten Aufgabeninhalte an den gewählten Anbieter gesendet.
 - **Bei Bedarf**: Anfragen werden nur gesendet, wenn Sie KI-Aktionen verwenden oder Copilot-Vorschläge aktivieren. Beim Öffnen der KI-Einstellungen mit hinterlegtem Schlüssel wird außerdem die aktuelle Modellliste Ihres Anbieters abgefragt, damit die Modellauswahl aktuell bleibt — Aufgabendaten werden dabei nicht übertragen.
-- **Auf das Nötige beschränkt**: Der Assistent erhält nur die benötigten Aufgabendaten.
+- **Was eine Anfrage enthalten kann**: Titel, Notizen und Datumsangaben Ihrer Aufgabe, Titel, Status, Datumsangaben und IDs anderer Aufgaben und Projekte, die Namen aller Ihrer Kontexte und Tags sowie die Namen und IDs von Bereichen. Jede Anfrage enthält nur den Teil, den sie braucht. Die Durchsichtsanalyse sendet zum Beispiel bis zu 16 Aufgaben und Projekte, die sich seit mehr als 14 Tagen nicht geändert haben.
 
 ## Unterstützte Anbieter
 

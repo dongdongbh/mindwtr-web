@@ -13,7 +13,8 @@ Mindwtr sur ordinateur permet une utilisation centrée sur le clavier avec les p
 - Utilisez `a` pour ajouter une tâche lorsque Mindwtr a le focus. La touche tient compte du contexte : dans un projet, la boîte de dialogue d’ajout s’ouvre avec ce projet déjà sélectionné, et dans les vues dotées d’un champ d’ajout intégré, c’est ce champ qui reçoit le focus.
 - Utilisez `j` et `k` pour déplacer la sélection, puis `Enter` pour ouvrir la tâche sélectionnée.
 - Dans Projets, utilisez → depuis la barre latérale principale pour accéder à la liste des projets, ↑/↓ pour choisir un projet, puis → pour accéder à ses tâches. En mode Vim, utilisez `l`, `j`/`k`, puis `l`. Utilisez ← ou `h` pour revenir des tâches à la liste des projets, puis à nouveau pour revenir à la barre latérale principale. Tab permet aussi d’atteindre les projets, même dans une fenêtre étroite.
-- En mode Standard, utilisez `e` pour terminer, `x` pour sélectionner des tâches en vue d’actions groupées, `S` pour ajouter ou retirer la tâche sélectionnée du focus du jour, `F2` pour la renommer, `Shift+Enter` pour modifier, `#` pour supprimer et `z` pour annuler.
+- En mode Standard, utilisez `e` pour terminer, `x` pour sélectionner des tâches en vue d’actions groupées, `F2` pour la renommer, `Shift+Enter` pour modifier, `#` pour supprimer et `z` pour annuler.
+- Dans tous les modes, utilisez `S` (Shift+S) pour ajouter la tâche sélectionnée au focus du jour ou l’en retirer.
 - En mode Vim, utilisez `e` pour modifier, `x` pour basculer l’état terminé et `dd` pour supprimer.
 - `yy` copie le titre de la tâche sélectionnée ; `yi` copie son titre et sa description en texte brut. Sans description, `yi` copie uniquement le titre. Ces raccourcis fonctionnent en mode Vim, hors des champs de texte et des boîtes de dialogue.
 - Utilisez `Ctrl+Z` ou `Cmd+Z` pour annuler la dernière tâche terminée ou supprimée, quel que soit le préréglage.

@@ -25,8 +25,8 @@ Mindwtr verwendet eine mehrschichtige Teststrategie für `core`, Plattform-Apps 
 
 - Gemeinsame Core-Bundle-Tests (`bun run test:native-bundle`) und Typprüfungen für den Host-Vertrag (`bun run typecheck:native-host`)
 - Native Android-JVM-Unit-Tests (`./gradlew :app:testDebugUnitTest` in `apps/android-native/android`), die in der CI gebaut und ausgeführt werden, sowie Prüfskripte für physische Geräte unter `apps/android-native/scripts/`
-- Swift-Pakettests für JavaScriptCore/SQLite und Simulator-Kompilierung für natives iOS (`bash apps/ios-native/scripts/validate.sh`), ausgeführt auf macOS-Rechnern statt in der CI
-- Die React-Native-Legacy-App (`apps/mobile`, eingefroren bei `1.3.x`) behält ihre bestehenden Unit-Tests in `bun run test`, bis `apps/mobile` außer Betrieb genommen wird
+- Swift-Pakettests für natives iOS (JavaScriptCore und SQLite) und Simulator-Kompilierung. Die CI führt beides auf gehosteten macOS-Runnern aus, wenn ein Push auf `main` oder ein Pull Request iOS-Code oder den gemeinsamen Core ändert: `native-platform-ci.yml` kompiliert die App und `ios-unit.yml` führt die Swift-Tests aus. Auf einem Mac führt `bash apps/ios-native/scripts/validate.sh` beides aus
+- Die React-Native-Legacy-App (`apps/mobile`, eingefroren bei `1.3.x`) behält ihre Unit-Tests, aber `bun run test` und die CI führen nicht mehr die gesamte Suite aus. Führen Sie sie mit `bun run --filter mobile test` aus
 
 ## Cloud (`apps/cloud`)
 
@@ -45,7 +45,7 @@ Mindwtr verwendet eine mehrschichtige Teststrategie für `core`, Plattform-Apps 
 
 - `packages/core` verfügt über die stärkste automatisierte Abdeckung und sollte bei Regressionen der Datenintegrität die erste Verteidigungslinie bleiben.
 - Der Desktop hat eine gute Komponentenabdeckung in kritischen Ansichten, aber nicht jeder Interaktionspfad wird End-to-End abgedeckt.
-- Die CI baut die native Android-App und führt deren JVM- und Core-Bundle-Tests aus, während Builds und Tests für natives iOS derzeit auf macOS-Rechnern laufen. Barrierefreiheit, Gesten, direkte Updates bestehender Installationen und Integrationspfade des Betriebssystems erfordern weiterhin Prüfungen auf physischen Geräten.
+- Die CI baut beide nativen Apps und führt die Android-JVM-Tests, die iOS-Swift-Tests und die Core-Bundle-Tests aus. Die iOS-UI-Tests (XCUITest) laufen nicht in der CI. Barrierefreiheit, Gesten, direkte Updates bestehender Installationen und Integrationspfade des Betriebssystems erfordern weiterhin Prüfungen auf physischen Geräten.
 - Cloud- und MCP-Server-Tests decken die zentralen Handler und Validierungspfade ab, simulieren aber noch nicht jeden Grenzfall bei Parallelität oder Bereitstellung in der Produktion.
 
 ## Was zuerst getestet werden sollte

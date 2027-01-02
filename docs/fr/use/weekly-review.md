@@ -119,7 +119,7 @@ Examinez chaque élément de la boîte de réception :
 - Affichez les projets avec ou sans prochaines actions
 - Ajoutez les prochaines actions manquantes. L’invite Ajouter une tâche accepte toute la [syntaxe d’ajout rapide](/fr/use/desktop#syntaxe-d-ajout-rapide) (`@context`, `#tag`, `%person`, `/waiting`, `/due:` …), et **Enregistrer et modifier** crée la tâche et l’ouvre dans l’éditeur sans quitter la revue
 - Terminez un projet sans quitter la revue. Sur mobile, développez sa carte et choisissez **Terminer**. S’il reste des tâches inachevées, une confirmation précise qu’elles seront également terminées.
-- Ouvrez un projet depuis sa carte pour modifier le projet lui-même. Si vous rouvrez la revue ensuite, elle reprend à la même étape
+- Ouvrez un projet depuis sa carte pour modifier le projet lui-même. Sur ordinateur et dans l'application web, la page du projet affiche alors **Retour à la revue hebdomadaire**, qui rouvre la revue à la même étape. Si vous rouvrez la revue plus tard, elle reprend aussi à la même étape
 
 À partir de v1.3.8, la revue du projet présente d’abord les étapes actuelles et regroupe les actions suivantes bloquées sous **Plus loin dans la séquence**, replié par défaut. Dépliez ce groupe pour consulter ou modifier le plan dans son ordre. Le résumé décrit les étapes actuelles : une première étape En attente indique En attente ; un début futur peut indiquer Planifié. La page principale de Révision propose le même affichage, tandis que la vue des rappels de révision arrivés garde visibles les tâches dont la date explicite de révision est arrivée. Déplier un groupe ne modifie ni le statut, ni l’ordre, ni les dates, ni le projet des tâches.
 

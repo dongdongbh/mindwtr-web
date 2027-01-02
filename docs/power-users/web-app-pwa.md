@@ -1,6 +1,6 @@
 # Web App (PWA)
 
-Mindwtr's desktop app can run as a browser app using the Vite build. When running in a browser (non-Tauri), it uses `localStorage` for persistence and registers a service worker for offline/PWA support.
+Mindwtr's desktop app can run as a browser app using the Vite build. When running in a browser (non-Tauri), it stores data in the browser (`localStorage`) and registers a service worker for offline/PWA support.
 
 ---
 
@@ -56,7 +56,7 @@ If you need to host under a subpath (e.g. `/mindwtr/`), the service worker regis
 
 ## Limitations
 
-- Browser builds store data in `localStorage` (clearing site data clears Mindwtr data)
+- Browser builds store data in `localStorage`. The first time a save reaches the browser's limit for `localStorage`, Mindwtr moves the library to `IndexedDB`, which holds more. Clearing site data clears Mindwtr data in both places.
 - Some desktop-only features may be unavailable in the browser, such as file attachments that require native file access
 - No native system tray or global hotkey support
 

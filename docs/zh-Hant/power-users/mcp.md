@@ -125,7 +125,7 @@ npm install -g --allow-scripts=better-sqlite3 mindwtr-mcp
 }
 ```
 
-此 package 預設為唯讀。只有明確希望 AI 用戶端新增、更新、完成或刪除 Mindwtr 資料時，才加入 `--write`。
+此 package 預設為唯讀。只有明確希望 AI 用戶端新增、更新、完成或刪除 Mindwtr 資料時，才加入 `--write`。自 MCP 1.1.17 起，`MINDWTR_MCP_WRITE=true` 也會啟用寫入。兩者同時設定時以 `--write` flag 為準，因此 `--write=false` 會讓伺服器維持唯讀。
 
 ### 安全任務寫入（v1.3.8）
 
@@ -169,7 +169,7 @@ npm install -g --omit=optional mindwtr-mcp
 
 使用設定中顯示的連接埠。`MINDWTR_MCP_API_URL` 可取代 `--api-url`。URL 必須使用字面位址 `127.0.0.1`（桌面版本機 API 只在這個位址監聽），不得包含憑證、路徑、查詢參數或片段；重新導向會被拒絕。不要混用 API 與 Cloud/`--db` 選項。在 API 模式下，既有的資料庫路徑環境變數會被忽略。
 
-除非明確使用 `--write` 啟用，否則寫入始終停用。如果應用程式已關閉或權杖無效，輔助工具會傳回錯誤。逾時的寫入可能已到達應用程式：重試前請檢查任務，因為輔助工具不會自動重試寫入。
+除非明確使用 `--write`（或自 MCP 1.1.17 起使用 `MINDWTR_MCP_WRITE=true`）啟用，否則寫入始終停用。如果應用程式已關閉或權杖無效，輔助工具會傳回錯誤。逾時的寫入可能已到達應用程式：重試前請檢查任務，因為輔助工具不會自動重試寫入。
 
 | MCP 功能 | 桌面版 Local API 支援情況 |
 | --- | --- |
@@ -184,7 +184,7 @@ npm install -g --omit=optional mindwtr-mcp
 | GTD 可執行性 `view` | 此後端不支援 |
 | 取代附件連結 | 不支援，因為 API 不提供附帶條件的附件更新 |
 
-其他不支援的欄位會在寫入之前被拒絕。桌面版 Local API 模式採用[重複任務完成操作的限制](/zh-Hant/power-users/local-api#endpoints)：相對開始偏移、依星期或月中日期安排、已儲存的 RRULE 字串，以及只有開始日期時的補算，都可能需要在應用程式中處理。此後端不保證與 SQLite／Cloud 工具完全一致。
+其他不支援的欄位會在寫入之前被拒絕。桌面版 Local API 模式採用[重複任務完成操作的限制](/zh-Hant/power-users/local-api#endpoints)：相對開始偏移、依星期或月中日期安排以及已儲存的 RRULE 字串需要在應用程式中處理。此後端不保證與 SQLite／Cloud 工具完全一致。
 
 `--api-url` 選擇輔助工具的**資料來源**。`--http` 則選擇 MCP 用戶端如何**連接至輔助工具**；它可用於任何後端，並使用獨立的驗證權杖。
 
@@ -211,7 +211,7 @@ npx -y mindwtr-mcp
 }
 ```
 
-Cloud 模式會從自行託管的 Cloud 伺服器讀取目前的 `/v1/data` 快照，並提供任務、專案、分區、領域及人員的讀取工具。使用 `--write` 時，任務、專案、分區及領域的寫入會經過 Cloud 伺服器各項資源的 [REST 端點](/zh-Hant/developers/cloud-api)（`POST /v1/tasks`、`PATCH /v1/tasks/:id` 等），因此每項編輯都會獲得與應用程式編輯相同的驗證及修訂追蹤。若沒有 `--write`，寫入工具會回傳 `read_only`。Cloud 模式目前無法編輯人員或還原已刪除的任務；這些操作請使用本機資料庫後端。
+Cloud 模式會從自行託管的 Cloud 伺服器讀取目前的 `/v1/data` 快照，並提供任務、專案、分區、領域及人員的讀取工具。使用 `--write` 時，任務、專案、分區及領域的寫入會經過 Cloud 伺服器各項資源的 [REST 端點](/zh-Hant/developers/cloud-api)（`POST /v1/tasks`、`PATCH /v1/tasks/:id` 等），因此每項編輯都會獲得與應用程式編輯相同的驗證及修訂追蹤。若沒有 `--write`，寫入工具會回傳 `read_only`。Cloud 模式目前無法編輯人員或還原已刪除的任務；這些操作請使用本機資料庫後端。自 MCP 1.1.17 起，Cloud 模式不再列出這些工具。
 
 透過 Cloud 模式的 MCP 更新連結附件需要 Mindwtr Cloud 1.2.8 或更新版本。輔助程式會使用條件寫入，保留其他用戶端修改過的檔案附件，並在發生並行修改時最多嘗試三次。如果伺服器沒有提供記錄的 `ETag`，請先升級伺服器再更新連結；輔助程式會拒絕更新，不執行寫入。僅修改其他欄位以及建立任務或專案的行為保持不變。
 
@@ -228,9 +228,11 @@ mindwtr-mcp --db "/path/to/mindwtr.db"
 
 - `--db "/path/to/mindwtr.db"`：本機模式的 SQLite 資料庫路徑。
 - `--write`：在本機或 Cloud 模式中啟用寫入操作（新增、更新、完成、刪除）。**若沒有此 flag，伺服器為唯讀。**也可以設定環境變數 `MINDWTR_MCP_WRITE=true`。兩者同時設定時，以此 flag 為準。
+- `--write=inbox`：自 MCP 1.1.17 起，僅允許 AI 用戶端新增收集箱任務，不允許執行其他操作。`MINDWTR_MCP_WRITE=inbox` 效果相同。參閱[僅寫入收集箱](#inbox-only-writes)。
 - `--cloud-url "https://mindwtr.example.com"`：使用自行託管的 Mindwtr Cloud 端點，而非本機資料庫。
 - `--cloud-token "<token>"`：自行託管 Cloud 端點的 bearer token。
 - `--cloud-allow-insecure-http=true`：刻意不使用 HTTPS 時，允許可信賴的私人 HTTP Cloud URL。
+- `--debug`：自 MCP 1.1.17 起，將每個 Cloud 或 Local API 請求及每次工具呼叫記錄到 stderr。`MINDWTR_MCP_DEBUG=1` 效果相同；兩者同時設定時以 flag 為準。這些日誌行絕不包含權杖、任務文字或工具參數。
 
 ### 1. Claude Desktop
 
@@ -428,9 +430,9 @@ ChatGPT 的自訂 MCP 連線需要在網頁版設定，能否使用取決於方�
 
 ## 容器（Docker / Podman）
 
-映像檔 `ghcr.io/dongdongbh/mindwtr-mcp:1.1.16` 使用 MCP 套件版本號，與應用程式版本獨立。它僅支援 API/Cloud 後端，不包含 SQLite 原生附加元件。不需要資料卷；請勿掛載桌面版資料庫。在容器網路中，請使用可存取的自行託管 Cloud 端點。
+映像檔 `ghcr.io/dongdongbh/mindwtr-mcp:1.1.17` 使用 MCP 套件版本號，與應用程式版本獨立。它僅支援 API/Cloud 後端，不包含 SQLite 原生附加元件。不需要資料卷；請勿掛載桌面版資料庫。在容器網路中，請使用可存取的自行託管 Cloud 端點。
 
-1.1.16 之後的 MCP 版本也會把 `latest` 標籤更新為最新的穩定映像檔。需要固定版本時，請像這裡的範例一樣使用版本標籤。
+`latest` 標籤指向最新的穩定映像檔。需要固定版本時，請像這裡的範例一樣使用版本標籤。
 
 在啟動 MCP 用戶端的環境中設定 `MINDWTR_MCP_CLOUD_TOKEN`，再設定用戶端啟動以下命令。也可以將 `docker` 換成 `podman`：
 
@@ -440,7 +442,7 @@ export MINDWTR_MCP_CLOUD_URL="https://mindwtr.example.com"
 docker run --rm -i --read-only --cap-drop=ALL \
   --security-opt=no-new-privileges \
   -e MINDWTR_MCP_CLOUD_URL -e MINDWTR_MCP_CLOUD_TOKEN \
-  ghcr.io/dongdongbh/mindwtr-mcp:1.1.16
+  ghcr.io/dongdongbh/mindwtr-mcp:1.1.17
 ```
 
 預設使用 stdio：保留 `-i`，不要使用 `-t`，也不要發佈連接埠。預設為唯讀；只有需要啟用修改時，才在映像檔名稱後加入 `--write`。Cloud URL 請使用 HTTPS。對於可信任的內部 HTTP 端點，加入 `--cloud-allow-insecure-http=true`。
@@ -457,7 +459,7 @@ docker run --rm --read-only --cap-drop=ALL \
   -p 127.0.0.1:8722:8722 \
   -e MINDWTR_MCP_CLOUD_URL -e MINDWTR_MCP_CLOUD_TOKEN \
   -e MINDWTR_MCP_HTTP_TOKEN \
-  ghcr.io/dongdongbh/mindwtr-mcp:1.1.16 \
+  ghcr.io/dongdongbh/mindwtr-mcp:1.1.17 \
   --http --http-host 0.0.0.0 --http-port 8722
 ```
 
@@ -469,7 +471,7 @@ docker run --rm --read-only --cap-drop=ALL \
 
 ### 記錄與疑難排解
 
-這些記錄需要 1.1.16 之後的 MCP 版本。伺服器把記錄寫入 stderr，從不寫入 stdout，因為 stdout 用於傳輸 MCP 協定。在容器中，可用 `docker logs <container>` 或 `kubectl logs <pod>` 查看。伺服器啟動時會寫一行記錄，包含版本、後端、傳輸方式以及是否啟用寫入。對於 Cloud 和 Local API，它只顯示 URL 的來源（協定、主機和連接埠），從不顯示權杖。
+這些記錄需要 MCP 1.1.17 或更新版本。伺服器把記錄寫入 stderr，從不寫入 stdout，因為 stdout 用於傳輸 MCP 協定。在容器中，可用 `docker logs <container>` 或 `kubectl logs <pod>` 查看。伺服器啟動時會寫一行記錄，包含版本、後端、傳輸方式以及是否啟用寫入。對於 Cloud 和 Local API，它只顯示 URL 的來源（協定、主機和連接埠），從不顯示權杖。
 
 在映像檔名稱之後加上 `--debug`，或設定 `MINDWTR_MCP_DEBUG=1`，即可同時記錄每個 Cloud 或 Local API 請求（方法、路徑、HTTP 狀態或錯誤類型、耗時）以及每次工具呼叫（工具名稱、`ok` 或錯誤代碼、耗時）。記錄從不包含權杖、任務文字或工具參數。
 
@@ -522,7 +524,7 @@ node apps/mcp-server/dist/cli.js --db "/path/to/mindwtr.db"
 ## 可用工具
 
 連線後，AI agent 可使用下列工具。伺服器預設為**唯讀**；必須傳入 `--write`，才能啟用任何寫入工具。
-寫入權限只支援 `--write`（沒有其他別名）。
+寫入權限需要 `--write`，或自 MCP 1.1.17 起使用 `MINDWTR_MCP_WRITE=true`。沒有其他別名。自 MCP 1.1.17 起，`--readonly=false` 不會啟用寫入。
 
 | 工具                     | 操作               | 需要 `--write` |
 | ------------------------ | ------------------ | -------------- |
@@ -536,7 +538,8 @@ node apps/mcp-server/dist/cli.js --db "/path/to/mindwtr.db"
 | `mindwtr_list_people`    | 列出人員           | 否             |
 | `mindwtr_get_person`     | 取得單一人員       | 否             |
 | `mindwtr_get_task`       | 依 ID 取得單一任務 | 否             |
-| `mindwtr_add_task`       | 建立任務           | 是             |
+| `mindwtr_get_review_summary` | 每週回顧摘要 | 否 |
+| `mindwtr_add_task`       | 建立任務           | 是，或 `--write=inbox` |
 | `mindwtr_update_task`    | 更新任務           | 是             |
 | `mindwtr_complete_task`  | 標記為已完成       | 是             |
 | `mindwtr_reopen_task` | 重新開啟一般任務（Local API 模式） | 是 |
@@ -556,6 +559,17 @@ node apps/mcp-server/dist/cli.js --db "/path/to/mindwtr.db"
 | `mindwtr_rename_person`  | 重新命名人員       | 是             |
 | `mindwtr_delete_person`  | 軟刪除人員         | 是             |
 
+### 僅寫入收集箱 {#inbox-only-writes}
+
+自 MCP 1.1.17 起，如果只希望 AI 用戶端收集任務、留待你稍後處理，請使用 `--write=inbox` 或 `MINDWTR_MCP_WRITE=inbox` 啟動伺服器。
+
+- 伺服器僅列出讀取工具與 `mindwtr_add_task`，並拒絕其他所有寫入工具。
+- `mindwtr_add_task` 接受 `title`、`dueDate`、`startTime`、`reviewAt`、`recurrence`、`contexts`、`tags`、`description`、`priority`、`energyLevel`、`assignedTo`、`timeEstimate`、`attachments`、`taskMode`、`relativeStartOffset`、`checklist`、`textDirection`、`location` 以及提醒欄位。Local API 模式也接受 `idempotencyKey`。
+- 伺服器會拒絕包含 `status`、`projectId`、`sectionId`、`areaId`、`viewSectionIds`、`cancelledAt`、`isFocusedToday` 或 `quickAdd` 的呼叫，且不會寫入任何內容。
+- 任務的狀態一律設為 `inbox`。
+
+此行為在本機資料庫、Local API 與 Cloud 下一致。後端權杖仍具備完整寫入權限，請妥善保管。`--readonly` 會關閉此選項。
+
 ### 讀取工具
 
 - **`mindwtr_list_tasks`**：使用篩選條件（狀態、專案、日期範圍、搜尋、用於今日專注的 `isFocusedToday`、用於 GTD 可執行性的 `view`）列出任務。
@@ -567,10 +581,11 @@ node apps/mcp-server/dist/cli.js --db "/path/to/mindwtr.db"
 - **`mindwtr_list_people`**：列出受管理的人員記錄。
 - **`mindwtr_get_person`**：依 ID 取得特定人員的詳細資料。
 - **`mindwtr_get_task`**：依 ID 取得特定任務的詳細資料。
+- **`mindwtr_get_review_summary`**：自 MCP 1.1.17 起，取得每週回顧摘要：本週完成的任務、逾期任務、超過 14 天未變動的等待中任務、沒有下一步行動或等待中任務的作用中專案，以及從今天起至未來 6 天的開始日期與截止日期。`limit` 限制每個清單的項目數（1 至 1000，預設 200）。
 
 ### 寫入工具（需要 `--write`）
 
-寫入工具可用於本機資料庫及自行託管的 Cloud 後端，但 Cloud 模式有兩項例外：人員寫入工具及 `mindwtr_restore_task` 會傳回明確錯誤，因為 Cloud API 目前尚無相應端點。
+寫入工具可用於本機資料庫及自行託管的 Cloud 後端，但 Cloud 模式有兩項例外：人員寫入工具及 `mindwtr_restore_task` 會傳回明確錯誤，因為 Cloud API 目前尚無相應端點。自 MCP 1.1.17 起，Cloud 模式不再列出這些工具。
 
 mindwtr-mcp 允許在更新任務或專案時保留既有的網路共用連結，或修改其標題。URI 必須保持完全一致；可以重用附件 ID，也可以省略 ID，透過 URI 比對。該連結必須仍存在於同一個任務或專案中且未被刪除。MCP 仍會拒絕新增網路共用連結、變更網路共用 URI，以及還原已刪除的網路共用連結。
 
@@ -616,6 +631,7 @@ Schema 注意事項：
 | `mindwtr_list_people`    | 人員列             | 無               | 允許     | 允許           |
 | `mindwtr_get_person`     | 依 ID 取得單一人員 | 無               | 允許     | 允許           |
 | `mindwtr_get_task`       | 依 ID 取得單一任務 | 無               | 允許     | 允許           |
+| `mindwtr_get_review_summary` | 任務與專案 | 無 | 允許 | 允許 |
 | `mindwtr_add_task`       | 任務資料表         | 插入             | 拒絕     | 允許           |
 | `mindwtr_update_task`    | 任務資料表         | 更新             | 拒絕     | 允許           |
 | `mindwtr_complete_task`  | 任務資料表         | 更新狀態         | 拒絕     | 允許           |
@@ -646,9 +662,10 @@ Schema 注意事項：
 
 ### 1）引導式每週回顧
 
-1. 呼叫 `mindwtr_list_tasks`，使用 `status: "waiting"` 及 `status: "someday"`。
-2. 依專案摘要停滯項目。
-3. 對所選項目呼叫 `mindwtr_update_task`，設定 `reviewAt`。
+1. 呼叫 `mindwtr_get_review_summary` 取得每週摘要（MCP 1.1.17 及更新版本）。
+2. 呼叫 `mindwtr_list_tasks`，使用 `status: "waiting"` 及 `status: "someday"`。
+3. 依專案摘要停滯項目。
+4. 對所選項目呼叫 `mindwtr_update_task`，設定 `reviewAt`。
 
 ### 2）收集箱分類工作階段
 

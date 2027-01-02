@@ -65,7 +65,7 @@ MINDWTR_DIAGNOSTICS=1 ./src-tauri/target/release/mindwtr
 
 ### iOS 原生构建或 Whisper 第三方依赖准备失败
 
-- 原生 iOS 构建需要安装了 Xcode 的 macOS；CI 不运行原生 iOS 构建。
+- 原生 iOS 构建需要安装了 Xcode 的 macOS。当 iOS 代码或共享核心更改时，CI 会在托管的 macOS 运行器上编译 iOS 应用。
 - 先在仓库根目录运行 `bun install`，再运行 `python3 apps/mobile/modules/whisper-engine/scripts/prepare_vendor.py node_modules/whisper.rn`，然后再运行 `bash apps/ios-native/scripts/validate.sh` 或打开 `apps/ios-native/MindwtrNative.xcodeproj`。
 - `prepare_vendor.py` 不会执行网络下载，且会拒绝被改动过的现有第三方文件，因此 `node_modules/whisper.rn` 必须与锁定的依赖保持一致。
 

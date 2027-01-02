@@ -481,6 +481,7 @@ Se aplica el mismo flujo de trabajo. Evita editar simultáneamente en varios dis
 ## Lista de comprobación para solucionar problemas
 
 - **Confirma que `data.json` existe** en tu carpeta de sincronización y se está actualizando.
+- **Lee el mensaje de configuración.** Cuando configuras WebDAV, Cloud autohospedado, Dropbox o Sincronización de archivos y la ubicación aún no tiene datos, Mindwtr dice «Aquí no se encontraron datos de Mindwtr». Esto es normal en tu primer dispositivo. En un segundo dispositivo, comprueba que la dirección, la carpeta o la cuenta sean las mismas que en el primero. El mensaje no detiene la configuración.
 - **Espera a que Syncthing termine de sincronizar** antes de abrir Mindwtr en el segundo dispositivo.
 - **Usa «Sincronizar» manualmente** en Ajustes si quieres enviar y obtener cambios de inmediato.
 - **Busca carpetas de archivos adjuntos duplicadas** (`attachments (1)`, etc.) y combínalas.
@@ -653,10 +654,15 @@ Si ves datos inesperados:
 
 ### Restablecer la sincronización
 
-Para empezar de cero:
-1. Elimina el contenido de la carpeta de sincronización
-2. Exporta desde un dispositivo
-3. Importa/sincroniza en los demás dispositivos
+Sigue estos pasos cuando una carpeta de sincronización dañada no se pueda reparar de otra manera. Son para una carpeta sin cifrado de la sincronización. Cada dispositivo guarda su propia biblioteca completa, así que no hay que importar nada.
+
+1. Si la sincronización todavía funciona, sincroniza cada dispositivo una vez.
+2. En cada dispositivo, usa **Exportar copia de seguridad** y guarda el archivo fuera de la carpeta de sincronización.
+3. Cierra Mindwtr en todos los dispositivos.
+4. Mueve `data.json` y `data.json.bak` de la carpeta de sincronización a un lugar seguro. Deja la carpeta `attachments` donde está, porque una copia de seguridad no contiene los archivos adjuntos.
+5. Abre Mindwtr en el dispositivo con los datos más completos y sincroniza. Cuando termine, haz lo mismo en los demás dispositivos, uno por uno. Cada dispositivo añade lo que solo él tiene.
+
+No uses **Restaurar copia de seguridad** para esto. Sustituye los datos de ese dispositivo, y la siguiente sincronización puede eliminar tareas más recientes en los demás.
 
 ---
 

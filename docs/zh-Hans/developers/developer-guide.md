@@ -49,7 +49,7 @@ cd apps/android-native/android
 
 ### 所有平台
 
-- [Bun](https://bun.sh/) — 包管理器和运行时。请使用 `.bun-version` 中固定的版本（当前为 1.4.4）或更高版本
+- [Bun](https://bun.sh/) — 包管理器和运行时。请使用 `.bun-version` 中固定的版本（当前为 1.4.5）或更高版本
 - [Node.js](https://nodejs.org/) — JavaScript 运行时（部分工具需要）。需要 20 或更高版本；`apps/mcp-server` 会发布到 npm 并声明了该下限
 - [Git](https://git-scm.com/) — 版本控制
 
@@ -155,9 +155,9 @@ Mindwtr/
 | `bun desktop:web:build` | 构建 Web 应用（PWA） |
 | `bun run test` | 运行工作区单元测试 |
 | `bun run test:native-bundle` | 运行面向原生移动端宿主的共享核心产包测试 |
-| `bun run typecheck` | 对所有工作区和原生宿主契约执行类型检查 |
+| `bun run typecheck` | 对 core、原生宿主契约、cloud、desktop 和 MCP 执行类型检查 |
 | `bun run typecheck:native-host` | 对原生移动端宿主 TypeScript（`tsconfig.host.json`）执行类型检查 |
-| `bun run lint:all` | 对 core、cloud、desktop、mobile 和 MCP 软件包执行代码检查 |
+| `bun run lint:all` | 对 core、cloud、desktop 和 MCP 软件包执行代码检查 |
 | `bun run native:test` | 运行 Tauri 桌面端 Rust 测试 |
 | `bun run verify` | 运行类型检查、代码检查、测试、Rust 测试、治理检查和结构检查 |
 | `bun mindwtr:cli` | 运行 CLI 工具 |
@@ -206,7 +206,7 @@ Mindwtr/
 
 ### 旧版 React Native 应用（1.3.x，已冻结）
 
-`apps/mobile`（以及根级 `mobile:*` 脚本，位于 `package.json` 中）是旧版 React Native 与 Expo 应用。它已冻结在 `1.3.x`（最后一个版本为 `1.3.9`），不会发布 `1.4.x`，也不再接收新功能开发。所有新的移动端改动均在 `apps/ios-native` 和 `apps/android-native` 中进行。`apps/mobile` 目前仍保留在仓库中，原因是原生应用仍需编译 `apps/mobile/modules` 中的共享模块（`sync-file-lock`、`attachment-file-installer`、`cloudkit-sync`、`watch-connectivity`、`whisper-engine`、`android-widget`）以及 `apps/mobile` 下的 iOS 小组件和 Watch 源码（`widgets-ios`、`targets/watch`），F-Droid 与 IzzyOnDroid 的构建配方在切换到原生版本前仍指向该目录，且一致性测试夹具也采集自该版本。待原生移动端全面推送满至少 30 天且发布两个原生维护版本后，该目录将被移除。
+`apps/mobile`（以及根级 `mobile:*` 脚本，位于 `package.json` 中）是旧版 React Native 与 Expo 应用。它已冻结在 `1.3.x`（最后一个版本为 `1.3.9`），不会发布 `1.4.x`，也不再接收新功能开发。所有新的移动端改动均在 `apps/ios-native` 和 `apps/android-native` 中进行。`apps/mobile` 目前仍保留在仓库中，原因是原生应用仍需编译 `apps/mobile/modules` 中的共享模块（`sync-file-lock`、`attachment-file-installer`、`cloudkit-sync`、`watch-connectivity`、`whisper-engine`、`android-widget`）以及 `apps/mobile` 下的 iOS 小组件和 Watch 源码（`widgets-ios`、`targets/watch`），且一致性测试夹具也采集自该版本。待原生移动端全面推送满至少 30 天且发布两个原生维护版本后，该目录将被移除。
 
 ---
 
@@ -326,7 +326,7 @@ MINDWTR_DIAGNOSTICS=1 ./src-tauri/target/release/mindwtr
 
 ### 原生移动端开发构建
 
-自 `1.4.0` 起，移动端客户端改为位于 `apps/ios-native` 和 `apps/android-native` 的原生应用。发布构建保留 `tech.dongdongbh.mindwtr` 应用标识，因此在 `1.3.x` 之上更新时会保留本地数据和设置。本地开发构建使用隔离的应用标识和独立数据库，绝不会覆盖已安装的商店版本。`1.4.0` 目前处于候选发布阶段（iOS 提供 TestFlight；Android 提供 Google Play 测试轨道和 GitHub 预发布 APK）。
+自 `1.4.0` 起，移动端客户端改为位于 `apps/ios-native` 和 `apps/android-native` 的原生应用。发布构建保留 `tech.dongdongbh.mindwtr` 应用标识，因此在 `1.3.x` 之上更新时会保留本地数据和设置。本地开发构建使用隔离的应用标识和独立数据库，绝不会覆盖已安装的商店版本。
 
 **iOS（`apps/ios-native`，安装了 Xcode 的 macOS）：**
 
@@ -336,7 +336,7 @@ python3 apps/mobile/modules/whisper-engine/scripts/prepare_vendor.py node_module
 bash apps/ios-native/scripts/validate.sh
 ```
 
-`validate.sh` 会构建 `Resources/core-host.js` 和 `Resources/label-keys.json`，运行 Swift 包的 JavaScriptCore 与 SQLite 测试，并为模拟器编译 `apps/ios-native/MindwtrNative.xcodeproj`。构建产物保留在 `apps/ios-native/.build/` 下。原生 iOS 构建和测试在 macOS 机器上运行，不在 Linux CI 运行器上执行。
+`validate.sh` 会构建 `Resources/core-host.js` 和 `Resources/label-keys.json`，运行 Swift 包的 JavaScriptCore 与 SQLite 测试，并为模拟器编译 `apps/ios-native/MindwtrNative.xcodeproj`。构建产物保留在 `apps/ios-native/.build/` 下。原生 iOS 构建和测试需要 macOS；CI 会在托管的 macOS 运行器上运行它们。
 
 **Android（`apps/android-native`）：**
 
@@ -520,7 +520,7 @@ bun desktop:web
 bun desktop:web:build
 ```
 
-使用 localStorage 存储数据，并通过 service worker 支持离线使用。
+使用 `localStorage` 存储数据，在保存操作超出 `localStorage` 配额时将资料库移至 `IndexedDB`，并通过 service worker 支持离线使用。
 
 ---
 

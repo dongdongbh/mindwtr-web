@@ -428,6 +428,15 @@ if (findings.length === 0) {
 
       const isLandingHome =
         page.site.name === "landing" && /^(?:\/(?:de|es|fr|zh-Han[st]))?\/$/.test(page.path);
+      if (isLandingHome || (page.site.name === "landing" && page.path.endsWith("/gtd"))) {
+        const steps = tagAttributes(page.html, "button").filter((attrs) => attrs.role === "tab");
+        const shots = tagAttributes(page.html, "figure").filter((attrs) => attrs.role === "tabpanel");
+        if (steps.length !== 5 || shots.length !== 5 ||
+            steps.some((step, i) => step["aria-controls"] !== shots[i].id || shots[i]["aria-labelledby"] !== step.id)) {
+          findings.push(`${page.site.name}${page.path}: expected five linked GTD steps and screenshots`);
+        }
+      }
+
       if (isLandingHome) {
         const approvedHeroFallback = "/assets/screenshots/landing_image.png";
         const responsiveHero = "/assets/screenshots/landing_image-840.webp";

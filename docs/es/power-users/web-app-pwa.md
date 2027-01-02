@@ -1,6 +1,6 @@
 # Aplicación web (PWA)
 
-La aplicación de escritorio de Mindwtr puede ejecutarse en un navegador mediante la compilación de Vite. En el navegador, fuera de Tauri, usa `localStorage` para conservar los datos y registra un service worker para funcionar sin conexión como PWA.
+La aplicación de escritorio de Mindwtr puede ejecutarse en un navegador mediante la compilación de Vite. Cuando se ejecuta en un navegador (fuera de Tauri), guarda los datos en el navegador (`localStorage`) y registra un service worker para funcionar sin conexión como PWA.
 
 ---
 
@@ -59,7 +59,7 @@ Para alojar en una subruta, como `/mindwtr/`, debes adaptar el registro del serv
 
 ## Limitaciones
 
-- Las compilaciones de navegador guardan los datos en `localStorage`; borrar los datos del sitio también borra los de Mindwtr.
+- Las compilaciones de navegador guardan los datos en `localStorage`. La primera vez que un guardado alcanza el límite de `localStorage` del navegador, Mindwtr mueve la biblioteca a `IndexedDB`, que tiene más capacidad. Borrar los datos del sitio borra los datos de Mindwtr en ambos lugares.
 - Algunas funciones exclusivas del escritorio pueden no estar disponibles, como adjuntos que requieren acceso nativo a archivos.
 - No hay bandeja del sistema ni atajos globales nativos.
 

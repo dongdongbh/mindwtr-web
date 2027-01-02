@@ -115,7 +115,7 @@ Conseils d’exploitation :
 - Un proxy inverse devant le serveur a sa propre limite de taille du corps des requêtes, et elle doit être au moins égale à `MINDWTR_CLOUD_MAX_DATA_BODY_BYTES` : nginx `client_max_body_size` (1 Mo par défaut), Caddy `request_body` `max_size`, buffering Traefik `maxRequestBodyBytes`. Pour nginx, ajoutez `client_max_body_size 50m;` dans le bloc server.
 - Laissez de la marge dans la limite de mémoire du conteneur (`mem_limit: 512m` dans les fichiers compose) pour analyser le plus grand document de synchronisation.
 - Laissez `MINDWTR_CLOUD_TRUST_PROXY_HEADERS=false` sauf si le serveur n’est accessible que par votre proxy inverse. Si vous l’activez, définissez `MINDWTR_CLOUD_TRUSTED_PROXY_IPS` avec les adresses des proxys autorisés à fournir les adresses IP transférées des clients. Indiquez chaque proxy placé devant le serveur. Avec deux proxys, par exemple un CDN devant nginx, indiquez les adresses des deux. Le serveur lit `X-Forwarded-For` en partant de la droite et ignore les proxys de la liste. S’il manque l’adresse d’un proxy, le serveur prend ce proxy pour le client, et tous les clients situés derrière partagent une seule limite de connexions échouées.
-- Si vous passez de `MINDWTR_CLOUD_TOKEN` à `MINDWTR_CLOUD_AUTH_TOKENS`, n’oubliez pas que modifier le jeton change également la clé de l’espace de noms.
+- Si vous passez de `MINDWTR_CLOUD_TOKEN` à `MINDWTR_CLOUD_AUTH_TOKENS`, n’oubliez pas qu’un nouveau jeton simple change également la clé de l’espace de noms. À partir de Mindwtr Cloud 1.4.1, une entrée `NEW_TOKEN@ACCOUNTKEY` conserve le même compte. Voir Rotation des jetons plus bas.
 - Évitez `MINDWTR_CLOUD_ALLOW_ANY_TOKEN=true` pour les déploiements publics. Ce mode est limité par `MINDWTR_CLOUD_ANY_TOKEN_MAX_NAMESPACES`, mais les listes d’autorisation de jetons fixes restent le modèle de production.
 
 ## Guide opérationnel Docker
@@ -273,7 +273,7 @@ Procédure de déploiement progressif sûre :
    - `GET /v1/projects`, `GET /v1/areas` et `GET /v1/sections` authentifiés
    - téléversement/téléchargement de pièces jointes petites et volumineuses
 4. Déployez en production.
-5. Surveillez dans les journaux les erreurs `rate limit`, `invalid payload` et `permission denied`.
+5. Surveillez dans les journaux les lignes `request completed` avec `status` 429 (limite de débit) ou 400 (requête refusée), ainsi que les lignes `request failed`, par exemple `failureCode` `permission_denied`.
 
 ## Rotation des jetons
 
@@ -291,6 +291,8 @@ printf %s "$FIRST_TOKEN" | sha256sum | cut -d' ' -f1
 ```
 
 Le résultat compte 64 caractères hexadécimaux en minuscules. La clé de compte ne change jamais, même après le remplacement du premier jeton. Lors d’une rotation suivante, copiez la clé de compte depuis l’entrée actuelle.
+
+Avec Docker, « redémarrer » dans ces étapes signifie `docker compose up -d`. `docker compose restart` conserve les anciennes variables d’environnement ; un jeton supprimé fonctionnerait donc encore.
 
 ### Remplacer un jeton divulgué
 
@@ -342,10 +344,10 @@ Le serveur cloud écrit des journaux JSON structurés dans stdout/stderr.
 
 Alertes minimales sur les journaux :
 
-- Répétitions de `Unauthorized`
-- Fréquentes occurrences de `Rate limit exceeded`
-- `Cloud data directory is not writable`
-- `Invalid remote sync payload`
+- Lignes `request completed` répétées avec `status` 401 (connexions échouées)
+- Lignes `request completed` fréquentes avec `status` 429 (limite de débit)
+- `cloud data directory is not writable`
+- `Stored cloud data failed validation`
 
 Ajoutez des métriques d’hôte/de conteneur :
 

@@ -32,11 +32,11 @@ Para repetir una tarea el último día de lunes a viernes de cada mes, elige **P
 
 ## Solo en ciertos meses
 
-En el escritorio, una repetición diaria, semanal o mensual puede saltarse parte del año. Abre los ajustes de repetición, marca **Solo en estos meses** y elige los meses. Por ejemplo, elige **Diaria** con enero para una tarea que haces cada día de enero, o **Semanal** el sábado con julio para una tarea de verano. El mes de la fecha de la tarea aparece seleccionado primero.
+Una repetición diaria, semanal o mensual puede saltarse parte del año. En el escritorio, abre los ajustes de repetición y marca **Solo en estos meses**. En iPhone, iPad y Android, abre los ajustes de repetición de la tarea, elige **Diaria**, **Semanal** o **Mensual** y activa **Solo en estos meses**. Después elige los meses. Por ejemplo, elige **Diaria** con enero para una tarea que haces cada día de enero, o **Semanal** el sábado con julio para una tarea de verano. El mes de la fecha de la tarea aparece seleccionado primero. Al menos un mes debe permanecer seleccionado. Para volver a repetir todos los meses, desactiva la opción.
 
 Mindwtr se salta los demás meses. Una tarea diaria limitada a enero que completas el 31 de enero vuelve el 1 de enero del año siguiente. **Termina** sigue deteniendo la serie en su fecha o tras su número de veces. Todavía no se puede limitar una repetición a años pares o impares, como cada día de enero de 2027, 2029 y 2031.
 
-Actualiza todos los dispositivos antes de usar esta opción. Mindwtr 1.4.0 y versiones anteriores conservan los meses en la mayoría de las ediciones, pero su diálogo mensual **Personalizada** los quita, y si una de ellas completa la tarea, la siguiente tarea se repite todos los meses. Las apps móviles muestran el límite y lo conservan; elegir meses en el móvil llegará en una actualización posterior.
+Actualiza todos los dispositivos antes de usar esta opción. Mindwtr 1.4.0 y versiones anteriores conservan los meses en la mayoría de las ediciones, pero su diálogo mensual **Personalizada** los quita, y si una de ellas completa la tarea, la siguiente tarea se repite todos los meses.
 
 ## Meses cortos y el fin de mes
 
@@ -64,6 +64,12 @@ Ejemplos:
 - Regar las plantas 3 días después de la última vez.
 - Limpiar los filtros 2 semanas después de completarlo.
 - Hacer seguimiento 1 mes después del seguimiento anterior.
+
+En una tarea nueva, pon la fecha en la que quieres hacerla por primera vez y deja la tarea abierta. No hace falta marcarla como Terminada para iniciar la repetición. Márcala como Terminada solo cuando la hayas hecho: Mindwtr cuenta el intervalo desde ese día. Por ejemplo, una tarea que se repite cada 60 días tiene su primera fecha el 17 de enero. Si la completas ese día, la siguiente será el 18 de marzo. Si la completas el 20 de enero, la siguiente será el 21 de marzo. Si la completas antes de su fecha, Mindwtr cuenta desde esa fecha, así que la siguiente seguirá siendo el 18 de marzo.
+
+La fecha de inicio es el día en que la tarea aparece por primera vez. Mindwtr no le suma el intervalo. Si ya hiciste la tarea una vez, por ejemplo el 18 de noviembre, haz clic derecho en el botón de completar (en móvil, mantén pulsado **Terminada**) y elige ese día como fecha de finalización. La siguiente tarea empezará entonces el 17 de enero. Una fecha sin hora solo envía una notificación si defines una hora en **Ajustes → Notificaciones → Recordatorios de inicio sin hora**.
+
+En escritorio, iPhone y iPad, los ajustes de repetición también muestran una vista previa de la próxima fecha. Con **Repetir después de completar**, la vista previa muestra la próxima fecha que obtendrías si completaras la tarea hoy. Cuando la fecha de la tarea ya ha pasado, esta vista previa avanza un día cada día. La fecha de la tarea no se mueve. Desde la versión 1.4.2, esta vista previa se llama **Si se completa hoy, próxima fecha**.
 
 Si una repetición posterior a la finalización también selecciona días de la semana o del mes, la tarea siguiente cae en el primer día coincidente de la última semana o el último mes del intervalo. Si completas un martes una tarea que se repite «cada 2 semanas el domingo», volverá el domingo de la semana siguiente, no el domingo inmediato.
 

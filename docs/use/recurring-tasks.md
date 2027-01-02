@@ -34,11 +34,11 @@ For the last Monday–Friday date of each month, choose **Custom → Last → We
 
 ## Only in Certain Months
 
-On desktop, a daily, weekly, or monthly repeat can skip part of the year. Open the repeat settings, check **Only in these months**, and pick the months. For example, choose **Daily** with January for a task you do every day in January, or **Weekly** on Saturday with July for a summer chore. The month of the task's date is selected first.
+A daily, weekly, or monthly repeat can skip part of the year. On desktop, open the repeat settings and check **Only in these months**. On iPhone, iPad, and Android, open the repeat settings of the task, choose **Daily**, **Weekly**, or **Monthly**, and turn on **Only in these months**. Then pick the months. For example, choose **Daily** with January for a task you do every day in January, or **Weekly** on Saturday with July for a summer chore. The month of the task's date is selected first. At least one month must stay chosen. To repeat in every month again, turn the option off.
 
 Mindwtr skips the other months. A daily task limited to January that you complete on January 31 comes back on January 1 of the next year. **Ends** still stops the series on its date or after its count. A repeat cannot be limited to odd or even years yet, such as every day of January in 2027, 2029, and 2031.
 
-Update every device before you use this option. Mindwtr 1.4.0 and older keep the months on most edits, but their monthly **Custom** dialog drops them, and if one of them completes the task, the next task repeats in every month. The mobile apps show the limit and keep it; choosing months on mobile comes in a later update.
+Update every device before you use this option. Mindwtr 1.4.0 and older keep the months on most edits, but their monthly **Custom** dialog drops them, and if one of them completes the task, the next task repeats in every month.
 
 ## Short Months and the End of the Month
 
@@ -66,6 +66,12 @@ Examples:
 - Water plants 3 days after you last did it.
 - Clean filters 2 weeks after completion.
 - Follow up 1 month after the previous follow-up.
+
+For a new task, set the date of the first time you want to do it, and leave the task open. You do not need to mark it Done to start the repeat. Mark it Done only when you have done it: Mindwtr counts the interval from that day. For example, a task that repeats every 60 days has its first date on January 17. If you complete it that day, the next one is on March 18. If you complete it on January 20, the next one is on March 21. If you complete it before its date, Mindwtr counts from that date, so the next one is still on March 18.
+
+The start date is the day the task first appears. Mindwtr does not add the interval to it. If you have already done the task once, for example on November 18, right-click the complete button (long-press **Done** on mobile) and choose that day as the completion time. The next task then starts on January 17. A date without a time sends a notification only if you set a time under **Settings → Notifications → Date-only start reminders**.
+
+On desktop, iPhone and iPad, the repeat settings also show a preview of the next date. With **Repeat after completion**, the preview shows the next date you would get if you completed the task today. Once the task's date has passed, this preview moves forward by one day every day. The date of the task itself does not move. From version 1.4.2, this preview says **If done today, next**.
 
 When an after-completion repeat also picks weekdays or a day of the month, the next task lands on the first matching day in the last week (or month) of the interval. Completing "every 2 weeks on Sunday" on a Tuesday brings it back the Sunday after next, not the coming Sunday.
 

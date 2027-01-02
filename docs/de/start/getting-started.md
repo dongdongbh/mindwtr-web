@@ -12,7 +12,7 @@ Willkommen bei Mindwtr! Mit dieser Anleitung können Sie schnell loslegen.
 | **Debian/Ubuntu** | APT-Repository hinzufügen (empfohlen) oder `.deb` von [Releases](https://github.com/dongdongbh/Mindwtr/releases) herunterladen |
 | **Fedora/RHEL**   | DNF-Repository hinzufügen (empfohlen) oder `.rpm` von [Releases](https://github.com/dongdongbh/Mindwtr/releases) herunterladen |
 | **Flatpak**       | Von [Flathub](https://flathub.org/apps/tech.dongdongbh.mindwtr) installieren                        |
-| **AppImage**      | `.AppImage` herunterladen, `chmod +x` ausführen und starten                                         |
+| **AppImage**      | `.AppImage` für `x86_64` oder `arm64` herunterladen, `chmod +x` ausführen und starten               |
 | **Windows**       | Microsoft Store, Winget, Chocolatey, Scoop, portables ZIP oder Installationsprogramm von [Releases](https://github.com/dongdongbh/Mindwtr/releases) |
 | **macOS**         | [Mac App Store](https://apps.apple.com/app/mindwtr/id6758597144), TestFlight-Beta, Homebrew oder `.dmg` von [Releases](https://github.com/dongdongbh/Mindwtr/releases) |
 

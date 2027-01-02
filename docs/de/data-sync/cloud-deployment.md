@@ -115,7 +115,7 @@ Betriebliche Hinweise:
 - Ein Reverse-Proxy vor dem Server hat eine eigene Grenze für den Anfragebody, und sie muss mindestens `MINDWTR_CLOUD_MAX_DATA_BODY_BYTES` betragen: nginx `client_max_body_size` (Standard 1 MB), Caddy `request_body` `max_size`, Traefik-Buffering `maxRequestBodyBytes`. Für nginx fügen Sie `client_max_body_size 50m;` in den Server-Block ein.
 - Lassen Sie im Speicherlimit des Containers (`mem_limit: 512m` in den Compose-Dateien) Platz, um das größte Sync-Dokument zu verarbeiten.
 - Lassen Sie `MINDWTR_CLOUD_TRUST_PROXY_HEADERS=false`, sofern der Server nicht ausschließlich über Ihren Reverse-Proxy erreichbar ist. Setzen Sie bei Aktivierung `MINDWTR_CLOUD_TRUSTED_PROXY_IPS` auf die Proxy-Adressen, die Client-IPs weiterleiten dürfen. Tragen Sie jeden Proxy vor dem Server ein. Bei zwei Proxys, zum Beispiel einem CDN vor nginx, tragen Sie die Adressen beider ein. Der Server liest `X-Forwarded-For` von rechts und überspringt die eingetragenen Proxys. Fehlt eine Proxy-Adresse, hält der Server diesen Proxy für den Client, und alle Clients dahinter teilen sich ein gemeinsames Limit für fehlgeschlagene Anmeldungen.
-- Beim Wechsel von `MINDWTR_CLOUD_TOKEN` zu `MINDWTR_CLOUD_AUTH_TOKENS` ändert ein Tokenwechsel auch den Namensraumschlüssel.
+- Beim Wechsel von `MINDWTR_CLOUD_TOKEN` zu `MINDWTR_CLOUD_AUTH_TOKENS` ändert ein neues einfaches Token auch den Namensraumschlüssel. Ab Mindwtr Cloud 1.4.1 behält ein Eintrag `NEW_TOKEN@ACCOUNTKEY` dasselbe Konto. Siehe Token-Rotation weiter unten.
 - Vermeiden Sie `MINDWTR_CLOUD_ALLOW_ANY_TOKEN=true` in öffentlichen Bereitstellungen. Der Modus ist zwar durch `MINDWTR_CLOUD_ANY_TOKEN_MAX_NAMESPACES` begrenzt, für die Produktion sind jedoch feste Token-Positivlisten vorgesehen.
 
 ## Docker-Betriebshandbuch
@@ -273,7 +273,7 @@ Sicheres schrittweises Verfahren:
    - authentifizierte `GET /v1/projects`, `GET /v1/areas` und `GET /v1/sections`
    - kleine und große Anhänge hoch-/herunterladen
 4. In Produktion bereitstellen.
-5. Protokolle auf Fehler mit `rate limit`, `invalid payload` und `permission denied` überwachen.
+5. Protokolle auf `request completed`-Zeilen mit `status` 429 (Ratenlimit) oder 400 (abgelehnte Anfrage) und auf `request failed`-Zeilen wie `failureCode` `permission_denied` überwachen.
 
 ## Token-Rotation
 
@@ -291,6 +291,8 @@ printf %s "$FIRST_TOKEN" | sha256sum | cut -d' ' -f1
 ```
 
 Das Ergebnis hat 64 hexadezimale Zeichen in Kleinbuchstaben. Der Kontoschlüssel ändert sich nie, auch nicht, wenn Sie das erste Token ersetzen. Kopieren Sie den Kontoschlüssel bei einer späteren Rotation aus dem aktuellen Eintrag.
+
+Mit Docker bedeutet „neu starten“ in diesen Schritten `docker compose up -d`. `docker compose restart` behält die alten Umgebungsvariablen, ein entferntes Token würde also weiter funktionieren.
 
 ### Ein geleaktes Token ersetzen
 
@@ -342,10 +344,10 @@ Der Cloud-Server schreibt strukturierte JSON-Protokolle nach stdout/stderr.
 
 Minimale Protokollwarnungen:
 
-- wiederholtes `Unauthorized`
-- häufiges `Rate limit exceeded`
-- `Cloud data directory is not writable`
-- `Invalid remote sync payload`
+- wiederholte `request completed`-Zeilen mit `status` 401 (fehlgeschlagene Anmeldungen)
+- häufige `request completed`-Zeilen mit `status` 429 (Ratenlimit)
+- `cloud data directory is not writable`
+- `Stored cloud data failed validation`
 
 Host-/Container-Metriken:
 

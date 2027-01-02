@@ -125,6 +125,8 @@ In `docker/compose.yaml` (or via environment variable), set:
 MINDWTR_CLOUD_AUTH_TOKENS=your_token_here
 ```
 
+Use 20-512 characters: letters, numbers, or `. _ ~ + / = -`. A plain token cannot contain `@`, because the server reads the text after `@` as the key of an existing account. `openssl rand -hex 32` prints a token that always works. After you change the token, run `docker compose up -d`. A restart alone keeps the old value.
+
 `MINDWTR_CLOUD_TOKEN` is still accepted for backward compatibility, but deprecated.
 
 For a file-backed Docker secret, remove `MINDWTR_CLOUD_AUTH_TOKENS` from your `.env` file, put the token in a host file only its owner can read, and start Compose with the `docker/compose.secrets.yaml` overlay. `MINDWTR_CLOUD_AUTH_TOKENS_FILE_HOST` must be an absolute host path:
@@ -290,6 +292,8 @@ The project includes a GitHub Actions workflow that automatically builds and pus
 - `ghcr.io/dongdongbh/mindwtr-app:latest`
 - `ghcr.io/dongdongbh/mindwtr-cloud:latest`
 
+Both images are built for `linux/amd64` and `linux/arm64`. Each release also gets a tag with its version number. From version 1.4.1, the Cloud image `ghcr.io/dongdongbh/mindwtr-cloud:1.4.1` holds only the server. It takes about 190 MB on disk instead of 1.8 GB, and the download is about 61 MB instead of 386 MB. It also stops cleanly in less than a second when Docker stops it. Your Compose file, the port and the data folder stay the same.
+
 Pre-release builds are available under the floating `beta` tag, which always points at the newest release (release candidate or stable), or pinned by version, e.g. `ghcr.io/dongdongbh/mindwtr-app:1.2.0-rc.1`. `latest` always stays on stable. See [Join the Beta Channels](/start/beta-channels) for the other platforms.
 
 The `docker/compose.yaml` file is configured to use these images by default, making it easy to pull the latest version without building locally.
@@ -299,4 +303,4 @@ The `docker/compose.yaml` file is configured to use these images by default, mak
 ## Technical Notes
 
 - **PWA Serving:** The web app uses client-side rendering. The Nginx container is configured with `try_files` to redirect all requests to `index.html`, preventing 404 errors on page refresh.
-- **Base Image:** The build uses Bun (pinned to v1.3) and includes C++20 flags required for `better-sqlite3`.
+- **Base Image:** The build uses Bun at the version pinned in the Dockerfiles (`1.4.5` on `main`) and includes C++20 flags required for `better-sqlite3`.

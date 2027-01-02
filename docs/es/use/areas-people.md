@@ -35,7 +35,7 @@ Ajustes es el único lugar para administrar áreas en escritorio, iOS y Android.
 
 ### Filtrar por área
 
-El filtro de áreas reduce Mindwtr a las áreas que quieres mirar. En el escritorio está al final de la barra lateral; en el móvil es el control de la parte superior izquierda del encabezado.
+El filtro de áreas reduce Mindwtr a las áreas que quieres mirar. En el escritorio está en la parte superior de la barra lateral, debajo de **Añadir tarea**; en el móvil es el control de la parte superior izquierda del encabezado.
 
 Al pulsar un área, esta recorre tres estados:
 

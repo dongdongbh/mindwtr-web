@@ -125,7 +125,7 @@ Empfohlener installationsfreier Befehl für MCP-Clients:
 }
 ```
 
-Das Paket ist standardmäßig schreibgeschützt. Fügen Sie `--write` nur hinzu, wenn ein KI-Client ausdrücklich Mindwtr-Daten hinzufügen, aktualisieren, erledigen oder löschen können soll.
+Das Paket ist standardmäßig schreibgeschützt. Fügen Sie `--write` nur hinzu, wenn ein KI-Client ausdrücklich Mindwtr-Daten hinzufügen, aktualisieren, erledigen oder löschen können soll. Ab MCP 1.1.17 aktiviert auch `MINDWTR_MCP_WRITE=true` Schreibzugriffe. Sind beide gesetzt, gilt das Flag `--write`, sodass `--write=false` den Server schreibgeschützt hält.
 
 ### Sichere Schreibzugriffe auf Aufgaben (v1.3.8)
 
@@ -169,7 +169,7 @@ Konfigurieren Sie Ihren MCP-Client so, dass er das Token über seine Umgebung ü
 
 Verwenden Sie den in den Einstellungen angezeigten Port. `MINDWTR_MCP_API_URL` kann `--api-url` ersetzen. URLs müssen die wörtliche Adresse `127.0.0.1` verwenden (die lokale Desktop-API lauscht nur dort) und dürfen keine Zugangsdaten, Pfade, Abfragen oder Fragmente enthalten; Weiterleitungen werden abgelehnt. Kombinieren Sie API-Optionen nicht mit Cloud-/`--db`-Optionen. Vorhandene Umgebungsvariablen für Datenbankpfade werden im API-Modus ignoriert.
 
-Schreibzugriffe bleiben deaktiviert, solange sie nicht ausdrücklich mit `--write` aktiviert werden. Wenn die App geschlossen oder das Token ungültig ist, gibt das Hilfsprogramm einen Fehler zurück. Ein Schreibzugriff mit Zeitüberschreitung kann die App bereits erreicht haben: Prüfen Sie die Aufgabe vor einem erneuten Versuch, da das Hilfsprogramm Schreibzugriffe nicht automatisch wiederholt.
+Schreibzugriffe bleiben deaktiviert, solange sie nicht ausdrücklich mit `--write` (oder ab MCP 1.1.17 mit `MINDWTR_MCP_WRITE=true`) aktiviert werden. Wenn die App geschlossen oder das Token ungültig ist, gibt das Hilfsprogramm einen Fehler zurück. Ein Schreibzugriff mit Zeitüberschreitung kann die App bereits erreicht haben: Prüfen Sie die Aufgabe vor einem erneuten Versuch, da das Hilfsprogramm Schreibzugriffe nicht automatisch wiederholt.
 
 | MCP-Funktion | Unterstützung durch die Local API der Desktop-App |
 | --- | --- |
@@ -184,7 +184,7 @@ Schreibzugriffe bleiben deaktiviert, solange sie nicht ausdrücklich mit `--writ
 | GTD-Verfügbarkeit `view` | In diesem Backend nicht verfügbar |
 | Anhangslinks ersetzen | Nicht verfügbar, da die API keine bedingten Anhangsaktualisierungen bereitstellt |
 
-Andere nicht unterstützte Felder werden vor einem Schreibzugriff abgelehnt. Im Desktop-Local-API-Modus gelten die [Einschränkungen beim Abschließen wiederkehrender Aufgaben](/de/power-users/local-api#endpoints): Relative Startabstände, Wochentags-/Monatstagspläne, gespeicherte RRULE-Zeichenfolgen und das Aufholen verpasster Starts bei Aufgaben nur mit Startdatum können die App erfordern. Dieses Backend verspricht keine vollständige Gleichwertigkeit mit den SQLite-/Cloud-Werkzeugen.
+Andere nicht unterstützte Felder werden vor einem Schreibzugriff abgelehnt. Im Desktop-Local-API-Modus gelten die [Einschränkungen beim Abschließen wiederkehrender Aufgaben](/de/power-users/local-api#endpoints): Relative Startabstände, Wochentags-/Monatstagspläne und gespeicherte RRULE-Zeichenfolgen erfordern die App. Dieses Backend verspricht keine vollständige Gleichwertigkeit mit den SQLite-/Cloud-Werkzeugen.
 
 `--api-url` wählt die **Datenquelle** des Hilfsprogramms aus. `--http` legt dagegen fest, wie sich ein MCP-Client **mit dem Hilfsprogramm** verbindet; es kann mit jedem Backend verwendet werden und hat ein separates Authentifizierungstoken.
 
@@ -211,7 +211,7 @@ Alternativ verwenden Sie Umgebungsvariablen in der Konfiguration eines MCP-Clien
 }
 ```
 
-Der Cloud-Modus liest den aktuellen Schnappschuss von `/v1/data` aus Ihrem selbst gehosteten Cloud-Server und stellt Lesewerkzeuge für Aufgaben, Projekte, Abschnitte, Bereiche und Personen bereit. Mit `--write` laufen Schreibvorgänge für Aufgaben, Projekte, Abschnitte und Bereiche über die ressourcenspezifischen [REST-Endpunkte](../developers/cloud-api.md) des Cloud-Servers (`POST /v1/tasks`, `PATCH /v1/tasks/:id` usw.). Dadurch erhält jede Änderung dieselbe Validierung und Revisionsverfolgung wie Änderungen aus Ihren Apps. Ohne `--write` geben Schreibwerkzeuge `read_only` zurück. Personenänderungen und die Wiederherstellung gelöschter Aufgaben sind im Cloud-Modus noch nicht verfügbar. Verwenden Sie dafür das lokale Datenbankbackend.
+Der Cloud-Modus liest den aktuellen Schnappschuss von `/v1/data` aus Ihrem selbst gehosteten Cloud-Server und stellt Lesewerkzeuge für Aufgaben, Projekte, Abschnitte, Bereiche und Personen bereit. Mit `--write` laufen Schreibvorgänge für Aufgaben, Projekte, Abschnitte und Bereiche über die ressourcenspezifischen [REST-Endpunkte](../developers/cloud-api.md) des Cloud-Servers (`POST /v1/tasks`, `PATCH /v1/tasks/:id` usw.). Dadurch erhält jede Änderung dieselbe Validierung und Revisionsverfolgung wie Änderungen aus Ihren Apps. Ohne `--write` geben Schreibwerkzeuge `read_only` zurück. Personenänderungen und die Wiederherstellung gelöschter Aufgaben sind im Cloud-Modus noch nicht verfügbar. Verwenden Sie dafür das lokale Datenbankbackend. Ab MCP 1.1.17 listet der Cloud-Modus diese Werkzeuge nicht mehr auf.
 
 Das Aktualisieren von Link-Anhängen über MCP im Cloud-Modus erfordert Mindwtr Cloud 1.2.8 oder neuer. Der Helfer verwendet bedingte Schreibzugriffe, um Datei-Anhänge zu erhalten, die ein anderer Client geändert hat, und versucht die Aktualisierung bei gleichzeitigen Änderungen bis zu dreimal. Liefert dein Server keinen `ETag` für den Datensatz, aktualisiere ihn zuerst; der Helfer lehnt die Änderung ab, ohne zu schreiben. Änderungen einzelner anderer Felder und das Erstellen von Aufgaben oder Projekten funktionieren wie bisher.
 
@@ -228,9 +228,11 @@ mindwtr-mcp --db "/path/to/mindwtr.db"
 
 - `--db "/path/to/mindwtr.db"`: Pfad zu Ihrer SQLite-Datenbank für den lokalen Modus.
 - `--write`: Aktiviert Schreibvorgänge (hinzufügen, aktualisieren, erledigen, löschen) im lokalen oder Cloud-Modus. **Ohne dieses Flag ist der Server schreibgeschützt.** Alternativ setzen Sie die Umgebungsvariable `MINDWTR_MCP_WRITE=true`. Sind beide gesetzt, gilt das Flag.
+- `--write=inbox`: Erlaubt dem KI-Client ab MCP 1.1.17 nur das Hinzufügen von Aufgaben im Eingang und nichts anderes. `MINDWTR_MCP_WRITE=inbox` bewirkt dasselbe. Siehe [Schreibzugriffe nur für den Eingang](#inbox-only-writes).
 - `--cloud-url "https://mindwtr.example.com"`: Verwendet statt einer lokalen Datenbank einen selbst gehosteten Mindwtr-Cloud-Endpunkt.
 - `--cloud-token "<token>"`: Bearer-Token für den selbst gehosteten Cloud-Endpunkt.
 - `--cloud-allow-insecure-http=true`: Erlaubt vertrauenswürdige private HTTP-Cloud-URLs, wenn Sie bewusst ohne HTTPS arbeiten.
+- `--debug`: Ab MCP 1.1.17 wird jede Cloud- oder Local-API-Anfrage und jeder Werkzeugaufruf nach stderr protokolliert. `MINDWTR_MCP_DEBUG=1` bewirkt dasselbe; sind beide gesetzt, gilt das Flag. Diese Zeilen enthalten nie Tokens, Aufgabentext oder Werkzeugargumente.
 
 ### 1. Claude Desktop
 
@@ -428,9 +430,9 @@ Die Einrichtung eigener MCP-Verbindungen in ChatGPT erfolgt im Web und hängt vo
 
 ## Container (Docker / Podman)
 
-Das Image `ghcr.io/dongdongbh/mindwtr-mcp:1.1.16` verwendet die MCP-Paketversion, unabhängig von der App-Version. Es unterstützt nur API-/Cloud-Backends und enthält kein natives SQLite-Addon. Ein Datenvolume ist nicht nötig; hängen Sie die Desktop-Datenbank nicht ein. Verwenden Sie im Container-Netzwerk einen erreichbaren, selbst gehosteten Cloud-Endpunkt.
+Das Image `ghcr.io/dongdongbh/mindwtr-mcp:1.1.17` verwendet die MCP-Paketversion, unabhängig von der App-Version. Es unterstützt nur API-/Cloud-Backends und enthält kein natives SQLite-Addon. Ein Datenvolume ist nicht nötig; hängen Sie die Desktop-Datenbank nicht ein. Verwenden Sie im Container-Netzwerk einen erreichbaren, selbst gehosteten Cloud-Endpunkt.
 
-MCP-Versionen nach 1.1.16 setzen zusätzlich das Tag `latest` auf das neueste stabile Image. Verwenden Sie das Versions-Tag wie in den Beispielen hier, wenn Sie eine feste Version brauchen.
+Das Tag `latest` verweist auf das neueste stabile Image. Verwenden Sie das Versions-Tag wie in den Beispielen hier, wenn Sie eine feste Version brauchen.
 
 Setzen Sie `MINDWTR_MCP_CLOUD_TOKEN` in der Umgebung, die Ihren MCP-Client startet, und konfigurieren Sie den Client für diesen Befehl. Sie können `docker` durch `podman` ersetzen:
 
@@ -440,7 +442,7 @@ export MINDWTR_MCP_CLOUD_URL="https://mindwtr.example.com"
 docker run --rm -i --read-only --cap-drop=ALL \
   --security-opt=no-new-privileges \
   -e MINDWTR_MCP_CLOUD_URL -e MINDWTR_MCP_CLOUD_TOKEN \
-  ghcr.io/dongdongbh/mindwtr-mcp:1.1.16
+  ghcr.io/dongdongbh/mindwtr-mcp:1.1.17
 ```
 
 Stdio ist die Vorgabe: Behalten Sie `-i` bei, lassen Sie `-t` weg und veröffentlichen Sie keinen Port. Der Zugriff ist standardmäßig schreibgeschützt; hängen Sie `--write` nur für Änderungen hinter das Image an. Verwenden Sie HTTPS für die Cloud-URL. Für einen vertrauenswürdigen internen HTTP-Endpunkt hängen Sie `--cloud-allow-insecure-http=true` an.
@@ -457,7 +459,7 @@ docker run --rm --read-only --cap-drop=ALL \
   -p 127.0.0.1:8722:8722 \
   -e MINDWTR_MCP_CLOUD_URL -e MINDWTR_MCP_CLOUD_TOKEN \
   -e MINDWTR_MCP_HTTP_TOKEN \
-  ghcr.io/dongdongbh/mindwtr-mcp:1.1.16 \
+  ghcr.io/dongdongbh/mindwtr-mcp:1.1.17 \
   --http --http-host 0.0.0.0 --http-port 8722
 ```
 
@@ -469,7 +471,7 @@ Mit einem vorhandenen [ToolHive-Operator](https://github.com/stacklok/toolhive/b
 
 ### Logs und Fehlersuche
 
-Diese Logs gibt es ab der MCP-Version nach 1.1.16. Der Server schreibt seine Logs nach stderr, nie nach stdout, denn stdout überträgt das MCP-Protokoll. Im Container lesen Sie sie mit `docker logs <container>` oder `kubectl logs <pod>`. Beim Start schreibt der Server eine Zeile mit Version, Backend, Transport und der Angabe, ob Schreibzugriffe aktiv sind. Für Cloud und die Local API zeigt er nur den Ursprung der URL (Schema, Host und Port), nie das Token.
+Diese Logs erfordern MCP 1.1.17 oder neuer. Der Server schreibt seine Logs nach stderr, nie nach stdout, denn stdout überträgt das MCP-Protokoll. Im Container lesen Sie sie mit `docker logs <container>` oder `kubectl logs <pod>`. Beim Start schreibt der Server eine Zeile mit Version, Backend, Transport und der Angabe, ob Schreibzugriffe aktiv sind. Für Cloud und die Local API zeigt er nur den Ursprung der URL (Schema, Host und Port), nie das Token.
 
 Fügen Sie `--debug` nach dem Image-Namen hinzu oder setzen Sie `MINDWTR_MCP_DEBUG=1`, um zusätzlich jede Anfrage an Cloud oder die Local API (Methode, Pfad, HTTP-Status oder Fehlerart, Dauer) und jeden Tool-Aufruf (Tool-Name, `ok` oder der Fehlercode, Dauer) zu protokollieren. Die Logs enthalten nie Tokens, Aufgabentext oder Tool-Argumente.
 
@@ -522,7 +524,7 @@ Werkzeugnamen verwenden jetzt Unterstriche, etwa `mindwtr_list_tasks`. Ältere N
 ## Verfügbare Werkzeuge
 
 Nach dem Verbinden kann der KI-Agent auf diese Werkzeuge zugreifen. Standardmäßig ist der Server **schreibgeschützt**; übergeben Sie `--write`, um Schreibwerkzeuge zu aktivieren.
-Für den Schreibzugriff wird ausschließlich `--write` unterstützt (keine alternativen Aliase).
+Für den Schreibzugriff ist `--write` oder ab MCP 1.1.17 `MINDWTR_MCP_WRITE=true` nötig. Es gibt keine weiteren Aliase. Ab MCP 1.1.17 aktiviert `--readonly=false` keine Schreibzugriffe.
 
 | Werkzeug                 | Vorgang                  | Erfordert `--write` |
 | ------------------------ | ------------------------ | ------------------- |
@@ -536,7 +538,8 @@ Für den Schreibzugriff wird ausschließlich `--write` unterstützt (keine alter
 | `mindwtr_list_people`    | Personen auflisten       | Nein                |
 | `mindwtr_get_person`     | Eine Person abrufen      | Nein                |
 | `mindwtr_get_task`       | Eine Aufgabe nach ID abrufen | Nein             |
-| `mindwtr_add_task`       | Aufgabe erstellen        | Ja                  |
+| `mindwtr_get_review_summary` | Übersicht für die wöchentliche Durchsicht | Nein |
+| `mindwtr_add_task`       | Aufgabe erstellen        | Ja, oder `--write=inbox` |
 | `mindwtr_update_task`    | Aufgabe aktualisieren    | Ja                  |
 | `mindwtr_complete_task`  | Als erledigt markieren   | Ja                  |
 | `mindwtr_reopen_task` | Gewöhnliche Aufgabe wieder öffnen (Local-API-Modus) | Ja |
@@ -556,6 +559,17 @@ Für den Schreibzugriff wird ausschließlich `--write` unterstützt (keine alter
 | `mindwtr_rename_person`  | Person umbenennen        | Ja                  |
 | `mindwtr_delete_person`  | Person vorläufig löschen | Ja                  |
 
+### Schreibzugriffe nur für den Eingang {#inbox-only-writes}
+
+Starten Sie den Server ab MCP 1.1.17 mit `--write=inbox` oder `MINDWTR_MCP_WRITE=inbox`, wenn ein KI-Client Aufgaben nur erfassen soll, damit Sie diese später verarbeiten.
+
+- Der Server listet nur die Lesewerkzeuge und `mindwtr_add_task` auf. Er lehnt jedes andere Schreibwerkzeug ab.
+- `mindwtr_add_task` akzeptiert `title`, `dueDate`, `startTime`, `reviewAt`, `recurrence`, `contexts`, `tags`, `description`, `priority`, `energyLevel`, `assignedTo`, `timeEstimate`, `attachments`, `taskMode`, `relativeStartOffset`, `checklist`, `textDirection`, `location` sowie die Erinnerungsfelder. Der Local-API-Modus akzeptiert außerdem `idempotencyKey`.
+- Der Server lehnt einen Aufruf mit `status`, `projectId`, `sectionId`, `areaId`, `viewSectionIds`, `cancelledAt`, `isFocusedToday` oder `quickAdd` ab und schreibt nichts.
+- Die Aufgabe erhält immer den Status `inbox`.
+
+Dies funktioniert mit der lokalen Datenbank, der Local API und Cloud gleichermaßen. Das Token des Backends hat weiterhin vollen Schreibzugriff; halten Sie es daher geheim. `--readonly` schaltet die Option aus.
+
 ### Lesewerkzeuge
 
 - **`mindwtr_list_tasks`**: Aufgaben mit Filtern auflisten (Status, Projekt, Datumsbereich, Suche, `isFocusedToday` für den heutigen Fokus, `view` für die GTD-Verfügbarkeit).
@@ -567,10 +581,11 @@ Für den Schreibzugriff wird ausschließlich `--write` unterstützt (keine alter
 - **`mindwtr_list_people`**: Verwaltete Personendatensätze auflisten.
 - **`mindwtr_get_person`**: Details einer bestimmten Person anhand der ID abrufen.
 - **`mindwtr_get_task`**: Details einer bestimmten Aufgabe anhand der ID abrufen.
+- **`mindwtr_get_review_summary`**: Ab MCP 1.1.17 eine Übersicht für die wöchentliche Durchsicht abrufen: in dieser Woche erledigte Aufgaben, überfällige Aufgaben, seit mehr als 14 Tagen unveränderte Aufgaben im Status Warten, aktive Projekte ohne nächste Aktion oder wartende Aufgabe sowie Start- und Fälligkeitsdaten von heute bis in die nächsten 6 Tage. `limit` begrenzt die Einträge pro Liste (1 bis 1000, Standard 200).
 
 ### Schreibwerkzeuge (erfordern `--write`)
 
-Schreibwerkzeuge funktionieren sowohl mit der lokalen Datenbank als auch einem selbst gehosteten Cloud-Backend, mit zwei Ausnahmen im Cloud-Modus: Werkzeuge zum Schreiben von Personen und `mindwtr_restore_task` geben dort einen eindeutigen Fehler zurück, weil die Cloud-API noch keine Endpunkte dafür besitzt.
+Schreibwerkzeuge funktionieren sowohl mit der lokalen Datenbank als auch einem selbst gehosteten Cloud-Backend, mit zwei Ausnahmen im Cloud-Modus: Werkzeuge zum Schreiben von Personen und `mindwtr_restore_task` geben dort einen eindeutigen Fehler zurück, weil die Cloud-API noch keine Endpunkte dafür besitzt. Ab MCP 1.1.17 listet der Cloud-Modus diese Werkzeuge nicht mehr auf.
 
 mindwtr-mcp erlaubt es, einen vorhandenen Link zu einer Netzwerkfreigabe beim Aktualisieren einer Aufgabe oder eines Projekts beizubehalten oder umzubenennen. Lassen Sie die URI exakt unverändert und verwenden Sie dieselbe Anhang-ID, oder lassen Sie die ID weg, um den Link anhand der URI zuzuordnen. Der Link muss auf demselben Element noch aktiv sein. MCP lehnt neue Links zu Netzwerkfreigaben, geänderte Netzwerkfreigabe-URIs und das Wiederherstellen gelöschter Links zu Netzwerkfreigaben weiterhin ab.
 
@@ -616,6 +631,7 @@ Verwenden Sie diese Matrix, um zu entscheiden, ob der Server schreibgeschützt o
 | `mindwtr_list_people`    | Personenzeilen           | Keine                        | Erlaubt                  | Erlaubt         |
 | `mindwtr_get_person`     | Einzelne Person nach ID  | Keine                        | Erlaubt                  | Erlaubt         |
 | `mindwtr_get_task`       | Einzelne Aufgabe nach ID | Keine                        | Erlaubt                  | Erlaubt         |
+| `mindwtr_get_review_summary` | Aufgaben und Projekte | Keine | Erlaubt | Erlaubt |
 | `mindwtr_add_task`       | Aufgabentabelle          | Einfügen                     | Verweigert               | Erlaubt         |
 | `mindwtr_update_task`    | Aufgabentabelle          | Aktualisieren                | Verweigert               | Erlaubt         |
 | `mindwtr_complete_task`  | Aufgabentabelle          | Status aktualisieren         | Verweigert               | Erlaubt         |
@@ -646,9 +662,10 @@ Praktische Hinweise:
 
 ### 1) Geführte wöchentliche Durchsicht
 
-1. `mindwtr_list_tasks` mit `status: "waiting"` und `status: "someday"`.
-2. Festgefahrene Einträge nach Projekt zusammenfassen.
-3. Für ausgewählte Einträge `mindwtr_update_task` aufrufen, um `reviewAt` zu setzen.
+1. `mindwtr_get_review_summary` für die wöchentliche Übersicht (MCP 1.1.17 und neuer).
+2. `mindwtr_list_tasks` mit `status: "waiting"` und `status: "someday"`.
+3. Festgefahrene Einträge nach Projekt zusammenfassen.
+4. Für ausgewählte Einträge `mindwtr_update_task` aufrufen, um `reviewAt` zu setzen.
 
 ### 2) Eingangssichtung
 

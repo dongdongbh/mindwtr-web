@@ -8,15 +8,15 @@ Die mobile Mindwtr-App bietet auf iPhone und Android den vollständigen geführt
 
 ## Überblick
 
-Die App verwendet untere Tabs für zentrale Abläufe und eine Menüseite für weitere Ansichten.
+Auf einem Telefon verwendet die mobile App untere Tabs für zentrale Abläufe und eine Menüseite für weitere Ansichten.
 
-Unter Android passt sich die Navigation dem verfügbaren App-Fenster an: Geräumige Fenster verwenden eine seitliche Navigationsleiste, schmale oder niedrige Fenster behalten die kompakte Navigation. Aufgabenbearbeitung und Schnellerfassung bleiben in einem nutzbaren Bereich, wenn Android ein trennendes oder verdeckendes Scharnier meldet. Ein eigener Modus für faltbare Geräte muss nicht aktiviert werden. Diese Layouts wurden im Emulator geprüft; die Bestätigung auf physischen Galaxy Z Fold und Z Flip steht noch aus.
+Auf einem iPad, einem iPhone Duo, einem Android-Tablet oder einem aufgeklappten faltbaren Gerät rückt die Navigation an die Seite und die geöffnete Aufgabe erscheint neben der Liste. Siehe [Große Bildschirme](#large-screens). Es gibt keinen Modus für Tablets oder faltbare Geräte, den Sie aktivieren müssen.
 
 ---
 
 ## Interaktionsmuster
 
-- **Tippen**, um eine Aufgabe zu öffnen. Sie öffnet sich auf einem Bildschirm, auf dem Sie sie lesen und bearbeiten.
+- **Tippen**, um eine Aufgabe zu öffnen. Sie öffnet sich auf einem Bildschirm, auf dem Sie sie lesen und bearbeiten. Auf einem großen Bildschirm öffnet sie sich neben der Liste.
 - **Wischen** für Schnellaktionen (siehe unten)
 - Über das **Teilen-Menü** Einträge direkt zum Eingang hinzufügen
 
@@ -66,6 +66,26 @@ Unter **Erledigt** zeigt die Sortierung nach **Abschlussdatum** die neuesten Abs
 Öffnen Sie **Papierkorb** und tippen Sie auf **Auswählen**, um mehrere gelöschte Aufgaben und Projekte gemeinsam wiederherzustellen oder endgültig zu löschen. Endgültiges Löschen verlangt immer eine Bestätigung. Einträge, die im Papierkorb bleiben, werden nach 90 Tagen endgültig entfernt.
 
 ---
+
+## Große Bildschirme {#large-screens}
+
+Die Größe des App-Fensters bestimmt das Layout, nicht das Gerät. Ein kleines Fenster neben einer anderen App verwendet das Telefon-Layout. Ein iPhone außer dem iPhone Duo verwendet immer das Telefon-Layout.
+
+In einem größeren Fenster sehen Sie mehr auf einmal:
+
+- **Navigation:** Eine Leiste mit Symbolen an der Seite ersetzt die unteren Tabs. In einem sehr breiten Fenster, etwa auf einem großen Tablet im Querformat, ersetzt eine Seitenleiste mit Beschriftungen die Symbole. Sie führt auch die Ansichten des Tabs **Menü** auf. Die Schaltfläche oben in der Seitenleiste blendet sie aus, und dieselbe Schaltfläche über den Symbolen blendet sie wieder ein. Das Gerät merkt sich Ihre Wahl.
+- **iPhone Duo:** Zugeklappt oder im Querformat aufgeklappt zeigt es die Symbole an der Seite. Aufgeklappt und hochkant gehalten behält es die unteren Tabs, und die Aufgabe öffnet sich trotzdem neben der Liste.
+- **Android mit Maus oder Touchpad oder im Desktop-Modus:** Die Symbole sitzen oben in der Symbolleiste. Auf einem Touch-Tablet sitzen sie unten in Daumennähe.
+- **Liste und Aufgabe:** In Listenansichten wie Eingang, Fokus und Projekte bleibt die Liste auf dem Bildschirm und die geöffnete Aufgabe erscheint daneben. Die Liste hebt diese Aufgabe hervor. Ist das Fenster zu schmal oder die Schrift groß, verdeckt die Aufgabe die Liste wie auf einem Telefon.
+- **Änderungen werden zuerst gespeichert:** Wenn Sie auf eine andere Aufgabe tippen, eine Aktion in der Liste ausführen oder zu einer anderen Ansicht wechseln, speichert Mindwtr zuerst die geöffnete Aufgabe. Kann nicht gespeichert werden, bleibt die Aufgabe offen und zeigt den Fehler an. **Speichern** lässt die Aufgabe neben der Liste geöffnet. **Schließen** schließt sie und fragt zuvor nach, wenn Sie ungespeicherte Änderungen haben.
+- **Kalender, Board und Einstellungen:** Sie nutzen die volle Breite. Eine geöffnete Aufgabe erscheint daneben, wenn genug Platz vorhanden ist. In der Monatsansicht des Kalenders öffnet sich der Tagesbereich weiterhin unter dem Monat. Das Board zeigt seine Spalten nebeneinander. In diesem Layout haben Karten keine Wischaktionen.
+- **Eingang verarbeiten und die Durchsichten:** Sie bleiben in einer Spalte in der Mitte, und die Navigation bleibt sichtbar.
+- **Zuklappen, aufklappen oder drehen:** Die geöffnete Aufgabe, der eingegebene Text und Ihre Position in der Liste bleiben erhalten. Wird das Fenster schmal, bleibt die geöffnete Aufgabe vorn. Schließen Sie sie, um die Liste zu sehen.
+- **Halb geöffnet:** Navigation, Dialoge und Meldungen halten Abstand zum Falz. Wenn Sie das Gerät halb geöffnet wie ein Buch halten, liegt die Liste auf der einen Hälfte und die Aufgabe auf der anderen.
+
+Mit einer Hardware-Tastatur bewegen Sie sich mit den Tasten Nach oben und Nach unten durch die Liste, öffnen die Aufgabe mit der Eingabetaste und schließen sie mit Escape.
+
+Diese Layouts wurden auf Simulatoren und Emulatoren geprüft. Tests auf einem echten iPhone Duo, iPad, Galaxy Z Fold und Android-Tablet fehlen noch. Wenn auf Ihrem Gerät etwas falsch aussieht, [eröffnen Sie bitte ein Issue](https://github.com/dongdongbh/Mindwtr/issues/new/choose).
 
 ## Referenz
 
@@ -548,16 +568,19 @@ Aufgaben prüfen und Status aktualisieren:
 
 Eine Aufgabe öffnet sich auf einem Bildschirm, der sie zeigt und direkt bearbeiten lässt. Es gibt keine getrennten Tabs für Vorschau und Bearbeiten mehr.
 
-- Oben stehen Titel, Notizen, **Status** mit **Als Erledigt markieren**, jedes Feld mit einem Wert und die Checkliste.
+- Oben auf dem Bildschirm stehen ein Kreis, der Titel und der **Fokus**-Stern. Eine Zeile unter dem Titel zeigt den Status und das Projekt. Darunter folgen die Notizen, jedes Feld mit einem Wert und die Checkliste.
+- Tippen Sie auf den Status, um ihn zu ändern. Tippen Sie auf das Projekt, um die Aufgabe zu verschieben. Bei einer Aufgabe ohne Projekt steht dort **+ Ziel**.
 - Leere Felder liegen unter **Weitere Felder**; die Zahl zeigt, wie viele es sind. Tippen Sie darauf, um sie ein- oder auszuklappen. Ihr Telefon merkt sich die Wahl. Eine Aufgabe aus dem Eingang oder aus der Durchsicht öffnet immer mit ausgeklappten **Weiteren Feldern**.
-- Drücken Sie lange auf die Projektzeile oder einen ausgewählten Kontext- oder Tag-Chip, um dieses Projekt, diesen Kontext oder diesen Tag zu öffnen.
-- Tippen Sie unter der Checkliste auf **+ Element hinzufügen** und schreiben Sie den Eintrag. Die Tastatur bleibt für den nächsten Eintrag offen. Mit dem Stift neben **Checkliste** benennen Sie Einträge um, sortieren oder löschen sie.
+- Drücken Sie lange auf das Projekt unter dem Titel oder auf einen ausgewählten Kontext oder Tag, um das Projekt, den Kontext oder den Tag zu öffnen.
+- Tippen Sie unter der Checkliste auf **+ Element hinzufügen** und schreiben Sie den Eintrag. Die Tastatur bleibt für den nächsten Eintrag offen. Mit dem Stift neben **Checkliste** benennen Sie Einträge um, sortieren oder löschen sie. **Checklistenpunkt hinzufügen…** im **…**-Menü beginnt ebenfalls einen Eintrag.
 - **Speichern** erscheint, sobald Sie etwas ändern. **Schließen** fragt bei einer geänderten Aufgabe, ob Sie speichern oder verwerfen möchten.
 - Eine schreibgeschützte Aufgabe öffnet sich in einer reinen Leseansicht.
 
-Tippen Sie auf **Als Erledigt markieren**, um die aktuellen Änderungen zu speichern und die Aufgabe abzuschließen. Noch offene Checklistenänderungen werden mitgespeichert. Der Bildschirm schließt erst nach erfolgreichem Speichern; bei einem Fehler bleibt der Entwurf für einen erneuten Versuch erhalten. Für Referenzmaterial, abgeschlossene und schreibgeschützte Aufgaben ist die Aktion nicht verfügbar.
+Tippen Sie auf den Kreis vor dem Titel, um Ihre aktuellen Änderungen zu speichern und die Aufgabe abzuschließen. Noch offene Checklistenänderungen werden mitgespeichert. Nach erfolgreichem Speichern schließt sich der Bildschirm, und für einige Sekunden erscheint eine Meldung mit **Rückgängig**. **Rückgängig** stellt die Aufgabe wieder her und entfernt bei einer wiederkehrenden Aufgabe das nächste Exemplar. Schlägt das Speichern fehl, behält der Bildschirm den Entwurf, damit Sie es erneut versuchen können. Referenzmaterial, abgeschlossene und schreibgeschützte Aufgaben haben keinen Kreis. Der Kreis wird außerdem ausgeblendet, wenn **Status** im Layout des Aufgabeneditors ausgeblendet ist.
 
-Der Aufgabenbildschirm beginnt minimalistisch; Felder ohne Wert liegen unter **Weitere Felder**.
+Auf iPhone und iPad erscheinen Felder mit einem einzelnen Wert (Abschnitt, Daten, Wiederholung, Priorität, Energie, Schätzung und Person) als kompakte einzeilige Zeilen. Tippen Sie auf eine Zeile, um ein kleines Menü oder ein unteres Blatt zu öffnen.
+
+Unter Android werden Kontexte und Tags als Chips unter dem Titel angezeigt. Tippen Sie auf **+**, um einen Eintrag hinzuzufügen, oder auf **Kontexte oder Schlagwörter hinzufügen**, wenn die Aufgabe noch keine hat. Die nächste Zeile zeigt Start-, Fälligkeits- und Wiedervorlagedatum sowie die Wiederholung als Chips. Tippen Sie auf **+** oder, wenn noch nichts gesetzt ist, auf **Terminplanung**, um alle Angaben in einem Blatt zu bearbeiten. Eine gesetzte Zeitschätzung, Energie oder Priorität erscheint ebenfalls als Chip. Tippen Sie auf einen Chip, um seinen Wert zu ändern. Abschnitt und Person bleiben in einzeiligen Zeilen.
 
 Mit dem **Fokus**-Stern im mobilen Editor wählen Sie, ob eine Aufgabe zum Fokus des Tages gehört. Erst **Speichern** übernimmt die Änderung; wenn Sie den Editor ohne Speichern verlassen, wird sie verworfen. Bei einem künftigen Startdatum merkt Mindwtr die Markierung für diesen Tag vor, ohne heute einen Fokusplatz zu belegen. Ein Fälligkeitsdatum allein verschiebt die Aufgabe nicht.
 
@@ -686,6 +709,8 @@ Unter **Menü → Projekte**.
 - Projekt über **Aktionen** in den Projektdetails abschließen; übrige Aufgaben werden mit abgeschlossen, das Projekt wandert in den Abschnitt **Abgeschlossen** am Ende der Projektliste, und **Reaktivieren** macht dies rückgängig
 - Projekt duplizieren — Projektzeile in der Liste nach rechts wischen oder **Duplizieren** in der Projektdetailansicht verwenden —, um Abschnitte und Aufgaben in eine frische Kopie zu übernehmen (siehe [Wiederverwendbare Listen](/de/use/reusable-lists))
 
+Ab v1.4.1 legt **Einstellungen → GTD → Neue Projektaufgaben beginnen als** fest, welchen Status eine Aufgabe erhält, die Sie in einem Projekt hinzufügen: **Nächstes** (Standard) oder **Irgendwann**. Ein eingegebener Status wie `/waiting` hat immer Vorrang. Wenn Sie „Irgendwann“ wählen, beginnt eine Aufgabe mit Stern, Startdatum oder Fälligkeitsdatum trotzdem als „Nächstes“, auch wenn Mindwtr das Datum aus Ihrem Text liest. Mit nur einem Wiedervorlagedatum bleibt sie in „Irgendwann“. Vorhandene Aufgaben ändern sich nicht, und die Auswahl wird mit Ihren anderen Geräten synchronisiert.
+
 Ab v1.4.0 verwandelt **In Projekt umwandeln** im **⋯**-Menü eines Abschnitts diesen Abschnitt in ein eigenes Projekt. Das neue Projekt übernimmt Namen und Notizen des Abschnitts sowie Bereich und Status des ursprünglichen Projekts. Es ist Sequenziell, wenn der Abschnitt sequenziell war, sonst Parallel. Alle nicht gelöschten Aufgaben des Abschnitts wechseln in derselben Reihenfolge in das neue Projekt, und der Abschnitt wird entfernt. Eine Meldung zeigt Namen und Aufgabenzahl des neuen Projekts mit **Rückgängig**. Das ursprüngliche Projekt muss aktiv sein.
 
 **Projektabschnitt** ist nur bei Aufgaben in Projekten mit Abschnitten relevant.
@@ -711,9 +736,9 @@ Stellen Sie den **Ablaufmodus** des Projekts auf **Pro Abschnitt**. Öffnen Sie 
 | **Nach rechts** | **Erledigt**, **Fokus** (oder **Aus dem Fokus entfernen**) |
 | **Nach links** | **Organisieren** (Status und Ziel), **Termine…** (Start und Fällig), **Löschen** |
 
-Wischen Sie und tippen Sie dann auf eine Schaltfläche. Erledigt schließt die Aufgabe ab, auch im Eingang. Fokus verschiebt eine Eingangsaufgabe in einem Schritt zu Nächste Aktionen und markiert sie, oder lässt sie unverändert, wenn der Fokus voll ist. Eine erledigte Aufgabe zeigt **In den Eingang wiederherstellen** statt Erledigt und Fokus. Screenreader bieten dieselben Aktionen im Aktionsmenü der Zeile an.
+Wischen Sie und tippen Sie dann auf eine Schaltfläche. Erledigt schließt die Aufgabe ab, auch im Eingang. Fokus verschiebt eine Eingangsaufgabe in einem Schritt zu Nächste Aktionen und markiert sie, oder lässt sie unverändert, wenn der Fokus voll ist. In Fokus und im Fokus-Schritt der täglichen Durchsicht zeigt Wischen nach rechts nur Erledigt, weil der Stern in der Zeile Fokus bereits hinzufügt oder entfernt. Eine erledigte Aufgabe zeigt **In den Eingang wiederherstellen** statt Erledigt und Fokus. Screenreader bieten dieselben Aktionen im Aktionsmenü der Zeile an.
 
-Beim Abschluss wird die aktuelle Zeit gespeichert. Wenn Sie früher fertig waren, drücken Sie eine **Erledigt**-Steuerung lange, um die tatsächliche Zeit zu wählen (Wischschaltfläche, Statusmenü oder **Als Erledigt markieren** auf dem Aufgabenbildschirm). Der Zeitstempel **Abgeschlossen** lässt sich später ebenfalls korrigieren.
+Beim Abschluss einer Aufgabe wird die aktuelle Zeit gespeichert. Wenn Sie früher fertig waren, wählen Sie stattdessen die tatsächliche Abschlusszeit. Tippen Sie auf iPhone und iPad in einer Aufgabenzeile oder auf dem Aufgabenbildschirm auf den Status und wählen Sie dann **Erledigungszeitpunkt**. Drücken Sie unter Android lange auf die per Wischen eingeblendete Schaltfläche **Erledigt**, die Option **Erledigt** im Statusmenü einer Aufgabenzeile oder den Kreis auf dem Aufgabenbildschirm. Der Zeitstempel **Abgeschlossen** lässt sich später ebenfalls korrigieren.
 
 Tippen Sie im Abschlussdialog auf das Datum oder die Uhrzeit, um es zu ändern. Die eingegebene Dauer bleibt erhalten.
 
@@ -835,7 +860,7 @@ Tippen Sie auf **Zulassen**, um den Android-Berechtigungsbildschirm für Mindwtr
 - **Darstellung**: System, Hell, Dunkel, Material 3 (Hell), Material 3 (Dunkel), E-Ink, Nord, Catppuccin Macchiato, Dracula, Gruvbox Light, Gruvbox Dark, Sepia oder OLED / Mitternacht. **System (Hell / OLED Dunkel)** verwendet bei hellem Systemdesign das normale helle Design und bei dunklem das OLED-Design. **OLED / Mitternacht** bleibt unabhängig vom Systemdesign schwarz.
 - **Sprache**: Englisch, Chinesisch (vereinfacht), Chinesisch (traditionell), Hindi, Spanisch, Arabisch, Französisch, Portugiesisch (Brasilien), Russisch, Deutsch, Japanisch, Persisch, Vietnamesisch, Türkisch, Koreanisch, Italienisch, Polnisch, Niederländisch, Tschechisch, Schwedisch, Dänisch, Ungarisch, Ukrainisch
 - **Datumsformat**: Unter iOS verwendet **System** unterstützte gregorianische Kurzdatumsformate des Geräts. Nach einer Änderung der Geräteeinstellung aktualisiert die Rückkehr zu Mindwtr die Aufgabendaten und die Vorschau in den Einstellungen. Ein ausdrücklich gewähltes Format hat Vorrang; nicht unterstützte Muster verwenden das Sprachregionsformat.
-- **App-Sperre**: Verlangt die Gerätesperre (Fingerabdruck, Gesicht oder Code), wenn Sie Mindwtr öffnen oder zur App zurückkehren. Sie schützt die Ansicht der App, nicht die Datenbank auf dem Telefon. Bei aktiver App-Sperre legt **Entsperren verlangen** fest, wie lange Mindwtr im Hintergrund bleiben darf, bevor es erneut fragt: **Sofort** (Standard), **Nach 1 Minute**, **Nach 5 Minuten** oder **Nach 15 Minuten**. Wenn Sie Mindwtr nach dem Schließen öffnen, fragt es immer. Diese Einstellung bleibt auf diesem Telefon. Sie wird nicht synchronisiert, und das Wiederherstellen einer Sicherung ändert sie nicht.
+- **App-Sperre**: Verlangt die Gerätesperre (Fingerabdruck, Gesicht oder Code), wenn Sie Mindwtr öffnen oder zur App zurückkehren. Sie schützt die Ansicht der App, nicht die Datenbank auf dem Telefon. Bei aktiver App-Sperre legt **Entsperren verlangen** fest, wie lange Mindwtr im Hintergrund bleiben darf, bevor es erneut fragt: **Sofort** (Standard), **Nach 1 Minute**, **Nach 5 Minuten** oder **Nach 15 Minuten**. Wenn Sie Mindwtr nach dem Schließen öffnen, fragt es immer. Diese Einstellung bleibt auf diesem Telefon. Sie wird nicht synchronisiert, und das Wiederherstellen einer Sicherung ändert sie nicht. Die App-Sperre blendet keine Erinnerungen aus: Diese können auf dem Sperrbildschirm den Aufgabentitel und die Notizen anzeigen. Um den Text auf iPhone und iPad auszublenden, öffnen Sie in den Systemeinstellungen **Einstellungen → Mitteilungen → Mindwtr → Vorschauen zeigen** und wählen Sie eine beliebige Option außer **Immer**. Unter Android blenden Sie sensible Inhalte auf dem Sperrbildschirm in den Benachrichtigungseinstellungen des Telefons aus.
 
 ### Benachrichtigungen
 
@@ -870,11 +895,13 @@ Morgenübersicht und Abenddurchsicht haben eigene Schalter. Sie funktionieren au
 - Gemeinsame Einstellungen steuern 2-Minuten-Abkürzung, frühe Projektfrage, Kontexte/Tags, Planung und Referenz
 
 **Layout des Aufgabeneditors:**
-- Felder ein-/ausblenden. Mit Wert bleiben ausgeblendete Felder sichtbar, außer **Status**, der ausgeblendet bleibt. Diese Einstellung blendet auch die Statusschaltfläche in Aufgabenzeilen aus.
+- Felder ein-/ausblenden. Mit Wert bleiben ausgeblendete Felder sichtbar, außer **Status**, der ausgeblendet bleibt. Diese Einstellung blendet auch die Statusschaltfläche in Aufgabenzeilen und den Erledigungskreis auf dem Aufgabenbildschirm aus.
+- Status und das Projekt haben einen festen Platz unter dem Titel. Die Liste zeigt sie ganz oben als **Im Kopfbereich**. Sie können sie ausblenden, aber nicht verschieben.
 - Griff lange drücken zum Sortieren
 - Zwischen **Grundlagen**, **Planung**, **Organisation**, **Details** verschieben
 - standardmäßig geöffnete Abschnitte wählen
 - ausgeblendete Felder über **Weitere Felder** auf dem Aufgabenbildschirm
+- **Editor-Layout-Hilfe** im **…**-Menü des Aufgabenbildschirms erklärt, wo Sie dieses Layout ändern.
 
 **Verwalten:**
 - Unter **Einstellungen → Verwalten** **Bereiche**, **Personen**, **Kontexte**, **Tags** bearbeiten

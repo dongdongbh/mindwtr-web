@@ -32,11 +32,11 @@ Pour répéter une tâche le dernier jour du lundi au vendredi de chaque mois, c
 
 ## Seulement certains mois
 
-Sur ordinateur, une répétition quotidienne, hebdomadaire ou mensuelle peut sauter une partie de l'année. Ouvrez les réglages de répétition, cochez **Uniquement ces mois-ci** et choisissez les mois. Par exemple, choisissez **Quotidienne** avec janvier pour une tâche à faire chaque jour de janvier, ou **Hebdomadaire** le samedi avec juillet pour une tâche d'été. Le mois de la date de la tâche est sélectionné d'abord.
+Une répétition quotidienne, hebdomadaire ou mensuelle peut sauter une partie de l'année. Sur ordinateur, ouvrez les réglages de répétition et cochez **Uniquement ces mois-ci**. Sur iPhone, iPad et Android, ouvrez les réglages de répétition de la tâche, choisissez **Tous les jours**, **Hebdomadaire** ou **Mensuel**, puis activez **Uniquement ces mois-ci**. Choisissez ensuite les mois. Par exemple, choisissez **Tous les jours** avec janvier pour une tâche à faire chaque jour de janvier, ou **Hebdomadaire** le samedi avec juillet pour une tâche d'été. Le mois de la date de la tâche est sélectionné d'abord. Au moins un mois doit rester sélectionné. Pour répéter de nouveau chaque mois, désactivez l'option.
 
 Mindwtr saute les autres mois. Une tâche quotidienne limitée à janvier que vous terminez le 31 janvier revient le 1er janvier de l'année suivante. **Se termine** arrête toujours la série à sa date ou après son nombre de fois. Une répétition ne peut pas encore être limitée aux années paires ou impaires, comme chaque jour de janvier en 2027, 2029 et 2031.
 
-Mettez à jour tous vos appareils avant d'utiliser cette option. Mindwtr 1.4.0 et les versions antérieures gardent les mois lors de la plupart des modifications, mais leur boîte de dialogue mensuelle **Personnalisée** les supprime, et si l'une d'elles termine la tâche, la tâche suivante se répète tous les mois. Les applications mobiles affichent la limite et la conservent ; le choix des mois sur mobile arrivera dans une prochaine mise à jour.
+Mettez à jour tous vos appareils avant d'utiliser cette option. Mindwtr 1.4.0 et les versions antérieures gardent les mois lors de la plupart des modifications, mais leur boîte de dialogue mensuelle **Personnalisée** les supprime, et si l'une d'elles termine la tâche, la tâche suivante se répète tous les mois.
 
 ## Mois courts et fin de mois
 
@@ -64,6 +64,12 @@ Exemples :
 - Arroser les plantes 3 jours après le dernier arrosage.
 - Nettoyer les filtres 2 semaines après leur nettoyage.
 - Relancer 1 mois après la relance précédente.
+
+Pour une nouvelle tâche, indiquez la date à laquelle vous voulez la faire pour la première fois et laissez la tâche ouverte. Vous n’avez pas besoin de la marquer comme terminée pour lancer la répétition. Marquez-la comme terminée seulement quand vous l’avez faite : Mindwtr compte l’intervalle à partir de ce jour. Par exemple, une tâche qui se répète tous les 60 jours a sa première date le 17 janvier. Si vous la terminez ce jour-là, la prochaine tombe le 18 mars. Si vous la terminez le 20 janvier, la prochaine tombe le 21 mars. Si vous la terminez avant sa date, Mindwtr compte à partir de cette date, et la prochaine reste donc au 18 mars.
+
+La date de début est le jour où la tâche apparaît pour la première fois. Mindwtr n’y ajoute pas l’intervalle. Si vous avez déjà fait la tâche une fois, par exemple le 18 novembre, faites un clic droit sur le bouton de fin (sur mobile, appuyez longuement sur **Terminé**) et choisissez ce jour comme date d’achèvement. La prochaine tâche commence alors le 17 janvier. Une date sans heure n’envoie une notification que si vous définissez une heure dans **Paramètres → Notifications → Rappels de début sans heure**.
+
+Sur ordinateur, iPhone et iPad, les réglages de répétition affichent aussi un aperçu de la prochaine date. Avec **Répéter après achèvement**, l’aperçu montre la prochaine date que vous obtiendriez en terminant la tâche aujourd’hui. Une fois la date de la tâche passée, cet aperçu avance d’un jour chaque jour. La date de la tâche elle-même ne change pas. À partir de la version 1.4.2, cet aperçu s’appelle **Si terminée aujourd’hui, prochaine date**.
 
 Lorsque cette répétition choisit aussi des jours de semaine ou un jour du mois, la prochaine tâche tombe le premier jour correspondant de la dernière semaine ou du dernier mois de l’intervalle. Si vous terminez un mardi une tâche « toutes les 2 semaines le dimanche », elle revient le dimanche de la semaine suivante, pas le dimanche immédiatement à venir.
 

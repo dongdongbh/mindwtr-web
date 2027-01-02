@@ -137,6 +137,8 @@ Starting with v1.3.4, **Convert to section…** in the project actions menu move
 
 Conversion requires active projects. Parallel projects can be converted into parallel destinations. A sequential project can also be converted into a destination already set to **Sequential → Within sections**: the new section keeps its task sequence, while other sections continue independently. A sequential project converted into a **Per section** destination becomes a Sequential section. Conversion never changes the destination’s flow mode. The source cannot have sections or project metadata that a section cannot retain, such as attachments, dates, tags, a priority star, or a custom task sort. Task attachments and dates do not block conversion. **Undo** also restores the source project’s sequential mode and task order.
 
+Starting with v1.4.1, **Settings → GTD → New project tasks start as** sets the status of a task that you add inside a project: **Next** (the default) or **Someday**. A status that you type, such as `/waiting`, always comes first. If you choose Someday, a task with a star, a start date or a due date still starts as Next, also when Mindwtr reads the date from your text. A review date alone leaves it in Someday. Existing tasks do not change, and the choice syncs to your other devices.
+
 Starting with v1.4.0, **Convert to project** in a section’s **⋯** menu turns that section into its own project. The new project takes the section’s name and notes, plus the original project’s Area and status. It is Sequential if the section was sequential, and Parallel otherwise. All non-deleted tasks in the section move into it in the same order, and the section is removed. A message shows the new project’s name and task count, with **Undo**. The original project must be active.
 
 Starting with v1.4.0, **Move to project** in a section’s **⋯** menu moves that section and all its non-deleted tasks into another active project in the same order, keeping the section’s notes and offering **Undo**.
@@ -213,9 +215,10 @@ Overview of dated work across time. Each task with dates is drawn as a horizonta
 
 Use the **Status** filter to select several statuses. It starts with Inbox, Next, Waiting, and Someday. **Completed** also includes archived completed tasks, but excludes cancelled work; their completed or archived project context stays visible.
 
-- Tasks with only a start date, or only a due date, show a small marker on that day
-- Tasks without dates don't appear here
-- A project with a start date or a due date gets its own solid bar, thicker than the task bars, above its tasks, even before any of those tasks have dates of their own; when only one of the two is set, the bar reaches to the earliest start or latest due date among those tasks
+- Tasks with only a due date show as a diamond on that day, with the title beside it. Tasks with only a start date show a small round marker
+- Tasks without dates don't appear here. Turn on **Show unscheduled** in the toolbar to also list active projects without dates; click a project's name to open it and set its dates
+- A project with a start date or a due date gets its own solid bar, thicker than the task bars, above its tasks, even before any of those tasks have dates of their own; when only one of the two is set, the bar reaches to the earliest start or latest due date among those tasks; a project with only a due date and no dated tasks shows as a diamond
+- Click the arrow before a project name to fold its tasks into one bar. **Collapse all** and **Expand all** in the toolbar fold or open every project. Each device remembers the folded projects and **Show unscheduled**
 - A vertical line marks today; the view opens centered on it, re-centers when you change the zoom, and the **Today** button jumps back to it
 - Three zoom levels — day, week, and month — trade detail for range
 

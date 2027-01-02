@@ -117,7 +117,7 @@ El asistente de Bun también requiere un token: sale de inmediato si no se estab
 
 **Completar tareas recurrentes en escritorio.** La API de escritorio reconoce las reglas base `daily`, `weekly`, `monthly` y `yearly`, con la estrategia `strict` (calendario fijo) o `fluid` (tras completar). Al completar una tarea activa con una de estas reglas, devuelve `409` / `recurrence_requires_app` si `relativeStartOffset` no es null, `byDay` o `byMonthDay` no están vacíos, o existe una cadena `rrule` no vacía, incluida `FREQ=DAILY`. Alcanzar el límite de repeticiones no evita estas restricciones.
 
-Una tarea `strict` con `startTime` y sin `dueDate` también requiere la aplicación cuando su siguiente inicio exige recuperar ocurrencias pasadas o no puede calcularse con seguridad. Se permite un siguiente inicio sin hora en el día local actual; si incluye hora, debe ser posterior al momento de completar. El rechazo deja la tarea y sus sucesoras sin cambios; completa esa ocurrencia en la aplicación.
+La API también devuelve `409` / `recurrence_requires_app` cuando no puede calcular las siguientes fechas con seguridad: un número de repeticiones o un día de anclaje que no es un número entero, una fecha que no puede leer o una hora local que un cambio de horario de verano salta o repite. Una tarea vencida con fecha de inicio se completa y se pone al día como en la aplicación. El rechazo deja la tarea y sus sucesoras sin cambios; completa esa ocurrencia en la aplicación.
 
 Una finalización aceptada no crea sucesora si count o until pone fin a la serie. Completar una tarea que ya está completada no cambia nada; completar una tarea archivada es una corrección sin sucesora. Archivar nunca crea una sucesora. Las reglas de recurrencia almacenadas que no se reconocen no generan sucesora.
 
@@ -299,6 +299,8 @@ curl -s -X PATCH "http://127.0.0.1:3456/areas/$AREA_ID" \
 Usa `PATCH /tasks/:id` con `status` para mover una tarea activa entre `inbox`, `next`, `waiting`, `someday` y `reference`. Sigue usando las acciones específicas `/complete`, `/archive` y `/restore` para esas operaciones. PATCH no acepta estados terminales.
 
 PATCH no puede reabrir una tarea completada o archivada (`409`); vuelve a abrirla primero en la aplicación. Restaura una tarea eliminada con `/restore` antes de clasificarla. Las tareas purgadas no se pueden clasificar.
+
+Establecer `relativeStartOffset`, o cambiar `dueDate` en una tarea que ya tiene ese desplazamiento, hace que la API calcule el inicio a partir de la fecha de vencimiento. Si no puede leer esa fecha de vencimiento, por ejemplo `2026-12-25 09:00` o `soon`, devuelve `409` con un texto `error` y sin `code`. La tarea permanece sin cambios. Establece el inicio en la aplicación o envía una fecha de vencimiento como `2026-12-25` o `2026-12-25T09:00`. Un desplazamiento en minutos u horas necesita una fecha de vencimiento con hora; si solo hay fecha, la API borra el desplazamiento.
 
 Mover una tarea a `inbox`, `next`, `waiting` o `someday` dentro de un proyecto archivado devuelve `409`. Reactiva primero el proyecto con `PATCH /projects/:id` y `{"status":"active"}`, o mueve la tarea fuera de ese proyecto en el mismo PATCH de la tarea.
 

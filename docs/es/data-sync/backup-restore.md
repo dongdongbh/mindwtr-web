@@ -21,6 +21,22 @@ Así la restauración es sencilla y predecible. No es una operación de combinac
 2. En **Backup**, elige **Exportar copia de seguridad**.
 3. Guarda el archivo JSON donde quieras.
 
+Si el archivo de la base de datos en el ordenador está dañado, la aplicación de escritorio no puede guardar los cambios. Muestra un mensaje que permanece en pantalla y ofrece **Exportar copia de seguridad**. Exporta una copia de seguridad antes de cerrar Mindwtr. La copia de seguridad contiene la última copia que la aplicación pudo leer.
+
+A partir de v1.4.1, la aplicación también te avisa cuando no ha podido leer ninguna de tus tareas. Entonces la lista está vacía y no hay nada que exportar. No añadas tareas. Sigue los pasos de abajo.
+
+Algunas versiones guardan la carpeta de datos en otro lugar. La versión de la Mac App Store usa `~/Library/Containers/tech.dongdongbh.mindwtr/Data/Library/Application Support/mindwtr/data/`. La versión Snap usa `~/snap/mindwtr/current/.local/share/mindwtr/`. La versión portátil de Windows usa `profile\data\` junto a `mindwtr.exe`. Si usas un espacio de trabajo distinto del predeterminado, sus archivos están en `workspaces/<id>/`, dentro de la carpeta de datos.
+
+::: warning
+Sigue estos pasos solo con v1.4.1 o posterior. En versiones anteriores, un inicio sin la base de datos puede eliminar tus tareas sincronizadas en todos tus dispositivos. Si tu versión es anterior, actualiza primero Mindwtr.
+:::
+
+1. Sal de Mindwtr. Si sigue abierto en la bandeja, sal de él desde allí.
+2. Abre la [carpeta de datos](/es/start/desktop-installation#ubicacion-de-los-datos). Mueve `data.json` y todos los archivos que empiezan por `mindwtr.db` a una carpeta nueva en tu escritorio. Deja los demás archivos y carpetas donde están. Conserva los archivos movidos hasta que tus tareas hayan vuelto.
+3. Abre Mindwtr. La lista está vacía.
+4. Si usas la sincronización, espera a que termine. En **Ajustes → Sincronizar**, **Última sincronización** muestra entonces una hora nueva y **Sincronización completada**. Si muestra **Sincronización fallida**, resuelve primero ese problema y elige **Sincronizar ahora**. Si tus tareas han vuelto, has terminado. En ese caso, no restaures una instantánea ni una copia de seguridad: una restauración elimina las tareas más recientes en todos tus dispositivos.
+5. Solo si tus tareas no vuelven, restaura una instantánea (**Ajustes → Sincronizar → Instantáneas de recuperación**) o una copia de seguridad (**Ajustes → Datos → Restaurar copia de seguridad**).
+
 ### Dispositivos móviles
 
 1. Abre **Ajustes → Datos**.

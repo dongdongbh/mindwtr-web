@@ -49,7 +49,7 @@ cd apps/android-native/android
 
 ### Todas las plataformas
 
-- [Bun](https://bun.sh/) — Gestor de paquetes y entorno de ejecución. Usa la versión fijada en `.bun-version` (actualmente 1.4.4) o posterior
+- [Bun](https://bun.sh/) — Gestor de paquetes y entorno de ejecución. Usa la versión fijada en `.bun-version` (actualmente 1.4.5) o posterior
 - [Node.js](https://nodejs.org/) — Entorno de ejecución de JavaScript (para algunas herramientas). Versión 20 o posterior; `apps/mcp-server` se publica en npm y declara ese mínimo
 - [Git](https://git-scm.com/) — Control de versiones
 
@@ -155,9 +155,9 @@ El [árbol `mindwtr-web/docs`](https://github.com/dongdongbh/mindwtr-web/tree/ma
 | `bun desktop:web:build`        | Compilar la aplicación web (PWA)                         |
 | `bun run test`                 | Ejecutar las pruebas unitarias del espacio de trabajo    |
 | `bun run test:native-bundle`   | Ejecutar las pruebas compartidas del paquete del núcleo para hosts móviles nativos |
-| `bun run typecheck`            | Comprobar los tipos de todos los espacios de trabajo y contratos del host nativo |
+| `bun run typecheck`            | Comprobar los tipos de core, contratos del host nativo, cloud, desktop y MCP |
 | `bun run typecheck:native-host`| Comprobar los tipos en TypeScript del host móvil nativo (`tsconfig.host.json`) |
-| `bun run lint:all`             | Ejecutar el linter en los paquetes core, cloud, desktop, mobile y MCP |
+| `bun run lint:all`             | Ejecutar el linter en los paquetes core, cloud, desktop y MCP |
 | `bun run native:test`          | Ejecutar las pruebas en Rust de escritorio (Tauri)       |
 | `bun run verify`               | Ejecutar comprobación de tipos, linter, pruebas, pruebas en Rust, gobernanza y comprobaciones de esquema |
 | `bun mindwtr:cli`              | Ejecutar la herramienta CLI                              |
@@ -206,7 +206,7 @@ Ejecuta desde la raíz del repositorio en un Mac con Xcode instalado:
 
 ### Aplicación heredada en React Native (1.3.x, congelada)
 
-`apps/mobile` (y los scripts `mobile:*` de la raíz en `package.json`) es la aplicación heredada en React Native y Expo. Está congelada en `1.3.x` (última versión `1.3.9`), nunca publica `1.4.x` ni recibe funciones nuevas. Todos los cambios móviles nuevos van a `apps/ios-native` y `apps/android-native`. `apps/mobile` permanece por ahora en el repositorio porque las aplicaciones nativas aún compilan módulos compartidos de `apps/mobile/modules` (`sync-file-lock`, `attachment-file-installer`, `cloudkit-sync`, `watch-connectivity`, `whisper-engine`, `android-widget`) y el código fuente de los widgets de iOS y de Watch en `apps/mobile` (`widgets-ios`, `targets/watch`), las recetas de compilación de F-Droid e IzzyOnDroid siguen apuntando a ella hasta que cambien a la versión nativa, y los datos de prueba de paridad se capturaron a partir de ella. Se eliminará cuando las aplicaciones móviles nativas se hayan desplegado por completo durante al menos 30 días y se hayan publicado dos versiones nativas de mantenimiento.
+`apps/mobile` (y los scripts `mobile:*` de la raíz en `package.json`) es la aplicación heredada en React Native y Expo. Está congelada en `1.3.x` (última versión `1.3.9`), nunca publica `1.4.x` ni recibe funciones nuevas. Todos los cambios móviles nuevos van a `apps/ios-native` y `apps/android-native`. `apps/mobile` permanece por ahora en el repositorio porque las aplicaciones nativas aún compilan módulos compartidos de `apps/mobile/modules` (`sync-file-lock`, `attachment-file-installer`, `cloudkit-sync`, `watch-connectivity`, `whisper-engine`, `android-widget`) y el código fuente de los widgets de iOS y de Watch en `apps/mobile` (`widgets-ios`, `targets/watch`), y los datos de prueba de paridad se capturaron a partir de ella. Se eliminará cuando las aplicaciones móviles nativas se hayan desplegado por completo durante al menos 30 días y se hayan publicado dos versiones nativas de mantenimiento.
 
 ---
 
@@ -326,7 +326,7 @@ MINDWTR_DIAGNOSTICS=1 ./src-tauri/target/release/mindwtr
 
 ### Compilaciones de desarrollo para móviles nativos
 
-Desde `1.4.0`, los clientes móviles son aplicaciones nativas en `apps/ios-native` y `apps/android-native`. Las compilaciones de lanzamiento conservan la identidad de aplicación `tech.dongdongbh.mindwtr` para que las actualizaciones sobre `1.3.x` mantengan los datos locales y los ajustes. Las compilaciones de desarrollo locales usan identidades aisladas y bases de datos separadas para no sobrescribir nunca una compilación instalada desde una tienda. `1.4.0` se encuentra actualmente en versiones candidatas (TestFlight en iOS; canales de pruebas de Google Play y APK de prelanzamiento en GitHub en Android).
+Desde `1.4.0`, los clientes móviles son aplicaciones nativas en `apps/ios-native` y `apps/android-native`. Las compilaciones de lanzamiento conservan la identidad de aplicación `tech.dongdongbh.mindwtr` para que las actualizaciones sobre `1.3.x` mantengan los datos locales y los ajustes. Las compilaciones de desarrollo locales usan identidades aisladas y bases de datos separadas para no sobrescribir nunca una compilación instalada desde una tienda.
 
 **iOS (`apps/ios-native`, macOS con Xcode):**
 
@@ -336,7 +336,7 @@ python3 apps/mobile/modules/whisper-engine/scripts/prepare_vendor.py node_module
 bash apps/ios-native/scripts/validate.sh
 ```
 
-`validate.sh` compila `Resources/core-host.js` y `Resources/label-keys.json`, ejecuta las pruebas de JavaScriptCore y SQLite del paquete Swift, y compila `apps/ios-native/MindwtrNative.xcodeproj` para el simulador. Los artefactos de compilación permanecen en `apps/ios-native/.build/`. Las compilaciones y pruebas nativas de iOS se ejecutan en equipos macOS, no en ejecutores de CI con Linux.
+`validate.sh` compila `Resources/core-host.js` y `Resources/label-keys.json`, ejecuta las pruebas de JavaScriptCore y SQLite del paquete Swift, y compila `apps/ios-native/MindwtrNative.xcodeproj` para el simulador. Los artefactos de compilación permanecen en `apps/ios-native/.build/`. Las compilaciones y pruebas nativas de iOS necesitan macOS; CI las ejecuta en ejecutores de macOS hospedados.
 
 **Android (`apps/android-native`):**
 
@@ -520,7 +520,7 @@ bun desktop:web
 bun desktop:web:build
 ```
 
-Utiliza localStorage para almacenar los datos e incluye compatibilidad sin conexión mediante un service worker.
+Utiliza `localStorage` para almacenar los datos, mueve la biblioteca a `IndexedDB` cuando un guardado supera la cuota de `localStorage` e incluye compatibilidad sin conexión mediante un service worker.
 
 ---
 

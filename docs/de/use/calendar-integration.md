@@ -24,7 +24,7 @@ Mindwtr unterstützt die Kalenderintegration in zwei Richtungen: externe Kalende
 - **Tagesansicht**: Zeitraster mit geplanten Aufgaben, Fristen und externen Terminen.
 - **Wochenansicht**: Planungsraster für einen mehrtägigen Planungszeitraum, standardmäßig mit sieben Tagen auf dem Desktop und fünf auf Mobilgeräten.
 - **Monatsansicht**: Überblick mit Markierungen für Fristen, geplante Aufgaben und Termine.
-- **Terminplanansicht**: Fortlaufende 60-Tage-Liste für anstehende Fristen, geplante Aufgaben und externe Termine.
+- **Terminplanansicht**: Fortlaufende Liste anstehender Fristen, geplanter Aufgaben und externer Termine. **Mehr Tage anzeigen** am Ende der Liste lädt die nächsten Tage.
 
 Die Wochenansicht kann zwischen zwei und sieben Tagen anzeigen. Auf dem Desktop ändern Sie die Anzahl mit dem Steuerelement in der Kopfzeile, auf Mobilgeräten durch Wischen nach oben oder unten auf der Zeitleiste. Bei weniger Tagen wird jede verbleibende Spalte breiter. Das hilft bei langen Titeln und beim Ablegen von Aufgaben zu bestimmten Uhrzeiten. Auf dem Desktop bilden kürzere Ansichten einen fortlaufenden Datumsbereich: Mit Zurück und Weiter wechseln Sie jeweils um die Anzahl der sichtbaren Tage, sodass kein Tag übersprungen wird. Auf Mobilgeräten bleibt die gesamte Woche verfügbar; das schmalere Fenster wird innerhalb der Woche verschoben. Mindwtr speichert diese Layout-Einstellung pro Gerät und synchronisiert sie nicht.
 

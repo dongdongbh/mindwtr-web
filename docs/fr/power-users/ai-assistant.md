@@ -33,7 +33,7 @@ Une machine virtuelle Proxmox est facultative. Si vous avez ensuite besoin d’u
 
 - **Stockage local :** votre base de tâches est stockée sur votre appareil. L’utilisation d’un fournisseur d’IA facultatif transmet le contenu nécessaire à la demande au fournisseur choisi.
 - **À la demande :** des requêtes ne sont envoyées que lorsque vous touchez une action IA ou activez les suggestions Copilot. Ouvrir les réglages IA avec une clé configurée interroge aussi votre fournisseur pour obtenir sa liste de modèles à jour — cette requête ne contient aucune donnée de tâche.
-- **Portée limitée :** l’assistant ne reçoit que les données nécessaires de la tâche.
+- **Ce qu’une requête peut contenir :** le titre, les notes et les dates de votre tâche, les titres, le statut, les dates et les identifiants d’autres tâches et projets, les noms de tous vos contextes et tags, ainsi que les noms et identifiants des domaines. Chaque requête ne contient que la partie nécessaire. Par exemple, l’Analyse de la revue envoie jusqu’à 16 tâches et projets qui n’ont pas changé depuis plus de 14 jours.
 
 ## Fournisseurs pris en charge
 

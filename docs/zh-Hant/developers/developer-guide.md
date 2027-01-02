@@ -49,7 +49,7 @@ cd apps/android-native/android
 
 ### 所有平台
 
-- [Bun](https://bun.sh/) — 套件管理員與執行階段。請使用 `.bun-version` 中固定的版本（目前為 1.4.4）或更新版本
+- [Bun](https://bun.sh/) — 套件管理員與執行階段。請使用 `.bun-version` 中固定的版本（目前為 1.4.5）或更新版本
 - [Node.js](https://nodejs.org/) — JavaScript 執行階段（部分工具使用）。需要 20 或更新版本；`apps/mcp-server` 會發布至 npm 並宣告了該下限
 - [Git](https://git-scm.com/) — 版本控制
 
@@ -155,9 +155,9 @@ Mindwtr/
 | `bun desktop:web:build` | 建置網頁應用程式（PWA） |
 | `bun run test` | 執行工作區單元測試 |
 | `bun run test:native-bundle` | 執行原生行動端宿主的共用 core-bundle 測試 |
-| `bun run typecheck` | 對所有工作區與原生宿主合約執行型別檢查 |
+| `bun run typecheck` | 對 core、原生宿主合約、cloud、desktop 與 MCP 執行型別檢查 |
 | `bun run typecheck:native-host` | 對原生行動端宿主 TypeScript（`tsconfig.host.json`）執行型別檢查 |
-| `bun run lint:all` | 對 core、cloud、desktop、mobile 與 MCP 套件執行程式碼檢查 |
+| `bun run lint:all` | 對 core、cloud、desktop 與 MCP 套件執行程式碼檢查 |
 | `bun run native:test` | 執行 Tauri 桌面版 Rust 測試 |
 | `bun run verify` | 執行型別檢查、程式碼檢查、測試、Rust 測試、治理與結構描述檢查 |
 | `bun mindwtr:cli` | 執行 CLI 工具 |
@@ -206,7 +206,7 @@ Mindwtr/
 
 ### 舊版 React Native 應用程式（1.3.x，已凍結）
 
-`apps/mobile`（以及根目錄的 `mobile:*` 指令碼，位於 `package.json`）是舊版 React Native 與 Expo 應用程式。它已凍結在 `1.3.x`（最後一個版本為 `1.3.9`），不會發布 `1.4.x`，也不再加入新功能。所有新的行動版變更都移至 `apps/ios-native` 與 `apps/android-native`。`apps/mobile` 目前仍保留在儲存庫中，因為原生應用程式仍會編譯來自 `apps/mobile/modules`（`sync-file-lock`、`attachment-file-installer`、`cloudkit-sync`、`watch-connectivity`、`whisper-engine`、`android-widget`）的共用模組，以及 `apps/mobile` 下的 iOS 小工具與 Watch 原始碼（`widgets-ios`、`targets/watch`）。此外，F-Droid 與 IzzyOnDroid 建置配方在切換至原生版前仍指向它，一致性測試資料也擷取自該版本。待原生行動版完整推出至少 30 天並發布兩個原生維護版本後，就會將它移除。
+`apps/mobile`（以及根目錄的 `mobile:*` 指令碼，位於 `package.json`）是舊版 React Native 與 Expo 應用程式。它已凍結在 `1.3.x`（最後一個版本為 `1.3.9`），不會發布 `1.4.x`，也不再加入新功能。所有新的行動版變更都移至 `apps/ios-native` 與 `apps/android-native`。`apps/mobile` 目前仍保留在儲存庫中，因為原生應用程式仍會編譯來自 `apps/mobile/modules`（`sync-file-lock`、`attachment-file-installer`、`cloudkit-sync`、`watch-connectivity`、`whisper-engine`、`android-widget`）的共用模組，以及 `apps/mobile` 下的 iOS 小工具與 Watch 原始碼（`widgets-ios`、`targets/watch`）。此外，一致性測試資料也擷取自該版本。待原生行動版完整推出至少 30 天並發布兩個原生維護版本後，就會將它移除。
 
 ---
 
@@ -325,7 +325,7 @@ MINDWTR_DIAGNOSTICS=1 ./src-tauri/target/release/mindwtr
 
 ### 原生行動版開發組建
 
-自 `1.4.0` 起，行動版用戶端為位於 `apps/ios-native` 與 `apps/android-native` 的原生應用程式。正式發行組建保留 `tech.dongdongbh.mindwtr` 應用程式識別碼，因此在 `1.3.x` 之上覆蓋更新時會保留本機資料與設定。本機開發組建使用隔離的識別碼與獨立資料庫，絕不會覆寫已安裝的商店版本。`1.4.0` 目前處於候選發行階段（iOS 透過 TestFlight；Android 透過 Google Play 測試軌道與 GitHub 預發布 APK）。
+自 `1.4.0` 起，行動版用戶端為位於 `apps/ios-native` 與 `apps/android-native` 的原生應用程式。正式發行組建保留 `tech.dongdongbh.mindwtr` 應用程式識別碼，因此在 `1.3.x` 之上覆蓋更新時會保留本機資料與設定。本機開發組建使用隔離的識別碼與獨立資料庫，絕不會覆寫已安裝的商店版本。
 
 **iOS（`apps/ios-native`，已安裝 Xcode 的 macOS）：**
 
@@ -335,7 +335,7 @@ python3 apps/mobile/modules/whisper-engine/scripts/prepare_vendor.py node_module
 bash apps/ios-native/scripts/validate.sh
 ```
 
-`validate.sh` 會建置 `Resources/core-host.js` 與 `Resources/label-keys.json`、執行 Swift 套件的 JavaScriptCore 與 SQLite 測試，並為模擬器編譯 `apps/ios-native/MindwtrNative.xcodeproj`。建置產物保存在 `apps/ios-native/.build/` 下。原生 iOS 組建與測試在 macOS 機器上執行，不在 Linux CI 執行器上執行。
+`validate.sh` 會建置 `Resources/core-host.js` 與 `Resources/label-keys.json`、執行 Swift 套件的 JavaScriptCore 與 SQLite 測試，並為模擬器編譯 `apps/ios-native/MindwtrNative.xcodeproj`。建置產物保存在 `apps/ios-native/.build/` 下。原生 iOS 組建與測試需要 macOS；CI 會在託管的 macOS 執行器上執行它們。
 
 **Android（`apps/android-native`）：**
 
@@ -519,7 +519,7 @@ bun desktop:web
 bun desktop:web:build
 ```
 
-使用 localStorage 儲存資料，並透過 service worker 支援離線使用。
+使用 `localStorage` 儲存資料，在儲存操作超出 `localStorage` 配額時將資料庫移至 `IndexedDB`，並透過 service worker 支援離線使用。
 
 ---
 

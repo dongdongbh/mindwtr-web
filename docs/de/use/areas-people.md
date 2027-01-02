@@ -35,7 +35,7 @@ Die Einstellungen sind auf Desktop, iOS und Android der einzige Ort, an dem Sie 
 
 ### Nach Bereich filtern
 
-Der Bereichsfilter schränkt Mindwtr auf die Bereiche ein, die Sie gerade sehen wollen. Auf dem Desktop steht er unten in der Seitenleiste, auf dem Mobilgerät oben links in der Kopfzeile des Bildschirms.
+Der Bereichsfilter schränkt Mindwtr auf die Bereiche ein, die Sie gerade sehen wollen. Auf dem Desktop steht er oben in der Seitenleiste unter **Aufgabe hinzufügen**, auf dem Mobilgerät oben links in der Kopfzeile des Bildschirms.
 
 Ein Klick auf einen Bereich schaltet ihn durch drei Zustände:
 

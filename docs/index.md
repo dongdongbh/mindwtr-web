@@ -3,40 +3,26 @@ description: Official documentation for Mindwtr, a free, open-source, local-firs
 layout: home
 hero:
   name: Mindwtr Docs
-  text: Searchable docs for a calm GTD system
-  tagline: Install Mindwtr, learn the workflow, and keep your data under your control.
-  image:
-    src: /assets/brand/icon.png
-    alt: Mindwtr
-  actions:
-    - theme: brand
-      text: Get started
-      link: /start/getting-started
-    - theme: alt
-      text: Data and sync
-      link: /data-sync/
-    - theme: alt
-      text: Watch videos
-      link: /start/videos
+searchLabel: Search Mindwtr Docs
 features:
-  - title: Start here
-    details: Install Mindwtr on desktop or mobile, capture your first task, and run your first review.
+  - title: Get started
+    details: Install Mindwtr and capture your first task.
     link: /start/getting-started
-  - title: Use Mindwtr
-    details: Learn desktop, mobile, Apple Watch, GTD workflow, contexts, reviews, calendar, attachments, and shortcuts.
-    link: /use/desktop
-  - title: Data and sync
-    details: Understand local data, backups, sync algorithm, iCloud, Dropbox, WebDAV, diagnostics, and self-hosted sync.
+  - title: Learn the GTD workflow
+    details: Turn inbox items into next actions and review your projects.
+    link: /use/gtd-workflow
+  - title: Set up sync
+    details: Choose iCloud, Dropbox, WebDAV, a folder or your own server.
     link: /data-sync/
-  - title: Import and migrate
-    details: Move from TickTick, Todoist, DGT GTD, OmniFocus, text, scripts, APIs, or other systems.
+  - title: Import tasks
+    details: Bring in lists from Todoist, TickTick, OmniFocus and more.
     link: /import/
-  - title: Power users
-    details: Optional AI, Apple Shortcuts, local API, MCP, Obsidian, web app, Docker, and self-hosting.
-    link: /power-users/ai-assistant
-  - title: Developers
-    details: Developer setup, architecture, core API, cloud API, schema, testing, releases, and contribution notes.
-    link: /developers/developer-guide
+  - title: Back up and restore
+    details: Save a copy of your tasks and recover your data.
+    link: /data-sync/backup-restore
+  - title: Troubleshoot
+    details: Find answers to common questions about the app.
+    link: /start/faq
 ---
 
 ## What is Mindwtr?

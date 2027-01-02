@@ -117,7 +117,7 @@ The Bun helper requires a token too: it exits immediately unless `MINDWTR_API_TO
 
 **Desktop recurring completion.** The desktop API recognizes `daily`, `weekly`, `monthly`, and `yearly` base rules, with `strict` (fixed schedule) or `fluid` (after completion) strategy. Completing an active task with one of these rules returns `409` / `recurrence_requires_app` for a non-null `relativeStartOffset`, nonempty `byDay` or `byMonthDay`, or a nonempty `rrule` string, including `FREQ=DAILY`. Count exhaustion does not bypass these restrictions.
 
-A strict task with `startTime` and no `dueDate` also requires the app when its next start needs missed-occurrence catch-up or cannot be safely computed. A date-only next start on the current local day is allowed; a timed next start must be later than completion. Refusal leaves the task and successors unchanged; complete that occurrence in the app.
+The API also returns `409` / `recurrence_requires_app` when it cannot compute the next dates safely: a repeat count or anchor day that is not a whole number, a date it cannot read, or a local time that a daylight saving change skips or repeats. An overdue task with a start date completes and catches up as in the app. Refusal leaves the task and successors unchanged; complete that occurrence in the app.
 
 An accepted completion creates no successor when count or until ends the series. Completing an already-done task is a no-op; completing an archived task is a correction without a successor. Archiving never creates a successor. Unrecognized stored recurrence rules do not generate a successor.
 
@@ -299,6 +299,8 @@ curl -s -X PATCH "http://127.0.0.1:3456/areas/$AREA_ID" \
 Use `PATCH /tasks/:id` with `status` to move an active task between `inbox`, `next`, `waiting`, `someday`, and `reference`. Continue using the dedicated `/complete`, `/archive`, and `/restore` actions for those operations. Terminal status values are not accepted by PATCH.
 
 PATCH cannot reopen a done or archived task (`409`); reopen it in the app first. Restore a soft-deleted task with `/restore` before triaging it. Purged tasks cannot be triaged.
+
+Setting `relativeStartOffset`, or changing `dueDate` on a task that has one, makes the API compute the start from the due date. If it cannot read that due date, for example `2026-12-25 09:00` or `soon`, it returns `409` with an `error` text and no `code`. The task stays unchanged. Set the start in the app, or send a due date such as `2026-12-25` or `2026-12-25T09:00`. An offset in minutes or hours needs a due date with a time; with a date only, the API clears the offset.
 
 Moving a task to `inbox`, `next`, `waiting`, or `someday` inside an archived project returns `409`. First reactivate the project with `PATCH /projects/:id` and `{"status":"active"}`, or move the task out of that project in the same task PATCH.
 

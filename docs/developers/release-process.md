@@ -54,17 +54,17 @@ Publish RC builds only to channels that can support testers without creating hig
 | Platform | RC channel | Stable behavior |
 | --- | --- | --- |
 | All direct downloads | GitHub prerelease | Final GitHub release becomes the stable download source. |
-| iOS | TestFlight (native `apps/ios-native` from `1.4.0`) | App Store remains the stable channel (native stable release path is still being wired). |
-| Apple Watch | Watch-enabled native iOS archive in TestFlight | Native iOS App Store submission is still being wired while `1.4.0` is in release candidates. |
+| iOS | TestFlight | App Store remains the stable channel. |
+| Apple Watch | Watch-enabled native iOS archive in TestFlight | Ships inside the iOS app on the App Store. |
 | macOS App Store build | TestFlight | Mac App Store remains the stable channel. |
-| Android Play build | Google Play internal testing and open testing (`beta`) by default (native `apps/android-native` from `1.4.0`); closed/custom tracks when configured | Production receives stable uploads; the native stable release path is still being wired while `1.4.0` is in release candidates. |
+| Android Play build | Google Play internal testing and open testing (`beta`) by default; closed/custom tracks when configured | Production receives the stable upload. The release then puts the same bundle on every Play testing track that has a release. |
 | Linux Flatpak | Flathub beta branch | Stable releases publish to both stable and beta branches so beta users are not stranded. |
 | Arch Linux | AUR `mindwtr-beta-bin` | The stable release refreshes the persistent beta package. |
 | Debian/Fedora Linux | Beta APT/RPM repositories | Stable packages remain in separate stable repository directories. |
 | Windows direct download | GitHub prerelease installer/portable | Final GitHub release supplies stable downloads. |
 | Windows Microsoft Store | Mindwtr Beta package flight | Stable releases refresh the configured flight and the public Store submission. |
 
-Keep these stable-only unless there is a clear need and automation is already in place (F-Droid and IzzyOnDroid build recipes still point to the frozen `1.3.x` legacy `apps/mobile` client until native mobile becomes stable):
+Keep these stable-only unless there is a clear need and automation is already in place (from `1.4.0`, the F-Droid and IzzyOnDroid build recipes build the native Android app in `apps/android-native`):
 
 - F-Droid
 - IzzyOnDroid
@@ -104,15 +104,15 @@ It also publishes tester builds to the store-backed channels that are already wi
 - After the GitHub prerelease assets exist, the workflow builds and validates AUR `mindwtr-beta-bin`, publishes the exact `PKGBUILD` and `.SRCINFO` to AUR, and verifies the remote Git head.
 - Beta APT/RPM repository updates after the GitHub prerelease exists; manual runs can disable them.
 
-The stable `release.yml` remains the stable-release workflow. It is guarded so prerelease tags do not publish stable-only channels such as production Google Play, Microsoft Store, Snap stable, Linux APT/RPM repos, Flathub stable, AUR stable, Scoop, winget, Homebrew, or Chocolatey. Stable native mobile release steps (iOS and Android) are still being wired while `1.4.0` is in release candidates, and `scripts/ci/rn-release-allowed.sh` blocks React Native releases at `1.4.0` and later.
+The stable `release.yml` remains the stable-release workflow. It is guarded so prerelease tags do not publish stable-only channels such as production Google Play, Microsoft Store, Snap stable, Linux APT/RPM repos, Flathub stable, AUR stable, Scoop, winget, Homebrew, or Chocolatey. Every mobile release job builds the native apps. A stable tag sends the native iOS app to App Store review and to the external TestFlight group. It sends the native Android app to Google Play production and to the GitHub release. The `validate` jobs of `release.yml` and `release-rc.yml` stop a tag below `v1.4.0`, so these workflows cannot build a React Native release.
 
-For `1.4.0` and later RC tags, `release-rc.yml` selects the native iOS path in `release-ios-appstore.yml` for TestFlight-only distribution (skipping legacy Expo prebuild and CocoaPods). The earlier `1.3.x` legacy React Native workflow used `include_watch` and `testflight_only` inputs on `apps/mobile`; there is no separate Watch upload job.
+`release-rc.yml` calls `release-ios-appstore.yml` with `testflight_only`, so an RC goes to TestFlight and never to App Store review. The iOS archive always contains the Apple Watch app; there is no separate Watch upload job.
 
 Flathub beta requires the beta branch and permissions in `flathub/tech.dongdongbh.mindwtr`. Stable releases publish the AUR `mindwtr-bin` package from `release.yml` after clean-container validation and ownership checks. The source-built `mindwtr` package is community maintained and is not part of the release pipeline. RC builds publish `mindwtr-beta-bin` through `update-aur-beta.yml` with the same safety checks. If AUR disables pushes during maintenance, rerun that channel after pushes resume.
 
-Because a Play testing upload consumes an Android `versionCode`, every RC that uploads to Play needs a fresh `versionCode`. `scripts/ci/android-version-code-policy.js` resolves that code once before Android builds start, giving native `1.4.0` RCs at least a 15-code lead above the legacy `1.3.x` React Native track so beta testers stay on native builds. The Play build and Android FOSS build consume the same preflight output and run in parallel, sharing one `versionCode` across the Play AAB, GitHub APK, and FOSS APK.
+Because a Play upload consumes an Android `versionCode`, every release that uploads to Play needs a new one. The code is committed in `apps/android-native/version.properties`, and `./scripts/bump-version.sh` writes it. Before Android builds start, `scripts/ci/android-version-code-policy.js` checks that the committed code is at least one above the highest code on any Google Play track. If it is lower, the run stops. CI never changes the code. The Play build and the Android FOSS build use the same checked code and run in parallel, so the Play AAB, the GitHub APK, and the FOSS APK share one `versionCode`.
 
-Internal testing uses the same standard, non-profileable AAB and `versionCode` as open testing. RC releases assign that one upload to `internal` and `beta` by default. After `1.3.9`, legacy React Native stable releases published to `production` only so they would not replace native `1.4.0` RCs on the testing tracks. Keep the standard APK and AAB builds separate. Previously uploaded profileable builds still count toward the live Play version-code maximum.
+Internal testing uses the same standard, non-profileable AAB and `versionCode` as open testing. RC releases assign that one upload to `internal` and `beta` by default. A stable release uploads to `production`. The `promote-play-testing.yml` workflow then puts the same bundle on every Play testing track that has a release, so testers do not stay on the last RC. Keep the standard APK and AAB builds separate. Previously uploaded profileable builds still count toward the live Play version-code maximum.
 
 
 ### Timeline
@@ -179,7 +179,7 @@ The RC announcement should be short and actionable:
 
 ## Stable Release Flow
 
-> **Mobile note (`1.4.0`):** Native iOS (`apps/ios-native`) and native Android (`apps/android-native`) are currently in `1.4.0` release candidates on TestFlight, Google Play testing tracks, and GitHub prerelease APKs. Stable native mobile release automation in `release.yml` is still being wired. The `apps/mobile` checks below applied only to the legacy `1.3.x` React Native release line (frozen at `1.3.9`).
+> **Mobile note:** Since `1.4.0`, `release.yml` builds and publishes only the native iOS app (`apps/ios-native`) and the native Android app (`apps/android-native`). The React Native app in `apps/mobile` is frozen at `1.3.9`, and the release workflows no longer build it.
 
 1. Make sure `main` is in the intended release state and commit any pre-release work first.
    - If the previous version is already released, put follow-up fixes under `docs/release-notes/unreleased.md` and link it from `CHANGELOG.md` until the next patch version is prepared, for example `v0.9.1` after `v0.9.0`.
@@ -189,15 +189,15 @@ The RC announcement should be short and actionable:
 ./scripts/bump-version.sh 0.x.y
 ```
 
-This updates workspace package versions and bumps the tracked Android `versionCode`.
+This updates the workspace package versions. It also writes the Android version name and the next `versionCode` to `apps/android-native/version.properties`.
 
-For legacy `1.3.x` React Native builds, if Google Play production had a higher `versionCode`, pass that production maximum (never a native RC code) into the bump script before tagging:
+The script raises the committed `versionCode` by one. If any Google Play track already has that code or a higher one, pass the highest Play code to the script before you tag:
 
 ```bash
-ANDROID_REMOTE_MAX_VERSION_CODE=85 ./scripts/bump-version.sh 0.x.y
+ANDROID_REMOTE_MAX_VERSION_CODE=180 ./scripts/bump-version.sh 1.4.1
 ```
 
-The script writes a tracked `apps/mobile/app.json` value above that production maximum. Stable release CI rejects CI-only `versionCode` overrides.
+The script then writes a `versionCode` at least one above that number. Release CI rejects a requested `versionCode` that differs from the committed one.
 
 3. Run the release hard gates before tagging:
    - Type/test gate:
@@ -207,7 +207,7 @@ The script writes a tracked `apps/mobile/app.json` value above that production m
      - `bun run native:test`
    - FOSS/static gate:
      - inspect `python3 scripts/ci/repair-package-lock.py --check apps/desktop/package-lock.json`
-     - for legacy `1.3.x` `apps/mobile` builds only, inspect `git diff vPREV..HEAD -- apps/mobile/package.json` and F-Droid/FOSS config files (`apps/mobile/plugins/android-manifest-fixes.js`, `apps/mobile/scripts/`, `.github/workflows/release-android-foss.yml`, `config/izzyonandroid.yml`)
+     - inspect the changes since the previous tag to the FOSS build inputs: `apps/android-native/scripts/build-foss-apk.sh`, `apps/android-native/build-tools/`, `.github/workflows/release-android-foss.yml`, and `config/izzyonandroid.yml`
    - CloudKit schema gate:
      - inspect synced schema files against the previous tag
      - if a new CloudKit-backed field or record type was added, update/deploy the production schema before release

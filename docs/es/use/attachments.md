@@ -38,7 +38,7 @@ Desde v1.3.9, el navegador muestra vistas previas de adjuntos de Cloud en PDF, i
 - O arrastra archivos desde tu gestor de archivos hasta un editor de tarea abierto para adjuntarlos.
 - Para los enlaces, pega una URL o una ruta de archivo local.
 - En los adjuntos de una tarea, **Adjuntar nota de Obsidian** solo aparece después de habilitar la integración con Obsidian.
-- Pega una imagen, como una captura de pantalla, en la descripción de una tarea. Mindwtr la guarda como adjunto y la muestra en la descripción. En el móvil, la imagen aparece en Adjuntos en lugar de dentro del texto.
+- Pega una imagen, como una captura de pantalla, en la descripción de una tarea. Mindwtr la guarda como adjunto y la muestra en la descripción.
 - Pega parte de un correo o de una página web en la descripción de una tarea. Desde v1.4.1, Mindwtr conserva los enlaces, el texto en negrita y cursiva, las listas, los títulos y las citas como Markdown. Las imágenes del texto copiado se guardan como adjuntos y se muestran en su lugar. Las imágenes que se cargan desde la web no se descargan: quedan como enlaces, y los píxeles de seguimiento se omiten. Las notas del proyecto y las notas de la sección también conservan las imágenes, como adjuntos del proyecto. Al procesar la bandeja de entrada, las imágenes que pegas en las notas se convierten en adjuntos del elemento. Pulsa **Ctrl+Mayús+V** (**Cmd+Mayús+V** en macOS) para pegar solo texto sin formato.
 
 Desde v1.3.9, la aplicación de escritorio abre normalmente los documentos locales compatibles y las carpetas. Para ejecutables, scripts, accesos directos, paquetes de aplicaciones y tipos desconocidos, abre la carpeta que los contiene. Se rechazan las rutas de red y de dispositivos; si hace falta, copia el archivo localmente y adjúntalo. La comprobación usa el archivo real, no el título mostrado del adjunto.
@@ -47,6 +47,7 @@ Desde v1.3.9, la aplicación de escritorio abre normalmente los documentos local
 
 - Abre una tarea.
 - Usa **Añadir adjunto** para elegir un archivo o añadir un enlace.
+- Pega una imagen, o parte de un correo o de una página web, en la descripción de una tarea. La imagen pegada se guarda como adjunto y se muestra en la descripción. El texto pegado conserva sus enlaces, el texto en negrita y cursiva, las listas, los títulos y las citas como Markdown. Las imágenes de la web se convierten en enlaces y no se descargan. Las imágenes incrustadas dentro del texto copiado se omiten.
 - Las notas de audio se añaden automáticamente si grabas una captura de voz y está activado **Guardar adjuntos de audio**.
 
 **Añadir enlace** permite pegar varios enlaces a la vez en escritorio y móvil, uno por línea. Pega URL en móvil; el escritorio también admite rutas de archivo locales. Se omiten las líneas vacías y los enlaces conservan el orden. Si alguna línea no es válida, no se añade ningún enlace; un error señala esa línea y el texto pegado permanece para que puedas corregirla. En un borrador de tarea, usa **Guardar** o **Cancelar** como siempre. Una ruta de archivo individual en escritorio puede seguir conteniendo espacios.

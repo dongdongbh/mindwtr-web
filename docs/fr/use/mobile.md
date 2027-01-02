@@ -8,15 +8,15 @@ L’application mobile Mindwtr offre l’ensemble du flux GTD guidé sur iPhone 
 
 ## Vue d’ensemble
 
-L’application mobile utilise des onglets inférieurs pour les principaux flux et une page Menu pour les vues supplémentaires.
+Sur un téléphone, l’application mobile utilise des onglets inférieurs pour les principaux flux et une page Menu pour les vues supplémentaires.
 
-Sur Android, la navigation s’adapte à l’espace disponible dans la fenêtre : les fenêtres spacieuses utilisent une barre latérale, tandis que les fenêtres étroites ou peu hautes conservent une navigation compacte. L’éditeur de tâches et la capture rapide restent dans une zone utilisable lorsqu’Android signale une charnière qui sépare ou masque une partie de l’écran. Aucun mode pour appareil pliable n’est à activer. Ces dispositions ont été contrôlées sur émulateur ; la confirmation sur des Galaxy Z Fold et Z Flip physiques reste à faire.
+Sur un iPad, un iPhone Duo, une tablette Android ou un appareil pliable déplié, la navigation passe sur le côté et la tâche ouverte s’affiche à côté de la liste. Voir [Grands écrans](#large-screens). Aucun mode pour tablette ou appareil pliable n’est à activer.
 
 ---
 
 ## Modes d’interaction
 
-- **Touchez** une tâche pour l’ouvrir. Elle s’ouvre sur un seul écran où vous pouvez la lire et la modifier.
+- **Touchez** une tâche pour l’ouvrir. Elle s’ouvre sur un seul écran où vous pouvez la lire et la modifier. Sur un grand écran, elle s’ouvre à côté de la liste.
 - **Balayez** pour effectuer des actions rapides (voir la section Actions de balayage ci-dessous).
 - La **feuille de partage** ajoute des éléments directement à votre Boîte de réception.
 
@@ -66,6 +66,26 @@ Dans **Terminé**, triez par **Date d’achèvement** pour afficher d’abord le
 Ouvrez la **Corbeille** et touchez **Sélectionner** pour gérer plusieurs tâches et projets supprimés. Touchez **Tout sélectionner** ou choisissez des éléments, puis restaurez-les ou supprimez-les définitivement en une seule étape. Toute suppression définitive demande toujours une confirmation. Les éléments laissés dans la Corbeille sont supprimés définitivement au bout de 90 jours.
 
 ---
+
+## Grands écrans {#large-screens}
+
+La taille de la fenêtre de l’application détermine la disposition, pas l’appareil. Une petite fenêtre à côté d’une autre application utilise la disposition pour téléphone. Un iPhone autre que l’iPhone Duo utilise toujours la disposition pour téléphone.
+
+Dans une fenêtre plus grande, vous voyez davantage d’éléments à la fois :
+
+- **Navigation :** Une barre d’icônes sur le côté remplace les onglets inférieurs. Dans une fenêtre très large, par exemple sur une grande tablette en mode paysage, une barre latérale avec libellés remplace les icônes. Elle répertorie aussi les écrans de l’onglet **Menu**. Le bouton en haut de la barre latérale la masque, et ce même bouton au-dessus des icônes la réaffiche. L’appareil retient votre choix.
+- **iPhone Duo :** Plié, ou déplié en mode paysage, il affiche les icônes sur le côté. Déplié et tenu verticalement, il garde les onglets inférieurs, et la tâche s’ouvre quand même à côté de la liste.
+- **Android avec souris ou pavé tactile, ou en mode bureau :** Les icônes se placent en haut de la barre d’icônes. Sur une tablette tactile, elles se placent en bas, près du pouce.
+- **Liste et tâche :** Dans les écrans de liste comme Boîte de réception, Focus et Projets, la liste reste à l’écran et la tâche ouverte s’affiche à côté. La liste met cette tâche en évidence. Si la fenêtre est trop étroite ou si la taille du texte est grande, la tâche recouvre la liste, comme sur un téléphone.
+- **Les modifications sont enregistrées d’abord :** Lorsque vous touchez une autre tâche, utilisez une action dans la liste ou changez d’écran, Mindwtr enregistre d’abord la tâche ouverte. S’il ne peut pas l’enregistrer, la tâche reste ouverte et affiche l’erreur. **Enregistrer** garde la tâche ouverte à côté de la liste. **Fermer** la ferme, et demande confirmation si vous avez des modifications non enregistrées.
+- **Calendrier, Tableau et Paramètres :** Ils occupent toute la largeur. Une tâche que vous ouvrez s’affiche à côté s’il y a de la place. Dans la vue Mois du Calendrier, le panneau du jour s’ouvre toujours sous le mois. Le Tableau affiche ses colonnes côte à côte. Dans cette disposition, les cartes n’ont pas d’actions de balayage.
+- **Traiter la Boîte de réception et les revues :** Ils restent sur une seule colonne au centre, et la navigation reste visible.
+- **Plier, déplier ou faire pivoter :** La tâche ouverte, le texte saisi et votre position dans la liste sont conservés. Si la fenêtre devient étroite, la tâche ouverte reste au premier plan. Fermez-la pour voir la liste.
+- **À demi ouvert :** La navigation, les boîtes de dialogue et les messages restent à l’écart de la pliure. Lorsque vous tenez l’appareil à demi ouvert comme un livre, la liste s’affiche sur une moitié et la tâche sur l’autre.
+
+Avec un clavier physique, les touches Haut et Bas parcourent la liste, Entrée ouvre la tâche et Échap la ferme.
+
+Ces dispositions ont été vérifiées sur des simulateurs et des émulateurs. Il manque encore des tests sur un iPhone Duo, un iPad, un Galaxy Z Fold et une tablette Android réels. Si quelque chose s’affiche mal sur votre appareil, [ouvrez un ticket](https://github.com/dongdongbh/Mindwtr/issues/new/choose).
 
 ## Référence
 
@@ -579,16 +599,19 @@ Passez vos tâches en revue et mettez leur statut à jour.
 
 Une tâche s’ouvre sur un seul écran qui l’affiche et permet de la modifier sur place. Il n’y a plus d’onglets Aperçu et Modification séparés.
 
-- Le haut de l’écran affiche le titre, les notes, **Statut** avec **Marquer terminé**, chaque champ qui a une valeur et la liste de contrôle.
+- Le haut de l’écran affiche un cercle, le titre et l’étoile **Focus**. Une ligne sous le titre affiche le statut et le projet. Les notes, chaque champ qui a une valeur et la liste de contrôle suivent.
+- Touchez le statut pour le modifier. Touchez le projet pour déplacer la tâche. Une tâche sans projet affiche **+ Emplacement** à cet endroit.
 - Les champs vides sont repliés sous **Plus de champs**, qui indique combien il en contient. Touchez-le pour les afficher ou les masquer. Le téléphone retient ce choix. Une tâche ouverte depuis la boîte de réception ou depuis la revue s’ouvre toujours avec **Plus de champs** déplié.
-- Appuyez longuement sur la ligne du projet, ou sur une pastille de contexte ou d’étiquette sélectionnée, pour ouvrir ce projet, ce contexte ou cette étiquette.
-- Touchez **+ Ajouter un élément** sous la liste de contrôle et tapez pour ajouter un élément. Le clavier reste ouvert pour le suivant. Touchez le crayon à côté de **Liste de contrôle** pour renommer, réordonner ou supprimer des éléments.
+- Appuyez longuement sur le projet sous le titre, ou sur un contexte ou une étiquette sélectionnés, pour l’ouvrir.
+- Touchez **+ Ajouter un élément** sous la liste de contrôle et tapez pour ajouter un élément. Le clavier reste ouvert pour le suivant. Touchez le crayon à côté de **Liste de contrôle** pour renommer, réordonner ou supprimer des éléments. **Ajouter un élément à la liste de contrôle…** dans le menu **…** démarre aussi un élément.
 - **Enregistrer** apparaît dès que vous modifiez quelque chose. **Fermer** sur une tâche modifiée demande s’il faut enregistrer ou abandonner vos modifications.
 - Une tâche en lecture seule s’ouvre dans une vue en lecture seule.
 
-Touchez **Marquer terminé** pour enregistrer vos modifications et terminer la tâche, y compris les modifications en attente de la liste de contrôle. L’écran se ferme après un enregistrement réussi ; en cas d’échec, il conserve le brouillon pour réessayer. Cette action n’est pas disponible pour les références ni pour les tâches terminées ou en lecture seule.
+Touchez le cercle devant le titre pour enregistrer vos modifications en cours et terminer la tâche. Cela inclut les modifications en attente de la liste de contrôle. L’écran se ferme une fois l’enregistrement réussi, et un message avec **Annuler** s’affiche pendant quelques secondes. **Annuler** restaure la tâche et supprime l’exemplaire suivant d’une tâche récurrente. Si l’enregistrement échoue, l’écran conserve le brouillon pour que vous puissiez réessayer. Les références ainsi que les tâches terminées ou en lecture seule n’ont pas de cercle. Le cercle est aussi masqué lorsque **Statut** est masqué dans la mise en page de l’éditeur de tâche.
 
-L’écran de tâche s’ouvre sous une forme minimale. Les champs sans valeur attendent sous **Plus de champs**.
+Sur iPhone et iPad, les champs à valeur unique (Section, dates, Répétition, Priorité, Énergie, Estimation et Personne) s’affichent sur des lignes compactes d’une seule ligne. Touchez une ligne pour ouvrir un petit menu ou un panneau inférieur.
+
+Sur Android, les contextes et les étiquettes s’affichent sous forme de pastilles sous le titre. Touchez **+** pour en ajouter, ou **Ajouter des contextes ou des tags** lorsque la tâche n’en a aucun. La ligne suivante affiche les dates de début, d’échéance et de revue ainsi que la répétition sous forme de pastilles. Touchez **+**, ou **Planification** si rien n’est défini, pour tout modifier dans un même panneau. Une estimation de temps, un niveau d’énergie ou une priorité définis s’affichent aussi sous forme de pastille. Touchez une pastille pour modifier sa valeur. Section et Personne restent sur des lignes simples.
 
 Touchez l’étoile **Focus** dans l’éditeur mobile pour ajouter ou retirer une tâche du Focus du jour. Le changement prend effet avec **Enregistrer** ; quitter l’éditeur sans enregistrer l’annule. Si la tâche a une date de début future, l’étoile la réserve pour ce jour sans prendre de place dans le Focus d’aujourd’hui. Une date d’échéance seule ne la reporte pas.
 
@@ -733,6 +756,8 @@ Ouvrez les Projets depuis **Menu → Projets**.
 - Terminez le projet depuis **Actions** dans les détails du projet — les tâches restantes sont terminées avec lui, le projet passe dans la section **Terminés** en bas de la liste des projets, et **Réactiver** annule cette action
 - Dupliquez le projet — faites glisser sa ligne vers la droite dans la liste des projets, ou utilisez **Dupliquer** dans la fiche de détail — pour copier ses sections et ses tâches dans une nouvelle copie (voir [Listes réutilisables](/fr/use/reusable-lists))
 
+À partir de v1.4.1, **Paramètres → GTD → Statut des nouvelles tâches de projet** définit le statut d’une tâche que vous ajoutez dans un projet : **Prochaine action** (par défaut) ou **Un jour**. Un statut que vous saisissez, comme `/waiting`, est toujours prioritaire. Si vous choisissez Un jour, une tâche avec une étoile, une date de début ou une échéance commence quand même en Prochaine action, même lorsque Mindwtr lit la date dans votre texte. Avec seulement une date de revue, elle reste dans Un jour. Les tâches existantes ne changent pas, et votre choix est synchronisé avec vos autres appareils.
+
 À partir de v1.4.0, **Convertir en projet** dans le menu **⋯** d’une section transforme cette section en projet à part entière. Le nouveau projet reprend le nom et les notes de la section, ainsi que le domaine et le statut du projet d’origine. Il est Séquentiel si la section était séquentielle, et Parallèle dans le cas contraire. Toutes les tâches non supprimées de la section passent dans le nouveau projet dans le même ordre, et la section est supprimée. Une notification affiche le nom du nouveau projet et le nombre de tâches, avec **Annuler**. Le projet d’origine doit être actif.
 
 Le champ **Section du projet** de l’éditeur de tâche affecte une tâche à l’une des sections de son projet actuel. Il n’a d’importance qu’une fois la tâche rattachée à un projet comportant des sections ; sinon, laissez-le vide.
@@ -760,9 +785,9 @@ Gérez rapidement les tâches avec des gestes de balayage :
 | **Vers la droite** | **Terminé**, **Priorités du jour** (ou **Retirer des priorités du jour**) |
 | **Vers la gauche** | **Organiser** (statut et destination), **Dates…** (début et échéance), **Supprimer** |
 
-Balayez, puis touchez un bouton. Terminé achève la tâche, même dans la boîte de réception. Priorités du jour fait passer une tâche de la boîte de réception en Prochaines actions et l’ajoute au Focus en une seule étape, ou la laisse inchangée si le Focus est plein. Une tâche terminée affiche **Restaurer dans la boîte de réception** à la place de Terminé et Priorités du jour. Les lecteurs d’écran proposent les mêmes actions dans le menu d’actions de la ligne.
+Balayez, puis touchez un bouton. Terminé achève la tâche, même dans la boîte de réception. Priorités du jour fait passer une tâche de la boîte de réception en Prochaines actions et l’ajoute au Focus en une seule étape, ou la laisse inchangée si le Focus est plein. Dans Focus et à l’étape Focus de la Revue quotidienne, balayer vers la droite affiche uniquement Terminé, car l’étoile sur la ligne ajoute ou retire déjà Focus. Une tâche terminée affiche **Restaurer dans la boîte de réception** à la place de Terminé et Priorités du jour. Les lecteurs d’écran proposent les mêmes actions dans le menu d’actions de la ligne.
 
-Terminer une tâche enregistre l’heure actuelle. Si vous l’avez en réalité terminée plus tôt, appuyez longuement sur n’importe quelle commande **Terminé** pour choisir l’heure réelle d’achèvement : le bouton Terminé révélé par le balayage, l’option Terminé dans le menu de statut ou **Marquer terminé** sur l’écran de tâche. Vous pouvez également toucher l’horodatage **Terminée** d’une tâche terminée ou archivée pour le corriger après coup.
+Terminer une tâche enregistre l’heure actuelle. Si vous avez terminé plus tôt, choisissez plutôt l’heure réelle d’achèvement. Sur iPhone et iPad, touchez le statut sur une ligne de tâche ou sur l’écran de tâche, puis choisissez **Date d'achèvement**. Sur Android, appuyez longuement sur le bouton **Terminé** révélé par le balayage, sur l’option **Terminé** dans le menu de statut d’une ligne de tâche ou sur le cercle de l’écran de tâche. Vous pouvez également toucher l’horodatage **Terminée** d’une tâche terminée ou archivée pour le corriger après coup.
 
 Dans la boîte de dialogue, touchez la date ou l’heure pour la modifier. La durée déjà saisie est conservée.
 
@@ -895,7 +920,7 @@ Touchez **Autoriser** pour ouvrir l’écran d’autorisation Android de Mindwtr
 - **Apparence** : Système, Clair, Sombre, Material 3 (clair), Material 3 (sombre), Encre électronique, Nord, Catppuccin Macchiato, Dracula, Gruvbox Light, Gruvbox Dark, Sépia ou OLED / Minuit. **Système (Clair / OLED Sombre)** utilise le thème clair normal en mode clair et le thème OLED en mode sombre. **OLED / Minuit** reste noir quel que soit le mode du système.
 - **Langue** : anglais, chinois (simplifié), chinois (traditionnel), hindi, espagnol, arabe, français, portugais (Brésil), russe, allemand, japonais, persan, vietnamien, turc, coréen, italien, polonais, néerlandais, tchèque, suédois, danois, hongrois, ukrainien
 - **Format de date** : Sur iOS, **Système** utilise les préférences compatibles de date courte grégorienne de l’appareil. Après les avoir modifiées, revenez dans Mindwtr pour actualiser les dates et l’aperçu des réglages. Un format choisi explicitement est prioritaire ; les formats non pris en charge utilisent le format régional.
-- **Verrouillage de l’app** : demande le verrouillage de l’appareil (empreinte, visage ou code) quand vous ouvrez Mindwtr ou y revenez. Il protège ce que l’app affiche, pas la base de données du téléphone. Quand le verrouillage est activé, **Demander le déverrouillage** fixe combien de temps Mindwtr peut rester en arrière-plan avant de redemander : **Immédiatement** (par défaut), **Après 1 minute**, **Après 5 minutes** ou **Après 15 minutes**. Si vous ouvrez Mindwtr après l’avoir fermé, il demande toujours le déverrouillage. Ce réglage reste sur ce téléphone. Il n’est pas synchronisé, et la restauration d’une sauvegarde ne le modifie pas.
+- **Verrouillage de l’app** : demande le verrouillage de l’appareil (empreinte, visage ou code) quand vous ouvrez Mindwtr ou y revenez. Il protège ce que l’app affiche, pas la base de données du téléphone. Quand le verrouillage est activé, **Demander le déverrouillage** fixe combien de temps Mindwtr peut rester en arrière-plan avant de redemander : **Immédiatement** (par défaut), **Après 1 minute**, **Après 5 minutes** ou **Après 15 minutes**. Si vous ouvrez Mindwtr après l’avoir fermé, il demande toujours le déverrouillage. Ce réglage reste sur ce téléphone. Il n’est pas synchronisé, et la restauration d’une sauvegarde ne le modifie pas. Le verrouillage de l’app ne masque pas les rappels : ils peuvent afficher le titre et les notes de la tâche sur l’écran verrouillé. Pour masquer le texte sur iPhone et iPad, ouvrez **Réglages → Notifications → Mindwtr → Afficher les aperçus** dans les réglages du système et choisissez n’importe quelle option sauf **Toujours**. Sur Android, masquez le contenu sensible sur l’écran verrouillé dans les paramètres de notification du téléphone.
 
 ### Notifications
 
@@ -932,11 +957,13 @@ Personnalisez le fonctionnement de Mindwtr pour votre flux de travail GTD :
 - Les mêmes paramètres partagés peuvent masquer ou afficher le raccourci des 2 minutes, l’invite demandant d’abord le projet, la section des contextes et étiquettes, la section de planification et l’option de référence
 
 **Mise en page de l’éditeur de tâche :**
-- Touchez un champ pour basculer sa visibilité. Les champs masqués restent affichés lorsqu’ils ont une valeur, sauf **Statut**, qui reste masqué. Masquer Statut masque aussi son bouton sur les lignes de tâches.
+- Touchez un champ pour basculer sa visibilité. Les champs masqués restent affichés lorsqu’ils ont une valeur, sauf **Statut**, qui reste masqué. Masquer Statut masque aussi son bouton sur les lignes de tâches et le cercle d’achèvement sur l’écran de tâche.
+- Le statut et le projet ont une place fixe sous le titre. La liste les affiche en haut avec la mention **Dans l’en-tête**. Vous pouvez les masquer, mais vous ne pouvez pas les déplacer.
 - Appuyez longuement sur la poignée de déplacement pour réorganiser les champs
 - Déplacez les champs entre des sections telles que **Éléments de base**, **Planification**, **Organisation** et **Détails**
 - Choisissez les sections réductibles ouvertes par défaut
 - Les champs masqués peuvent être révélés avec **Plus de champs** sur l’écran de tâche
+- **Aide à la disposition de l’éditeur** dans le menu **…** de l’écran de tâche explique où modifier cette mise en page.
 
 **Gérer :**
 - Utilisez **Paramètres → Gérer** pour modifier les **Domaines**, **Personnes**, **Contextes** et **Étiquettes** enregistrés

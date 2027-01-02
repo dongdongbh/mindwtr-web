@@ -131,6 +131,8 @@ Resultados de varios pasos que contienen tareas relacionadas.
 - **Completar**: usa **Completar** en el menú **...** del encabezado del proyecto cuando se alcance el resultado; sus tareas restantes se completan con él, el proyecto pasa a la sección **Completados** al final de la barra lateral y **Reactivar** lo deshace
 - **Duplicar**: haz clic derecho en un proyecto de la barra lateral, o usa **Duplicar** en el menú **...** de la cabecera del proyecto, para copiar el proyecto entero con sus secciones y tareas. La copia empieza de cero: consulta [Listas reutilizables](/es/use/reusable-lists)
 
+A partir de v1.4.1, **Ajustes → GTD → Las tareas nuevas de un proyecto empiezan como** define el estado de una tarea que añades dentro de un proyecto: **Siguiente** (predeterminado) o **Algún día/Tal vez**. Un estado que escribes, como `/waiting`, siempre tiene prioridad. Si eliges Algún día/Tal vez, una tarea con estrella, fecha de inicio o fecha de vencimiento empieza igualmente como Siguiente, también cuando Mindwtr lee la fecha en tu texto. Con solo una fecha de revisión, se queda en Algún día/Tal vez. Las tareas existentes no cambian, y la elección se sincroniza con tus otros dispositivos.
+
 A partir de v1.4.0, **Convertir en proyecto** en el menú **⋯** de una sección convierte esa sección en un proyecto propio. El proyecto nuevo toma el nombre y las notas de la sección, además del área y el estado del proyecto original. Es Secuencial si la sección era secuencial, y Paralelo en caso contrario. Todas las tareas no eliminadas de la sección pasan al proyecto nuevo en el mismo orden, y la sección se elimina. Un aviso muestra el nombre del proyecto nuevo y el número de tareas, con **Deshacer**. El proyecto original debe estar activo.
 
 El campo **Sección del proyecto** del editor asigna una tarea a una de las secciones de su proyecto actual. Solo tiene un valor útil cuando la tarea pertenece a un proyecto que contiene secciones.
@@ -203,9 +205,10 @@ Vista general del trabajo con fechas. Cada tarea con fechas se dibuja como una b
 
 El filtro **Estado** permite seleccionar varios estados. Inicialmente incluye Bandeja, Siguiente, En espera y Algún día/Tal vez. **Hecho** también incluye tareas completadas archivadas, pero excluye las canceladas; el contexto de sus proyectos completados o archivados sigue visible.
 
-- Las tareas que solo tienen fecha de inicio, o solo fecha de vencimiento, muestran una pequeña marca en ese día
-- Las tareas sin fechas no aparecen aquí
-- Un proyecto con fecha de inicio o de vencimiento recibe su propia barra sólida, más gruesa que las barras de tareas, encima de sus tareas, incluso antes de que esas tareas tengan fechas propias; si solo se define una de las dos, la barra llega hasta el inicio más temprano o el vencimiento más tardío de esas tareas
+- Las tareas que solo tienen fecha de vencimiento se muestran como un rombo en ese día, con el título al lado. Las tareas que solo tienen fecha de inicio muestran una pequeña marca redonda
+- Las tareas sin fechas no aparecen aquí. Activa **Mostrar sin programar** en la barra de herramientas para listar también los proyectos activos sin fechas; haz clic en el nombre de un proyecto para abrirlo y definir sus fechas
+- Un proyecto con fecha de inicio o de vencimiento recibe su propia barra sólida, más gruesa que las barras de tareas, encima de sus tareas, incluso antes de que esas tareas tengan fechas propias; si solo se define una de las dos, la barra llega hasta el inicio más temprano o el vencimiento más tardío de esas tareas; un proyecto que solo tiene fecha de vencimiento y ninguna tarea con fecha se muestra como un rombo
+- Haz clic en la flecha situada antes del nombre de un proyecto para plegar sus tareas en una sola barra. **Contraer todo** y **Expandir todo** en la barra de herramientas pliegan o abren todos los proyectos. Cada dispositivo recuerda los proyectos plegados y **Mostrar sin programar**
 - Una línea vertical marca hoy; la vista se abre centrada en ese punto, vuelve a centrarse al cambiar el zoom, y el botón **Hoy** vuelve a él
 - Tres niveles de zoom —día, semana y mes— cambian detalle por alcance
 

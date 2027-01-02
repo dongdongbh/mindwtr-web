@@ -61,7 +61,7 @@ mindwtr://open?task=task-id
 
 - 有效的任務連結會開啟 Mindwtr 中正確的檢視並標示該任務。
 - 有效的專案連結會開啟「專案」檢視並選取該專案。
-- 外部連結仍支援 `http`、`https`、`mailto`、`tel` 與 `upnote`。
+- 外部連結仍支援 `http`、`https`、`mailto`、`tel`、`upnote`、`obsidian`、`message` 與 `x-devonthink-item`。
 
 ## 已刪除項目
 
@@ -105,4 +105,13 @@ Mindwtr 僅在你點擊連結時開啟它。該裝置需要安裝 UpNote。如�
 
 ```markdown
 [Note](obsidian://open?vault=Obsidian%20Vault&file=Folder%2FNote)
+```
+
+## Apple Mail 與 DEVONthink 連結
+
+從 v1.4.1 起，任務描述和專案筆記也可以開啟指向 Apple Mail 郵件（`message://`）和 DEVONthink 項目（`x-devonthink-item://`）的連結。裝置上需要有能開啟該連結的應用程式；如果沒有，Mindwtr 會提供**複製連結**。**新增連結**也接受這些連結。
+
+```markdown
+[Email](message://%3CMESSAGE_ID%3E)
+[Document](x-devonthink-item://ITEM_ID)
 ```

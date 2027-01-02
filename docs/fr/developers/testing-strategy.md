@@ -25,8 +25,8 @@ Mindwtr applique une stratégie de test en plusieurs couches à `core`, aux appl
 
 - Tests du bundle du cœur partagé (`bun run test:native-bundle`) et vérification des types du contrat d’hôte (`bun run typecheck:native-host`)
 - Tests unitaires JVM Android natifs (`./gradlew :app:testDebugUnitTest` dans `apps/android-native/android`), compilés et exécutés dans la CI, ainsi que des scripts de vérification sur appareil physique sous `apps/android-native/scripts/`
-- Tests JavaScriptCore/SQLite du paquet Swift iOS natif et compilation pour le simulateur (`bash apps/ios-native/scripts/validate.sh`), exécutés sur des machines macOS plutôt que dans la CI
-- L’application React Native héritée (`apps/mobile`, figée en `1.3.x`) conserve ses tests unitaires existants dans `bun run test` jusqu’au retrait de `apps/mobile`
+- Tests du paquet Swift iOS natif (JavaScriptCore et SQLite) et compilation pour le simulateur. La CI exécute les deux sur des runners macOS hébergés lorsqu’un push vers `main` ou une pull request modifie le code iOS ou le cœur partagé : `native-platform-ci.yml` compile l’application et `ios-unit.yml` exécute les tests Swift. Sur un Mac, `bash apps/ios-native/scripts/validate.sh` exécute les deux
+- L’application React Native héritée (`apps/mobile`, figée en `1.3.x`) conserve ses tests unitaires, mais `bun run test` et la CI n’exécutent plus toute la suite. Exécutez-la avec `bun run --filter mobile test`
 
 ## Cloud (`apps/cloud`)
 
@@ -45,7 +45,7 @@ Mindwtr applique une stratégie de test en plusieurs couches à `core`, aux appl
 
 - `packages/core` possède la couverture automatisée la plus solide et doit rester la première ligne de défense contre les régressions d’intégrité.
 - Les composants des vues critiques sur ordinateur sont bien couverts, mais tous les parcours d’interaction ne sont pas testés de bout en bout.
-- La CI compile l’application Android native et exécute ses tests JVM ainsi que ceux du bundle du cœur, tandis que les compilations et tests iOS natifs s’exécutent actuellement sur des machines macOS. L’accessibilité, les gestes, les mises à niveau sur place et les intégrations au système d’exploitation nécessitent encore des vérifications sur appareils physiques.
+- La CI compile les deux applications natives et exécute les tests JVM Android, les tests Swift iOS et les tests du bundle du cœur. Les tests d’interface iOS (XCUITest) ne s’exécutent pas dans la CI. L’accessibilité, les gestes, les mises à niveau sur place et les intégrations au système d’exploitation nécessitent encore des vérifications sur appareils physiques.
 - Les tests du cloud et du serveur MCP couvrent les principaux gestionnaires et chemins de validation, mais pas encore tous les cas limites de concurrence ou de déploiement en production.
 
 ## Tests prioritaires

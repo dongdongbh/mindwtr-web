@@ -125,6 +125,8 @@ docker compose --env-file docker/.env.https.local -f docker/compose.https.yaml c
 MINDWTR_CLOUD_AUTH_TOKENS=your_token_here
 ```
 
+使用 20-512 个字符：字母、数字或 `. _ ~ + / = -`。普通令牌不能包含 `@`，因为服务器会把 `@` 后面的文字当作现有账户的密钥。`openssl rand -hex 32` 输出的令牌始终可用。更改令牌后，请运行 `docker compose up -d`。仅重启容器会保留旧值。
+
 为了向后兼容，仍接受 `MINDWTR_CLOUD_TOKEN`，但该变量已弃用。
 
 如果要使用基于文件的 Docker secret，请从 `.env` 文件中删除 `MINDWTR_CLOUD_AUTH_TOKENS`，把令牌保存到只有所有者可读的主机文件中，并使用 `docker/compose.secrets.yaml` 叠加文件启动 Compose。`MINDWTR_CLOUD_AUTH_TOKENS_FILE_HOST` 必须是主机上的绝对路径：
@@ -290,6 +292,8 @@ docker build -f docker/cloud/Dockerfile -t mindwtr-cloud .
 - `ghcr.io/dongdongbh/mindwtr-app:latest`
 - `ghcr.io/dongdongbh/mindwtr-cloud:latest`
 
+这两个镜像均面向 `linux/amd64` 和 `linux/arm64` 构建。每个发布版本还会获得一个带版本号的标签。从 1.4.1 版本起，Cloud 镜像 `ghcr.io/dongdongbh/mindwtr-cloud:1.4.1` 仅包含服务器本身。它在磁盘上约占 190 MB，而不是 1.8 GB；下载大小约为 61 MB，而不是 386 MB。Docker 停止它时，它还能在不到一秒内干净地停止。你的 Compose 文件、端口和数据文件夹均保持不变。
+
 预发布构建可通过浮动的 `beta` 标签获取；该标签始终指向最新版本（候选发布版或稳定版）。也可以按版本固定，例如 `ghcr.io/dongdongbh/mindwtr-app:1.2.0-rc.1`。`latest` 始终保持在稳定版。其他平台请参阅[加入 Beta 渠道](/zh-Hans/start/beta-channels)。
 
 `docker/compose.yaml` 文件默认配置为使用这些镜像，方便你拉取最新版本而无需在本地构建。
@@ -299,4 +303,4 @@ docker build -f docker/cloud/Dockerfile -t mindwtr-cloud .
 ## 技术说明
 
 - **PWA 服务**：Web 应用使用客户端渲染。Nginx 容器配置了 `try_files`，将所有请求重定向至 `index.html`，避免刷新页面时出现 404 错误。
-- **基础镜像**：构建使用 Bun（固定为 v1.3），并包含 `better-sqlite3` 所需的 C++20 标志。
+- **基础镜像**：构建使用各 Dockerfile 中固定版本的 Bun（`main` 上为 `1.4.5`），并包含 `better-sqlite3` 所需的 C++20 标志。

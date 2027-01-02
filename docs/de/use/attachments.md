@@ -38,7 +38,7 @@ Ab v1.3.9 zeigt der Browser Cloud-Anhänge als Vorschau für PDF, Rasterbilder, 
 - Oder ziehen Sie Dateien aus Ihrem Dateimanager auf einen geöffneten Aufgabeneditor, um sie anzuhängen.
 - Fügen Sie für Links eine URL oder einen lokalen Dateipfad ein.
 - Bei Aufgabenanhängen erscheint **Obsidian-Notiz anhängen** erst, nachdem Sie die Obsidian-Integration aktiviert haben.
-- Fügen Sie ein Bild, zum Beispiel einen Screenshot, in die Beschreibung einer Aufgabe ein. Mindwtr speichert es als Anhang und zeigt es in der Beschreibung. Auf dem Smartphone erscheint das Bild unter Anhänge statt im Text.
+- Fügen Sie ein Bild, zum Beispiel einen Screenshot, in die Beschreibung einer Aufgabe ein. Mindwtr speichert es als Anhang und zeigt es in der Beschreibung.
 - Fügen Sie einen Teil einer E-Mail oder Webseite in die Beschreibung einer Aufgabe ein. Ab v1.4.1 behält Mindwtr Links, fetten und kursiven Text, Listen, Überschriften und Zitate als Markdown. Bilder im kopierten Text werden als Anhänge gespeichert und an ihrer Stelle angezeigt. Bilder, die aus dem Web geladen werden, werden nicht heruntergeladen: Sie bleiben Links, und Tracking-Pixel werden weggelassen. Projektnotizen und Abschnittsnotizen behalten die Bilder ebenfalls, als Anhänge des Projekts. Bei der Eingangsverarbeitung werden Bilder, die Sie in die Notizen einfügen, zu Anhängen des Eintrags. Drücken Sie **Strg+Umschalt+V** (**Cmd+Umschalt+V** unter macOS), um nur reinen Text einzufügen.
 
 Ab v1.3.9 öffnet die Desktop-App unterstützte lokale Dokumente und Ordner wie gewohnt. Bei ausführbaren Dateien, Skripten, Verknüpfungen, Programmpaketen und unbekannten Dateitypen wird stattdessen der übergeordnete Ordner geöffnet. Netzwerk- und Gerätepfade werden abgewiesen; kopiere die Datei bei Bedarf lokal und hänge sie an. Maßgeblich ist die tatsächliche Datei, nicht der angezeigte Titel des Anhangs.
@@ -47,6 +47,7 @@ Ab v1.3.9 öffnet die Desktop-App unterstützte lokale Dokumente und Ordner wie 
 
 - Öffnen Sie eine Aufgabe.
 - Verwenden Sie **Anhang hinzufügen**, um eine Datei auszuwählen oder einen Link hinzuzufügen.
+- Fügen Sie ein Bild oder einen Teil einer E-Mail oder Webseite in die Beschreibung einer Aufgabe ein. Ein eingefügtes Bild wird als Anhang gespeichert und in der Beschreibung angezeigt. Eingefügter Text behält seine Links, fetten und kursiven Text, Listen, Überschriften und Zitate als Markdown. Bilder aus dem Web werden zu Links und nicht heruntergeladen. Ein in kopierten Text eingebettetes Bild wird weggelassen.
 - Audionotizen werden automatisch hinzugefügt, wenn Sie eine Spracherfassung aufnehmen und **Audioanhänge speichern** aktiviert ist.
 
 **Link hinzufügen** akzeptiert auf Desktop und Mobilgeräten mehrere zugleich eingefügte Links, einen pro Zeile. Auf Mobilgeräten fügen Sie URLs ein; der Desktop akzeptiert auch lokale Dateipfade. Leere Zeilen werden ignoriert, und die Links behalten ihre Reihenfolge. Ist eine Zeile ungültig, wird kein Link hinzugefügt; eine Fehlermeldung zeigt diese Zeile an und der eingefügte Text bleibt zum Korrigieren erhalten. Verwenden Sie bei einem Aufgabenentwurf wie gewohnt **Speichern** oder **Abbrechen**. Ein einzelner Dateipfad darf auf dem Desktop weiterhin Leerzeichen enthalten.

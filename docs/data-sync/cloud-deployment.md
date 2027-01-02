@@ -115,7 +115,7 @@ Operational guidance:
 - A reverse proxy in front of the server has its own request body limit, and it must be at least `MINDWTR_CLOUD_MAX_DATA_BODY_BYTES`: nginx `client_max_body_size` (default 1 MB), Caddy `request_body` `max_size`, Traefik buffering `maxRequestBodyBytes`. For nginx, add `client_max_body_size 50m;` to the server block.
 - Leave room in the container's memory limit (`mem_limit: 512m` in the compose files) to parse the largest sync document.
 - Leave `MINDWTR_CLOUD_TRUST_PROXY_HEADERS=false` unless the server is only reachable through your reverse proxy. If you enable it, set `MINDWTR_CLOUD_TRUSTED_PROXY_IPS` to the proxy addresses that are allowed to supply forwarded client IPs. List every proxy in front of the server. With two proxies, for example a CDN in front of nginx, list the addresses of both. The server reads `X-Forwarded-For` from the right and skips the listed proxies. If a proxy address is missing, the server takes that proxy for the client, so all clients behind it share one failed sign-in limit.
-- If you rotate from `MINDWTR_CLOUD_TOKEN` to `MINDWTR_CLOUD_AUTH_TOKENS`, remember that token changes also change the namespace key.
+- If you rotate from `MINDWTR_CLOUD_TOKEN` to `MINDWTR_CLOUD_AUTH_TOKENS`, remember that a new plain token also changes the namespace key. From Mindwtr Cloud 1.4.1, a `NEW_TOKEN@ACCOUNTKEY` entry keeps the same account. See Token Rotation below.
 - Avoid `MINDWTR_CLOUD_ALLOW_ANY_TOKEN=true` for public deployments. It is capped by `MINDWTR_CLOUD_ANY_TOKEN_MAX_NAMESPACES`, but fixed token allowlists are still the production model.
 
 ## Docker Runbook
@@ -273,7 +273,7 @@ Safe rolling procedure:
    - authenticated `GET /v1/projects`, `GET /v1/areas`, and `GET /v1/sections`
    - small and large attachment upload/download
 4. Deploy to production.
-5. Monitor logs for `rate limit`, `invalid payload`, and `permission denied` errors.
+5. Watch the logs for `request completed` lines with `status` 429 (rate limit) or 400 (rejected request), and for `request failed` lines, such as `failureCode` `permission_denied`.
 
 ## Token Rotation
 
@@ -291,6 +291,8 @@ printf %s "$FIRST_TOKEN" | sha256sum | cut -d' ' -f1
 ```
 
 The result has 64 lowercase hex characters. The account key never changes, also after you replace the first token. For a later rotation, copy the account key from the current entry.
+
+With Docker, "restart" in these steps means `docker compose up -d`. `docker compose restart` keeps the old environment variables, so a removed token would still work.
 
 ### Replace a leaked token
 
@@ -342,10 +344,10 @@ The cloud server writes structured JSON logs to stdout/stderr.
 
 Minimum log alerts:
 
-- Repeated `Unauthorized`
-- Frequent `Rate limit exceeded`
-- `Cloud data directory is not writable`
-- `Invalid remote sync payload`
+- Repeated `request completed` lines with `status` 401 (failed sign-ins)
+- Frequent `request completed` lines with `status` 429 (rate limit)
+- `cloud data directory is not writable`
+- `Stored cloud data failed validation`
 
 Add host/container metrics:
 

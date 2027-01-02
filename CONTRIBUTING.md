@@ -110,6 +110,7 @@ site, plus Traditional Chinese:
 | Deutsch | `de` | `docs/de/` and `/de/` |
 | Español | `es` | `docs/es/` and `/es/` |
 | Français | `fr` | `docs/fr/` and `/fr/` |
+| Italiano | `it` | `docs/it/` and `/it/` |
 | 简体中文 | `zh-Hans` | `docs/zh-Hans/` and `/zh-Hans/` |
 | 繁體中文 | `zh-Hant` | `docs/zh-Hant/` and `/zh-Hant/` |
 

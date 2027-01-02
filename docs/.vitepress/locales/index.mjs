@@ -3,16 +3,18 @@ import de from "./de.mjs";
 import en from "./en.mjs";
 import es from "./es.mjs";
 import fr from "./fr.mjs";
+import it from "./it.mjs";
 import zhHans from "./zh-Hans.mjs";
 import zhHant from "./zh-Hant.mjs";
 
-export const DOCS_LOCALE_ORDER = ["root", "de", "es", "fr", "zh-Hans", "zh-Hant"];
+export const DOCS_LOCALE_ORDER = ["root", "de", "es", "fr", "it", "zh-Hans", "zh-Hant"];
 
 export const DOCS_LOCALE_MESSAGES = {
   root: en,
   de,
   es,
   fr,
+  it,
   "zh-Hans": zhHans,
   "zh-Hant": zhHant
 };

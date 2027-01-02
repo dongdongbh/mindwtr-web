@@ -54,17 +54,17 @@ Pubblica le build RC solo sui canali che possono servire i tester senza creare u
 | Piattaforma | Canale RC | Comportamento stabile |
 | --- | --- | --- |
 | Tutti i download diretti | Prerelease su GitHub | Il rilascio finale su GitHub diventa la fonte dei download stabili. |
-| iOS | TestFlight (`apps/ios-native` nativa dalla `1.4.0`) | L’App Store resta il canale stabile (il percorso di rilascio stabile nativo è ancora in fase di collegamento). |
-| Apple Watch | Archivio iOS nativo con Watch su TestFlight | L’invio all’App Store della versione iOS nativa è ancora in fase di collegamento mentre la `1.4.0` è in versioni candidate. |
+| iOS | TestFlight | L’App Store resta il canale stabile. |
+| Apple Watch | Archivio iOS nativo con Watch su TestFlight | Viene distribuita dentro l’app iOS sull’App Store. |
 | Build macOS per l’App Store | TestFlight | Il Mac App Store resta il canale stabile. |
-| Build Android per Play | Test interno e test aperto (`beta`) di Google Play in partenza (`apps/android-native` nativa dalla `1.4.0`); canali chiusi o personalizzati quando configurati | La produzione riceve i caricamenti stabili; il percorso di rilascio stabile nativo è ancora in fase di collegamento mentre la `1.4.0` è in versioni candidate. |
+| Build Android per Play | Test interno e test aperto (`beta`) di Google Play in partenza; canali chiusi o personalizzati quando configurati | La produzione riceve il caricamento stabile. Il rilascio mette poi lo stesso bundle in ogni canale di test di Play che ha già un rilascio. |
 | Linux Flatpak | Ramo beta di Flathub | I rilasci stabili vengono pubblicati sia nel ramo stabile sia in quello beta, così chi usa la beta non resta indietro. |
 | Arch Linux | AUR `mindwtr-beta-bin` | Il rilascio stabile aggiorna il pacchetto beta permanente. |
 | Linux Debian/Fedora | Repository APT/RPM beta | I pacchetti stabili restano in cartelle separate dei repository stabili. |
 | Download diretto per Windows | Installer/portatile della prerelease su GitHub | Il rilascio finale su GitHub fornisce i download stabili. |
 | Microsoft Store per Windows | Flight del pacchetto Mindwtr Beta | I rilasci stabili aggiornano il flight configurato e l’invio pubblico allo Store. |
 
-Mantieni questi canali solo stabili, a meno che non ci sia un bisogno chiaro e l’automazione sia già pronta (le ricette di build di F-Droid e IzzyOnDroid puntano ancora alla vecchia app congelata `1.3.x` in `apps/mobile` finché le app mobili native non diventano stabili):
+Mantieni questi canali solo stabili, a meno che non ci sia un bisogno chiaro e l’automazione sia già pronta (dalla `1.4.0`, le ricette di build di F-Droid e IzzyOnDroid compilano l’app nativa Android in `apps/android-native`):
 
 - F-Droid
 - IzzyOnDroid
@@ -104,15 +104,15 @@ Pubblica anche le build per i tester sui canali legati agli store già collegati
 - Dopo che i file della prerelease su GitHub esistono, il workflow costruisce e convalida l’AUR `mindwtr-beta-bin`, pubblica su AUR gli stessi identici `PKGBUILD` e `.SRCINFO` e verifica l’head Git remoto.
 - Aggiornamenti dei repository APT/RPM beta dopo che la prerelease su GitHub esiste; le esecuzioni manuali possono disattivarli.
 
-Il `release.yml` stabile resta il workflow dei rilasci stabili. È protetto in modo che i tag di prerelease non pubblichino sui canali solo stabili, come la produzione di Google Play, il Microsoft Store, Snap stabile, i repository APT/RPM di Linux, Flathub stabile, AUR stabile, Scoop, winget, Homebrew o Chocolatey. I passaggi di rilascio stabile delle app mobili native (iOS e Android) sono ancora in fase di collegamento mentre la `1.4.0` è in versioni candidate, e `scripts/ci/rn-release-allowed.sh` blocca i rilasci React Native dalla `1.4.0` in poi.
+Il `release.yml` stabile resta il workflow dei rilasci stabili. È protetto in modo che i tag di prerelease non pubblichino sui canali solo stabili, come la produzione di Google Play, il Microsoft Store, Snap stabile, i repository APT/RPM di Linux, Flathub stabile, AUR stabile, Scoop, winget, Homebrew o Chocolatey. Ogni job di rilascio per i dispositivi mobili compila le app native. Un tag stabile invia l’app nativa iOS alla revisione dell’App Store e al gruppo esterno di TestFlight. Invia l’app nativa Android alla produzione di Google Play e al rilascio su GitHub. I job `validate` di `release.yml` e `release-rc.yml` bloccano i tag inferiori a `v1.4.0`, quindi questi workflow non possono compilare un rilascio React Native.
 
-Per i tag RC dalla `1.4.0` in poi, `release-rc.yml` sceglie il percorso iOS nativo in `release-ios-appstore.yml` per la sola distribuzione su TestFlight (saltando il vecchio prebuild di Expo e CocoaPods). Il vecchio workflow React Native `1.3.x` usava gli input `include_watch` e `testflight_only` su `apps/mobile`; non c’è un job separato per caricare il Watch.
+`release-rc.yml` chiama `release-ios-appstore.yml` con `testflight_only`, quindi una RC va su TestFlight e mai alla revisione dell’App Store. L’archivio iOS contiene sempre l’app per Apple Watch; non c’è un job separato per caricare il Watch.
 
 La beta di Flathub richiede il ramo beta e i permessi in `flathub/tech.dongdongbh.mindwtr`. I rilasci stabili pubblicano il pacchetto AUR `mindwtr-bin` da `release.yml` dopo la validazione in un container pulito e i controlli di proprietà. Il pacchetto `mindwtr` compilato dal sorgente è mantenuto dalla comunità e non fa parte del processo di rilascio. Le build RC pubblicano `mindwtr-beta-bin` tramite `update-aur-beta.yml`, con gli stessi controlli di sicurezza. Se AUR disattiva gli invii per manutenzione, ripeti quel canale quando gli invii riprendono.
 
-Poiché un caricamento nei canali di test di Play consuma un `versionCode` Android, ogni RC caricata su Play ha bisogno di un `versionCode` nuovo. `scripts/ci/android-version-code-policy.js` stabilisce quel codice una volta sola prima che partano le build Android, dando alle RC native `1.4.0` un vantaggio di almeno 15 codici sopra il vecchio canale React Native `1.3.x`, così i beta tester restano sulle build native. La build per Play e quella Android FOSS usano lo stesso risultato del controllo preliminare e girano in parallelo, condividendo un unico `versionCode` tra l’AAB per Play, l’APK su GitHub e l’APK FOSS.
+Poiché un caricamento su Play consuma un `versionCode` Android, ogni rilascio caricato su Play ne richiede uno nuovo. Il codice è registrato nel repository in `apps/android-native/version.properties`, e lo scrive `./scripts/bump-version.sh`. Prima che partano le build Android, `scripts/ci/android-version-code-policy.js` controlla che il codice registrato superi di almeno uno il codice più alto presente in qualsiasi canale di Google Play. Se è più basso, l’esecuzione si ferma. La CI non cambia mai il codice. La build per Play e quella Android FOSS usano lo stesso codice controllato e girano in parallelo, quindi l’AAB per Play, l’APK su GitHub e l’APK FOSS condividono un unico `versionCode`.
 
-Il test interno usa lo stesso AAB standard, non profilabile, e lo stesso `versionCode` del test aperto. I rilasci RC assegnano quell’unico caricamento a `internal` e `beta` in partenza. Dopo la `1.3.9`, i rilasci stabili della vecchia app React Native sono stati pubblicati solo in `production`, per non sostituire le RC native `1.4.0` nei canali di test. Tieni separate le build standard APK e AAB. Le build profilabili caricate in passato contano ancora per il `versionCode` massimo attivo su Play.
+Il test interno usa lo stesso AAB standard, non profilabile, e lo stesso `versionCode` del test aperto. I rilasci RC assegnano quell’unico caricamento a `internal` e `beta` in partenza. Un rilascio stabile viene caricato in `production`. Il workflow `promote-play-testing.yml` mette poi lo stesso bundle in ogni canale di test di Play che ha già un rilascio, così i tester non restano sull’ultima RC. Tieni separate le build standard APK e AAB. Le build profilabili caricate in passato contano ancora per il `versionCode` massimo attivo su Play.
 
 
 ### Calendario
@@ -179,7 +179,7 @@ L’annuncio della RC deve essere breve e pratico:
 
 ## Flusso di rilascio stabile
 
-> **Nota sulle app mobili (`1.4.0`):** le app native iOS (`apps/ios-native`) e Android (`apps/android-native`) sono attualmente in versioni candidate `1.4.0` su TestFlight, nei canali di test di Google Play e come APK di prerelease su GitHub. L’automazione del rilascio stabile delle app mobili native in `release.yml` è ancora in fase di collegamento. I controlli su `apps/mobile` descritti sotto valevano solo per la vecchia linea di rilascio React Native `1.3.x` (ferma alla `1.3.9`).
+> **Nota sulle app mobili:** dalla `1.4.0`, `release.yml` compila e pubblica solo l’app nativa iOS (`apps/ios-native`) e l’app nativa Android (`apps/android-native`). L’app React Native in `apps/mobile` è ferma alla `1.3.9`, e i workflow di rilascio non la compilano più.
 
 1. Assicurati che `main` sia nello stato voluto per il rilascio e fai prima il commit di tutto il lavoro preliminare.
    - Se la versione precedente è già stata rilasciata, metti le correzioni successive in `docs/release-notes/unreleased.md` e collegalo da `CHANGELOG.md` finché non prepari la versione di correzione successiva, per esempio `v0.9.1` dopo `v0.9.0`.
@@ -189,15 +189,15 @@ L’annuncio della RC deve essere breve e pratico:
 ./scripts/bump-version.sh 0.x.y
 ```
 
-Questo aggiorna le versioni dei pacchetti del workspace e aumenta il `versionCode` Android registrato.
+Questo aggiorna le versioni dei pacchetti del workspace. Scrive anche il nome della versione Android e il `versionCode` successivo in `apps/android-native/version.properties`.
 
-Per le build della vecchia app React Native `1.3.x`, se la produzione di Google Play aveva un `versionCode` più alto, passa quel massimo della produzione (mai un codice di una RC nativa) allo script di aumento prima di creare il tag:
+Lo script aumenta di uno il `versionCode` registrato. Se un canale di Google Play ha già quel codice o uno più alto, passa allo script il codice più alto di Play prima di creare il tag:
 
 ```bash
-ANDROID_REMOTE_MAX_VERSION_CODE=85 ./scripts/bump-version.sh 0.x.y
+ANDROID_REMOTE_MAX_VERSION_CODE=180 ./scripts/bump-version.sh 1.4.1
 ```
 
-Lo script scrive in `apps/mobile/app.json`, registrato nel repository, un valore più alto di quel massimo della produzione. La CI dei rilasci stabili rifiuta le sostituzioni del `versionCode` fatte solo nella CI.
+Lo script scrive allora un `versionCode` che supera quel numero di almeno uno. La CI dei rilasci rifiuta un `versionCode` richiesto diverso da quello registrato.
 
 3. Prima di creare il tag, esegui i controlli obbligatori del rilascio:
    - Controllo di tipi e test:
@@ -207,7 +207,7 @@ Lo script scrive in `apps/mobile/app.json`, registrato nel repository, un valore
      - `bun run native:test`
    - Controllo FOSS/statico:
      - esamina `python3 scripts/ci/repair-package-lock.py --check apps/desktop/package-lock.json`
-     - solo per le build della vecchia `apps/mobile` `1.3.x`, esamina `git diff vPREV..HEAD -- apps/mobile/package.json` e i file di configurazione di F-Droid/FOSS (`apps/mobile/plugins/android-manifest-fixes.js`, `apps/mobile/scripts/`, `.github/workflows/release-android-foss.yml`, `config/izzyonandroid.yml`)
+     - esamina le modifiche dal tag precedente ai file usati dalla build FOSS: `apps/android-native/scripts/build-foss-apk.sh`, `apps/android-native/build-tools/`, `.github/workflows/release-android-foss.yml` e `config/izzyonandroid.yml`
    - Controllo dello schema CloudKit:
      - confronta i file degli schemi sincronizzati con il tag precedente
      - se è stato aggiunto un nuovo campo o tipo di record basato su CloudKit, aggiorna e pubblica lo schema di produzione prima del rilascio

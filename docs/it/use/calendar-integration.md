@@ -24,7 +24,7 @@ Mindwtr si integra con i calendari in due direzioni: legge i calendari esterni n
 - **Vista Giorno**: griglia oraria con attività pianificate, scadenze ed eventi esterni.
 - **Vista Settimana**: griglia per scorrere un periodo di pianificazione di più giorni; mostra sette giorni per impostazione predefinita su computer e cinque su dispositivo mobile.
 - **Vista Mese**: panoramica con segni per scadenze, attività pianificate ed eventi.
-- **Vista Programma**: elenco scorrevole di 60 giorni con scadenze, attività pianificate ed eventi esterni in arrivo.
+- **Vista Programma**: elenco scorrevole con scadenze, attività pianificate ed eventi esterni in arrivo. **Mostra più giorni**, alla fine dell’elenco, carica il gruppo di giorni successivo.
 
 La vista Settimana può mostrare da due a sette giorni. Cambia il numero con il comando che compare nell’intestazione su computer, oppure scorrendo in alto e in basso sulla linea del tempo su dispositivo mobile. Meno giorni danno a ogni colonna più larghezza: aiuta quando i titoli sono lunghi o quando trascini le attività su orari precisi. Su computer le viste più corte formano un intervallo continuo: Precedente e Successivo avanzano del numero di giorni visibili, così ogni giorno resta raggiungibile. Su dispositivo mobile resta disponibile tutta la settimana e la finestra più stretta scorre lungo di essa. Il numero di giorni è una scelta di layout di ogni dispositivo e non si sincronizza.
 

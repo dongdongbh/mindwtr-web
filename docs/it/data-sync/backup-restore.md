@@ -21,6 +21,22 @@ Così il ripristino resta semplice e prevedibile. Non è un’unione: per quella
 2. In **Backup**, scegli **Esporta backup**
 3. Salva il file JSON dove preferisci
 
+Se il file del database sul computer è danneggiato, l’app per computer non può salvare le modifiche. Mostra un messaggio che resta sullo schermo e propone **Esporta backup**. Esporta un backup prima di chiudere Mindwtr. Il backup contiene l’ultima copia che l’app è riuscita a leggere.
+
+Dalla v1.4.1, l’app ti avvisa anche quando non è riuscita a leggere nessuna delle tue attività. In quel caso la lista è vuota e non c’è nulla da esportare. Non aggiungere attività. Segui i passaggi qui sotto.
+
+Alcune versioni tengono la cartella dei dati in un altro posto. La versione del Mac App Store usa `~/Library/Containers/tech.dongdongbh.mindwtr/Data/Library/Application Support/mindwtr/data/`. La versione Snap usa `~/snap/mindwtr/current/.local/share/mindwtr/`. La versione portatile per Windows usa `profile\data\` accanto a `mindwtr.exe`. Se usi uno spazio di lavoro diverso da quello predefinito, i suoi file sono in `workspaces/<id>/` dentro la cartella dei dati.
+
+::: warning
+Segui questi passaggi solo con la v1.4.1 o successiva. Nelle versioni precedenti, un avvio senza il database può eliminare le tue attività sincronizzate su tutti i dispositivi. Se la tua versione è più vecchia, aggiorna prima Mindwtr.
+:::
+
+1. Esci da Mindwtr. Se resta attivo nella tray, chiudilo da lì.
+2. Apri la [cartella dei dati](/it/start/desktop-installation#data-location). Sposta `data.json` e tutti i file il cui nome comincia con `mindwtr.db` in una nuova cartella sulla scrivania. Lascia dove sono gli altri file e le altre cartelle. Conserva i file spostati finché le tue attività non sono tornate.
+3. Avvia Mindwtr. La lista è vuota.
+4. Se usi la sincronizzazione, aspetta che finisca. In **Impostazioni → Sincronizzazione**, **Ultima sinc.** mostra allora un nuovo orario e **Sincronizzazione completata**. Se mostra **Sincronizzazione non riuscita**, risolvi prima quel problema, poi scegli **Sincronizza ora**. Se le tue attività sono tornate, hai finito. In quel caso non ripristinare né uno snapshot né un backup: un ripristino elimina le attività più recenti su tutti i tuoi dispositivi.
+5. Solo se le tue attività non tornano, ripristina uno snapshot (**Impostazioni → Sincronizzazione → Snapshot di ripristino**) o un backup (**Impostazioni → Dati → Ripristina backup**).
+
 ### Dispositivi mobili
 
 1. Apri **Impostazioni → Dati**

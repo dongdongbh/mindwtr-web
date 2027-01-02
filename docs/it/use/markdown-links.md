@@ -61,7 +61,7 @@ Mentre modifichi un campo Markdown supportato, scrivi `[[` e inizia a cercare.
 
 - I link ad attività esistenti aprono la vista giusta di Mindwtr ed evidenziano l’attività.
 - I link a progetti esistenti aprono la vista Progetti e selezionano il progetto.
-- I link esterni supportano sempre `http`, `https`, `mailto`, `tel` e `upnote`.
+- I link esterni supportano sempre `http`, `https`, `mailto`, `tel`, `upnote`, `obsidian`, `message` e `x-devonthink-item`.
 
 ## Elementi eliminati
 
@@ -105,4 +105,13 @@ Dalla v1.3.8, le descrizioni delle attività e le note dei progetti supportano a
 
 ```markdown
 [Nota](obsidian://open?vault=Obsidian%20Vault&file=Folder%2FNote)
+```
+
+## Link ad Apple Mail e DEVONthink
+
+Dalla v1.4.1, le descrizioni delle attività e le note dei progetti aprono anche i link a un’email in Apple Mail (`message://`) e a un elemento in DEVONthink (`x-devonthink-item://`). Sul dispositivo deve esserci un’app in grado di aprire il link. Se non c’è, Mindwtr offre **Copia link**. Anche **Aggiungi link** accetta questi link.
+
+```markdown
+[Email](message://%3CMESSAGE_ID%3E)
+[Documento](x-devonthink-item://ITEM_ID)
 ```

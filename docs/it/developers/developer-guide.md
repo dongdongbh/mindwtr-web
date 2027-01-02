@@ -49,7 +49,7 @@ cd apps/android-native/android
 
 ### Tutte le piattaforme
 
-- [Bun](https://bun.sh/): gestore di pacchetti e runtime. Usa la versione fissata in `.bun-version` (attualmente 1.4.4) o successiva
+- [Bun](https://bun.sh/): gestore di pacchetti e runtime. Usa la versione fissata in `.bun-version` (attualmente 1.4.5) o successiva
 - [Node.js](https://nodejs.org/): runtime JavaScript (per alcuni strumenti). Versione 20 o successiva; `apps/mcp-server` è pubblicato su npm e dichiara questo minimo
 - [Git](https://git-scm.com/): controllo di versione
 
@@ -155,9 +155,9 @@ L’[albero `mindwtr-web/docs`](https://github.com/dongdongbh/mindwtr-web/tree/m
 | `bun desktop:web:build`        | Costruisce l’app web (PWA)                               |
 | `bun run test`                 | Esegue i test unitari del workspace                      |
 | `bun run test:native-bundle`   | Esegue i test del bundle core condiviso per gli host mobili nativi |
-| `bun run typecheck`            | Controlla i tipi di tutti i workspace e dei contratti con gli host nativi |
+| `bun run typecheck`            | Controlla i tipi di core, contratti con gli host nativi, cloud, desktop e MCP |
 | `bun run typecheck:native-host`| Controlla i tipi del TypeScript degli host mobili nativi (`tsconfig.host.json`) |
-| `bun run lint:all`             | Esegue il lint dei pacchetti core, cloud, desktop, mobile e MCP |
+| `bun run lint:all`             | Esegue il lint dei pacchetti core, cloud, desktop e MCP |
 | `bun run native:test`          | Esegue i test Rust dell’app Tauri per computer           |
 | `bun run verify`               | Esegue controllo dei tipi, lint, test, test Rust, controlli di governance e degli schemi |
 | `bun mindwtr:cli`              | Avvia lo strumento CLI                                   |
@@ -206,7 +206,7 @@ Da eseguire dalla radice del repository su un Mac con Xcode installato:
 
 ### Vecchia app React Native (1.3.x, congelata)
 
-`apps/mobile` (con gli script `mobile:*` nel `package.json` della radice) è la vecchia app React Native ed Expo. È ferma alla `1.3.x` (ultima versione `1.3.9`), non avrà mai una `1.4.x` e non riceve nuove funzioni. Tutte le nuove modifiche per i dispositivi mobili vanno in `apps/ios-native` e `apps/android-native`. Per ora `apps/mobile` resta nel repository perché le app native compilano ancora moduli condivisi da `apps/mobile/modules` (`sync-file-lock`, `attachment-file-installer`, `cloudkit-sync`, `watch-connectivity`, `whisper-engine`, `android-widget`) e i sorgenti del widget iOS e del Watch in `apps/mobile` (`widgets-ios`, `targets/watch`), le ricette di build di F-Droid e IzzyOnDroid puntano ancora lì finché non passeranno alle app native, e i dati di prova per i test di parità sono stati ricavati da lì. Verrà rimossa quando le app native per dispositivi mobili saranno state distribuite a tutti per almeno 30 giorni e saranno uscite due versioni di manutenzione native.
+`apps/mobile` (con gli script `mobile:*` nel `package.json` della radice) è la vecchia app React Native ed Expo. È ferma alla `1.3.x` (ultima versione `1.3.9`), non avrà mai una `1.4.x` e non riceve nuove funzioni. Tutte le nuove modifiche per i dispositivi mobili vanno in `apps/ios-native` e `apps/android-native`. Per ora `apps/mobile` resta nel repository perché le app native compilano ancora moduli condivisi da `apps/mobile/modules` (`sync-file-lock`, `attachment-file-installer`, `cloudkit-sync`, `watch-connectivity`, `whisper-engine`, `android-widget`) e i sorgenti del widget iOS e del Watch in `apps/mobile` (`widgets-ios`, `targets/watch`), e i dati di prova per i test di parità sono stati ricavati da lì. Verrà rimossa quando le app native per dispositivi mobili saranno state distribuite a tutti per almeno 30 giorni e saranno uscite due versioni di manutenzione native.
 
 ---
 
@@ -326,7 +326,7 @@ MINDWTR_DIAGNOSTICS=1 ./src-tauri/target/release/mindwtr
 
 ### Build di sviluppo delle app mobili native
 
-Dalla `1.4.0`, i client per dispositivi mobili sono app native in `apps/ios-native` e `apps/android-native`. Le build di rilascio mantengono l’identità dell’app `tech.dongdongbh.mindwtr`, così gli aggiornamenti dalla `1.3.x` conservano dati e impostazioni locali. Le build di sviluppo locali usano identità isolate e database separati, così non sovrascrivono mai una versione installata dallo store. La `1.4.0` è attualmente in fase di versioni candidate al rilascio (TestFlight su iOS; canali di test di Google Play e APK di prerelease su GitHub per Android).
+Dalla `1.4.0`, i client per dispositivi mobili sono app native in `apps/ios-native` e `apps/android-native`. Le build di rilascio mantengono l’identità dell’app `tech.dongdongbh.mindwtr`, così gli aggiornamenti dalla `1.3.x` conservano dati e impostazioni locali. Le build di sviluppo locali usano identità isolate e database separati, così non sovrascrivono mai una versione installata dallo store.
 
 **iOS (`apps/ios-native`, macOS con Xcode):**
 
@@ -336,7 +336,7 @@ python3 apps/mobile/modules/whisper-engine/scripts/prepare_vendor.py node_module
 bash apps/ios-native/scripts/validate.sh
 ```
 
-`validate.sh` costruisce `Resources/core-host.js` e `Resources/label-keys.json`, esegue i test JavaScriptCore e SQLite del pacchetto Swift e compila `apps/ios-native/MindwtrNative.xcodeproj` per il simulatore. I file della build restano in `apps/ios-native/.build/`. Le build e i test nativi iOS girano su macchine macOS, non sugli esecutori Linux della CI.
+`validate.sh` costruisce `Resources/core-host.js` e `Resources/label-keys.json`, esegue i test JavaScriptCore e SQLite del pacchetto Swift e compila `apps/ios-native/MindwtrNative.xcodeproj` per il simulatore. I file della build restano in `apps/ios-native/.build/`. Le build e i test nativi iOS richiedono macOS; la CI li esegue su esecutori macOS ospitati.
 
 **Android (`apps/android-native`):**
 
@@ -520,7 +520,7 @@ bun desktop:web
 bun desktop:web:build
 ```
 
-Usa localStorage per salvare i dati e include il funzionamento offline tramite service worker.
+Usa `localStorage` per salvare i dati, sposta la libreria in `IndexedDB` quando un salvataggio supera la quota di `localStorage` e include il funzionamento offline tramite service worker.
 
 ---
 

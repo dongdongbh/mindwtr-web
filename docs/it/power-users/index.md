@@ -73,8 +73,8 @@ Un’API REST per script, scorciatoie e piccoli strumenti che devono leggere e s
 
 | Domanda | Risposta |
 | --- | --- |
-| Che cosa può leggere | Tutti i dati delle attività, più l’accesso in sola lettura a progetti e ambiti. |
-| Che cosa può modificare | Creare, aggiornare, completare, archiviare, eliminare in modo logico e ripristinare attività. Progetti e ambiti restano in sola lettura. |
+| Che cosa può leggere | Tutti i dati delle attività, più progetti, ambiti, sezioni e persone. |
+| Che cosa può modificare | Creare, aggiornare, completare, archiviare, eliminare in modo logico e ripristinare attività. Creare, aggiornare, eliminare in modo logico e ripristinare progetti. Creare e aggiornare ambiti. Creare e rinominare sezioni. |
 | Dove funziona | Dentro l’app per computer, legata a `127.0.0.1` e con un token bearer obbligatorio in ogni richiesta. |
 | Che cosa lascia il tuo dispositivo | Niente. Le richieste restano su localhost. |
 

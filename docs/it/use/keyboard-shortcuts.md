@@ -13,7 +13,8 @@ Mindwtr per computer si può usare soprattutto da tastiera, con le combinazioni 
 - Usa `a` per aggiungere un’attività quando Mindwtr è in primo piano. Dipende dal contesto: dentro un progetto la finestra di aggiunta si apre con quel progetto già impostato, e le viste con un campo di aggiunta proprio portano il cursore lì.
 - Usa `j` e `k` per spostare la selezione, e `Enter` per aprire l’attività selezionata.
 - In Progetti, usa → dalla barra laterale principale per entrare nell’elenco dei progetti, ↑/↓ per scegliere un progetto e di nuovo → per entrare nelle sue attività. In modalità Vim usa `l`, `j`/`k` e `l`. Usa ← o `h` per tornare dalle attività all’elenco dei progetti, e di nuovo per tornare alla barra laterale principale. Anche Tab raggiunge le righe dei progetti, pure nelle finestre strette.
-- In modalità Standard usa `e` per segnare come completata, `x` per selezionare le attività per le azioni in blocco, `S` per aggiungere o togliere l’attività selezionata dalle scelte di oggi, `F2` per rinominarla, `Shift+Enter` per modificarla, `#` per eliminarla e `z` per annullare.
+- In modalità Standard usa `e` per segnare come completata, `x` per selezionare le attività per le azioni in blocco, `F2` per rinominarla, `Shift+Enter` per modificarla, `#` per eliminarla e `z` per annullare.
+- In tutte le modalità usa `S` (Shift+S) per aggiungere l’attività selezionata alle scelte di oggi o per toglierla.
 - In modalità Vim usa `e` per modificare, `x` per segnare o togliere il completamento e `dd` per eliminare.
 - `yy` copia il titolo dell’attività selezionata; `yi` copia titolo e descrizione come testo semplice. Senza descrizione, `yi` copia solo il titolo. Queste scorciatoie sono disponibili in modalità Vim, fuori dai campi di testo e dalle finestre di dialogo.
 - Usa `Ctrl+Z` / `Cmd+Z` per annullare l’ultimo completamento o l’ultima eliminazione di un’attività, con qualsiasi combinazione.

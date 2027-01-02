@@ -8,15 +8,15 @@ L’app di Mindwtr per dispositivi mobili offre su iPhone e Android il flusso di
 
 ## Panoramica
 
-L’app per dispositivi mobili usa le schede in basso per i flussi principali e una pagina Menù per le altre viste.
+Su un telefono, l’app per dispositivi mobili usa le schede in basso per i flussi principali e una pagina Menù per le altre viste.
 
-Su Android la navigazione si adatta alla finestra disponibile per l’app: le finestre ampie usano una barra laterale, mentre quelle strette o basse mantengono una navigazione compatta. Gli editor delle attività e la cattura rapida stanno in un riquadro utilizzabile quando Android segnala una cerniera che divide o copre lo schermo. Non c’è una modalità pieghevole da attivare. I controlli con l’emulatore di dispositivi pieghevoli coprono questi layout; la conferma su Galaxy Z Fold e Z Flip fisici è ancora in sospeso.
+Su un iPad, un iPhone Duo, un tablet Android o un pieghevole aperto, la navigazione si sposta di lato e l’attività aperta compare accanto alla lista. Vedi [Schermi grandi](#large-screens). Non c’è una modalità tablet o pieghevole da attivare.
 
 ---
 
 ## Come si interagisce
 
-- **Tocca** per aprire un’attività. Si apre in un’unica schermata, dove puoi leggerla e modificarla.
+- **Tocca** per aprire un’attività. Si apre in un’unica schermata, dove puoi leggerla e modificarla. Su uno schermo grande si apre accanto alla lista.
 - **Scorri** per le azioni rapide (vedi la sezione Gesti di scorrimento più sotto).
 - Il **menu Condividi** aggiunge elementi direttamente alla tua Inbox.
 
@@ -72,6 +72,26 @@ In Completate, ordina per **Data di completamento** per vedere prima i completam
 Apri il **Cestino** e tocca **Seleziona** per gestire più attività e progetti eliminati. Tocca **Seleziona tutto** o scegli gli elementi, poi ripristinali o eliminali definitivamente in un solo passaggio. L’eliminazione definitiva chiede sempre una conferma. Gli elementi lasciati nel Cestino vengono eliminati per sempre dopo 90 giorni.
 
 ---
+
+## Schermi grandi {#large-screens}
+
+È la dimensione della finestra dell’app a decidere il layout, non il dispositivo. Una finestra piccola accanto a un’altra app usa il layout per telefono. Un iPhone diverso dall’iPhone Duo usa sempre il layout per telefono.
+
+In una finestra più grande vedi più cose insieme:
+
+- **Navigazione**: una barra di icone sul lato sostituisce le schede in basso. In una finestra molto larga, come quella di un tablet grande in orizzontale, una barra laterale con le etichette sostituisce le icone. Elenca anche le schermate della scheda **Menù**. Il pulsante in cima alla barra laterale la nasconde, e lo stesso pulsante sopra le icone la mostra di nuovo. Il dispositivo ricorda la tua scelta.
+- **iPhone Duo**: chiuso, oppure aperto in orizzontale, mostra le icone sul lato. Aperto e tenuto in verticale, mantiene le schede in basso, e l’attività si apre comunque accanto alla lista.
+- **Android con mouse o touchpad, o in modalità desktop**: le icone stanno in cima alla barra delle icone. Su un tablet touch stanno in basso, vicino al pollice.
+- **Lista e attività**: nelle schermate con una lista, come Inbox, Adesso e Progetti, la lista resta sullo schermo e l’attività aperta compare accanto. La lista evidenzia quell’attività. Se la finestra è troppo stretta, o il testo è grande, l’attività copre la lista, come su un telefono.
+- **Prima si salvano le modifiche**: quando tocchi un’altra attività, usi un’azione nella lista o passi a un’altra schermata, Mindwtr salva prima l’attività aperta. Se non riesce a salvarla, l’attività resta aperta e mostra l’errore. **Salva** tiene l’attività aperta accanto alla lista. **Chiudi** la chiude, e prima chiede conferma se hai modifiche non salvate.
+- **Calendario, Kanban e Impostazioni**: usano tutta la larghezza. Un’attività che apri compare accanto, se c’è spazio. Nella vista Mese del Calendario, il pannello del giorno si apre comunque sotto il mese. Il Kanban mostra le sue colonne affiancate. In questo layout le schede del Kanban non hanno azioni di scorrimento.
+- **Elabora Inbox e le revisioni**: restano in una sola colonna al centro, e la navigazione resta visibile.
+- **Chiudere, aprire o ruotare**: l’attività aperta, il testo che hai scritto e la tua posizione nella lista restano. Se la finestra diventa stretta, l’attività aperta resta in primo piano. Chiudila per vedere la lista.
+- **Mezzo aperto**: la navigazione, le finestre di dialogo e i messaggi restano fuori dalla piega. Quando tieni il dispositivo mezzo aperto come un libro, la lista è su una metà e l’attività sull’altra.
+
+Con una tastiera fisica, i tasti Su e Giù scorrono la lista, Invio apre l’attività ed Esc la chiude.
+
+Questi layout sono stati controllati su simulatori ed emulatori. Mancano ancora le prove su iPhone Duo, iPad, Galaxy Z Fold e tablet Android reali. Se sul tuo qualcosa non va, [apri una issue](https://github.com/dongdongbh/Mindwtr/issues/new/choose).
 
 ## Riferimenti
 
@@ -588,16 +608,19 @@ Rivedi le tue attività e aggiornane lo stato.
 
 Un’attività si apre in un’unica schermata che la mostra e ti permette di modificarla sul posto. Non ci sono schede separate per Anteprima e Modifica.
 
-- La parte alta della schermata mostra il titolo, le note, lo **Stato** con **Segna come completata**, tutti i campi che hanno un valore e la checklist.
+- La parte alta della schermata mostra un cerchio, il titolo e la stella delle **Scelte di oggi**. Una riga sotto il titolo mostra lo stato e il progetto. Seguono le note, tutti i campi che hanno un valore e la checklist.
+- Tocca lo stato per cambiarlo. Tocca il progetto per spostare l’attività. Un’attività senza progetto mostra lì **+ Destinazione**.
 - I campi vuoti sono raccolti sotto **Altri campi**, che indica quanti ne contiene. Toccalo per aprirli o chiuderli. Il telefono ricorda la tua scelta. Un’attività aperta dalla Inbox o dalla Revisione parte sempre con **Altri campi** aperto.
-- Tieni premuta la riga del progetto, oppure l’etichetta di un contesto o di un tag selezionato, per aprire quel progetto, contesto o tag.
-- Tocca **+ Aggiungi elemento** sotto la checklist e scrivi per aggiungere un elemento. La tastiera resta aperta per il successivo. Tocca la matita accanto a **Checklist** per rinominare, riordinare o eliminare gli elementi.
+- Tieni premuto il progetto sotto il titolo, oppure un contesto o un tag selezionato, per aprirlo.
+- Tocca **+ Aggiungi elemento** sotto la checklist e scrivi per aggiungere un elemento. La tastiera resta aperta per il successivo. Tocca la matita accanto a **Checklist** per rinominare, riordinare o eliminare gli elementi. Anche **Aggiungi elemento alla checklist…** nel menu **…** comincia un nuovo elemento.
 - **Salva** compare dopo che hai cambiato qualcosa. **Chiudi** su un’attività modificata ti chiede se salvare o scartare le modifiche.
 - Un’attività in sola lettura si apre in una schermata di sola consultazione.
 
-Tocca **Segna come completata** per salvare le modifiche in corso e completare l’attività. Sono comprese le modifiche in sospeso alla checklist. La schermata si chiude dopo un salvataggio riuscito; se il salvataggio non riesce, tiene la bozza così puoi riprovare. L’azione non è disponibile per i riferimenti, le attività concluse o quelle in sola lettura.
+Tocca il cerchio prima del titolo per salvare le modifiche in corso e completare l’attività. Sono comprese le modifiche in sospeso alla checklist. La schermata si chiude dopo un salvataggio riuscito, e per qualche secondo compare un messaggio con **Annulla**. **Annulla** ripristina l’attività e toglie la copia successiva di un’attività ricorrente. Se il salvataggio non riesce, la schermata tiene la bozza così puoi riprovare. I riferimenti, le attività concluse e quelle in sola lettura non hanno il cerchio. Il cerchio è nascosto anche quando **Stato** è nascosto nel layout dell’editor attività.
 
-La schermata dell’attività parte essenziale. I campi con un solo valore (Stato, Destinazione, Sezione, date, Ripetizione, Priorità, Energia, Stima e Persona) compaiono su righe compatte che, toccate, aprono un piccolo menu o una scheda dal basso. I campi senza valore aspettano sotto **Altri campi**.
+Su iPhone e iPad, i campi con un solo valore (Sezione, date, Ripetizione, Priorità, Energia, Stima e Persona) compaiono su righe compatte. Tocca una riga per aprire un piccolo menu o una scheda dal basso.
+
+Su Android, contesti e tag compaiono come etichette sotto il titolo. Tocca **+** per aggiungerne uno, oppure **Aggiungi contesti o tag** quando l’attività non ne ha. La riga successiva mostra come etichette le date di inizio, scadenza e revisione e la ripetizione. Tocca **+**, oppure **Pianificazione** quando non ce n’è nessuna, per modificarle tutte in un’unica scheda. Anche stima di tempo, energia e priorità, se impostate, compaiono come etichette. Tocca un’etichetta per cambiarne il valore. Sezione e Persona restano su righe compatte.
 
 Tocca la stella delle **Scelte di oggi** nell’editor su dispositivo mobile per decidere se un’attività va tra le scelte di oggi. La modifica vale quando tocchi **Salva**; uscire dall’editor senza salvare la annulla. Se l’attività ha una data di inizio futura, salvare la stella la mette in coda per quel giorno senza occupare un posto delle scelte di oggi. La sola scadenza non la rimanda.
 
@@ -746,6 +769,8 @@ Dalla v1.3.4, **Converti in sezione…** nel menu delle azioni del progetto spos
 
 La conversione richiede progetti attivi. I progetti paralleli si possono convertire in destinazioni parallele. Un progetto sequenziale si può convertire anche in una destinazione già impostata su **Sequenziale → In ogni sezione**: la nuova sezione mantiene la sua sequenza di attività, mentre le altre sezioni proseguono in modo indipendente. Un progetto sequenziale convertito in una destinazione **Per sezione** diventa una sezione sequenziale. La conversione non cambia mai la modalità di flusso della destinazione. Il progetto di origine non può avere sezioni né dati che una sezione non può conservare, come allegati, date, tag, la stella di priorità o un ordinamento personalizzato delle attività. Allegati e date delle attività non bloccano la conversione. **Annulla** ripristina anche la modalità sequenziale e l’ordine delle attività del progetto di origine.
 
+Dalla v1.4.1, **Impostazioni → GTD → Stato iniziale delle nuove attività di progetto** imposta lo stato di un’attività che aggiungi dentro un progetto: **Prossimo passo** (predefinito) o **Prima o poi**. Uno stato che scrivi tu, come `/waiting`, ha sempre la precedenza. Se scegli Prima o poi, un’attività con una stella, una data di inizio o una scadenza parte comunque come Prossimo passo, anche quando Mindwtr ricava la data dal tuo testo. La sola data di revisione la lascia in Prima o poi. Le attività esistenti non cambiano, e la scelta si sincronizza con gli altri dispositivi.
+
 Dalla v1.4.0, **Converti in progetto** nel menu **⋯** di una sezione trasforma quella sezione in un progetto a sé. Il nuovo progetto prende il nome e le note della sezione, più l’ambito e lo stato del progetto di origine. È sequenziale se la sezione era sequenziale, altrimenti parallelo. Tutte le attività non eliminate della sezione vi si spostano nello stesso ordine, e la sezione viene tolta. Un messaggio mostra il nome del nuovo progetto e il numero di attività, con **Annulla**. Il progetto di origine deve essere attivo.
 
 Dalla v1.4.0, **Sposta in un progetto…** nel menu **⋯** di una sezione sposta quella sezione e tutte le sue attività non eliminate in un altro progetto attivo, nello stesso ordine, conservando le note della sezione e offrendo **Annulla**.
@@ -775,9 +800,9 @@ Gestisci in fretta le attività con i gesti di scorrimento:
 | **A destra** | **Fatto**, **Scelte di oggi** (o **Rimuovi dalle scelte di oggi**) |
 | **A sinistra** | **Organizza** (stato e destinazione), **Date…** (inizio e scadenza), **Elimina** |
 
-Scorri, poi tocca un pulsante. Fatto completa l’attività, anche nella Inbox. Scelte di oggi su un’attività della Inbox la sposta in Prossimo passo e le mette la stella in un solo passaggio, oppure la lascia com’è quando le scelte di oggi sono al completo. Un’attività completata mostra **Ripristina nella Inbox** al posto di Fatto e Scelte di oggi. I lettori di schermo offrono le stesse azioni nel menu delle azioni della riga.
+Scorri, poi tocca un pulsante. Fatto completa l’attività, anche nella Inbox. Scelte di oggi su un’attività della Inbox la sposta in Prossimo passo e le mette la stella in un solo passaggio, oppure la lascia com’è quando le scelte di oggi sono al completo. In Adesso e nel passo Scelte di oggi della revisione giornaliera, lo scorrimento a destra mostra solo Fatto, perché la stella sulla riga serve già ad aggiungere l’attività alle scelte di oggi o a toglierla. Un’attività completata mostra **Ripristina nella Inbox** al posto di Fatto e Scelte di oggi. I lettori di schermo offrono le stesse azioni nel menu delle azioni della riga.
 
-Completare un’attività registra l’ora attuale. Se in realtà hai finito prima, tieni premuto uno di questi comandi di completamento per scegliere l’ora vera: il pulsante Fatto mostrato dallo scorrimento, l’opzione Completata nel menu degli stati o **Segna come completata** nella schermata dell’attività. Puoi anche toccare in seguito la data di **Completata** su un’attività completata o archiviata per correggerla.
+Completare un’attività registra l’ora attuale. Se hai finito prima, scegli invece l’ora vera. Su iPhone e iPad, tocca lo stato sulla riga di un’attività o nella schermata dell’attività, poi scegli **Data di completamento**. Su Android, tieni premuto il pulsante **Fatto** mostrato dallo scorrimento, l’opzione **Completata** nel menu degli stati della riga di un’attività o il cerchio nella schermata dell’attività. Puoi anche toccare in seguito la data di **Completata** su un’attività completata o archiviata per correggerla.
 
 Nella finestra del completamento, tocca la data o l’ora per cambiarla. La durata che hai inserito resta com’è.
 
@@ -917,7 +942,7 @@ Dalla v1.3.4, Android scarta i promemoria singoli che arrivano con più di 24 or
 - **Aspetto**: Sistema, Chiaro, Scuro, Material 3 (chiaro), Material 3 (scuro), E-Ink, Nord, Catppuccin Macchiato, Dracula, Gruvbox Light, Gruvbox Dark, Seppia o OLED / Mezzanotte. Scegli **Sistema (chiaro / OLED scuro)** per avere la normale tavolozza chiara in modalità chiara e OLED in modalità scura. **OLED / Mezzanotte** resta nero in entrambe le modalità.
 - **Lingua**: 24 lingue: inglese, cinese (semplificato), cinese (tradizionale), hindi, spagnolo, arabo, francese, portoghese (Brasile), russo, tedesco, giapponese, persiano, vietnamita, turco, coreano, italiano, polacco, olandese, ceco, svedese, danese, ungherese, ucraino e indonesiano
 - **Formato data**: su iOS, **Sistema** usa le preferenze di data breve gregoriana supportate dal dispositivo. Dopo aver cambiato la preferenza del dispositivo, torna in Mindwtr per aggiornare le date delle attività e l’anteprima nelle Impostazioni. Un formato esplicito ha la precedenza su Sistema; gli schemi non supportati usano il formato di riserva della lingua.
-- **Blocco app**: chiede il blocco del dispositivo (impronta, volto o codice) quando apri Mindwtr o ci torni. Protegge ciò che l’app mostra, non il database sul telefono. Con il blocco app attivo, **Richiedi lo sblocco** stabilisce quanto tempo Mindwtr può restare in background prima di chiederlo di nuovo: **Subito** (predefinito), **Dopo 1 minuto**, **Dopo 5 minuti** o **Dopo 15 minuti**. Aprire Mindwtr dopo che è stato chiuso lo chiede sempre. Questa impostazione resta su questo telefono. Non si sincronizza, e ripristinare un backup non la cambia.
+- **Blocco app**: chiede il blocco del dispositivo (impronta, volto o codice) quando apri Mindwtr o ci torni. Protegge ciò che l’app mostra, non il database sul telefono. Con il blocco app attivo, **Richiedi lo sblocco** stabilisce quanto tempo Mindwtr può restare in background prima di chiederlo di nuovo: **Subito** (predefinito), **Dopo 1 minuto**, **Dopo 5 minuti** o **Dopo 15 minuti**. Aprire Mindwtr dopo che è stato chiuso lo chiede sempre. Questa impostazione resta su questo telefono. Non si sincronizza, e ripristinare un backup non la cambia. Il blocco app non nasconde i promemoria: sulla schermata di blocco possono mostrare il titolo e le note dell’attività. Per nascondere il testo su iPhone e iPad, apri **Impostazioni → Notifiche → Mindwtr → Mostra anteprime** nelle impostazioni di sistema e scegli qualsiasi opzione tranne **Sempre**. Su Android, nascondi i contenuti sensibili sulla schermata di blocco dalle impostazioni delle notifiche del telefono.
 
 ### Notifiche
 
@@ -954,11 +979,13 @@ Adatta Mindwtr al tuo modo di lavorare con GTD:
 - Le stesse impostazioni condivise possono nascondere o mostrare la scorciatoia dei 2 minuti, la domanda iniziale sul progetto, la sezione contesti e tag, la sezione della pianificazione e l’opzione Riferimento
 
 **Layout editor attività:**
-- Tocca un campo per mostrarlo o nasconderlo. I campi nascosti compaiono comunque quando hanno un valore, tranne **Stato**, che resta nascosto. Nascondere Stato nasconde anche il suo pulsante sulle righe delle attività.
+- Tocca un campo per mostrarlo o nasconderlo. I campi nascosti compaiono comunque quando hanno un valore, tranne **Stato**, che resta nascosto. Nascondere Stato nasconde anche il suo pulsante sulle righe delle attività e il cerchio di completamento nella schermata dell’attività.
+- Stato e progetto hanno un posto fisso sotto il titolo. L’elenco li mostra in alto come **Nell’intestazione**. Puoi nasconderli, ma non spostarli.
 - Tieni premuta la maniglia per riordinare i campi
 - Sposta i campi tra sezioni come **Base**, **Pianificazione**, **Organizzazione** e **Dettagli**
 - Scegli quali sezioni comprimibili sono aperte in partenza
 - I campi nascosti si possono mostrare con **Altri campi** nella schermata dell’attività
+- **Aiuto layout editor** nel menu **…** della schermata dell’attività spiega dove cambiare questo layout.
 
 **Gestisci:**
 - Usa **Impostazioni → Gestisci** per modificare **Ambiti**, **Persone**, **Contesti** e **Tag** salvati

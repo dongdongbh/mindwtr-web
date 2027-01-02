@@ -475,6 +475,7 @@ Vale lo stesso flusso. Evita di modificare su più dispositivi contemporaneament
 ## Controlli per risolvere i problemi
 
 - **Controlla che `data.json` esista** nella tua cartella di sincronizzazione e venga aggiornato.
+- **Leggi il messaggio della configurazione.** Quando configuri WebDAV, il cloud self-hosted, Dropbox o la sincronizzazione tramite file e la posizione non contiene ancora dati, Mindwtr dice «Qui non sono stati trovati dati di Mindwtr». Sul primo dispositivo è normale. Su un secondo dispositivo, controlla che l’indirizzo, la cartella o l’account siano gli stessi del primo. Il messaggio non blocca la configurazione.
 - **Aspetta che Syncthing abbia sincronizzato del tutto** prima di aprire Mindwtr sul secondo dispositivo.
 - **Usa «Sincronizza» a mano** nelle Impostazioni se vuoi ricevere o inviare subito.
 - **Cerca cartelle di allegati doppie** (`attachments (1)`, ecc.) e uniscile.
@@ -647,10 +648,15 @@ Se vedi dati inattesi:
 
 ### Ricominciare da capo con la sincronizzazione
 
-Per ripartire da zero:
-1. Elimina il contenuto della cartella di sincronizzazione
-2. Esporta da un dispositivo
-3. Importa o sincronizza sugli altri dispositivi
+Segui questi passaggi quando una cartella di sincronizzazione danneggiata non si può riparare in altro modo. Valgono per una cartella senza crittografia della sincronizzazione. Ogni dispositivo conserva la propria libreria completa, quindi non devi importare nulla.
+
+1. Se la sincronizzazione funziona ancora, sincronizza ogni dispositivo una volta.
+2. Su ogni dispositivo usa **Esporta backup** e conserva il file fuori dalla cartella di sincronizzazione.
+3. Chiudi Mindwtr su tutti i dispositivi.
+4. Sposta `data.json` e `data.json.bak` dalla cartella di sincronizzazione in un posto sicuro. Lascia la cartella `attachments` dov’è, perché un backup non contiene i file allegati.
+5. Apri Mindwtr sul dispositivo con i dati più completi e sincronizza. Quando ha finito, fai lo stesso sugli altri dispositivi, uno alla volta. Ogni dispositivo aggiunge ciò che ha solo lui.
+
+Non usare **Ripristina backup** per questo. Sostituisce i dati di quel dispositivo, e la sincronizzazione successiva può eliminare attività più recenti sugli altri dispositivi.
 
 ---
 

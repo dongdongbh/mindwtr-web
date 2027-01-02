@@ -34,11 +34,11 @@ Per l’ultimo giorno dal lunedì al venerdì di ogni mese, scegli **Personalizz
 
 ## Solo in certi mesi
 
-Sul computer, una ripetizione giornaliera, settimanale o mensile può saltare una parte dell’anno. Apri le impostazioni della ripetizione, spunta **Solo in questi mesi** e scegli i mesi. Per esempio, scegli **Giornaliera** con gennaio per un’attività che fai ogni giorno di gennaio, oppure **Settimanale** il sabato con luglio per un lavoretto estivo. Il mese della data dell’attività è già selezionato.
+Una ripetizione giornaliera, settimanale o mensile può saltare una parte dell’anno. Sul computer, apri le impostazioni della ripetizione e spunta **Solo in questi mesi**. Su iPhone, iPad e Android, apri le impostazioni della ripetizione dell’attività, scegli **Giornaliera**, **Settimanale** o **Mensile** e attiva **Solo in questi mesi**. Poi scegli i mesi. Per esempio, scegli **Giornaliera** con gennaio per un’attività che fai ogni giorno di gennaio, oppure **Settimanale** il sabato con luglio per un lavoretto estivo. Il mese della data dell’attività è già selezionato. Almeno un mese deve restare selezionato. Per tornare a ripetere in tutti i mesi, disattiva l’opzione.
 
 Mindwtr salta gli altri mesi. Un’attività giornaliera limitata a gennaio che completi il 31 gennaio torna il 1° gennaio dell’anno dopo. **Termina** continua a fermare la serie alla sua data o dopo il suo numero di occorrenze. Una ripetizione non si può ancora limitare agli anni pari o dispari, come ogni giorno di gennaio nel 2027, 2029 e 2031.
 
-Aggiorna tutti i dispositivi prima di usare questa opzione. Mindwtr 1.4.0 e precedenti conservano i mesi nella maggior parte delle modifiche, ma la loro finestra **Personalizzata** mensile li perde, e se uno di questi completa l’attività, quella successiva si ripete in tutti i mesi. Le app per dispositivi mobili mostrano il limite e lo conservano; la scelta dei mesi sui dispositivi mobili arriverà in un aggiornamento successivo.
+Aggiorna tutti i dispositivi prima di usare questa opzione. Mindwtr 1.4.0 e precedenti conservano i mesi nella maggior parte delle modifiche, ma la loro finestra **Personalizzata** mensile li perde, e se uno di questi completa l’attività, quella successiva si ripete in tutti i mesi.
 
 ## Mesi corti e fine del mese
 
@@ -66,6 +66,12 @@ Esempi:
 - Annaffiare le piante 3 giorni dopo l’ultima volta.
 - Pulire i filtri 2 settimane dopo il completamento.
 - Sollecitare 1 mese dopo il sollecito precedente.
+
+Per una nuova attività, imposta la data della prima volta in cui vuoi farla e lascia aperta l’attività. Non devi segnarla come completata per far partire la ripetizione. Segna l’attività come completata solo quando l’hai fatta: Mindwtr conta l’intervallo da quel giorno. Per esempio, un’attività che si ripete ogni 60 giorni ha la sua prima data il 17 gennaio. Se la completi quel giorno, la successiva è il 18 marzo. Se la completi il 20 gennaio, la successiva è il 21 marzo. Se la completi prima della sua data, Mindwtr conta da quella data, quindi la successiva resta il 18 marzo.
+
+La data di inizio è il giorno in cui l’attività compare per la prima volta. Mindwtr non vi aggiunge l’intervallo. Se hai già fatto l’attività una volta, per esempio il 18 novembre, fai clic destro sul pulsante di completamento (su dispositivo mobile tieni premuto **Completata**) e scegli quel giorno come data di completamento. L’attività successiva comincia allora il 17 gennaio. Una data senza orario invia una notifica solo se imposti un orario in **Impostazioni → Notifiche → Promemoria di inizio senza orario**.
+
+Su computer, iPhone e iPad, le impostazioni della ripetizione mostrano anche un’anteprima della data successiva. Con **Ripeti dopo il completamento**, l’anteprima mostra la data successiva che avresti completando l’attività oggi. Quando la data dell’attività è passata, questa anteprima si sposta avanti di un giorno ogni giorno. La data dell’attività stessa non si sposta. Dalla versione 1.4.2, questa anteprima dice **Se completata oggi, prossima data**.
 
 Quando una ripetizione dopo il completamento sceglie anche dei giorni della settimana o un giorno del mese, l’attività successiva cade nel primo giorno corrispondente dell’ultima settimana (o mese) dell’intervallo. Completare «ogni 2 settimane la domenica» di martedì la riporta alla domenica dopo la prossima, non alla domenica che arriva.
 

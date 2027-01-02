@@ -65,7 +65,7 @@ Tutte e due le app native per dispositivi mobili caricano un bundle JavaScript g
 
 ### Falliscono la build nativa iOS o la preparazione dei file di Whisper
 
-- Le build native iOS richiedono macOS con Xcode installato; la CI non esegue build native iOS.
+- Le build native iOS richiedono macOS con Xcode installato. La CI compila l’app iOS su esecutori macOS ospitati quando cambia il codice iOS o il core condiviso.
 - Esegui prima `bun install` dalla radice del repository, poi `python3 apps/mobile/modules/whisper-engine/scripts/prepare_vendor.py node_modules/whisper.rn` prima di `bash apps/ios-native/scripts/validate.sh` o di aprire `apps/ios-native/MindwtrNative.xcodeproj`.
 - `prepare_vendor.py` non scarica nulla dalla rete e rifiuta i file di terze parti già presenti se sono cambiati, quindi `node_modules/whisper.rn` deve corrispondere alle dipendenze bloccate.
 

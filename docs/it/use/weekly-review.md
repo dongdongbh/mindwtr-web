@@ -119,7 +119,7 @@ A partire dalla versione 1.3.8, un prossimo passo in attesa dietro un passo prec
 - Guarda quali progetti hanno o non hanno un prossimo passo
 - Aggiungi i prossimi passi dove mancano. La richiesta «Aggiungi attività» accetta tutta la [sintassi della cattura rapida](/it/use/desktop#quick-add-syntax) (`@context`, `#tag`, `%person`, `/waiting`, `/due:` …), e **Salva e modifica** crea l’attività e la apre nell’editor senza lasciare la revisione
 - Completa un progetto senza lasciare la revisione. Su dispositivo mobile espandi la sua scheda e scegli **Completa**. Se restano attività non finite, una conferma spiega che verranno completate anche loro.
-- Apri un progetto dalla sua scheda per modificare il progetto stesso. Riapri poi la revisione: riprende dallo stesso passo
+- Apri un progetto dalla sua scheda per modificare il progetto stesso. Su computer e nell’app web, la pagina del progetto mostra poi **Torna alla revisione settimanale**, che riapre la revisione allo stesso passo. Anche se la riapri più tardi, la revisione riprende dallo stesso passo
 
 Dalla v1.3.8 la revisione dei progetti mostra prima i passi attuali e mette i prossimi passi bloccati in un gruppo compresso **Più avanti nella sequenza**. Espandilo per vedere o modificare il piano nell’ordine della sequenza. I riepiloghi dei progetti riflettono i passi attuali: un primo passo In attesa mostra In attesa; un primo passo con inizio futuro può mostrare Pianificato. La pagina principale della Revisione offre lo stesso gruppo espandibile, mentre la sua vista **Da rivedere** tiene visibili le attività la cui data di revisione esplicita è arrivata. Espandere un gruppo non cambia lo stato, l’ordine, le date o il progetto di nessuna attività.
 

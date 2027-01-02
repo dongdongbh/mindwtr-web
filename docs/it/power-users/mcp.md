@@ -125,7 +125,7 @@ Comando consigliato per i client MCP, senza installazione:
 }
 ```
 
-In partenza il pacchetto è in sola lettura. Aggiungi `--write` solo quando vuoi esplicitamente che un client IA aggiunga, aggiorni, completi o elimini dati di Mindwtr.
+In partenza il pacchetto è in sola lettura. Aggiungi `--write` solo quando vuoi esplicitamente che un client IA aggiunga, aggiorni, completi o elimini dati di Mindwtr. Da MCP 1.1.17, anche `MINDWTR_MCP_WRITE=true` attiva la scrittura. Se sono impostate tutte e due, vince l’opzione `--write`, quindi `--write=false` mantiene il server in sola lettura.
 
 ### Scritture sicure delle attività (v1.3.8)
 
@@ -169,7 +169,7 @@ Configura il client MCP perché passi il token attraverso il suo ambiente, invec
 
 Usa la porta mostrata nelle Impostazioni. `MINDWTR_MCP_API_URL` può sostituire `--api-url`. Gli URL devono usare letteralmente `127.0.0.1` (l’API locale del computer ascolta solo lì), senza credenziali, percorso, query o frammento; i reindirizzamenti vengono rifiutati. Non combinare le opzioni API con quelle Cloud o con `--db`. In modalità API le variabili d’ambiente del percorso del database vengono ignorate.
 
-La scrittura resta disattivata finché non la attivi esplicitamente con `--write`. Se l’app è chiusa o il token non è valido, l’aiutante restituisce un errore. Una scrittura scaduta per tempo può essere arrivata all’app: controlla l’attività prima di riprovare, perché l’aiutante non ripete da solo le scritture.
+La scrittura resta disattivata finché non la attivi esplicitamente con `--write` (o, da MCP 1.1.17, con `MINDWTR_MCP_WRITE=true`). Se l’app è chiusa o il token non è valido, l’aiutante restituisce un errore. Una scrittura scaduta per tempo può essere arrivata all’app: controlla l’attività prima di riprovare, perché l’aiutante non ripete da solo le scritture.
 
 | Capacità MCP | Supporto nell’API locale del computer |
 | --- | --- |
@@ -184,7 +184,7 @@ La scrittura resta disattivata finché non la attivi esplicitamente con `--write
 | `view` per la disponibilità GTD | Non disponibile in questo backend |
 | Sostituire i link allegati | Non disponibile, perché l’API non offre aggiornamenti condizionali degli allegati |
 
-Gli altri campi non supportati vengono rifiutati prima di una scrittura. La modalità API locale del computer usa i [limiti sul completamento delle ripetizioni](/it/power-users/local-api#endpoints): scarti relativi della data di inizio, calendari per giorno della settimana o del mese, stringhe RRULE salvate e il recupero delle occorrenze con solo la data di inizio possono richiedere l’app. Questo backend non promette di offrire tutti gli strumenti delle modalità SQLite e Cloud.
+Gli altri campi non supportati vengono rifiutati prima di una scrittura. La modalità API locale del computer usa i [limiti sul completamento delle ripetizioni](/it/power-users/local-api#endpoints): scarti relativi della data di inizio, calendari per giorno della settimana o del mese e stringhe RRULE salvate richiedono l’app. Questo backend non promette di offrire tutti gli strumenti delle modalità SQLite e Cloud.
 
 `--api-url` sceglie la **fonte dei dati** dell’aiutante. `--http` invece sceglie come un client MCP si collega **all’aiutante**; si può usare con qualsiasi backend e ha un suo token di autenticazione separato.
 
@@ -211,7 +211,7 @@ Oppure usa le variabili d’ambiente nella configurazione di un client MCP:
 }
 ```
 
-La modalità Cloud legge l’istantanea attuale di `/v1/data` dal tuo server Cloud self-hosted e offre strumenti di lettura per attività, progetti, sezioni, ambiti e persone. Con `--write`, le scritture di attività, progetti, sezioni e ambiti passano dagli [endpoint REST](/it/developers/cloud-api) per singola risorsa del server Cloud (`POST /v1/tasks`, `PATCH /v1/tasks/:id` e così via), così ogni modifica riceve la stessa validazione e lo stesso tracciamento delle revisioni delle modifiche fatte dalle tue app. Senza `--write`, gli strumenti di scrittura restituiscono `read_only`. Le modifiche alle persone e il ripristino delle attività eliminate non sono ancora disponibili in modalità Cloud: per quelle usa il backend del database locale.
+La modalità Cloud legge l’istantanea attuale di `/v1/data` dal tuo server Cloud self-hosted e offre strumenti di lettura per attività, progetti, sezioni, ambiti e persone. Con `--write`, le scritture di attività, progetti, sezioni e ambiti passano dagli [endpoint REST](/it/developers/cloud-api) per singola risorsa del server Cloud (`POST /v1/tasks`, `PATCH /v1/tasks/:id` e così via), così ogni modifica riceve la stessa validazione e lo stesso tracciamento delle revisioni delle modifiche fatte dalle tue app. Senza `--write`, gli strumenti di scrittura restituiscono `read_only`. Le modifiche alle persone e il ripristino delle attività eliminate non sono ancora disponibili in modalità Cloud: per quelle usa il backend del database locale. Da MCP 1.1.17, la modalità Cloud non elenca questi strumenti.
 
 Aggiornare i link allegati tramite MCP con backend Cloud richiede Mindwtr Cloud 1.2.8 o successivo. L’aiutante usa scritture condizionali per preservare i file allegati cambiati da un altro client e ripete fino a tre tentativi in caso di modifiche contemporanee. Se il tuo server non fornisce un `ETag` per entità, aggiornalo prima di modificare i link: l’aiutante rifiuta l’aggiornamento senza scrivere nulla. Le modifiche ai soli campi semplici e la creazione di attività o progetti mantengono il comportamento di prima.
 
@@ -228,9 +228,11 @@ mindwtr-mcp --db "/path/to/mindwtr.db"
 
 - `--db "/path/to/mindwtr.db"`: percorso del database SQLite per la modalità locale.
 - `--write`: attiva le operazioni di scrittura (aggiungere, aggiornare, completare, eliminare) in modalità locale o Cloud. **Senza questa opzione, il server è in sola lettura.** Puoi anche impostare la variabile d’ambiente `MINDWTR_MCP_WRITE=true`. Se sono impostate tutte e due, vince l’opzione.
+- `--write=inbox`: da MCP 1.1.17, permette al client IA di aggiungere attività alla Inbox e nient’altro. `MINDWTR_MCP_WRITE=inbox` fa lo stesso. Vedi [Scritture solo nella Inbox](#inbox-only-writes).
 - `--cloud-url "https://mindwtr.example.com"`: usa un endpoint Mindwtr Cloud self-hosted invece di un database locale.
 - `--cloud-token "<token>"`: token bearer per l’endpoint Cloud self-hosted.
 - `--cloud-allow-insecure-http=true`: permette URL Cloud HTTP privati e fidati, quando scegli di proposito di non usare HTTPS.
+- `--debug`: da MCP 1.1.17, registra su stderr ogni richiesta al Cloud o all’API locale e ogni chiamata a uno strumento. `MINDWTR_MCP_DEBUG=1` fa lo stesso; se sono impostate tutte e due, vince l’opzione. Queste righe non contengono mai token, testo delle attività o argomenti degli strumenti.
 
 ### 1. Claude Desktop
 
@@ -428,9 +430,9 @@ La configurazione di un MCP personalizzato in ChatGPT si fa sul web e dipende da
 
 ## Container (Docker / Podman)
 
-L’immagine `ghcr.io/dongdongbh/mindwtr-mcp:1.1.16` usa il numero di versione del pacchetto MCP, indipendente da quello dell’app. Supporta solo i backend API e Cloud e non contiene il modulo nativo SQLite. Non serve un volume per i dati; non montare il database dell’app per computer. Per la rete del container, usa un endpoint Cloud self-hosted raggiungibile.
+L’immagine `ghcr.io/dongdongbh/mindwtr-mcp:1.1.17` usa il numero di versione del pacchetto MCP, indipendente da quello dell’app. Supporta solo i backend API e Cloud e non contiene il modulo nativo SQLite. Non serve un volume per i dati; non montare il database dell’app per computer. Per la rete del container, usa un endpoint Cloud self-hosted raggiungibile.
 
-Le versioni MCP successive alla 1.1.16 spostano anche il tag `latest` sull’immagine stabile più recente. Quando ti serve una versione fissa, indica il tag della versione, come negli esempi di questa pagina.
+Il tag `latest` punta all’immagine stabile più recente. Quando ti serve una versione fissa, indica il tag della versione, come negli esempi di questa pagina.
 
 Imposta `MINDWTR_MCP_CLOUD_TOKEN` nell’ambiente che avvia il client MCP, poi configura il client perché avvii questo comando. Se preferisci, sostituisci `docker` con `podman`:
 
@@ -440,7 +442,7 @@ export MINDWTR_MCP_CLOUD_URL="https://mindwtr.example.com"
 docker run --rm -i --read-only --cap-drop=ALL \
   --security-opt=no-new-privileges \
   -e MINDWTR_MCP_CLOUD_URL -e MINDWTR_MCP_CLOUD_TOKEN \
-  ghcr.io/dongdongbh/mindwtr-mcp:1.1.16
+  ghcr.io/dongdongbh/mindwtr-mcp:1.1.17
 ```
 
 Stdio è il trasporto predefinito: tieni `-i`, ometti `-t` e non pubblicare nessuna porta. La lettura è attiva in partenza; aggiungi `--write` dopo l’immagine solo per attivare le modifiche. Usa HTTPS per l’URL del Cloud. Per un endpoint HTTP interno e fidato, aggiungi `--cloud-allow-insecure-http=true`.
@@ -457,7 +459,7 @@ docker run --rm --read-only --cap-drop=ALL \
   -p 127.0.0.1:8722:8722 \
   -e MINDWTR_MCP_CLOUD_URL -e MINDWTR_MCP_CLOUD_TOKEN \
   -e MINDWTR_MCP_HTTP_TOKEN \
-  ghcr.io/dongdongbh/mindwtr-mcp:1.1.16 \
+  ghcr.io/dongdongbh/mindwtr-mcp:1.1.17 \
   --http --http-host 0.0.0.0 --http-port 8722
 ```
 
@@ -469,7 +471,7 @@ Con un [operatore ToolHive](https://github.com/stacklok/toolhive/blob/main/cmd/t
 
 ### Log e risoluzione dei problemi
 
-Questi log richiedono una versione MCP successiva alla 1.1.16. Il server scrive i log su stderr, mai su stdout, perché stdout trasporta il protocollo MCP. In un container li leggi con `docker logs <container>` o `kubectl logs <pod>`. All’avvio il server scrive una riga con la versione, il backend, il trasporto e se le scritture sono attive. Per il Cloud e l’API locale mostra solo l’origine dell’URL (schema, host e porta), mai il token.
+Questi log richiedono MCP 1.1.17 o successivo. Il server scrive i log su stderr, mai su stdout, perché stdout trasporta il protocollo MCP. In un container li leggi con `docker logs <container>` o `kubectl logs <pod>`. All’avvio il server scrive una riga con la versione, il backend, il trasporto e se le scritture sono attive. Per il Cloud e l’API locale mostra solo l’origine dell’URL (schema, host e porta), mai il token.
 
 Aggiungi `--debug` dopo il nome dell’immagine, o imposta `MINDWTR_MCP_DEBUG=1`, per registrare anche ogni richiesta al Cloud o all’API locale (metodo, percorso, stato HTTP o tipo di errore, durata) e ogni chiamata a uno strumento (nome dello strumento, `ok` o il codice di errore, durata). I log non contengono mai token, testo delle attività o argomenti degli strumenti.
 
@@ -522,7 +524,7 @@ I nomi degli strumenti ora usano il trattino basso, come `mindwtr_list_tasks`; i
 ## Strumenti disponibili
 
 Una volta collegato, l’agente IA ha accesso a questi strumenti. In partenza il server è in **sola lettura**; passa `--write` per attivare qualsiasi strumento di scrittura.
-Per l’accesso in scrittura è supportato solo `--write` (nessun nome alternativo).
+L’accesso in scrittura richiede `--write` o, da MCP 1.1.17, `MINDWTR_MCP_WRITE=true`. Non ci sono altri nomi alternativi. Da MCP 1.1.17, `--readonly=false` non attiva la scrittura.
 
 | Strumento               | Operazione           | Richiede `--write` |
 | ----------------------- | -------------------- | ------------------ |
@@ -536,7 +538,8 @@ Per l’accesso in scrittura è supportato solo `--write` (nessun nome alternati
 | `mindwtr_list_people`   | Elenca le persone    | No                 |
 | `mindwtr_get_person`    | Legge una persona    | No                 |
 | `mindwtr_get_task`      | Legge un’attività per ID | No             |
-| `mindwtr_add_task`      | Crea un’attività     | Sì                 |
+| `mindwtr_get_review_summary` | Riepilogo per la revisione settimanale | No |
+| `mindwtr_add_task`      | Crea un’attività     | Sì, o `--write=inbox` |
 | `mindwtr_update_task`   | Aggiorna un’attività | Sì                 |
 | `mindwtr_complete_task` | Segna come completata | Sì                |
 | `mindwtr_reopen_task` | Riapre una normale attività (modalità API locale) | Sì |
@@ -556,6 +559,17 @@ Per l’accesso in scrittura è supportato solo `--write` (nessun nome alternati
 | `mindwtr_rename_person` | Rinomina una persona | Sì                 |
 | `mindwtr_delete_person` | Elimina una persona in modo reversibile | Sì |
 
+### Scritture solo nella Inbox {#inbox-only-writes}
+
+Da MCP 1.1.17, avvia il server con `--write=inbox` o `MINDWTR_MCP_WRITE=inbox` quando un client IA deve solo catturare attività che elaborerai più tardi.
+
+- Il server elenca solo gli strumenti di lettura e `mindwtr_add_task`. Rifiuta ogni altro strumento di scrittura.
+- `mindwtr_add_task` accetta `title`, `dueDate`, `startTime`, `reviewAt`, `recurrence`, `contexts`, `tags`, `description`, `priority`, `energyLevel`, `assignedTo`, `timeEstimate`, `attachments`, `taskMode`, `relativeStartOffset`, `checklist`, `textDirection`, `location` e i campi dei promemoria. La modalità API locale accetta anche `idempotencyKey`.
+- Il server rifiuta una chiamata con `status`, `projectId`, `sectionId`, `areaId`, `viewSectionIds`, `cancelledAt`, `isFocusedToday` o `quickAdd` e non scrive nulla.
+- L’attività riceve sempre lo stato `inbox`.
+
+Funziona allo stesso modo con il database locale, l’API locale e il Cloud. Il token del backend mantiene l’accesso completo in scrittura, quindi tienilo privato. `--readonly` disattiva questa opzione.
+
 ### Strumenti di lettura
 
 - **`mindwtr_list_tasks`**: elenca le attività con filtri (stato, progetto, intervallo di date, ricerca, `isFocusedToday` per le scelte di oggi, `view` per la disponibilità GTD).
@@ -567,10 +581,11 @@ Per l’accesso in scrittura è supportato solo `--write` (nessun nome alternati
 - **`mindwtr_list_people`**: elenca i record delle persone gestite.
 - **`mindwtr_get_person`**: legge i dettagli di una persona precisa, per ID.
 - **`mindwtr_get_task`**: legge i dettagli di un’attività precisa, per ID.
+- **`mindwtr_get_review_summary`**: da MCP 1.1.17, legge un riepilogo per la revisione settimanale: attività completate questa settimana, attività scadute, attività In attesa che non cambiano da più di 14 giorni, progetti attivi senza un prossimo passo né un’attività in attesa, e date di inizio e di scadenza da oggi ai prossimi 6 giorni. `limit` limita gli elementi per lista (da 1 a 1000, in partenza 200).
 
 ### Strumenti di scrittura (richiedono `--write`)
 
-Gli strumenti di scrittura funzionano sia con il database locale sia con un backend Cloud self-hosted, con due eccezioni in modalità Cloud: gli strumenti di scrittura delle persone e `mindwtr_restore_task` restituiscono un errore chiaro, perché la Cloud API non ha ancora endpoint per loro.
+Gli strumenti di scrittura funzionano sia con il database locale sia con un backend Cloud self-hosted, con due eccezioni in modalità Cloud: gli strumenti di scrittura delle persone e `mindwtr_restore_task` restituiscono un errore chiaro, perché la Cloud API non ha ancora endpoint per loro. Da MCP 1.1.17, la modalità Cloud non elenca questi strumenti.
 
 mindwtr-mcp permette di mantenere o rinominare un link esistente a una condivisione di rete quando aggiorni un’attività o un progetto. Lascia l’URI esattamente invariato e riusa l’ID dell’allegato, oppure ometti l’ID per far corrispondere l’URI. Il link deve essere ancora attivo su quello stesso elemento. MCP continua a rifiutare nuovi link a condivisioni di rete, URI di condivisioni di rete cambiati e il ripristino di link a condivisioni di rete eliminati.
 
@@ -616,6 +631,7 @@ Usa questa tabella per decidere se eseguire il server in sola lettura o con `--w
 | `mindwtr_list_people`   | Righe delle persone  | Nessuna             | Permesso       | Permesso       |
 | `mindwtr_get_person`    | Una persona per ID   | Nessuna             | Permesso       | Permesso       |
 | `mindwtr_get_task`      | Un’attività per ID   | Nessuna             | Permesso       | Permesso       |
+| `mindwtr_get_review_summary` | Attività e progetti | Nessuna | Permesso | Permesso |
 | `mindwtr_add_task`      | Tabella delle attività | Inserimento       | Negato         | Permesso       |
 | `mindwtr_update_task`   | Tabella delle attività | Aggiornamento     | Negato         | Permesso       |
 | `mindwtr_complete_task` | Tabella delle attività | Cambio di stato   | Negato         | Permesso       |
@@ -646,9 +662,10 @@ Indicazioni pratiche:
 
 ### 1) Revisione settimanale guidata
 
-1. `mindwtr_list_tasks` con `status: "waiting"` e `status: "someday"`.
-2. Riassumi per progetto le voci ferme.
-3. Per le voci scelte, chiama `mindwtr_update_task` per impostare `reviewAt`.
+1. `mindwtr_get_review_summary` per il riepilogo settimanale (MCP 1.1.17 e successivi).
+2. `mindwtr_list_tasks` con `status: "waiting"` e `status: "someday"`.
+3. Riassumi per progetto le voci ferme.
+4. Per le voci scelte, chiama `mindwtr_update_task` per impostare `reviewAt`.
 
 ### 2) Sessione di smistamento della Inbox
 

@@ -16,7 +16,7 @@ Iscriviti al programma di test aperto su Google Play, poi aggiorna come al solit
 - [Iscriviti da Android](https://play.google.com/store/apps/details?id=tech.dongdongbh.mindwtr)
 - [Iscriviti dal web](https://play.google.com/apps/testing/tech.dongdongbh.mindwtr)
 
-Per uscire dalla beta in seguito, torna allo stesso link del test e scegli **Abbandona il test**. Se esci durante la beta della 1.4.0, la versione candidata resta sul telefono finché non esce la 1.4.0 stabile.
+Per uscire dalla beta in seguito, torna allo stesso link del test e scegli **Abbandona il test**. La versione di prova resta sul telefono finché non esce una versione stabile più recente.
 
 ## iOS, iPadOS e macOS - TestFlight
 
@@ -26,7 +26,7 @@ Installa TestFlight, poi partecipa alla beta di Mindwtr:
 
 Per uscire da TestFlight su un Mac, rimuovi Mindwtr da TestFlight e reinstalla la versione stabile dal Mac App Store.
 
-Su iPhone e iPad, la beta della 1.4.0 è la nuova app nativa, e il passaggio è senza ritorno. Resta su TestFlight finché la 1.4.0 non arriva sull’App Store. Non installare la versione dell’App Store sopra la build di TestFlight.
+Su iPhone e iPad, dalla versione 1.4.0 in poi Mindwtr è l’app nativa, e il passaggio dalla 1.3.x è senza ritorno. Non installare mai una versione più vecchia sopra una più recente. Prima di passare da TestFlight all’App Store, controlla che la versione dell’App Store non sia più vecchia della tua build di TestFlight.
 
 ## Windows - beta del Microsoft Store
 

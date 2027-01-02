@@ -3,40 +3,26 @@ description: Documentazione ufficiale di Mindwtr, un’app GTD e di gestione del
 layout: home
 hero:
   name: Documentazione di Mindwtr
-  text: Documentazione consultabile per un sistema GTD sereno
-  tagline: Installa Mindwtr, impara il metodo e tieni i tuoi dati sotto il tuo controllo.
-  image:
-    src: /assets/brand/icon.png
-    alt: Mindwtr
-  actions:
-    - theme: brand
-      text: Primi passi
-      link: /it/start/getting-started
-    - theme: alt
-      text: Dati e sincronizzazione
-      link: /it/data-sync/
-    - theme: alt
-      text: Guarda i video
-      link: /it/start/videos
+searchLabel: Cerca nella documentazione di Mindwtr
 features:
-  - title: Inizia da qui
-    details: Installa Mindwtr su computer o dispositivo mobile, cattura la tua prima attività e fai la tua prima revisione.
+  - title: Primi passi
+    details: Installa Mindwtr e cattura la tua prima attività.
     link: /it/start/getting-started
-  - title: Usare Mindwtr
-    details: Scopri le app per computer, dispositivi mobili e Apple Watch, il flusso di lavoro GTD, i contesti, le revisioni, il calendario, gli allegati e le scorciatoie.
-    link: /it/use/desktop
-  - title: Dati e sincronizzazione
-    details: Capisci come funzionano i dati in locale, i backup, l’algoritmo di sincronizzazione, iCloud, Dropbox, WebDAV, la diagnostica e la sincronizzazione self-hosted.
+  - title: Impara il flusso di lavoro GTD
+    details: Trasforma gli elementi della Inbox in prossimi passi e rivedi i tuoi progetti.
+    link: /it/use/gtd-workflow
+  - title: Configura la sincronizzazione
+    details: Scegli iCloud, Dropbox, WebDAV, una cartella o il tuo server.
     link: /it/data-sync/
-  - title: Importare e migrare
-    details: Passa a Mindwtr da TickTick, Todoist, DGT GTD, OmniFocus, file di testo, script, API o altri sistemi.
+  - title: Importa le attività
+    details: Porta qui le tue liste da Todoist, TickTick, OmniFocus e altre app.
     link: /it/import/
-  - title: Utenti esperti
-    details: IA facoltativa, Comandi Rapidi di Apple, API locale, MCP, Obsidian, app web, Docker e self-hosting.
-    link: /it/power-users/ai-assistant
-  - title: Sviluppatori
-    details: Ambiente di sviluppo, architettura, API core, API cloud, schema, test, rilasci e note per chi contribuisce.
-    link: /it/developers/developer-guide
+  - title: Backup e ripristino
+    details: Salva una copia delle tue attività e recupera i tuoi dati.
+    link: /it/data-sync/backup-restore
+  - title: Risolvi un problema
+    details: Trova le risposte alle domande più frequenti sull’app.
+    link: /it/start/faq
 ---
 
 > Il testo di riferimento di questa documentazione è quello inglese. Se una traduzione ti sembra sbagliata, usa il link «Modifica questa pagina o migliora la traduzione» oppure [apri una issue su GitHub](https://github.com/dongdongbh/mindwtr-web/issues).

@@ -38,7 +38,7 @@ Dalla v1.3.9, aprire un allegato del cloud nel browser mostra l’anteprima di P
 - Oppure trascina i file dal gestore di file su un editor di attività aperto per allegarli.
 - Per i link, incolla un URL o il percorso di un file locale.
 - Negli allegati delle attività, **Allega nota Obsidian** compare solo dopo che hai attivato l’integrazione con Obsidian.
-- Incolla un’immagine, per esempio una schermata, nella descrizione di un’attività. Mindwtr la salva come allegato e la mostra nella descrizione. Su dispositivo mobile l’immagine compare invece sotto Allegati, non dentro il testo.
+- Incolla un’immagine, per esempio una schermata, nella descrizione di un’attività. Mindwtr la salva come allegato e la mostra nella descrizione.
 - Incolla una parte di un’email o di una pagina web nella descrizione di un’attività. Dalla v1.4.1, Mindwtr ne conserva in Markdown i link, il grassetto e il corsivo, gli elenchi, i titoli e le citazioni. Le immagini dentro il testo copiato vengono salvate come allegati e mostrate al loro posto. Le immagini caricate dal web non vengono scaricate: restano come link, e i pixel di tracciamento vengono tolti. Anche le note dei progetti e delle sezioni conservano le immagini, come allegati del progetto. Nell’elaborazione della Inbox, le immagini incollate nelle note diventano allegati dell’elemento. Premi **Ctrl+Shift+V** (**Cmd+Shift+V** su macOS) per incollare solo il testo semplice.
 
 Dalla v1.3.9, su computer i documenti e le cartelle locali supportati si aprono normalmente. File eseguibili, script, collegamenti, pacchetti di applicazioni e tipi di file sconosciuti aprono invece la cartella che li contiene, senza avviarli. I percorsi di rete e di dispositivo vengono rifiutati; se serve, copia il file in locale e allegalo. Questi controlli usano il file vero, non il titolo mostrato dall’allegato.
@@ -47,6 +47,7 @@ Dalla v1.3.9, su computer i documenti e le cartelle locali supportati si aprono 
 
 - Apri un’attività.
 - Usa **Aggiungi allegato** per scegliere un file o aggiungere un link.
+- Incolla un’immagine, oppure una parte di un’email o di una pagina web, nella descrizione di un’attività. Un’immagine incollata viene salvata come allegato e mostrata nella descrizione. Il testo incollato conserva in Markdown i link, il grassetto e il corsivo, gli elenchi, i titoli e le citazioni. Le immagini dal web diventano link e non vengono scaricate. Un’immagine incorporata nel testo copiato viene tralasciata.
 - Le note audio vengono aggiunte da sole se registri una cattura vocale e **Salva allegati audio** è attivo.
 
 **Aggiungi link**, su computer e dispositivi mobili, accetta più link incollati insieme, uno per riga. Su dispositivo mobile incolla URL; su computer sono accettati anche percorsi di file locali. Le righe vuote vengono ignorate e i link mantengono l’ordine in cui li hai incollati. Se una riga non è valida, non viene aggiunto nessun link: un messaggio di errore indica quella riga e il testo incollato resta lì, così puoi correggerlo. In una bozza di attività usa come al solito **Salva** o **Annulla**. Un singolo percorso di file su computer può comunque contenere spazi.

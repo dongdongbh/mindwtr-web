@@ -33,7 +33,7 @@ Una macchina virtuale Proxmox è facoltativa. Se più avanti ti serve l’access
 
 - **Dati in locale**: il database delle tue attività è salvato sul tuo dispositivo. Usare un provider IA facoltativo invia il contenuto delle attività necessario a quella richiesta al provider che hai scelto.
 - **Su richiesta**: le richieste partono solo quando tocchi le azioni IA o attivi i suggerimenti di Copilot. Aprire le impostazioni IA con una chiave configurata chiede anche al provider l’elenco aggiornato dei modelli, perché la scelta del modello resti aggiornata; in quella richiesta non ci sono dati delle attività.
-- **Mirato**: l’assistente riceve solo i dati delle attività che gli servono.
+- **Che cosa può contenere una richiesta**: il titolo, le note e le date della tua attività, i titoli, lo stato, le date e gli ID di altre attività e progetti, i nomi di tutti i tuoi contesti e tag, e i nomi e gli ID degli ambiti. Ogni richiesta contiene solo la parte che le serve. Per esempio, Analisi della revisione invia fino a 16 attività e progetti che non cambiano da più di 14 giorni.
 
 ## Provider supportati
 

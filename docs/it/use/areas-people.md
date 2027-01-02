@@ -35,7 +35,7 @@ Le Impostazioni sono l’unico posto per gestire gli ambiti su computer, iOS e A
 
 ### Filtrare per ambito
 
-Il selettore degli ambiti restringe Mindwtr agli ambiti che vuoi vedere. Su computer si trova in fondo alla barra laterale; su dispositivo mobile è il comando in alto a sinistra nell’intestazione della schermata.
+Il selettore degli ambiti restringe Mindwtr agli ambiti che vuoi vedere. Su computer si trova in alto nella barra laterale, sotto **Aggiungi attività**; su dispositivo mobile è il comando in alto a sinistra nell’intestazione della schermata.
 
 Un clic su un ambito lo fa passare per tre stati:
 

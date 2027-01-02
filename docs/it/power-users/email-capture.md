@@ -26,24 +26,6 @@ Note sui servizi di posta:
 - **Fastmail e server IMAP standard**: crea una password per le app; usa l’host IMAP del tuo servizio
 - **Outlook.com e Microsoft 365**: Microsoft ha disattivato l’accesso IMAP con password, quindi usa invece la [ricetta con Power Automate](#outlook-and-microsoft-365-power-automate)
 
-## Prototipo Gmail: versioni di prova per computer e dispositivi mobili
-
-La cattura da Gmail è disponibile solo nelle versioni di prova configurate dallo sviluppatore, per account di prova designati. Nelle versioni pubblicate non è attiva in generale. La verifica di produzione di Google e la revisione dei flussi di dati ricavati dalle email sono ancora in corso; segui [#1326](https://github.com/dongdongbh/Mindwtr/issues/1326) per gli aggiornamenti.
-
-Sul computer apri **Impostazioni → Integrazioni → Gmail**. Nell’app per Android o iOS apri **Impostazioni → GTD → Predefiniti di cattura → Gmail**. Collegati con la schermata di autorizzazione di Google, controlla l’account collegato e scegli un’etichetta Gmail esistente. Se serve, crea prima l’etichetta in Gmail. Collegarsi o scegliere un’etichetta non importa nulla: scegli **Avvia cattura / salva etichetta** per confermare. **Controlla ora** chiede un controllo subito.
-
-Sul computer i controlli avvengono mentre Mindwtr è aperto. Sui dispositivi mobili avvengono quando apri Mindwtr o ci torni, e periodicamente mentre resta in primo piano; si fermano quando l’app passa in background o si chiude. La posta etichettata aspetta il controllo successivo. Le versioni FOSS per Android non includono l’autorizzazione di Google per questa funzione.
-
-Google concede l’accesso in sola lettura a **tutta la casella** tramite `gmail.readonly`; l’etichetta scelta filtra che cosa importa Mindwtr. Mindwtr non invia, non cambia, non sposta e non elimina email, non cambia le etichette e non importa i file allegati. L’oggetto diventa il titolo dell’attività; mittente e testo del messaggio, entro un limite di lunghezza, diventano la descrizione.
-
-L’autorizzazione resta nel codice nativo della piattaforma. Sul computer e su iOS le credenziali stanno nell’archivio sicuro del sistema operativo; Android usa il servizio di autorizzazione Google del dispositivo e conserva in locale l’account scelto. I token restano fuori da JavaScript, dai dati delle attività, dalla sincronizzazione e dai normali backup ed esportazioni. Un database separato, solo su quel dispositivo, registra le ricevute dei messaggi, legate all’account, solo dopo che i dati dell’attività sono stati salvati. Queste ricevute non si sincronizzano.
-
-Il testo delle email importate è un normale dato delle attività. Segue la sincronizzazione, i backup, le esportazioni e l’eventuale configurazione IA che hai già, con il consenso che hai dato. Disconnettere non cancella le copie già conservate presso quei servizi. La revisione di Google su questi percorsi successivi resta una condizione per la disponibilità generale.
-
-Ricollegare la stessa casella o cambiare etichetta mantiene la prevenzione dei doppioni, le modifiche alle attività e le eliminazioni registrate. Disconnettere mantiene le attività importate e lo storico delle ricevute. Se azzeri il profilo del dispositivo e cancelli anche le attività e i loro registri di eliminazione, la vecchia posta etichettata può essere importata di nuovo: prima togli l’etichetta. In questo prototipo, un indirizzo di casella rinominato conta come un account diverso.
-
-Disconnettere ferma la cattura e rimuove il collegamento locale prima di tentare la revoca dell’accesso presso Google. Un salvataggio già in corso può terminare. Elimina a parte le attività indesiderate, le copie remote, i backup e le esportazioni. Se Google non riesce a confermare la revoca, rimuovi Mindwtr dalle autorizzazioni del tuo account Google. La revoca può richiedere di ricollegarsi su un altro dispositivo; ricollegati e conferma un’etichetta per riprendere.
-
 ## Condividere un’email dal telefono
 
 Funziona già su Android e iOS con qualsiasi app di posta che può condividere testo (Outlook, Gmail, Apple Mail e altre):

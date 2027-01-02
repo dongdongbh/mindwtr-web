@@ -115,7 +115,7 @@ Indicazioni pratiche:
 - Un reverse proxy davanti al server ha un suo limite sulla dimensione delle richieste, che deve essere almeno pari a `MINDWTR_CLOUD_MAX_DATA_BODY_BYTES`: per nginx `client_max_body_size` (predefinito 1 MB), per Caddy `request_body` `max_size`, per Traefik il buffering `maxRequestBodyBytes`. Per nginx aggiungi `client_max_body_size 50m;` al blocco server.
 - Lascia spazio nel limite di memoria del container (`mem_limit: 512m` nei file compose) per analizzare il documento di sincronizzazione più grande.
 - Lascia `MINDWTR_CLOUD_TRUST_PROXY_HEADERS=false` a meno che il server non sia raggiungibile solo tramite il tuo reverse proxy. Se lo attivi, imposta `MINDWTR_CLOUD_TRUSTED_PROXY_IPS` sugli indirizzi dei proxy autorizzati a fornire gli IP inoltrati dei client. Elenca tutti i proxy davanti al server. Con due proxy, per esempio una CDN davanti a nginx, indica gli indirizzi di entrambi. Il server legge `X-Forwarded-For` da destra e salta i proxy elencati. Se manca l’indirizzo di un proxy, il server scambia quel proxy per il client, quindi tutti i client dietro di lui condividono un unico limite di accessi falliti.
-- Se passi da `MINDWTR_CLOUD_TOKEN` a `MINDWTR_CLOUD_AUTH_TOKENS`, ricorda che cambiare token cambia anche la chiave dello spazio dati.
+- Se passi da `MINDWTR_CLOUD_TOKEN` a `MINDWTR_CLOUD_AUTH_TOKENS`, ricorda che un nuovo token semplice cambia anche la chiave dello spazio dati. Da Mindwtr Cloud 1.4.1, una voce `NEW_TOKEN@ACCOUNTKEY` mantiene lo stesso account. Vedi Rotazione dei token più sotto.
 - Evita `MINDWTR_CLOUD_ALLOW_ANY_TOKEN=true` per le installazioni pubbliche. È limitato da `MINDWTR_CLOUD_ANY_TOKEN_MAX_NAMESPACES`, ma il modello per la produzione resta un elenco fisso di token consentiti.
 
 ## Procedura con Docker
@@ -273,7 +273,7 @@ Procedura sicura a passi:
    - `GET /v1/projects`, `GET /v1/areas` e `GET /v1/sections` autenticati
    - caricamento e scaricamento di allegati piccoli e grandi
 4. Installa in produzione.
-5. Tieni d’occhio nei log gli errori `rate limit`, `invalid payload` e `permission denied`.
+5. Tieni d’occhio nei log le righe `request completed` con `status` 429 (limite di richieste) o 400 (richiesta rifiutata), e le righe `request failed`, per esempio con `failureCode` `permission_denied`.
 
 ## Rotazione dei token
 
@@ -291,6 +291,8 @@ printf %s "$FIRST_TOKEN" | sha256sum | cut -d' ' -f1
 ```
 
 Il risultato ha 64 caratteri esadecimali minuscoli. La chiave dell’account non cambia mai, neanche dopo che hai sostituito il primo token. Per una rotazione successiva, copia la chiave dell’account dalla voce attuale.
+
+Con Docker, in questi passaggi «riavviare» significa `docker compose up -d`. `docker compose restart` mantiene le vecchie variabili d’ambiente, quindi un token tolto continuerebbe a funzionare.
 
 ### Sostituire un token compromesso
 
@@ -342,10 +344,10 @@ Il server cloud scrive log JSON strutturati su stdout/stderr.
 
 Avvisi minimi da impostare sui log:
 
-- `Unauthorized` ripetuti
-- `Rate limit exceeded` frequenti
-- `Cloud data directory is not writable`
-- `Invalid remote sync payload`
+- Righe `request completed` ripetute con `status` 401 (accessi falliti)
+- Righe `request completed` frequenti con `status` 429 (limite di richieste)
+- `cloud data directory is not writable`
+- `Stored cloud data failed validation`
 
 Aggiungi metriche dell’host o del container:
 

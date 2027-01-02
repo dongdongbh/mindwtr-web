@@ -137,6 +137,8 @@ Dalla v1.3.4, **Converti in sezione…** nel menu delle azioni del progetto spos
 
 La conversione richiede progetti attivi. I progetti paralleli si possono convertire in destinazioni parallele. Un progetto sequenziale si può convertire anche in una destinazione già impostata su **Sequenziale → In ogni sezione**: la nuova sezione mantiene la sua sequenza di attività, mentre le altre sezioni proseguono in modo indipendente. Un progetto sequenziale convertito in una destinazione **Per sezione** diventa una sezione sequenziale. La conversione non cambia mai la modalità di flusso della destinazione. Il progetto di origine non può avere sezioni né dati che una sezione non può conservare, come allegati, date, tag, la stella di priorità o un ordinamento personalizzato delle attività. Allegati e date delle attività non bloccano la conversione. **Annulla** ripristina anche la modalità sequenziale e l’ordine delle attività del progetto di origine.
 
+Dalla v1.4.1, **Impostazioni → GTD → Stato iniziale delle nuove attività di progetto** imposta lo stato di un’attività che aggiungi dentro un progetto: **Prossimo passo** (predefinito) o **Prima o poi**. Uno stato che scrivi tu, come `/waiting`, ha sempre la precedenza. Se scegli Prima o poi, un’attività con una stella, una data di inizio o una scadenza parte comunque come Prossimo passo, anche quando Mindwtr ricava la data dal tuo testo. La sola data di revisione la lascia in Prima o poi. Le attività esistenti non cambiano, e la scelta si sincronizza con gli altri dispositivi.
+
 Dalla v1.4.0, **Converti in progetto** nel menu **⋯** di una sezione trasforma quella sezione in un progetto a sé. Il nuovo progetto prende il nome e le note della sezione, più l’ambito e lo stato del progetto di origine. È sequenziale se la sezione era sequenziale, altrimenti parallelo. Tutte le attività non eliminate della sezione vi si spostano nello stesso ordine, e la sezione viene tolta. Un messaggio mostra il nome del nuovo progetto e il numero di attività, con **Annulla**. Il progetto di origine deve essere attivo.
 
 Dalla v1.4.0, **Sposta in un progetto…** nel menu **⋯** di una sezione sposta quella sezione e tutte le sue attività non eliminate in un altro progetto attivo, nello stesso ordine, conservando le note della sezione e offrendo **Annulla**.
@@ -213,9 +215,10 @@ Panoramica nel tempo del lavoro con una data. Ogni attività con date è disegna
 
 Usa il filtro **Stato** per scegliere più stati. Parte con Inbox, Prossimo passo, In attesa e Prima o poi. **Completate** comprende anche le attività completate e archiviate, ma esclude il lavoro annullato; il contesto dei loro progetti completati o archiviati resta visibile.
 
-- Le attività con la sola data di inizio, o la sola scadenza, mostrano un piccolo segno in quel giorno
-- Le attività senza date non compaiono qui
-- Un progetto con una data di inizio o una scadenza ha una propria barra piena, più spessa di quelle delle attività, sopra le sue attività, anche prima che queste abbiano date proprie; quando è impostata solo una delle due, la barra arriva al primo inizio o all’ultima scadenza tra quelle attività
+- Le attività con la sola scadenza compaiono come un rombo in quel giorno, con il titolo accanto. Le attività con la sola data di inizio mostrano un piccolo segno rotondo
+- Le attività senza date non compaiono qui. Attiva **Mostra progetti senza date** nella barra degli strumenti per elencare anche i progetti attivi senza date; fai clic sul nome di un progetto per aprirlo e impostarne le date
+- Un progetto con una data di inizio o una scadenza ha una propria barra piena, più spessa di quelle delle attività, sopra le sue attività, anche prima che queste abbiano date proprie; quando è impostata solo una delle due, la barra arriva al primo inizio o all’ultima scadenza tra quelle attività; un progetto con la sola scadenza e senza attività con date compare come un rombo
+- Fai clic sulla freccia prima del nome di un progetto per raccogliere le sue attività in un’unica barra. **Comprimi tutto** ed **Espandi tutto** nella barra degli strumenti comprimono o aprono tutti i progetti. Ogni dispositivo ricorda i progetti compressi e **Mostra progetti senza date**
 - Una linea verticale indica oggi; la vista si apre centrata su oggi, si ricentra quando cambi lo zoom, e il pulsante **Oggi** ci riporta lì
 - Tre livelli di zoom (giorno, settimana e mese) scambiano dettaglio con ampiezza
 

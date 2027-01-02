@@ -1,6 +1,6 @@
 # App web (PWA)
 
-L’app di Mindwtr per computer può funzionare come app nel browser usando la build di Vite. Quando gira in un browser (fuori da Tauri), usa `localStorage` per salvare i dati e registra un service worker per il funzionamento offline e come PWA.
+L’app di Mindwtr per computer può funzionare come app nel browser usando la build di Vite. Quando gira in un browser (fuori da Tauri), salva i dati nel browser (`localStorage`) e registra un service worker per il funzionamento offline e come PWA.
 
 ---
 
@@ -56,7 +56,7 @@ Se devi pubblicarla in un sottopercorso (per esempio `/mindwtr/`), la registrazi
 
 ## Limiti
 
-- Le versioni per browser salvano i dati in `localStorage` (cancellare i dati del sito cancella i dati di Mindwtr)
+- Le versioni per browser salvano i dati in `localStorage`. La prima volta che un salvataggio raggiunge il limite del browser per `localStorage`, Mindwtr sposta la libreria in `IndexedDB`, che ha più spazio. Cancellare i dati del sito cancella i dati di Mindwtr in entrambi i posti.
 - Alcune funzioni solo per computer potrebbero non essere disponibili nel browser, come gli allegati di file che richiedono l’accesso nativo ai file
 - Nessuna icona nativa nell’area di notifica né scorciatoia globale
 

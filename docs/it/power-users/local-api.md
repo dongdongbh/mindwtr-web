@@ -117,7 +117,7 @@ Anche l’aiutante Bun richiede un token: si chiude subito se `MINDWTR_API_TOKEN
 
 **Completamento delle ripetizioni sul computer.** L’API del computer riconosce le regole di base `daily`, `weekly`, `monthly` e `yearly`, con la strategia `strict` (calendario fisso) o `fluid` (dopo il completamento). Completare un’attività attiva con una di queste regole restituisce `409` / `recurrence_requires_app` se `relativeStartOffset` non è nullo, se `byDay` o `byMonthDay` non sono vuoti, o se c’è una stringa `rrule` non vuota, compreso `FREQ=DAILY`. L’esaurimento del conteggio non aggira queste limitazioni.
 
-Anche un’attività `strict` con `startTime` e senza `dueDate` richiede l’app quando il suo inizio successivo richiede di recuperare le occorrenze mancate o non si può calcolare in sicurezza. Un inizio successivo solo con la data, nel giorno locale corrente, è permesso; un inizio successivo con orario deve essere più tardi del completamento. Il rifiuto lascia invariate l’attività e quelle successive; completa quell’occorrenza nell’app.
+L’API restituisce `409` / `recurrence_requires_app` anche quando non può calcolare in sicurezza le date successive: un conteggio delle ripetizioni o un giorno di riferimento che non è un numero intero, una data che non riesce a leggere, o un’ora locale che il cambio dell’ora legale salta o ripete. Un’attività scaduta con una data di inizio si completa e recupera le occorrenze mancate come nell’app. Il rifiuto lascia invariate l’attività e quelle successive; completa quell’occorrenza nell’app.
 
 Un completamento accettato non crea un’attività successiva quando il conteggio o la data di fine chiudono la serie. Completare un’attività già completata non fa nulla; completare un’attività archiviata è una correzione senza attività successiva. L’archiviazione non crea mai un’attività successiva. Le regole di ripetizione salvate e non riconosciute non generano un’attività successiva.
 
@@ -299,6 +299,8 @@ curl -s -X PATCH "http://127.0.0.1:3456/areas/$AREA_ID" \
 Usa `PATCH /tasks/:id` con `status` per spostare un’attività attiva tra `inbox`, `next`, `waiting`, `someday` e `reference`. Per completare, archiviare e ripristinare continua a usare le azioni dedicate `/complete`, `/archive` e `/restore`. La PATCH non accetta gli stati conclusivi.
 
 La PATCH non può riaprire un’attività completata o archiviata (`409`): riaprila prima nell’app. Ripristina con `/restore` un’attività eliminata in modo reversibile prima di smistarla. Le attività cancellate definitivamente non si possono smistare.
+
+Se imposti `relativeStartOffset`, o cambi `dueDate` in un’attività che ha già questo scarto, l’API calcola l’inizio dalla data di scadenza. Se non riesce a leggere quella data di scadenza, per esempio `2026-12-25 09:00` o `soon`, restituisce `409` con un testo in `error` e senza `code`. L’attività resta invariata. Imposta l’inizio nell’app, oppure invia una data di scadenza come `2026-12-25` o `2026-12-25T09:00`. Uno scarto in minuti o in ore richiede una data di scadenza con un orario; se c’è solo la data, l’API svuota lo scarto.
 
 Spostare un’attività su `inbox`, `next`, `waiting` o `someday` dentro un progetto archiviato restituisce `409`. Prima riattiva il progetto con `PATCH /projects/:id` e `{"status":"active"}`, oppure sposta l’attività fuori da quel progetto nella stessa PATCH dell’attività.
 

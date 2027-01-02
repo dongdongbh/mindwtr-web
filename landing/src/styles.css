@@ -2248,7 +2248,7 @@ main > section:last-child {
      the header keeps identity, Guides, language, and Download.
      Every dropped link is in the footer. */
   @media (max-width: 360px) {
-    .site-header nav a:not(.nav-download):not(.nav-guides) {
+    .site-header nav > a:not(.nav-download):not(.nav-guides) {
       display: none;
     }
   }
